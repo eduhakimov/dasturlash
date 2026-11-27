@@ -8,6 +8,7 @@
  *     [<script type="application/json" class="testlar">[{"in":"2\n3","out":"5","nom":"2+3"}]</script>]
  *     [<script type="text/plain" class="yechim">...</script>]
  *   </div>
+ *   data-tez — kuzatuvsiz tezkor rejim (katta tezlik namoyishlari; cheksiz sikl ushlanmaydi)
  *   <div class="w-trace" data-title=".."><script type="text/plain" class="kod">...</script></div>
  */
 (function () {
@@ -131,7 +132,7 @@ def _ishga_tushir(kod, rejim):
     natija = None
     try:
         kodob = compile(kod, "<dastur>", "exec")
-        sys.settrace(_iz)
+        if rejim != "tez": sys.settrace(_iz)
         try:
             exec(kodob, ns)
         finally:
@@ -799,7 +800,7 @@ _sys.modules["tkinter.ttk"] = ttk
       joriy = w;
       w.chiqLen = 0;
       var fn = p.globals.get("_ishga_tushir");
-      var r = fn(kod, opts.iz ? "iz" : "oddiy");
+      var r = fn(kod, opts.iz ? "iz" : (opts.tez ? "tez" : "oddiy"));
       var res = r.toJs ? r.toJs() : r;
       if (r.destroy) { r.destroy(); }
       fn.destroy();
@@ -983,7 +984,7 @@ _sys.modules["tkinter.ttk"] = ttk
       busy(true); tayyorla();
       holat(py ? "" : "⏳ Python yuklanmoqda (faqat birinchi marta, ~10 MB)…");
       var t0 = performance.now();
-      ishgaTushir(ctx, ed.get()).then(function (r) {
+      ishgaTushir(ctx, ed.get(), { tez: w.hasAttribute("data-tez") }).then(function (r) {
         if (!out.textContent) { out.innerHTML = "<span class='pe-ph'>" + (gui.childNodes.length ? "(dastur oynasi pastda ochildi 👇)" : cv && !cv.hidden ? "(rasm pastda chizildi 👇)" : "(dastur hech narsa chiqarmadi)") + "</span>"; }
         xatoKorsat(r.xato);
         holat(r.xato ? "" : "✓ " + Math.round(performance.now() - t0) + " ms");
@@ -1002,8 +1003,8 @@ _sys.modules["tkinter.ttk"] = ttk
           holat(""); busy(false); return;
         }
         var t = testlar[i];
-        var buf = { kirish: String(t["in"] || "").split("\n").filter(function (s, k, a) { return !(k === a.length - 1 && s === ""); }), jim: true, chiqLen: 0, gui: gui, s: "", yoz: function (s, tur) { if (tur !== "in") { buf.s += s; } buf.chiqLen += s.length; }, turtle: function () { } };
-        ishgaTushir(buf, kod).then(function (r) {
+        var buf = { kirish: String(t["in"] || "").split("\n"), jim: true, chiqLen: 0, gui: gui, s: "", yoz: function (s, tur) { if (tur !== "in") { buf.s += s; } buf.chiqLen += s.length; }, turtle: function () { } };
+        ishgaTushir(buf, kod, { tez: w.hasAttribute("data-tez") }).then(function (r) {
           var chiq = norm(buf.s), kut = norm(t.out), ok;
           if (t.bor) { ok = !r.xato && t.bor.every(function (x) { return chiq.indexOf(x) >= 0; }); }
           else { ok = !r.xato && chiq === kut; }
