@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-ma’ruza. Python tilida arifmetik amallar va matematik funksiyalar bilan ishlash. Python dasturlash tilida taqqoslash va mantiqiy operatorlarining qo‘llanilishi — Dasturlash asoslari</title>
+<meta name="description" content="Uzum savatidagi chegirma, Payme’dagi komissiya, bankdagi kreditning oylik to‘lovi, «stipendiya olasizmi?» degan savolga javob — bularning barchasi ikki xil hisobdan iborat: sonli hisob (qancha?) va mantiqiy hisob (ha yoki yo‘q?). Bu darsda Python’ning arifmetik amallari, math moduli, taqqoslash va m">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html">
+<meta name="theme-color" content="#0B1020">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+
+/* ===== Dasturlash asoslari — «Neon terminal» mavzusi (asos.css ustidan) ===== */
+:root{
+  --accent:#39FF88; --accent-2:#A78BFA; --accent-rgb:57,255,136;
+  --bg:#0B1020; --bg-2:#10172B; --surface:rgba(148,163,255,.055); --surface-2:rgba(148,163,255,.09);
+  --line:rgba(148,163,255,.14); --line-2:rgba(148,163,255,.24);
+  --text:#E8ECFF; --text-2:#AEB6D6; --muted:#7A84A8;
+  --ok:#39FF88; --bad:#FF5C7A; --warn:#FACC15; --info:#60A5FA;
+  --code-bg:#070B17; --code-line:#1B2440;
+  --f-display:"Unbounded","Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+[data-theme="light"]{
+  --accent:#0E9F57; --accent-2:#7C3AED; --accent-rgb:14,159,87;
+  --bg:#F5F7FF; --bg-2:#EBEFFD; --surface:#FFFFFF; --surface-2:#F0F3FF;
+  --line:rgba(30,40,90,.12); --line-2:rgba(30,40,90,.22);
+  --text:#121735; --text-2:#3E4670; --muted:#6A7299;
+  --ok:#0E9F57; --bad:#D93356; --warn:#B58105; --info:#2563EB;
+  --code-bg:#0B1020; --code-line:#1B2440;
+}
+body[data-prog="py"]{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(167,139,250,.14),transparent 60%),radial-gradient(900px 420px at -10% 10%,rgba(57,255,136,.08),transparent 60%);background-attachment:fixed}
+[data-theme="light"] body[data-prog="py"]{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(124,58,237,.08),transparent 60%)}
+.brand .logo{background:linear-gradient(135deg,#39FF88,#A78BFA)!important;color:#0B1020!important;font-family:var(--f-mono)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+.hero .num{font-family:var(--f-mono)!important}
+h2,h3{letter-spacing:-.015em}
+.kicker{font-family:var(--f-mono)}
+code{color:var(--accent)}
+[data-theme="light"] code{color:#0B7A43}
+
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:#39FF88;resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(57,255,136,.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(57,255,136,.55);box-shadow:0 0 0 3px rgba(57,255,136,.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,#39FF88,#22C55E);color:#06210F;border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(57,255,136,.10);border:1px solid rgba(57,255,136,.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(57,255,136,.14);border-left-color:#39FF88}
+.iz-l.on .iz-no:before{content:"➜ ";color:#39FF88}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:#39FF88}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(57,255,136,.10),rgba(167,139,250,.12));border:1px solid rgba(57,255,136,.28)}
+.hook:before{content:"⚡";position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(57,255,136,.5);background:rgba(57,255,136,.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"🐍";font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"👾 ";}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+</style>
+</head>
+<body data-prog="py">
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "py", "title": "Python tilida arifmetik amallar va matematik funksiyalar bilan ishlash. Python dasturlash tilida taqqoslash va mantiqiy operatorlarining qo‘llanilishi", "lead": "Uzum savatidagi chegirma, Payme’dagi komissiya, bankdagi kreditning oylik to‘lovi, «stipendiya olasizmi?» degan savolga javob — bularning barchasi ikki xil hisobdan iborat: <b>sonli hisob</b> (qancha?) va <b>mantiqiy hisob</b> (ha yoki yo‘q?). Bu darsda Python’ning arifmetik amallari, <code>math</code> moduli, taqqoslash va mantiqiy operatorlarini o‘rganasiz hamda ularni hayotiy masalalarda qo‘llaysiz.", "duration": "4 akademik soat (160 daqiqa)", "goals": ["+, -, *, /, //, %, ** amallarini va ularning natija turini (int yoki float) aniq ayta olasiz", "amallar ustuvorligini bilib, murakkab ifodani qadamma-qadam hisoblay olasiz", "abs(), round(), pow(), divmod() va math modulining asosiy funksiyalarini (sqrt, pi, ceil, floor, factorial, gcd, sin, cos) to‘g‘ri qo‘llay olasiz", "kredit to‘lovi, tana massasi indeksi, chegirma, vaqt o‘lchovlari kabi hayotiy hisoblarni dasturlay olasiz", "taqqoslash operatorlari (==, !=, <, >, <=, >=), zanjirli taqqoslash va satrlarni solishtirish qoidalarini tushuntira olasiz", "and, or, not operatorlarining haqiqat jadvalini, ustuvorligini va qisqa tutashuv (short-circuit) xususiyatini qo‘llay olasiz", "hayotiy shartni (kabisa yil, kredit berish, login) mantiqiy ifodaga aylantira olasiz"], "plan": ["Pythonda arifmetik amallar bilan ishlash", "Pythonda matematik funksiyalar bilan ishlash", "Misollar orqali arifmetik va matematik funksiyalarni qo‘llash", "Taqqoslash operatorlari va ularning ishlash prinsipi", "Pythonda mantiqiy mulohaza operatorlari", "Amaliy misollar asosida tahlil qilish"], "file": "05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Dasturlash asoslari</span></a>
+  <span class="crumb">/ Ma’ruza darsi / 5-ma’ruza</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Ma’ruza darsi · Python</span>
+  <h1 class="uzun">Python tilida arifmetik amallar va matematik funksiyalar bilan ishlash. Python dasturlash tilida taqqoslash va mantiqiy operatorlarining qo‘llanilishi</h1>
+  <p class="lead">Uzum savatidagi chegirma, Payme’dagi komissiya, bankdagi kreditning oylik to‘lovi, «stipendiya olasizmi?» degan savolga javob — bularning barchasi ikki xil hisobdan iborat: <b>sonli hisob</b> (qancha?) va <b>mantiqiy hisob</b> (ha yoki yo‘q?). Bu darsda Python’ning arifmetik amallari, <code>math</code> moduli, taqqoslash va mantiqiy operatorlarini o‘rganasiz hamda ularni hayotiy masalalarda qo‘llaysiz.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>5-ma’ruza</b></span>
+    <span class="chip">⏱ <b>4 akademik soat (160 daqiqa)</b></span>
+    <span class="chip">🐍 <b>Python 3</b> · brauzerda ishlaydi</span>
+    <span class="chip">⚡ Qancha? va Ha yoki yo‘q?</span>
+  </div>
+  <div class="num">05</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>+, -, *, /, //, %, ** amallarini va ularning natija turini (int yoki float) aniq ayta olasiz</li><li>amallar ustuvorligini bilib, murakkab ifodani qadamma-qadam hisoblay olasiz</li><li>abs(), round(), pow(), divmod() va math modulining asosiy funksiyalarini (sqrt, pi, ceil, floor, factorial, gcd, sin, cos) to‘g‘ri qo‘llay olasiz</li><li>kredit to‘lovi, tana massasi indeksi, chegirma, vaqt o‘lchovlari kabi hayotiy hisoblarni dasturlay olasiz</li><li>taqqoslash operatorlari (==, !=, <, >, <=, >=), zanjirli taqqoslash va satrlarni solishtirish qoidalarini tushuntira olasiz</li><li>and, or, not operatorlarining haqiqat jadvalini, ustuvorligini va qisqa tutashuv (short-circuit) xususiyatini qo‘llay olasiz</li><li>hayotiy shartni (kabisa yil, kredit berish, login) mantiqiy ifodaga aylantira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Pythonda arifmetik amallar bilan ishlash</li><li>Pythonda matematik funksiyalar bilan ishlash</li><li>Misollar orqali arifmetik va matematik funksiyalarni qo‘llash</li><li>Taqqoslash operatorlari va ularning ishlash prinsipi</li><li>Pythonda mantiqiy mulohaza operatorlari</li><li>Amaliy misollar asosida tahlil qilish</li></ol></div></div><div class="pyto"><p>Bugungi dars uzun — 4 soat. Lekin har 10–15 daqiqada interaktiv blok bor. Ayniqsa <b>«qadamma-qadam hisoblash»</b> va <b>«haqiqat jadvali»</b> vidjetlarida o‘ynab ko‘ring: o‘zingiz ifoda yozib, Python qanday «o‘ylashini» kuzating 🐍</p></div></section>
+<style>
+.m05-hl{background:rgba(var(--accent-rgb),.28);border-radius:6px;padding:1px 4px;color:var(--text);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.6)}
+.m05-st{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.m05-st li{padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-family:var(--f-mono);font-size:.95rem;animation:fade .3s}
+.m05-st li small{display:block;font-family:var(--f-body);color:var(--text-2);font-size:.82rem;margin-top:3px}
+.m05-st li.fin{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.m05-tt{width:100%;border-collapse:collapse;margin-top:12px;font-family:var(--f-mono);font-size:.92rem}
+.m05-tt td,.m05-tt th{border:1px solid var(--line);padding:7px 10px;text-align:center}
+.m05-tt tr.on td{background:rgba(var(--accent-rgb),.18);font-weight:700}
+.m05-tt .T{color:var(--ok)}.m05-tt .F{color:var(--bad)}
+.m05-big{font:700 1.3rem var(--f-mono);margin-top:12px}
+.m05-tg{min-width:112px;font-family:var(--f-mono)}
+</style>
+<div class="hook"><b class="q">Bank sizga kredit beradimi — buni kim hal qiladi?</b><p>Siz bank ilovasida 10 million so‘mlik kreditga ariza berdingiz. 2 soniyadan keyin javob keldi: «Tasdiqlandi ✅». Bu qarorni hech qanday odam qabul qilmadi — uni bir necha qator kod qildi. Avval <b>arifmetika</b>: oylik to‘lov qancha bo‘ladi? Keyin <b>mantiq</b>: yoshingiz 21 dan kattami <i>va</i> to‘lov daromadingizning yarmidan oshmaydimi <i>va</i> muddati o‘tgan qarzingiz yo‘qmi? Bugun aynan shu ikki «miya» — hisoblovchi va qaror qabul qiluvchi qismlarni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamani avval o‘zingiz izohlang, keyin kartani bosing. 12 ta atamadan nechtasini bilar ekansiz?</p>
+  <div class="w-flip" data-title="12 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Operator","d":"Amalni bildiruvchi belgi yoki so‘z: <code>+</code>, <code>//</code>, <code>==</code>, <code>and</code>."},
+   {"t":"Operand","d":"Operator ustida amal bajariladigan qiymat. <code>7 + 3</code> da 7 va 3 — operandlar."},
+   {"t":"Ifoda (expression)","d":"Qiymat beradigan kod bo‘lagi: <code>2 + 3 * 4</code>, <code>yosh >= 18</code>. Har bir ifoda bitta natijaga keladi."},
+   {"t":"Butun bo‘lish (//)","d":"Bo‘linmaning butun qismi, pastga (−∞ tomonga) yaxlitlanadi: <code>17 // 5</code> → 3, <code>-7 // 2</code> → -4."},
+   {"t":"Qoldiq (%)","d":"Bo‘lishdagi qoldiq: <code>17 % 5</code> → 2. Juft-toqni, oxirgi raqamni, davriy jarayonlarni aniqlashda ishlatiladi."},
+   {"t":"Daraja (**)","d":"Darajaga ko‘tarish: <code>2 ** 10</code> → 1024, <code>9 ** 0.5</code> → 3.0 (kvadrat ildiz)."},
+   {"t":"Ustuvorlik (precedence)","d":"Bir ifodada bir nechta amal bo‘lsa, qaysi biri birinchi bajarilishini belgilovchi tartib. Qavslar uni o‘zgartiradi."},
+   {"t":"Modul (module)","d":"Tayyor funksiyalar to‘plami. <code>import math</code> — matematik funksiyalar modulini ulash."},
+   {"t":"Taqqoslash operatori","d":"Ikki qiymatni solishtirib, <code>True</code> yoki <code>False</code> qaytaradi: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>."},
+   {"t":"Mantiqiy operator","d":"Mantiqiy qiymatlarni birlashtiradi: <code>and</code> (va), <code>or</code> (yoki), <code>not</code> (emas)."},
+   {"t":"Haqiqat jadvali (truth table)","d":"Mantiqiy ifodaning barcha kirish kombinatsiyalaridagi natijalarini ko‘rsatuvchi jadval."},
+   {"t":"Qisqa tutashuv (short-circuit)","d":"Natija aniq bo‘lishi bilan hisoblashni to‘xtatish: <code>False and X</code> da X umuman tekshirilmaydi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Arifmetik amallar" data-sub="5.1-mavzu">
+  <h2>Pythonda arifmetik amallar bilan ishlash</h2>
+  <p class="lead-p">Python — juda kuchli kalkulyator. Lekin oddiy kalkulyatordan farqli ravishda unda <b>ikki xil bo‘lish</b>, <b>qoldiq</b> amali va cheksiz katta butun sonlar bor. Bular nima uchun kerakligini hayotiy misollarda ko‘ramiz.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Arifmetik ifoda</strong> — sonlar (operandlar), o‘zgaruvchilar va arifmetik amal belgilaridan (operatorlardan) tuzilgan, hisoblanganda bitta son qiymat beradigan yozuv. Masalan, <code>narx * soni - chegirma</code>.</p></div>
+
+  <div class="table-wrap"><div class="cap">5.1-jadval. Python’ning 7 ta arifmetik operatori</div>
+  <table><thead><tr><th>Operator</th><th>Nomi</th><th>Misol</th><th>Natija</th><th>Natija turi</th><th>Hayotda</th></tr></thead><tbody>
+    <tr><td><code>+</code></td><td>qo‘shish</td><td><code>12500 + 7000</code></td><td><code>19500</code></td><td>int + int → int</td><td>savatdagi narxlar yig‘indisi</td></tr>
+    <tr><td><code>-</code></td><td>ayirish</td><td><code>150000 - 42000</code></td><td><code>108000</code></td><td>int</td><td>hamyon qoldig‘i</td></tr>
+    <tr><td><code>*</code></td><td>ko‘paytirish</td><td><code>2000 * 44</code></td><td><code>88000</code></td><td>int</td><td>oylik metro xarajati</td></tr>
+    <tr><td><code>/</code></td><td>bo‘lish</td><td><code>7 / 2</code>, <code>6 / 2</code></td><td><code>3.5</code>, <code>3.0</code></td><td><b>har doim float</b></td><td>hisobni teng bo‘lish</td></tr>
+    <tr><td><code>//</code></td><td>butun bo‘lish</td><td><code>17 // 5</code></td><td><code>3</code></td><td>int (float bo‘lsa float)</td><td>nechta to‘liq quti chiqadi</td></tr>
+    <tr><td><code>%</code></td><td>qoldiq</td><td><code>17 % 5</code></td><td><code>2</code></td><td>int (float bo‘lsa float)</td><td>qutiga sig‘may qolgani</td></tr>
+    <tr><td><code>**</code></td><td>daraja</td><td><code>2 ** 10</code></td><td><code>1024</code></td><td>int (manfiy daraja → float)</td><td>murakkab foiz, maydon</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Tur qoidasi</span><p>Agar operandlardan <b>kamida bittasi float</b> bo‘lsa, natija ham float: <code>5 + 2.0</code> → <code>7.0</code>. <code>/</code> esa doim float qaytaradi. Shu sababli <code>10 / 2</code> → <code>5.0</code>, lekin <code>10 // 2</code> → <code>5</code>.</p></div>
+
+  <h3>/ va // : ikki xil bo‘lish</h3>
+  <p>Do‘stlaringiz bilan 17 ta somsa buyurtma qildingiz, har bir qutiga 5 tadan joylanadi. Nechta to‘liq quti chiqadi va nechta somsa ortib qoladi? Oddiy bo‘lish <code>17 / 5 = 3.4</code> bu savolga javob bermaydi. Bizga <b>butun bo‘lish</b> va <b>qoldiq</b> kerak.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 150" role="img" aria-label="17 ni 5 ga bo‘lish: 3 ta to‘liq guruh va 2 ta qoldiq">
+      <g font-family="JetBrains Mono, monospace" font-size="13">
+        <g fill="#39FF88" fill-opacity=".85">
+          <rect x="20" y="40" width="22" height="22" rx="5"/><rect x="46" y="40" width="22" height="22" rx="5"/><rect x="72" y="40" width="22" height="22" rx="5"/><rect x="98" y="40" width="22" height="22" rx="5"/><rect x="124" y="40" width="22" height="22" rx="5"/>
+          <rect x="176" y="40" width="22" height="22" rx="5"/><rect x="202" y="40" width="22" height="22" rx="5"/><rect x="228" y="40" width="22" height="22" rx="5"/><rect x="254" y="40" width="22" height="22" rx="5"/><rect x="280" y="40" width="22" height="22" rx="5"/>
+          <rect x="332" y="40" width="22" height="22" rx="5"/><rect x="358" y="40" width="22" height="22" rx="5"/><rect x="384" y="40" width="22" height="22" rx="5"/><rect x="410" y="40" width="22" height="22" rx="5"/><rect x="436" y="40" width="22" height="22" rx="5"/>
+        </g>
+        <g fill="#FDBA74"><rect x="500" y="40" width="22" height="22" rx="5"/><rect x="526" y="40" width="22" height="22" rx="5"/></g>
+        <g fill="none" stroke="#39FF88" stroke-dasharray="4 3"><rect x="12" y="32" width="142" height="38" rx="9"/><rect x="168" y="32" width="142" height="38" rx="9"/><rect x="324" y="32" width="142" height="38" rx="9"/></g>
+        <text x="83" y="22" fill="#39FF88" text-anchor="middle">1-quti</text><text x="239" y="22" fill="#39FF88" text-anchor="middle">2-quti</text><text x="395" y="22" fill="#39FF88" text-anchor="middle">3-quti</text><text x="524" y="22" fill="#FDBA74" text-anchor="middle">ortdi</text>
+        <text x="239" y="105" fill="#39FF88" text-anchor="middle" font-size="15">17 // 5 = 3  (to‘liq qutilar)</text>
+        <text x="524" y="105" fill="#FDBA74" text-anchor="middle" font-size="15">17 % 5 = 2</text>
+        <text x="320" y="138" fill="#7A84A8" text-anchor="middle">tekshiruv: 3 * 5 + 2 = 17   →   (a // b) * b + a % b == a</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Butun bo‘lish va qoldiq: 17 ta somsa 5 tadan qutiga</figcaption>
+  </figure>
+
+  <h3>% — eng foydali «kichik» operator</h3>
+  <p>Qoldiq amali birinchi qarashda zerikarli ko‘rinadi, lekin dasturchilar uni har kuni ishlatadi:</p>
+  <div class="table-wrap"><div class="cap">5.2-jadval. // va % ning amaliy qo‘llanilishi</div>
+  <table><thead><tr><th>Vazifa</th><th>Ifoda</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Son juftmi?</td><td><code>n % 2 == 0</code></td><td><code>14 % 2</code> → 0 (juft)</td></tr>
+    <tr><td>Oxirgi raqam</td><td><code>n % 10</code></td><td><code>2026 % 10</code> → 6</td></tr>
+    <tr><td>Oxirgi raqamni olib tashlash</td><td><code>n // 10</code></td><td><code>2026 // 10</code> → 202</td></tr>
+    <tr><td>Soat siferblati (24 soat)</td><td><code>(soat + qo‘shimcha) % 24</code></td><td>14:00 + 15 soat → <code>29 % 24</code> → 5:00</td></tr>
+    <tr><td>Daqiqani soat va daqiqaga</td><td><code>m // 60</code>, <code>m % 60</code></td><td>135 daqiqa → 2 soat 15 daqiqa</td></tr>
+    <tr><td>Bo‘linadimi?</td><td><code>a % b == 0</code></td><td><code>2028 % 4 == 0</code> → True</td></tr>
+  </tbody></table></div>
+
+  <div class="callout warn"><span class="ct">Manfiy sonlar bilan ehtiyot bo‘ling</span><p>Python’da <code>//</code> doim <b>pastga</b> (minus cheksizlik tomonga) yaxlitlaydi: <code>-7 // 2</code> → <code>-4</code> (−3 emas!). Qoldiq esa doim bo‘luvchining ishorasini oladi: <code>-7 % 3</code> → <code>2</code>. Bunda <code>(-7 // 3) * 3 + (-7 % 3)</code> = <code>-9 + 2</code> = <code>-7</code> — tenglik saqlanadi. C++ va Java’da natijalar boshqacha, buni yodda tuting.</p></div>
+
+  <h3>** — daraja va «cheksiz» butun sonlar</h3>
+  <p>Python’da butun sonlarning o‘lchami cheklanmagan: <code>2 ** 100</code> → <code>1267650600228229401496703205376</code>. Ko‘p tillarda bu «to‘lib ketish» (overflow) xatosini beradi. Kasr daraja ildiz chiqaradi: <code>16 ** 0.5</code> → <code>4.0</code>, <code>27 ** (1/3)</code> → <code>3.0</code>. Manfiy daraja kasr beradi: <code>2 ** -1</code> → <code>0.5</code>.</p>
+
+  <div class="w-py" id="py-1" data-title="Arifmetika laboratoriyasi" data-desc="Ishga tushiring, natijalarni 5.1-jadval bilan solishtiring. Keyin o‘z sonlaringizni qo‘ying.">
+  <script type="text/plain" class="kod">
+a, b = 17, 5
+print("a + b  =", a + b)
+print("a - b  =", a - b)
+print("a * b  =", a * b)
+print("a / b  =", a / b)
+print("a // b =", a // b)
+print("a % b  =", a % b)
+print("a ** b =", a ** b)
+print("2 ** 100 =", 2 ** 100)
+print("-7 // 2 =", -7 // 2, "  -7 % 3 =", -7 % 3)
+  </script></div>
+
+  <h3>Amallar ustuvorligi</h3>
+  <p>Ifodada bir nechta amal bo‘lsa, Python ularni maktab matematikasidagi kabi tartibda bajaradi. Bir xil ustuvorlikdagi amallar <b>chapdan o‘ngga</b> bajariladi. Yagona istisno — <code>**</code>: u <b>o‘ngdan chapga</b> bajariladi.</p>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Arifmetik amallar ustuvorligi (yuqoridan pastga kamayadi)</div>
+  <table><thead><tr><th>Daraja</th><th>Amallar</th><th>Yo‘nalish</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>1</td><td><code>( )</code> qavslar</td><td>ichkaridan tashqariga</td><td><code>(2 + 3) * 4</code> → 20</td></tr>
+    <tr><td>2</td><td><code>**</code> daraja</td><td>o‘ngdan chapga</td><td><code>2 ** 3 ** 2</code> → <code>2 ** 9</code> → 512</td></tr>
+    <tr><td>3</td><td><code>-x</code>, <code>+x</code> unar minus/plus</td><td>—</td><td><code>-2 ** 2</code> → <code>-(2 ** 2)</code> → -4</td></tr>
+    <tr><td>4</td><td><code>*</code> <code>/</code> <code>//</code> <code>%</code></td><td>chapdan o‘ngga</td><td><code>100 / 4 / 5</code> → 5.0</td></tr>
+    <tr><td>5</td><td><code>+</code> <code>-</code></td><td>chapdan o‘ngga</td><td><code>10 - 4 - 3</code> → 3</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m05-calc">
+    <div class="w-head"><span class="w-badge">Vizualizator</span><span class="w-title">Qadamma-qadam hisoblash</span></div>
+    <p class="w-desc">Istalgan arifmetik ifodani yozing (sonlar, <code>+ - * / // % **</code> va qavslar). Python uni qaysi tartibda hisoblashini qadamma-qadam ko‘rasiz: har qadamda bajarilayotgan amal <span class="m05-hl">yoritiladi</span>. Avval natijani o‘zingiz taxmin qiling!</p>
+    <div class="row"><input class="inp m05-in" type="text" value="2 + 3 * 4 ** 2 / 8 - 1" style="flex:1;min-width:220px;font-family:var(--f-mono)" aria-label="Arifmetik ifoda">
+      <button class="btn sm primary m05-next" type="button">▶ Keyingi qadam</button><button class="btn sm m05-all" type="button">⏩ Barchasi</button><button class="btn sm m05-rs" type="button">↺</button></div>
+    <div class="seg m05-ex" style="margin-top:10px"><button type="button">2 + 3 * 4</button><button type="button">(2 + 3) * 4</button><button type="button">2 ** 3 ** 2</button><button type="button">-2 ** 2</button><button type="button">10 - 4 - 3</button><button type="button">100 / 4 / 5</button><button type="button">17 // 5 * 5 + 17 % 5</button><button type="button">-7 // 2</button><button type="button">(150000 - 42000) * 2 % 7</button></div>
+    <p class="m05-msg" style="margin:12px 0 0;font-family:var(--f-mono)"></p>
+    <span class="m05-box"></span>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-calc'); if(!w) return;
+    var inp=w.querySelector('.m05-in'), msg=w.querySelector('.m05-msg'), box=w.querySelector('.m05-box');
+    var list=document.createElement('ol'); list.className='m05-st'; box.appendChild(list);
+    function h(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+    function rep(x){
+      if(isNaN(x)) return 'nan'; if(!isFinite(x)) return x>0?'inf':'-inf';
+      if(x===0) return (1/x<0)?'-0.0':'0.0';
+      var a=Math.abs(x);
+      if(a>=1e16||a<1e-4) return x.toExponential().replace(/e([+-])(\d)$/,'e$10$2');
+      if(Number.isInteger(x)) return x+'.0';
+      return String(x);
+    }
+    function N(v,f){return {t:'n',v:v,f:f};}
+    function fmt(n){return n.f?rep(n.v):n.v.toString();}
+    function neg(n){return n.f?(n.v<0||Object.is(n.v,-0)):n.v<0n;}
+    function toF(n){return n.f?n.v:Number(n.v);}
+    function E(m){var e=new Error(m); e.py=1; return e;}
+    function tok(s){
+      var t=[],i=0,m;
+      while(i<s.length){
+        var c=s[i];
+        if(/\s/.test(c)){i++;continue;}
+        m=/^(\d+\.\d*|\.\d+|\d+)/.exec(s.slice(i));
+        if(m){var x=m[1]; t.push({k:'n',v:x.indexOf('.')>=0?parseFloat(x):BigInt(x),f:x.indexOf('.')>=0}); i+=x.length; continue;}
+        var two=s.substr(i,2);
+        if(two==='**'||two==='//'){t.push({k:'o',v:two}); i+=2; continue;}
+        if('+-*/%()'.indexOf(c)>=0){t.push({k:'o',v:c}); i++; continue;}
+        throw E('Tushunarsiz belgi «'+c+'». Faqat sonlar, + - * / // % ** va qavslar ishlatiladi (kasrda nuqta).');
+      }
+      return t;
+    }
+    function parse(s){
+      var t=tok(s),p=0;
+      function is(v){return t[p]&&t[p].k==='o'&&t[p].v===v;}
+      function expr(){var l=term(); while(is('+')||is('-')){var o=t[p++].v; l={t:'b',op:o,l:l,r:term()};} return l;}
+      function term(){var l=unary(); while(is('*')||is('/')||is('//')||is('%')){var o=t[p++].v; l={t:'b',op:o,l:l,r:unary()};} return l;}
+      function unary(){
+        if(is('-')||is('+')){var o=t[p++].v, e=unary();
+          if(e.t==='n'&&e.lit){ if(o==='-') e=N(e.f?-e.v:-e.v,e.f); e.lit=1; return e; }
+          return {t:'u',op:o,e:e};}
+        return power();
+      }
+      function power(){var a=atom(); if(is('**')){p++; return {t:'b',op:'**',l:a,r:unary()};} return a;}
+      function atom(){
+        var x=t[p]; if(!x) throw E('Ifoda chala tugadi — oxirida son yoki «)» yetishmayapti.');
+        if(x.k==='n'){p++; var n=N(x.v,x.f); n.lit=1; return n;}
+        if(is('(')){p++; var e=expr(); if(!is(')')) throw E('Yopuvchi qavs «)» yetishmaydi.'); p++; return e.t==='n'?e:{t:'p',e:e};}
+        throw E('Bu yerda «'+x.v+'» kutilmagan edi.');
+      }
+      if(!t.length) throw E('Ifoda yozing.');
+      var r=expr(); if(p<t.length) throw E('Ortiqcha belgi: «'+t[p].v+'».'); return r;
+    }
+    function fdiv(x,y){var mod=x%y, div=(x-mod)/y; if(mod&&((y<0)!==(mod<0))) div-=1; var fd; if(div){fd=Math.floor(div); if(div-fd>0.5) fd+=1;} else fd=0*x/y; return fd;}
+    function calc(op,a,b){
+      var F=a.f||b.f, x, y;
+      if(op==='+') return F?N(toF(a)+toF(b),true):N(a.v+b.v,false);
+      if(op==='-') return F?N(toF(a)-toF(b),true):N(a.v-b.v,false);
+      if(op==='*') return F?N(toF(a)*toF(b),true):N(a.v*b.v,false);
+      if(op==='/'){ if(toF(b)===0) throw E('ZeroDivisionError: division by zero (nolga bo‘lish mumkin emas)'); return N(toF(a)/toF(b),true); }
+      if(op==='//'){ if(toF(b)===0) throw E('ZeroDivisionError: '+(F?'float floor division by zero':'integer division or modulo by zero'));
+        if(F) return N(fdiv(toF(a),toF(b)),true);
+        var q=a.v/b.v; if(a.v%b.v!==0n&&((a.v<0n)!==(b.v<0n))) q-=1n; return N(q,false); }
+      if(op==='%'){ if(toF(b)===0) throw E('ZeroDivisionError: '+(F?'float modulo':'integer modulo by zero'));
+        if(F){ x=toF(a); y=toF(b); var r=x%y; if(r&&((r<0)!==(y<0))) r+=y; return N(r,true); }
+        var r2=a.v%b.v; if(r2!==0n&&((r2<0n)!==(b.v<0n))) r2+=b.v; return N(r2,false); }
+      if(op==='**'){
+        if(!F){
+          if(b.v>=0n){ if(b.v>5000n) throw E('Daraja juda katta — bu vidjet uchun 5000 gacha.'); var res=a.v**b.v; if(res.toString().length>400) throw E('Natija 400 xonadan uzun — Python uni hisoblaydi, lekin bu yerda ko‘rsatmaymiz 🙂'); return N(res,false); }
+          if(a.v===0n) throw E('ZeroDivisionError: 0.0 cannot be raised to a negative power');
+          return N(Math.pow(Number(a.v),Number(b.v)),true);
+        }
+        x=toF(a); y=toF(b);
+        if(x===0&&y<0) throw E('ZeroDivisionError: 0.0 cannot be raised to a negative power');
+        if(x<0&&!Number.isInteger(y)) throw E('Manfiy sonning kasr darajasi Python’da kompleks son beradi (bu kursda o‘rganilmaydi).');
+        var z=Math.pow(x,y); if(!isFinite(z)) throw E('OverflowError: natija juda katta'); return N(z,true);
+      }
+    }
+    function R(n,hl,op){
+      var s;
+      if(n.t==='n'){ s=fmt(n); if(op&&neg(n)) s='('+s+')'; }
+      else if(n.t==='p') s='('+R(n.e,hl,false)+')';
+      else if(n.t==='u') s=n.op+(n.e.t==='n'?'('+fmt(n.e)+')':R(n.e,hl,true));
+      else s=R(n.l,hl,true)+' '+n.op+' '+R(n.r,hl,true);
+      if(n===hl) s='<span class="m05-hl">'+s+'</span>';
+      return s;
+    }
+    function find(n){
+      if(n.t==='n') return null;
+      if(n.t==='p') return find(n.e);
+      if(n.t==='u') return n.e.t==='n'?n:find(n.e);
+      return find(n.l)||find(n.r)||n;
+    }
+    function inPar(n,x,ins){ if(n===x) return ins; if(n.t==='p') return inPar(n.e,x,true); if(n.t==='u') return inPar(n.e,x,ins); if(n.t==='b') return inPar(n.l,x,ins)||inPar(n.r,x,ins); return false; }
+    function sub(n,x,v){
+      if(n===x) return v;
+      if(n.t==='p'){var e=sub(n.e,x,v); return e.t==='n'?e:(e===n.e?n:{t:'p',e:e});}
+      if(n.t==='u'){var e2=sub(n.e,x,v); return e2===n.e?n:{t:'u',op:n.op,e:e2};}
+      if(n.t==='b'){var l=sub(n.l,x,v), r=sub(n.r,x,v); return (l===n.l&&r===n.r)?n:{t:'b',op:n.op,l:l,r:r};}
+      return n;
+    }
+    var NOTE={'**':'daraja — eng yuqori ustuvorlik; ketma-ket bo‘lsa o‘ngdan chapga','*':'ko‘paytirish — qo‘shish va ayirishdan oldin','/':'bo‘lish — natija har doim float','//':'butun bo‘lish — natija pastga (−∞ tomonga) yaxlitlanadi','%':'qoldiq — natija ishorasi bo‘luvchiniki kabi','+':'qo‘shish — eng past ustuvorlik, chapdan o‘ngga','-':'ayirish — eng past ustuvorlik, chapdan o‘ngga'};
+    var steps=[], shown=0, err='', fin='';
+    function build(){
+      steps=[]; shown=0; err=''; fin=''; list.innerHTML=''; msg.textContent='';
+      var tree;
+      try{ tree=parse(inp.value); }catch(e){ err=e.py?e.message:'Xato: '+e.message; msg.innerHTML='<span style="color:var(--bad)">'+h(err)+'</span>'; return; }
+      msg.innerHTML='Ifoda: <b>'+R(tree,null,false)+'</b>';
+      var k=0;
+      while(tree.t!=='n'&&k<80){
+        k++;
+        var x=find(tree), val, note;
+        try{
+          if(x.t==='u'){ val=x.op==='-'?N(x.e.f?-x.e.v:-x.e.v,x.e.f):x.e; note='unar '+x.op+' — sonning ishorasi ('+(x.op==='-'?'darajadan keyin, ko‘paytirishdan oldin':'o‘zgarmaydi')+')'; }
+          else { val=calc(x.op,x.l,x.r); note=NOTE[x.op]; }
+        }catch(e){ steps.push({h:R(tree,x,false),r:'',n:'',e:e.py?e.message:e.message}); break; }
+        if(inPar(tree,x,false)) note='qavs ichi birinchi: '+note;
+        steps.push({h:R(tree,x,false),r:fmt(val),n:note});
+        tree=sub(tree,x,val);
+      }
+      if(tree.t==='n') fin=fmt(tree)+'   ('+(tree.f?'float':'int')+')';
+    }
+    function show(n){
+      while(shown<Math.min(n,steps.length)){
+        var s=steps[shown], li=document.createElement('li');
+        li.innerHTML='<b style="color:var(--accent)">'+(shown+1)+'.</b> '+s.h+(s.r!==''?'  →  <b>'+h(s.r)+'</b>':'')+(s.e?'<small style="color:var(--bad)">'+h(s.e)+'</small>':'<small>'+h(s.n)+'</small>');
+        list.appendChild(li); shown++;
+      }
+      if(shown===steps.length&&fin&&!list.querySelector('.fin')){ var f=document.createElement('li'); f.className='fin'; f.innerHTML='✅ Natija: <b>'+h(fin)+'</b><small>Tekshirish uchun pastdagi Python muharririga print(…) qilib yozing.</small>'; list.appendChild(f); }
+    }
+    inp.addEventListener('input',function(){build();});
+    w.querySelector('.m05-next').addEventListener('click',function(){ if(!steps.length&&!err) build(); show(shown+1); });
+    w.querySelector('.m05-all').addEventListener('click',function(){ show(steps.length); });
+    w.querySelector('.m05-rs').addEventListener('click',function(){ build(); });
+    w.querySelectorAll('.m05-ex button').forEach(function(b){ b.addEventListener('click',function(){ inp.value=b.textContent; build(); }); });
+    build();
+  })();
+  </script>
+
+  <div class="w-py" id="py-2" data-title="Vizualizator natijasini tekshiring" data-desc="Vidjetdagi ifodalarni shu yerda print() bilan tekshiring." data-rows="5">
+  <script type="text/plain" class="kod">
+print(2 + 3 * 4 ** 2 / 8 - 1)
+print(2 ** 3 ** 2, (2 ** 3) ** 2)
+print(-2 ** 2, (-2) ** 2)
+  </script></div>
+
+  <p>Kundalik dasturda arifmetika qanday ishlatilishini qadamma-qadam kuzating: Click orqali kommunal to‘lov, komissiya va hamyon qoldig‘i.</p>
+  <div class="w-py" id="py-3" data-title="Click to‘lovi: qadamma-qadam" data-desc="«👣 Qadamma-qadam» tugmasini bosing va har qatorda o‘zgaruvchilar qanday o‘zgarishini kuzating." data-trace>
+  <script type="text/plain" class="kod">
+balans = 250000          # hamyondagi pul
+tolov = 87450            # gaz uchun to‘lov
+komissiya = tolov * 1 / 100
+jami = tolov + komissiya
+balans = balans - jami
+print("Komissiya:", komissiya)
+print("Qoldiq:", balans)
+print("Qoldiq (yaxlitlangan):", round(balans))
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.1-mavzu"><script type="application/json">
+  [{"s":"<code>8 / 2</code> natijasi <code>4</code> (int).","a":false,"e":"<code>/</code> har doim float qaytaradi: <code>4.0</code>."},
+   {"s":"<code>2026 % 10</code> sonning oxirgi raqamini beradi.","a":true,"e":"10 ga bo‘lgandagi qoldiq — oxirgi raqam: 6."},
+   {"s":"<code>2 ** 3 ** 2</code> = <code>64</code>.","a":false,"e":"** o‘ngdan chapga: <code>3 ** 2 = 9</code>, so‘ng <code>2 ** 9 = 512</code>."},
+   {"s":"<code>-7 // 2</code> natijasi <code>-4</code>.","a":true,"e":"// pastga yaxlitlaydi: −3.5 → −4."},
+   {"s":"<code>10 - 4 - 3</code> = <code>9</code>.","a":false,"e":"Chapdan o‘ngga: (10 − 4) − 3 = 3."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Matematik funksiyalar" data-sub="5.2-mavzu">
+  <h2>Pythonda matematik funksiyalar bilan ishlash</h2>
+  <p class="lead-p">Ildiz chiqarish, yaxlitlash, sinus yoki faktorial uchun formulani o‘zingiz yozishingiz shart emas — Python’da tayyor funksiyalar bor. Ularning bir qismi <b>o‘rnatilgan</b> (har doim tayyor), qolganlari <code>math</code> <b>modulida</b> (avval ulash kerak).</p>
+
+  <h3>O‘rnatilgan (built-in) funksiyalar</h3>
+  <div class="table-wrap"><div class="cap">5.4-jadval. Import talab qilmaydigan matematik funksiyalar</div>
+  <table><thead><tr><th>Funksiya</th><th>Vazifasi</th><th>Misol</th><th>Natija</th></tr></thead><tbody>
+    <tr><td><code>abs(x)</code></td><td>modul (absolyut qiymat)</td><td><code>abs(-7)</code>, <code>abs(-2.5)</code></td><td><code>7</code>, <code>2.5</code></td></tr>
+    <tr><td><code>round(x)</code></td><td>eng yaqin butunga</td><td><code>round(3.7)</code>, <code>round(2.5)</code></td><td><code>4</code>, <code>2</code> (juftga!)</td></tr>
+    <tr><td><code>round(x, n)</code></td><td>n ta kasr xonagacha</td><td><code>round(3.14159, 2)</code></td><td><code>3.14</code></td></tr>
+    <tr><td><code>pow(a, b)</code></td><td>daraja (<code>a ** b</code>)</td><td><code>pow(2, 10)</code></td><td><code>1024</code></td></tr>
+    <tr><td><code>pow(a, b, m)</code></td><td>darajaning m ga qoldig‘i (tez)</td><td><code>pow(2, 10, 1000)</code></td><td><code>24</code></td></tr>
+    <tr><td><code>divmod(a, b)</code></td><td>bir yo‘la <code>(a // b, a % b)</code></td><td><code>divmod(135, 60)</code></td><td><code>(2, 15)</code></td></tr>
+    <tr><td><code>max(…)</code>, <code>min(…)</code></td><td>eng katta / eng kichik</td><td><code>max(3, 7, 2)</code></td><td><code>7</code></td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">divmod — juftlikni bir yo‘la</span><p><code>soat, daqiqa = divmod(135, 60)</code> — bitta qatorda ikkita o‘zgaruvchi: soat = 2, daqiqa = 15. Vaqt, pul (so‘m va tiyin), o‘lchov birliklarini almashtirishda juda qulay.</p></div>
+
+  <h3>math moduli</h3>
+  <p>Modul — tayyor funksiyalar «qutisi». Uni ishlatish uchun dastur boshida <code>import math</code> yoziladi, so‘ng funksiyalar <code>math.</code> orqali chaqiriladi: <code>math.sqrt(16)</code>. Modullar haqida 9-ma’ruzada batafsil gaplashamiz.</p>
+  <div class="table-wrap"><div class="cap">5.5-jadval. math modulining eng ko‘p ishlatiladigan funksiya va konstantalari</div>
+  <table><thead><tr><th>Nomi</th><th>Vazifasi</th><th>Misol → natija</th></tr></thead><tbody>
+    <tr><td><code>math.sqrt(x)</code></td><td>kvadrat ildiz (float)</td><td><code>math.sqrt(16)</code> → <code>4.0</code></td></tr>
+    <tr><td><code>math.pi</code>, <code>math.e</code></td><td>π va e konstantalari</td><td><code>3.141592653589793</code>, <code>2.718281828459045</code></td></tr>
+    <tr><td><code>math.ceil(x)</code></td><td>yuqoriga yaxlitlash (shift)</td><td><code>math.ceil(2.1)</code> → <code>3</code></td></tr>
+    <tr><td><code>math.floor(x)</code></td><td>pastga yaxlitlash (pol)</td><td><code>math.floor(2.9)</code> → <code>2</code></td></tr>
+    <tr><td><code>math.trunc(x)</code></td><td>kasr qismini kesish (= <code>int(x)</code>)</td><td><code>math.trunc(-2.7)</code> → <code>-2</code></td></tr>
+    <tr><td><code>math.factorial(n)</code></td><td>n! = 1·2·…·n</td><td><code>math.factorial(5)</code> → <code>120</code></td></tr>
+    <tr><td><code>math.gcd(a, b)</code></td><td>EKUB (eng katta umumiy bo‘luvchi)</td><td><code>math.gcd(48, 18)</code> → <code>6</code></td></tr>
+    <tr><td><code>math.lcm(a, b)</code></td><td>EKUK (eng kichik umumiy karrali)</td><td><code>math.lcm(4, 6)</code> → <code>12</code></td></tr>
+    <tr><td><code>math.hypot(a, b)</code></td><td>gipotenuza √(a² + b²)</td><td><code>math.hypot(3, 4)</code> → <code>5.0</code></td></tr>
+    <tr><td><code>math.sin(x)</code>, <code>math.cos(x)</code>, <code>math.tan(x)</code></td><td>trigonometrik funksiyalar (<b>radianda!</b>)</td><td><code>math.cos(0)</code> → <code>1.0</code></td></tr>
+    <tr><td><code>math.radians(g)</code>, <code>math.degrees(r)</code></td><td>gradus ↔ radian</td><td><code>math.radians(180)</code> → <code>3.141592653589793</code></td></tr>
+    <tr><td><code>math.log(x)</code>, <code>math.log10(x)</code>, <code>math.log2(x)</code></td><td>natural, o‘nlik, ikkilik logarifm</td><td><code>math.log10(1000)</code> → <code>3.0</code></td></tr>
+    <tr><td><code>math.isclose(a, b)</code></td><td>float sonlar «deyarli teng»mi</td><td><code>math.isclose(0.1 + 0.2, 0.3)</code> → <code>True</code></td></tr>
+  </tbody></table></div>
+
+  <h3>floor, ceil, trunc va round: to‘rt xil «butunlash»</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Son o‘qida floor, ceil va trunc">
+      <g font-family="JetBrains Mono, monospace" font-size="13">
+        <line x1="30" y1="80" x2="610" y2="80" stroke="#7A84A8" stroke-width="2"/>
+        <g fill="#7A84A8" text-anchor="middle">
+          <line x1="80" y1="72" x2="80" y2="88" stroke="#7A84A8"/><text x="80" y="108">-3</text>
+          <line x1="170" y1="72" x2="170" y2="88" stroke="#7A84A8"/><text x="170" y="108">-2</text>
+          <line x1="260" y1="72" x2="260" y2="88" stroke="#7A84A8"/><text x="260" y="108">-1</text>
+          <line x1="350" y1="72" x2="350" y2="88" stroke="#7A84A8"/><text x="350" y="108">0</text>
+          <line x1="440" y1="72" x2="440" y2="88" stroke="#7A84A8"/><text x="440" y="108">1</text>
+          <line x1="530" y1="72" x2="530" y2="88" stroke="#7A84A8"/><text x="530" y="108">2</text>
+          <line x1="620" y1="72" x2="620" y2="88" stroke="#7A84A8"/>
+        </g>
+        <circle cx="143" cy="80" r="7" fill="#FDE68A"/><text x="143" y="58" fill="#FDE68A" text-anchor="middle">-2.3</text>
+        <path d="M136 92 Q110 130 84 96" fill="none" stroke="#60A5FA" stroke-width="2"/><text x="96" y="146" fill="#60A5FA" text-anchor="middle">floor → -3</text>
+        <path d="M150 92 Q160 120 170 96" fill="none" stroke="#39FF88" stroke-width="2"/><text x="200" y="146" fill="#39FF88" text-anchor="middle">ceil, trunc → -2</text>
+        <circle cx="593" cy="80" r="7" fill="#FDE68A"/><text x="593" y="58" fill="#FDE68A" text-anchor="middle">2.7</text>
+        <path d="M586 92 Q560 130 534 96" fill="none" stroke="#60A5FA" stroke-width="2"/><text x="520" y="146" fill="#60A5FA" text-anchor="middle">floor, trunc → 2</text>
+        <text x="600" y="30" fill="#39FF88" text-anchor="end">ceil, round → 3</text>
+      </g>
+    </svg>
+    <figcaption><b>5.2-rasm.</b> <code>floor</code> — doim chapga (pastga), <code>ceil</code> — doim o‘ngga (yuqoriga), <code>trunc</code> — nolga tomon, <code>round</code> — eng yaqiniga</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">5.6-jadval. Butunlash funksiyalarini solishtirish</div>
+  <table><thead><tr><th>x</th><th><code>math.floor(x)</code></th><th><code>math.ceil(x)</code></th><th><code>math.trunc(x)</code> = <code>int(x)</code></th><th><code>round(x)</code></th></tr></thead><tbody>
+    <tr><td><code>2.7</code></td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+    <tr><td><code>2.5</code></td><td>2</td><td>3</td><td>2</td><td>2</td></tr>
+    <tr><td><code>-2.3</code></td><td>-3</td><td>-2</td><td>-2</td><td>-2</td></tr>
+    <tr><td><code>-2.5</code></td><td>-3</td><td>-2</td><td>-2</td><td>-2</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Qachon qaysi biri?</span><p><b>ceil</b> — «yetishmasin»: 125 talabaga 45 o‘rinli avtobus → <code>math.ceil(125 / 45)</code> = 3 ta avtobus. <b>floor</b> — «oshib ketmasin»: 100 000 so‘mga 35 000 so‘mlik nechta chipta? <code>math.floor(100000 / 35000)</code> = 2 (yoki <code>100000 // 35000</code>). <b>round</b> — hisob natijasini ko‘rsatishda.</p></div>
+
+  <h3>Trigonometriya: radianni unutmang!</h3>
+  <p>Python’ning <code>math.sin()</code>, <code>math.cos()</code> funksiyalari burchakni <b>radianda</b> qabul qiladi, gradusda emas. <code>math.sin(30)</code> → <code>-0.988…</code> — bu 30 radianning sinusi! 30° ning sinusi uchun avval <code>math.radians(30)</code> qiling. Natija <code>0.49999999999999994</code> bo‘ladi — float aniqligi tufayli; chiqarishda <code>round(…, 2)</code> ishlating.</p>
+  <div class="w-py" id="py-4" data-title="math moduli laboratoriyasi" data-desc="Ishga tushiring. So‘ng o‘z qiymatlaringizni sinab ko‘ring: masalan, math.factorial(20), math.gcd(84, 36).">
+  <script type="text/plain" class="kod">
+import math
+
+print("√16 =", math.sqrt(16))
+print("π =", math.pi, " → 2 xona:", round(math.pi, 2))
+print("ceil(2.1) =", math.ceil(2.1), " floor(2.9) =", math.floor(2.9))
+print("5! =", math.factorial(5))
+print("EKUB(48, 18) =", math.gcd(48, 18), " EKUK(4, 6) =", math.lcm(4, 6))
+print("sin(30) [radian!] =", math.sin(30))
+print("sin(30°) =", math.sin(math.radians(30)))
+print("sin(30°) ≈", round(math.sin(math.radians(30)), 2))
+print("divmod(135, 60) =", divmod(135, 60))
+  </script></div>
+  <div class="w-match" data-title="Funksiya va uning natijasi"><script type="application/json">
+  [["<code>math.sqrt(81)</code>","9.0"],["<code>math.ceil(4.01)</code>","5"],["<code>math.floor(-1.5)</code>","-2"],["<code>abs(-12)</code>","12"],["<code>math.factorial(4)</code>","24"],["<code>divmod(20, 6)</code>","(3, 2)"],["<code>round(2.5)</code>","2"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hayotiy misollar" data-sub="5.3-mavzu">
+  <h2>Misollar orqali arifmetik va matematik funksiyalarni qo‘llash</h2>
+  <p class="lead-p">Endi o‘rganganlarimizni haqiqiy vazifalarda ishlatamiz. Har bir misolda avval <b>formulani</b> aniqlaymiz, keyin <b>kodga</b> o‘tkazamiz va natijani <b>tekshiramiz</b>.</p>
+
+  <h3>1-misol. Vaqtni almashtirish</h3>
+  <p>Videoning davomiyligi YouTube API’dan soniyalarda keladi: 3725 soniya. Uni «1:02:05» ko‘rinishiga keltirish kerak. Bu — <code>//</code> va <code>%</code> uchun klassik masala.</p>
+  <div class="w-py" id="py-5" data-title="Soniyadan soat:daqiqa:soniya" data-stdin="3725" data-trace data-desc="Kiritilgan qiymatni o‘zgartiring (masalan, 86399). «👣 Qadamma-qadam» bilan divmod qanday ishlashini kuzating.">
+  <script type="text/plain" class="kod">
+jami = int(input("Soniyalar: "))
+soat, qoldiq = divmod(jami, 3600)
+daqiqa, soniya = divmod(qoldiq, 60)
+print(f"{soat}:{daqiqa:02d}:{soniya:02d}")
+print("Daqiqalarda:", jami / 60)
+  </script></div>
+  <p><code>{daqiqa:02d}</code> — sonni kamida 2 xonali qilib, bo‘sh joyni 0 bilan to‘ldiradi: 2 → «02». Soat formatlarida juda kerak.</p>
+
+  <h3>2-misol. Chegirma va keshbek</h3>
+  <p>Uzum’da 1 500 000 so‘mlik smartfonga 12% chegirma bor, Payme orqali to‘lansa yana 1% keshbek qaytadi. Formulalar: <code>chegirma = narx × foiz / 100</code>, <code>yangi_narx = narx − chegirma</code>.</p>
+  <div class="w-py" id="py-6" data-title="Chegirma kalkulyatori" data-stdin="1500000\n12">
+  <script type="text/plain" class="kod">
+narx = int(input("Narx: "))
+foiz = float(input("Chegirma (%): "))
+chegirma = narx * foiz / 100
+yangi = narx - chegirma
+keshbek = yangi * 1 / 100
+print()
+print(f"Chegirma: {round(chegirma)} so‘m")
+print(f"To‘lov: {round(yangi)} so‘m")
+print(f"Keshbek: {round(keshbek)} so‘m")
+print(f"Haqiqiy xarajat: {round(yangi - keshbek)} so‘m")
+  </script></div>
+
+  <h3>3-misol. Tana massasi indeksi (BMI)</h3>
+  <p>Fitnes ilovalari BMI ni hisoblaydi: <code>BMI = massa / bo‘y²</code> (massa — kg, bo‘y — metr). Jahon sog‘liqni saqlash tashkiloti (JSST) bo‘yicha: 18.5 dan kam — vazn kam, 18.5–24.9 — me’yor, 25–29.9 — ortiqcha vazn, 30 va undan ortiq — semizlik.</p>
+  <div class="w-py" id="py-7" data-title="BMI kalkulyatori" data-stdin="70\n1.75">
+  <script type="text/plain" class="kod">
+massa = float(input("Massa (kg): "))
+boy = float(input("Bo‘y (m): "))
+bmi = massa / boy ** 2          # avval daraja, keyin bo‘lish!
+print()
+print("BMI =", round(bmi, 1))
+print("Me’yordami?", 18.5 <= bmi < 25)
+  </script></div>
+  <div class="callout warn"><span class="ct">Ustuvorlik tuzog‘i</span><p><code>massa / boy * boy</code> yozsangiz — noto‘g‘ri! Bu <code>(massa / boy) * boy = massa</code>. To‘g‘risi: <code>massa / boy ** 2</code> yoki <code>massa / (boy * boy)</code>. Oxirgi qatordagi <code>18.5 &lt;= bmi &lt; 25</code> — taqqoslash, uni 5.4-mavzuda o‘rganamiz.</p></div>
+
+  <h3>4-misol. Kredit oylik to‘lovi (annuitet)</h3>
+  <p>Banklar ko‘pincha <b>annuitet</b> sxemasini qo‘llaydi — har oy bir xil summa to‘lanadi. Formula:</p>
+  <div class="callout def"><span class="ct">Annuitet formulasi</span><p><code>oylik = S × r / (1 − (1 + r)<sup>−n</sup>)</code>, bu yerda <b>S</b> — kredit summasi, <b>r</b> — oylik foiz stavkasi (yillik foiz / 12 / 100), <b>n</b> — oylar soni. Python’da: <code>S * r / (1 - (1 + r) ** -n)</code>.</p></div>
+  <div class="widget" id="m05-kr">
+    <div class="w-head"><span class="w-badge">Kalkulyator</span><span class="w-title">Kredit simulyatori</span></div>
+    <p class="w-desc">Slayderlarni suring — oylik to‘lov va ortiqcha to‘lov darhol qayta hisoblanadi. Pastda esa bank «miyasi»ning mantiqiy qarori: <code>daromad * 0.5 &gt;= oylik</code> (to‘lov daromadning yarmidan oshmasligi — misol uchun olingan shart).</p>
+    <div class="demo">
+      <div class="controls">
+        <div class="ctrl"><label>Kredit summasi <output class="m05-o1"></output></label><input type="range" class="m05-s" min="1" max="100" step="1" value="10"></div>
+        <div class="ctrl"><label>Yillik foiz <output class="m05-o2"></output></label><input type="range" class="m05-p" min="0" max="50" step="0.5" value="24"></div>
+        <div class="ctrl"><label>Muddat <output class="m05-o3"></output></label><input type="range" class="m05-n" min="3" max="60" step="1" value="12"></div>
+        <div class="ctrl"><label>Oylik daromad <output class="m05-o4"></output></label><input type="range" class="m05-d" min="1" max="30" step="0.5" value="4"></div>
+      </div>
+      <div class="stage" style="place-items:stretch;padding:16px">
+        <div class="vp-grid m05-kres" style="margin:0"></div>
+      </div>
+    </div>
+    <pre class="code m05-kcode" style="margin-top:14px"></pre>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-kr'); if(!w) return;
+    function q(c){return w.querySelector(c);}
+    var S=q('.m05-s'),P=q('.m05-p'),Nn=q('.m05-n'),D=q('.m05-d'),res=q('.m05-kres'),code=q('.m05-kcode');
+    function f(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+    function cell(t,v,hl){return '<span style="display:block;padding:10px 12px;border-radius:10px;border:1px solid '+(hl?'var(--accent)':'var(--line)')+';background:'+(hl?'rgba(var(--accent-rgb),.12)':'var(--surface)')+'"><small style="color:var(--text-2)">'+t+'</small><br><b style="font:700 1.05rem var(--f-mono)">'+v+'</b></span>';}
+    function run(){
+      var s=+S.value*1e6, p=+P.value, n=+Nn.value, d=+D.value*1e6, r=p/12/100;
+      var oy=r?s*r/(1-Math.pow(1+r,-n)):s/n, jami=Math.round(oy)*n, ok=d*0.5>=oy;
+      q('.m05-o1').textContent=f(s)+' so‘m'; q('.m05-o2').textContent=p+' %'; q('.m05-o3').textContent=n+' oy'; q('.m05-o4').textContent=f(d)+' so‘m';
+      res.innerHTML=cell('Oylik to‘lov',f(oy)+' so‘m',true)+cell('Jami to‘lov',f(jami)+' so‘m')+cell('Ortiqcha to‘lov (foiz)',f(jami-s)+' so‘m')+cell('daromad * 0.5 >= oylik','<span style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?'True ✅ tasdiqlanadi':'False ❌ rad etiladi')+'</span>',true);
+      code.innerHTML='S, yillik, n = '+s+', '+p+', '+n+'\nr = yillik / 12 / 100\noylik = '+(r?'S * r / (1 - (1 + r) ** -n)':'S / n   <span class="tc"># foizsiz kredit</span>')+'\nprint(round(oylik))   <span class="tc"># '+Math.round(oy)+'</span>';
+    }
+    [S,P,Nn,D].forEach(function(x){x.addEventListener('input',run);}); run();
+  })();
+  </script>
+  <div class="w-py" id="py-8" data-title="Kredit to‘lovi — Python’da" data-stdin="10000000\n24\n12" data-desc="Simulyatordagi natijani kod bilan tekshiring: 10 mln so‘m, yillik 24%, 12 oy.">
+  <script type="text/plain" class="kod">
+S = int(input("Kredit summasi: "))
+yillik = float(input("Yillik foiz: "))
+n = int(input("Oylar soni: "))
+r = yillik / 12 / 100
+oylik = S * r / (1 - (1 + r) ** -n)
+print()
+print("Oylik to‘lov:", round(oylik), "so‘m")
+print("Ortiqcha to‘lov:", round(oylik) * n - S, "so‘m")
+  </script></div>
+
+  <h3>5-misol. Avtobuslar, qutilar, sahifalar: ceil</h3>
+  <p>125 nafar birinchi kurs talabasi ekskursiyaga boradi, avtobusda 45 o‘rin. <code>125 / 45 = 2.77…</code> — ikkita avtobus yetmaydi, uchinchisi kerak. Bunday «yetishmasin» masalalarida <code>math.ceil</code> ishlatiladi. Muqobil usul — faqat butun sonlar bilan: <code>(a + b - 1) // b</code>.</p>
+  <div class="w-py" id="py-9" data-title="Nechta avtobus?" data-stdin="125\n45">
+  <script type="text/plain" class="kod">
+import math
+talaba = int(input("Talabalar: "))
+orin = int(input("Avtobusdagi o‘rinlar: "))
+print("Avtobuslar:", math.ceil(talaba / orin))
+print("Butun sonlar bilan:", (talaba + orin - 1) // orin)
+print("Oxirgi avtobusda bo‘sh o‘rin:", (orin - talaba % orin) % orin)
+  </script></div>
+
+  <h3>6-misol. Ikki nuqta orasidagi masofa</h3>
+  <p>Yandex Go yoki xaritalar ikki nuqta orasidagi to‘g‘ri chiziqli masofani Pifagor teoremasi bilan hisoblaydi: <code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code>. Python’da: <code>math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)</code> yoki qisqaroq <code>math.hypot(x2 - x1, y2 - y1)</code>.</p>
+  <pre class="code"><span class="code-cap">masofa</span><span class="tk">import</span> math
+x1, y1 = <span class="tn">1</span>, <span class="tn">2</span>
+x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
+<span class="tb">print</span>(math.sqrt((x2 - x1) ** <span class="tn">2</span> + (y2 - y1) ** <span class="tn">2</span>))   <span class="tc"># 5.0</span>
+<span class="tb">print</span>(math.hypot(x2 - x1, y2 - y1))                    <span class="tc"># 5.0</span></pre>
+
+  <div class="w-order" data-title="Doira yuzi va uzunligi" data-desc="Dastur radiusni so‘rab, doira yuzi va aylana uzunligini 2 xona aniqlikda chiqarishi kerak. Qatorlarni tartiblang."><script type="application/json">
+  ["<code>import math</code>","<code>r = float(input())</code>","<code>yuza = math.pi * r ** 2</code>","<code>uzunlik = 2 * math.pi * r</code>","<code>print(f\"S = {yuza:.2f}, L = {uzunlik:.2f}\")</code>"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Taqqoslash operatorlari" data-sub="5.4-mavzu">
+  <h2>Taqqoslash operatorlari va ularning ishlash prinsipi</h2>
+  <p class="lead-p">Hisob-kitob «qancha?» degan savolga javob beradi. Lekin dasturlar ko‘pincha boshqa savol beradi: «balans yetadimi?», «parol to‘g‘rimi?», «yosh 18 dan kattami?». Bunday savollarga javob — <b>True</b> (rost) yoki <b>False</b> (yolg‘on). Ularni <b>taqqoslash operatorlari</b> beradi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Taqqoslash operatori</strong> — ikki qiymatni solishtirib, natijada <code>bool</code> turidagi qiymat (<code>True</code> yoki <code>False</code>) qaytaruvchi operator. Taqqoslash ifodasi — eng sodda <b>mantiqiy mulohaza</b>.</p></div>
+  <div class="table-wrap"><div class="cap">5.7-jadval. Taqqoslash operatorlari</div>
+  <table><thead><tr><th>Operator</th><th>Ma’nosi</th><th>Misol</th><th>Natija</th><th>Hayotda</th></tr></thead><tbody>
+    <tr><td><code>==</code></td><td>teng</td><td><code>parol == "qwerty"</code></td><td>True / False</td><td>parol tekshiruvi</td></tr>
+    <tr><td><code>!=</code></td><td>teng emas</td><td><code>holat != "bloklangan"</code></td><td>True</td><td>karta faolmi</td></tr>
+    <tr><td><code>&lt;</code></td><td>kichik</td><td><code>harorat &lt; 0</code></td><td>False</td><td>muzlash ogohlantirishi</td></tr>
+    <tr><td><code>&gt;</code></td><td>katta</td><td><code>ball &gt; 85</code></td><td>True</td><td>a’lo baho</td></tr>
+    <tr><td><code>&lt;=</code></td><td>kichik yoki teng</td><td><code>summa &lt;= balans</code></td><td>True</td><td>to‘lov yetadimi</td></tr>
+    <tr><td><code>&gt;=</code></td><td>katta yoki teng</td><td><code>yosh &gt;= 18</code></td><td>True</td><td>voyaga yetganmi</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ = va == ni adashtirish</h4><pre class="code">yosh = <span class="tn">18</span>     <span class="tc"># tayinlash: qutiga 18 sol</span>
+yosh == <span class="tn">18</span>    <span class="tc"># savol: yosh 18 ga tengmi? → True</span></pre><p style="margin:0">Bitta <code>=</code> — buyruq, ikkita <code>==</code> — savol.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Natijani o‘zgaruvchiga saqlash</h4><pre class="code">voyaga_yetgan = yosh >= <span class="tn">18</span>
+<span class="tb">print</span>(voyaga_yetgan)        <span class="tc"># True</span>
+<span class="tb">print</span>(<span class="tb">type</span>(voyaga_yetgan))  <span class="tc"># &lt;class 'bool'&gt;</span></pre><p style="margin:0">Taqqoslash natijasi — oddiy bool qiymat.</p></div>
+  </div>
+
+  <h3>Zanjirli taqqoslash</h3>
+  <p>Matematikadagi <code>18 ≤ yosh ≤ 30</code> yozuvini Python’da xuddi shunday yozish mumkin: <code>18 &lt;= yosh &lt;= 30</code>. Bu <code>18 &lt;= yosh and yosh &lt;= 30</code> ga teng, faqat qisqaroq va o‘qilishi oson. Ko‘pchilik tillarda (C, Java, JavaScript) bunday yozib bo‘lmaydi — bu Python’ning «chiroyli» xususiyatlaridan biri.</p>
+  <pre class="code"><span class="code-cap">zanjirli taqqoslash</span>ball = <span class="tn">78</span>
+<span class="tb">print</span>(<span class="tn">71</span> &lt;= ball &lt;= <span class="tn">85</span>)     <span class="tc"># True — «yaxshi» bahosi oralig‘ida</span>
+<span class="tb">print</span>(<span class="tn">0</span> &lt; ball &lt; <span class="tn">50</span>)       <span class="tc"># False</span>
+<span class="tb">print</span>(<span class="tn">1</span> &lt; <span class="tn">3</span> &gt; <span class="tn">2</span>)            <span class="tc"># True: 1 &lt; 3 and 3 &gt; 2 (lekin bunday yozmang!)</span></pre>
+
+  <h3>Satrlarni solishtirish</h3>
+  <p>Satrlar <b>lug‘at tartibida</b> (leksikografik) harfma-harf solishtiriladi: birinchi farq qilgan harf natijani hal qiladi. Har bir belgining Unicode kodi bor (<code>ord("A")</code> → 65, <code>ord("a")</code> → 97), solishtirish aynan shu kodlar bo‘yicha bo‘ladi.</p>
+  <div class="table-wrap"><div class="cap">5.8-jadval. Satr va turli turlarni solishtirish</div>
+  <table><thead><tr><th>Ifoda</th><th>Natija</th><th>Sababi</th></tr></thead><tbody>
+    <tr><td><code>"anor" &lt; "olma"</code></td><td><code>True</code></td><td>"a" (97) &lt; "o" (111)</td></tr>
+    <tr><td><code>"Zebra" &lt; "anor"</code></td><td><code>True</code></td><td>barcha katta harflar kichiklardan oldin: "Z" (90) &lt; "a" (97)</td></tr>
+    <tr><td><code>"Aziz" == "aziz"</code></td><td><code>False</code></td><td>registr farq qiladi; tekshirish: <code>s.lower() == "aziz"</code></td></tr>
+    <tr><td><code>"10" &lt; "9"</code></td><td><code>True</code> 😱</td><td>satr sifatida: "1" &lt; "9". Son kerak bo‘lsa — <code>int()</code>!</td></tr>
+    <tr><td><code>"olma" &lt; "olmaxon"</code></td><td><code>True</code></td><td>qisqa satr — uzunining boshi bo‘lsa, oldin turadi</td></tr>
+    <tr><td><code>1 == 1.0</code></td><td><code>True</code></td><td>int va float qiymat bo‘yicha solishtiriladi</td></tr>
+    <tr><td><code>"1" == 1</code></td><td><code>False</code></td><td>satr va son hech qachon teng emas</td></tr>
+    <tr><td><code>"a" &lt; 1</code></td><td><b>TypeError</b></td><td>satr va sonni &lt;, &gt; bilan solishtirib bo‘lmaydi</td></tr>
+    <tr><td><code>0.1 + 0.2 == 0.3</code></td><td><code>False</code></td><td>float aniqligi; <code>math.isclose(0.1 + 0.2, 0.3)</code> → True</td></tr>
+  </tbody></table></div>
+  <div class="w-trials" data-title="Taqqoslash: 5 ta sinov"><script type="application/json">
+  [{"t":"input va taqqoslash","task":"<p>Kiritiladigan qiymatga <code>10</code> yozing: <code>x = input()</code>, <code>print(x > \"9\")</code></p>","predict":{"q":"Natija?","o":["True","False","TypeError","10"],"a":1},"result":"<code>False</code>","why":"x — satr \"10\". Satrlar harfma-harf solishtiriladi: \"1\" &lt; \"9\", demak \"10\" &lt; \"9\". Sonlarni solishtirishdan oldin <code>int()</code> qiling!"},
+   {"t":"Satr va sonni solishtirish","task":"<p>Yozing: <code>print(\"5\" == 5, \"5\" != 5)</code></p>","predict":{"q":"Natija?","o":["True False","False True","TypeError","True True"],"a":1},"result":"<code>False True</code>","why":"== va != turli turlarda ham ishlaydi va xato bermaydi — shunchaki «teng emas» deydi. Bu input() bilan ishlaganda ko‘p uchraydigan yashirin xato."},
+   {"t":"Zanjir","task":"<p>Yozing: <code>print(3 > 2 > 1, 3 > 2 == True)</code></p>","predict":{"q":"Natija?","o":["True True","True False","False True","Xato"],"a":1},"result":"<code>True False</code>","why":"Ikkinchisi <code>(3 &gt; 2) == True</code> emas, balki <code>3 &gt; 2 and 2 == True</code> deb o‘qiladi. 2 == True → False (True = 1). Zanjirni faqat bir xil yo‘nalishdagi taqqoslashlar uchun ishlating."},
+   {"t":"Katta-kichik harf","task":"<p>Yozing: <code>print(\"Andijon\" &lt; \"andijon\", \"B\" &lt; \"a\")</code></p>","predict":{"q":"Natija?","o":["True True","False False","True False","False True"],"a":0},"result":"<code>True True</code>","why":"Unicode’da katta lotin harflari (65–90) kichik harflardan (97–122) oldin turadi."},
+   {"t":"Float tengligi","task":"<p>Yozing: <code>print(0.1 * 3 == 0.3)</code></p>","predict":{"q":"Natija?","o":["True","False","0.3","Xato"],"a":1},"result":"<code>False</code>","why":"<code>0.1 * 3</code> = 0.30000000000000004. float’larni == bilan solishtirmang: <code>abs(a - b) &lt; 1e-9</code> yoki <code>math.isclose(a, b)</code>."}]
+  </script></div>
+  <div class="w-py" id="py-10" data-title="Laboratoriya" data-desc="Sinovlarni shu yerda bajaring." data-rows="5">
+  <script type="text/plain" class="kod">
+print(3 > 2 > 1, 3 > 2 == True)
+print(ord("A"), ord("a"))
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mantiqiy operatorlar" data-sub="5.5-mavzu">
+  <h2>Pythonda mantiqiy mulohaza operatorlari</h2>
+  <p class="lead-p">Hayotdagi qarorlar kamdan-kam bitta shartga bog‘liq. Click to‘lovni o‘tkazishi uchun <b>karta faol bo‘lishi VA balans yetishi</b> kerak. Instagram’ga <b>telefon YOKI email</b> bilan kirish mumkin. Bank <b>qarzi YO‘Q</b> mijozga kredit beradi. Bu «va», «yoki», «emas» so‘zlari Python’da <code>and</code>, <code>or</code>, <code>not</code> deb yoziladi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Mantiqiy mulohaza</strong> — rost (True) yoki yolg‘on (False) bo‘la oladigan fikr. <strong>Mantiqiy operatorlar</strong> sodda mulohazalardan murakkabini hosil qiladi: <code>and</code> — ikkalasi ham rost bo‘lsa rost; <code>or</code> — kamida bittasi rost bo‘lsa rost; <code>not</code> — qiymatni teskarisiga o‘zgartiradi.</p></div>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">∧</div><h4>and — «va»</h4><p><code>karta_faol and balans >= summa</code><br>Hammasi bajarilsa → True. Bittasi buzilsa → False.</p></div>
+    <div class="feature"><div class="ic">∨</div><h4>or — «yoki»</h4><p><code>login == telefon or login == email</code><br>Bittasi bajarilsa yetarli.</p></div>
+    <div class="feature"><div class="ic">¬</div><h4>not — «emas»</h4><p><code>not qarzdor</code><br>True → False, False → True.</p></div>
+  </div>
+
+  <h3>Haqiqat jadvallari</h3>
+  <div class="table-wrap"><div class="cap">5.9-jadval. and, or, not uchun haqiqat jadvali</div>
+  <table><thead><tr><th>A</th><th>B</th><th><code>A and B</code></th><th><code>A or B</code></th><th><code>not A</code></th></tr></thead><tbody>
+    <tr><td>True</td><td>True</td><td><b>True</b></td><td><b>True</b></td><td>False</td></tr>
+    <tr><td>True</td><td>False</td><td>False</td><td><b>True</b></td><td>False</td></tr>
+    <tr><td>False</td><td>True</td><td>False</td><td><b>True</b></td><td><b>True</b></td></tr>
+    <tr><td>False</td><td>False</td><td>False</td><td>False</td><td><b>True</b></td></tr>
+  </tbody></table></div>
+  <figure class="fig">
+    <svg viewBox="0 0 640 170" role="img" aria-label="and va or ning Eyler-Venn diagrammasi">
+      <defs><clipPath id="m05cA"><circle cx="120" cy="80" r="55"/></clipPath></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="14">
+        <circle cx="120" cy="80" r="55" fill="none" stroke="#60A5FA" stroke-width="2"/>
+        <circle cx="190" cy="80" r="55" fill="none" stroke="#A78BFA" stroke-width="2"/>
+        <circle cx="190" cy="80" r="55" fill="#39FF88" fill-opacity=".55" clip-path="url(#m05cA)"/>
+        <text x="90" y="84" fill="#60A5FA" text-anchor="middle">A</text><text x="220" y="84" fill="#A78BFA" text-anchor="middle">B</text>
+        <text x="155" y="160" fill="#39FF88" text-anchor="middle">A and B — kesishma</text>
+        <circle cx="440" cy="80" r="55" fill="#39FF88" fill-opacity=".55" stroke="#60A5FA" stroke-width="2"/>
+        <circle cx="510" cy="80" r="55" fill="#39FF88" fill-opacity=".55" stroke="#A78BFA" stroke-width="2"/>
+        <text x="410" y="84" fill="#0B1020" text-anchor="middle">A</text><text x="540" y="84" fill="#0B1020" text-anchor="middle">B</text>
+        <text x="475" y="160" fill="#39FF88" text-anchor="middle">A or B — birlashma</text>
+      </g>
+    </svg>
+    <figcaption><b>5.3-rasm.</b> <code>and</code> — ikkala shart ham bajariladigan soha, <code>or</code> — kamida bittasi bajariladigan soha</figcaption>
+  </figure>
+
+  <div class="widget" id="m05-tt">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Haqiqat jadvali konstruktori</span></div>
+    <p class="w-desc">Ifodani tanlang va A, B, C qiymatlarini bosib almashtiring. Jadvalda joriy qator yoritiladi. De Morgan qonunlarini tekshirish uchun 5- va 6-ifodalarning jadvallarini solishtiring!</p>
+    <div class="row"><select class="m05-sel" aria-label="Mantiqiy ifoda"></select></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm m05-tg" data-v="A">A = True</button><button type="button" class="btn sm m05-tg" data-v="B">B = True</button><button type="button" class="btn sm m05-tg" data-v="C">C = False</button></div>
+    <p class="m05-big"></p>
+    <p class="m05-note" style="margin:4px 0 0;color:var(--text-2);font-size:.92rem"></p>
+    <span class="m05-tbox"></span>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-tt'); if(!w) return;
+    var sel=w.querySelector('.m05-sel'), big=w.querySelector('.m05-big'), note=w.querySelector('.m05-note'), tbox=w.querySelector('.m05-tbox');
+    var V={A:true,B:true,C:false};
+    var EX=[
+      {s:'A and B',n:2,f:function(A,B){return A&&B;},k:function(A){return A?'':'A = False — and natijasi aniq False, shuning uchun B umuman tekshirilmadi (qisqa tutashuv).';}},
+      {s:'A or B',n:2,f:function(A,B){return A||B;},k:function(A){return A?'A = True — or natijasi aniq True, B tekshirilmadi (qisqa tutashuv).':'';}},
+      {s:'not A',n:1,f:function(A){return !A;},k:function(){return '';}},
+      {s:'A and not B',n:2,f:function(A,B){return A&&!B;},k:function(){return 'not avval bajariladi: A and (not B).';}},
+      {s:'not (A and B)',n:2,f:function(A,B){return !(A&&B);},k:function(){return 'De Morgan: not (A and B) har doim (not A) or (not B) ga teng — keyingi ifoda bilan solishtiring.';}},
+      {s:'not A or not B',n:2,f:function(A,B){return !A||!B;},k:function(){return 'Jadvali oldingi ifodaniki bilan bir xil!';}},
+      {s:'A or B and C',n:3,f:function(A,B,C){return A||(B&&C);},k:function(){return 'and ustuvorroq: A or (B and C).';}},
+      {s:'(A or B) and C',n:3,f:function(A,B,C){return (A||B)&&C;},k:function(){return 'Qavs tartibni o‘zgartirdi — oldingi ifoda bilan solishtiring.';}},
+      {s:'(A or B) and not (A and B)',n:2,f:function(A,B){return (A||B)&&!(A&&B);},k:function(){return '«Istisno qiluvchi yoki» (XOR): faqat bittasi rost bo‘lsa True. Python’da A != B bilan ham yoziladi.';}}
+    ];
+    EX.forEach(function(e,i){var o=document.createElement('option'); o.value=i; o.textContent=(i+1)+') '+e.s; sel.appendChild(o);});
+    function B(x){return x?'True':'False';}
+    function run(){
+      var e=EX[+sel.value], names=['A','B','C'].slice(0,e.n);
+      w.querySelectorAll('.m05-tg').forEach(function(b){ var v=b.getAttribute('data-v'); b.textContent=v+' = '+B(V[v]); b.style.display=names.indexOf(v)>=0?'':'none'; b.style.borderColor=V[v]?'var(--ok)':'var(--bad)'; });
+      var r=e.f(V.A,V.B,V.C);
+      big.innerHTML=e.s.replace(/[ABC]/g,function(c){return names.indexOf(c)>=0?'<span style="color:'+(V[c]?'var(--ok)':'var(--bad)')+'">'+B(V[c])+'</span>':c;})+'  →  <span style="color:'+(r?'var(--ok)':'var(--bad)')+'">'+B(r)+'</span>';
+      note.textContent=e.k(V.A,V.B,V.C);
+      var t=document.createElement('table'); t.className='m05-tt';
+      var hr=t.insertRow(); names.concat([e.s]).forEach(function(x){var th=document.createElement('th'); th.textContent=x; hr.appendChild(th);});
+      var rows=1<<e.n;
+      for(var i=0;i<rows;i++){
+        var vals=names.map(function(_,j){return !((i>>(e.n-1-j))&1);});
+        var tr=t.insertRow(), res=e.f(vals[0],vals[1],vals[2]), on=true;
+        vals.forEach(function(v,j){ var td=tr.insertCell(); td.textContent=B(v); td.className=v?'T':'F'; if(v!==V[names[j]]) on=false; });
+        var td2=tr.insertCell(); td2.textContent=B(res); td2.className=res?'T':'F';
+        if(on) tr.className='on';
+      }
+      tbox.innerHTML=''; tbox.appendChild(t);
+    }
+    w.querySelectorAll('.m05-tg').forEach(function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('data-v'); V[v]=!V[v]; run(); }); });
+    sel.addEventListener('change',run); run();
+  })();
+  </script>
+
+  <h3>Ustuvorlik: not → and → or</h3>
+  <p>Mantiqiy operatorlar ham ustuvorlikka ega va ular <b>arifmetika va taqqoslashdan keyin</b> bajariladi. To‘liq tartib:</p>
+  <div class="table-wrap"><div class="cap">5.10-jadval. Operatorlarning umumiy ustuvorligi (yuqoridan pastga)</div>
+  <table><thead><tr><th>№</th><th>Operatorlar</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>1</td><td><code>( )</code></td><td>qavs ichi birinchi</td></tr>
+    <tr><td>2</td><td><code>**</code></td><td><code>2 ** 3</code></td></tr>
+    <tr><td>3</td><td>unar <code>-x</code></td><td><code>-5</code></td></tr>
+    <tr><td>4</td><td><code>* / // %</code></td><td><code>n % 2</code></td></tr>
+    <tr><td>5</td><td><code>+ -</code></td><td><code>a + b</code></td></tr>
+    <tr><td>6</td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>n % 2 == 0</code></td></tr>
+    <tr><td>7</td><td><code>not</code></td><td><code>not qarzdor</code></td></tr>
+    <tr><td>8</td><td><code>and</code></td><td><code>a and b</code></td></tr>
+    <tr><td>9</td><td><code>or</code></td><td><code>a or b</code></td></tr>
+  </tbody></table></div>
+  <p>Shuning uchun <code>yosh &gt;= 18 and ball + bonus &gt; 80</code> yozuvida qavs kerak emas: avval <code>ball + bonus</code>, keyin ikki taqqoslash, eng oxirida <code>and</code>. Lekin <code>a or b and c</code> — bu <code>a or (b and c)</code>! Shubha bo‘lsa — <b>qavs qo‘ying</b>, bu kodni o‘qishni ham osonlashtiradi.</p>
+
+  <h3>Qisqa tutashuv (short-circuit)</h3>
+  <p>Python mantiqiy ifodani chapdan o‘ngga hisoblaydi va natija aniq bo‘lishi bilan <b>to‘xtaydi</b>:</p>
+  <ul>
+    <li><code>False and X</code> — X qanday bo‘lishidan qat’i nazar natija False, shuning uchun X <b>hisoblanmaydi</b>;</li>
+    <li><code>True or X</code> — natija baribir True, X <b>hisoblanmaydi</b>.</li>
+  </ul>
+  <p>Bu «xavfsizlik kamari» sifatida ishlatiladi: <code>x != 0 and 100 / x &gt; 5</code> — agar x = 0 bo‘lsa, bo‘lish umuman bajarilmaydi va <code>ZeroDivisionError</code> chiqmaydi.</p>
+  <div class="w-py" id="py-11" data-title="Qisqa tutashuvni ko‘ring" data-desc="Ishga tushiring: birinchi ikki qator xato bermaydi, chunki 1 / 0 hisoblanmaydi. Uchinchi qatorni # dan ozod qiling — nima bo‘ladi?">
+  <script type="text/plain" class="kod">
+x = 0
+print(x != 0 and 100 / x > 5)     # False — bo‘lish bajarilmadi
+print(x == 0 or 100 / x > 5)      # True — bo‘lish bajarilmadi
+# print(100 / x > 5 and x != 0)   # tartib muhim!
+  </script></div>
+
+  <h3>and va or aslida nima qaytaradi?</h3>
+  <p>Qiziq fakt: <code>and</code> va <code>or</code> har doim ham True/False qaytarmaydi — ular <b>operandlardan birini</b> qaytaradi. <code>or</code> birinchi «rost» qiymatni (yoki oxirgisini), <code>and</code> birinchi «yolg‘on» qiymatni (yoki oxirgisini) beradi. Bundan sukut bo‘yicha qiymat berishda foydalaniladi:</p>
+  <pre class="code"><span class="code-cap">sukut bo‘yicha qiymat</span>ism = <span class="tb">input</span>() <span class="tk">or</span> <span class="ts">"Mehmon"</span>   <span class="tc"># bo‘sh Enter bosilsa → "Mehmon"</span>
+<span class="tb">print</span>(<span class="ts">"Salom,"</span>, ism)
+<span class="tb">print</span>(<span class="tn">5</span> <span class="tk">and</span> <span class="tn">0</span>, <span class="tn">0</span> <span class="tk">or</span> <span class="ts">"bo‘sh"</span>, <span class="tn">3</span> <span class="tk">and</span> <span class="tn">5</span>)   <span class="tc"># 0 bo‘sh 5</span></pre>
+
+  <h3>De Morgan qonunlari</h3>
+  <p>«Ham ota-onasi, ham o‘zi rozi bo‘lmasa» va «ota-onasi rozi emas yoki o‘zi rozi emas» — bir xil gap. Mantiqda bu <b>De Morgan qonunlari</b> deyiladi:</p>
+  <div class="grid c2">
+    <div class="card"><code>not (A and B)</code> ⇔ <code>not A or not B</code></div>
+    <div class="card"><code>not (A or B)</code> ⇔ <code>not A and not B</code></div>
+  </div>
+  <p>Amalda: «kirish taqiqlanadi, agar <code>not (yosh &gt;= 18 and chipta_bor)</code>» ⇔ «<code>yosh &lt; 18 or not chipta_bor</code>». Ikkinchisi ko‘pincha tushunarliroq.</p>
+
+  <div class="w-quiz" data-title="Mantiqiy operatorlar: tez test"><script type="application/json">
+  [{"q":"<code>True or True and False</code> natijasi?","o":["True","False","Xato","None"],"a":0,"e":"and ustuvor: True or (True and False) = True or False = True."},
+   {"q":"<code>not 5 > 3</code> natijasi?","o":["False","True","-2","Xato"],"a":0,"e":"Taqqoslash not dan oldin: not (5 > 3) = not True = False."},
+   {"q":"<code>\"\" or \"Mehmon\"</code> nimani qaytaradi?","o":["\"Mehmon\"","True","\"\"","False"],"a":0,"e":"Bo‘sh satr «yolg‘on», shuning uchun or ikkinchi operandni qaytaradi."},
+   {"q":"<code>not (a or b)</code> qaysi ifodaga teng?","o":["<code>not a and not b</code>","<code>not a or not b</code>","<code>a and b</code>","<code>not a or b</code>"],"a":0,"e":"De Morgan qonuni."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Amaliy tahlil" data-sub="5.6-mavzu">
+  <h2>Amaliy misollar asosida tahlil qilish</h2>
+  <p class="lead-p">Eng qiyin qism — sintaksis emas, balki <b>oddiy gapni mantiqiy ifodaga to‘g‘ri aylantirish</b>. Buning uchun aniq usul bor.</p>
+  <ol class="steps">
+    <li><div class="st-title">Shartni bo‘laklarga ajrating</div><p>Gapdagi har bir alohida talabni toping: «18 yoshdan katta», «pasporti bor», «qarzi yo‘q».</p></li>
+    <li><div class="st-title">Har bir bo‘lakni taqqoslashga aylantiring</div><p><code>yosh &gt;= 18</code>, <code>pasport == "ha"</code>, <code>qarz == 0</code>. «katta»mi yoki «katta yoki teng»mi — chegaraviy qiymatni aniqlang!</p></li>
+    <li><div class="st-title">Bog‘lovchilarni tanlang</div><p>«va», «hamda», «shuningdek» → <code>and</code>; «yoki», «yoxud» → <code>or</code>; «emas», «yo‘q», «bo‘lmasa» → <code>not</code>.</p></li>
+    <li><div class="st-title">Qavslarni qo‘ying</div><p>and va or aralashsa, ma’noga qarab qavslang.</p></li>
+    <li><div class="st-title">Chegaraviy qiymatlarda tekshiring</div><p>Kamida 3–4 ta test: shart roppa-rosa bajarilgan, bitta birlikka buzilgan va «g‘alati» holatlar (0, bo‘sh satr).</p></li>
+  </ol>
+
+  <h3>1-tahlil. Kabisa yili</h3>
+  <p>Grigorian taqvimi qoidasi: yil <b>4 ga bo‘linsa va 100 ga bo‘linmasa</b>, yoki <b>400 ga bo‘linsa</b> — kabisa (366 kun). Shuning uchun 2024 — kabisa, 1900 — yo‘q, 2000 — kabisa.</p>
+  <pre class="code"><span class="code-cap">kabisa yili</span>kabisa = (yil % <span class="tn">4</span> == <span class="tn">0</span> <span class="tk">and</span> yil % <span class="tn">100</span> != <span class="tn">0</span>) <span class="tk">or</span> yil % <span class="tn">400</span> == <span class="tn">0</span></pre>
+  <div class="table-wrap"><div class="cap">5.11-jadval. Kabisa ifodasini chegaraviy qiymatlarda tekshirish</div>
+  <table><thead><tr><th>yil</th><th><code>% 4 == 0</code></th><th><code>% 100 != 0</code></th><th><code>% 400 == 0</code></th><th>natija</th></tr></thead><tbody>
+    <tr><td>2024</td><td>True</td><td>True</td><td>False</td><td><b>True</b></td></tr>
+    <tr><td>2026</td><td>False</td><td>True</td><td>False</td><td>False</td></tr>
+    <tr><td>1900</td><td>True</td><td>False</td><td>False</td><td>False</td></tr>
+    <tr><td>2000</td><td>True</td><td>False</td><td>True</td><td><b>True</b></td></tr>
+  </tbody></table></div>
+
+  <h3>2-tahlil. Kredit berish qarori</h3>
+  <p>Bank shartlari (misol uchun): mijoz yoshi 21 dan 65 gacha; oylik to‘lov daromadning yarmidan oshmasin; muddati o‘tgan qarz bo‘lmasin. Bundan tashqari, <b>kafil</b> (kafolatchi) bo‘lsa, daromad sharti yumshatiladi: to‘lov daromadning 70% igacha bo‘lishi mumkin.</p>
+  <div class="w-py" id="py-12" data-title="Kredit skoringi" data-stdin="25\n4000000\n1800000\nyo‘q\nha" data-desc="Kiritish: yosh, daromad, oylik to‘lov, muddati o‘tgan qarz (ha/yo‘q), kafil (ha/yo‘q). Turli qiymatlarni sinang: to‘lovni 2 500 000 qiling.">
+  <script type="text/plain" class="kod">
+yosh = int(input("Yosh: "))
+daromad = int(input("Daromad: "))
+tolov = int(input("Oylik to‘lov: "))
+qarz_bor = input("Muddati o‘tgan qarz (ha/yo‘q): ") == "ha"
+kafil_bor = input("Kafil (ha/yo‘q): ") == "ha"
+
+yosh_mos = 21 <= yosh <= 65
+yuk_mos = tolov <= daromad * 0.5 or (kafil_bor and tolov <= daromad * 0.7)
+tasdiq = yosh_mos and yuk_mos and not qarz_bor
+
+print()
+print("Yosh mos:", yosh_mos)
+print("Qarz yuki mos:", yuk_mos)
+print("Kredit tasdiqlandi:", tasdiq)
+  </script></div>
+  <div class="callout tip"><span class="ct">Uslub maslahati</span><p>Murakkab shartni bitta uzun qatorga yozmang. Uni <b>ma’noli nomli</b> oraliq o‘zgaruvchilarga bo‘ling (<code>yosh_mos</code>, <code>yuk_mos</code>) — kod o‘z-o‘zidan hujjatga aylanadi va xatoni topish osonlashadi.</p></div>
+
+  <h3>3-tahlil. Uchburchak mavjudmi?</h3>
+  <p>Uch kesmadan uchburchak yasash mumkin, agar <b>har qanday ikki tomon yig‘indisi uchinchisidan katta</b> bo‘lsa: <code>a + b &gt; c and a + c &gt; b and b + c &gt; a</code>. Qo‘shimcha: teng tomonli — <code>a == b == c</code>; teng yonli — <code>a == b or b == c or a == c</code>; to‘g‘ri burchakli — <code>math.isclose(a**2 + b**2, c**2)</code> (c — eng katta tomon).</p>
+  <pre class="code"><span class="code-cap">uchburchak</span>a, b, c = <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>
+<span class="tb">print</span>(a + b &gt; c <span class="tk">and</span> a + c &gt; b <span class="tk">and</span> b + c &gt; a)   <span class="tc"># True</span>
+<span class="tb">print</span>(a == b == c)                                <span class="tc"># False</span>
+<span class="tb">print</span>(a ** <span class="tn">2</span> + b ** <span class="tn">2</span> == c ** <span class="tn">2</span>)                    <span class="tc"># True — butun sonlarda == mumkin</span></pre>
+
+  <h3>4-tahlil. Login tizimi</h3>
+  <p>Foydalanuvchi telefon raqami yoki email bilan kirishi mumkin, parol to‘g‘ri bo‘lishi va akkaunt bloklanmagan bo‘lishi shart. Login registrga bog‘liq bo‘lmasligi uchun kichik harfga o‘tkaziladi:</p>
+  <pre class="code"><span class="code-cap">login</span>kirish = (login.lower() == email <span class="tk">or</span> login == telefon) <span class="tk">and</span> parol == saqlangan_parol <span class="tk">and</span> <span class="tk">not</span> bloklangan</pre>
+  <p>Diqqat: qavslar shart! Ularsiz <code>A or B and C and D</code> → <code>A or (B and C and D)</code> — ya’ni email to‘g‘ri bo‘lsa, parol <b>tekshirilmay</b> kiritib yuboriladi. Bu haqiqiy xavfsizlik teshigi.</p>
+
+  <div class="callout info"><span class="ct">Keyingi ma’ruzada: if</span><p>Hozircha biz shartlarning natijasini faqat <code>print()</code> qilyapmiz: True yoki False. 6-ma’ruzada <code>if</code> operatori bilan dastur shu natijaga qarab <b>turli yo‘llardan</b> yuradi: <code>if tasdiq: print("Pul kartangizga o‘tkazildi")</code>. Bugun o‘rgangan har bir mantiqiy ifoda o‘sha yerda <code>if</code> dan keyin yoziladi.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato kod</th><th>Muammo</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td><code>o‘rtacha = a + b + c / 3</code></td><td>faqat c bo‘linadi</td><td><code>(a + b + c) / 3</code></td></tr>
+    <tr><td><code>if x = 5</code>, <code>print(x = 5)</code></td><td>= — tayinlash, savol emas</td><td><code>x == 5</code></td></tr>
+    <tr><td><code>x == 1 or 2</code></td><td>har doim «rost» (<code>2</code> qaytadi)</td><td><code>x == 1 or x == 2</code></td></tr>
+    <tr><td><code>math.sqrt(16)</code> (import yo‘q)</td><td>NameError: name 'math' is not defined</td><td>boshida <code>import math</code></td></tr>
+    <tr><td><code>math.sin(30)</code></td><td>30 radian, 30° emas</td><td><code>math.sin(math.radians(30))</code></td></tr>
+    <tr><td><code>input() &gt; "9"</code></td><td>satrlar harfma-harf solishtiriladi</td><td><code>int(input()) &gt; 9</code></td></tr>
+    <tr><td><code>0.1 + 0.2 == 0.3</code></td><td>False — float aniqligi</td><td><code>math.isclose(0.1 + 0.2, 0.3)</code></td></tr>
+    <tr><td><code>a or b and c</code> (and birinchi deb o‘ylab)</td><td>aslida <code>a or (b and c)</code></td><td>qavslarni aniq qo‘ying</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: o‘rtacha ball va stipendiya" data-desc="Dastur uch ball (butun) kiritib, o‘rtachasini 1 xona aniqlikda chiqaradi va «Stipendiya: True/False» deydi (o‘rtacha 86 dan katta yoki teng VA hech bir ball 60 dan kichik emas — misol sharti). 4 ta xato bor." data-stdin="90\n85\n88">
+  <script type="text/plain" class="kod">
+a = int(input())
+b = int(input())
+c = input()
+ortacha = a + b + c / 3
+print("O‘rtacha:", round(ortacha))
+print("Stipendiya:", ortacha >= 86 and a or b or c >= 60)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"90\n85\n88","out":"O‘rtacha: 87.7\nStipendiya: True","nom":"90, 85, 88"},{"in":"100\n100\n59","out":"O‘rtacha: 86.3\nStipendiya: False","nom":"bitta 59"},{"in":"80\n85\n90","out":"O‘rtacha: 85.0\nStipendiya: False","nom":"o‘rtacha 85"}]</script>
+  <script type="text/plain" class="yechim">
+a = int(input())
+b = int(input())
+c = int(input())
+ortacha = (a + b + c) / 3
+print("O‘rtacha:", round(ortacha, 1))
+print("Stipendiya:", ortacha >= 86 and a >= 60 and b >= 60 and c >= 60)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li><code>/</code> — doim float; <code>//</code> — pastga yaxlitlangan bo‘linma; <code>%</code> — qoldiq; <code>**</code> — daraja (o‘ngdan chapga).</li>
+    <li>Ustuvorlik: <code>()</code> → <code>**</code> → unar minus → <code>* / // %</code> → <code>+ -</code> → taqqoslash → <code>not</code> → <code>and</code> → <code>or</code>.</li>
+    <li><code>import math</code>: sqrt, pi, ceil (yuqoriga), floor (pastga), factorial, gcd; trigonometriya — radianda.</li>
+    <li>Taqqoslash natijasi — bool; <code>18 &lt;= yosh &lt;= 30</code> — zanjir; satrlar Unicode kodlari bo‘yicha.</li>
+    <li><code>and</code> — hammasi, <code>or</code> — kamida bittasi, <code>not</code> — teskari; natija aniq bo‘lishi bilan hisob to‘xtaydi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏦</span><b>Bank skoringi</b>Annuitet formulasi + <code>yosh_mos and yuk_mos and not qarz_bor</code>.</div>
+    <div><span class="e">🛒</span><b>Uzum, Click</b>Chegirma foizi, komissiya, <code>balans &gt;= summa</code> tekshiruvi.</div>
+    <div><span class="e">🎮</span><b>O‘yinlar</b><code>hp &lt;= 0 or vaqt == 0</code> — o‘yin tugadi; <code>%</code> — davriy hodisalar (har 5-raund bonus).</div>
+    <div><span class="e">🗺</span><b>Xaritalar</b><code>math.hypot</code>, <code>math.sin/cos</code> — masofa va yo‘nalish.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"<code>math.ceil(7 / 2)</code> natijasi 4.","a":true,"e":"3.5 yuqoriga yaxlitlanadi → 4."},
+   {"s":"<code>divmod(17, 5)</code> natijasi <code>(3, 2)</code>.","a":true,"e":"(17 // 5, 17 % 5)."},
+   {"s":"<code>\"9\" &lt; \"10\"</code> natijasi True.","a":false,"e":"Satrlar: \"9\" (57) &gt; \"1\" (49), demak False."},
+   {"s":"<code>x != 0 and 10 / x &gt; 1</code> ifodasi x = 0 da ZeroDivisionError beradi.","a":false,"e":"Qisqa tutashuv: birinchi qism False, ikkinchisi hisoblanmaydi."},
+   {"s":"<code>not True == False</code> natijasi True.","a":true,"e":"not eng past ustuvorlikda: not (True == False) = not False = True."},
+   {"s":"<code>abs(-3) ** 2</code> = 9.","a":true,"e":"Funksiya chaqiruvi birinchi: abs(-3) = 3, so‘ng 3 ** 2 = 9."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kod topshiriqlari" data-sub="Amaliyot">
+  <h2>Kod topshiriqlari</h2>
+  <p class="lead-p">Topshiriqlarda <code>input()</code> taklifsiz yozilsin. Chiqish namunadagidek bo‘lishi shart.</p>
+  <div class="w-py" id="py-14" data-title="1. Raqamlar yig‘indisi" data-desc="Uch xonali musbat son kiritiladi. // va % yordamida raqamlarini ajratib, «3 + 4 + 5 = 12» ko‘rinishida chiqaring." data-stdin="345">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"345","out":"3 + 4 + 5 = 12","nom":"345"},{"in":"909","out":"9 + 0 + 9 = 18","nom":"909"},{"in":"100","out":"1 + 0 + 0 = 1","nom":"100"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+yuzlar = n // 100
+onlar = n // 10 % 10
+birlar = n % 10
+print(f"{yuzlar} + {onlar} + {birlar} = {yuzlar + onlar + birlar}")
+  </script></div>
+  <div class="w-py" id="py-15" data-title="2. Gipotenuza" data-desc="To‘g‘ri burchakli uchburchakning ikki kateti (kasr) kiritiladi. Gipotenuzani math.sqrt bilan hisoblab, «c = 5.0» ko‘rinishida, round(c, 2) qilib chiqaring." data-stdin="3\n4">
+  <script type="text/plain" class="kod">
+import math
+a = float(input())
+b = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"c = 5.0","nom":"3, 4"},{"in":"1\n1","out":"c = 1.41","nom":"1, 1"},{"in":"6.5\n7.2","out":"c = 9.7","nom":"6.5, 7.2"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+a = float(input())
+b = float(input())
+c = math.sqrt(a ** 2 + b ** 2)
+print("c =", round(c, 2))
+  </script></div>
+  <div class="w-py" id="py-16" data-title="3. Kabisa yili" data-desc="Yil kiritiladi. «2024: True» ko‘rinishida chiqaring — True, agar yil kabisa bo‘lsa (if ishlatmang, faqat mantiqiy ifoda)." data-stdin="2024">
+  <script type="text/plain" class="kod">
+yil = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2024","out":"2024: True","nom":"2024"},{"in":"2026","out":"2026: False","nom":"2026"},{"in":"1900","out":"1900: False","nom":"1900"},{"in":"2000","out":"2000: True","nom":"2000"}]</script>
+  <script type="text/plain" class="yechim">
+yil = int(input())
+kabisa = (yil % 4 == 0 and yil % 100 != 0) or yil % 400 == 0
+print(f"{yil}: {kabisa}")
+  </script></div>
+  <div class="w-py" id="py-17" data-title="4. Kredit kalkulyatori" data-desc="Kredit summasi S (int), yillik foiz (float) va oylar soni n (int) kiritiladi. Annuitet formulasi bilan oylik to‘lovni round() qilib hisoblang. Chiqish: «Oylik: 945596 so‘m» va «Ortiqcha: 1347152 so‘m» (ortiqcha = oylik × n − S, oylik yaxlitlangan qiymat)." data-stdin="10000000\n24\n12">
+  <script type="text/plain" class="kod">
+S = int(input())
+yillik = float(input())
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10000000\n24\n12","out":"Oylik: 945596 so‘m\nOrtiqcha: 1347152 so‘m","nom":"10 mln, 24%, 12 oy"},{"in":"5000000\n18\n6","out":"Oylik: 877626 so‘m\nOrtiqcha: 265756 so‘m","nom":"5 mln, 18%, 6 oy"},{"in":"30000000\n28.5\n36","out":"Oylik: 1249026 so‘m\nOrtiqcha: 14964936 so‘m","nom":"30 mln, 28.5%, 36 oy"}]</script>
+  <script type="text/plain" class="yechim">
+S = int(input())
+yillik = float(input())
+n = int(input())
+r = yillik / 12 / 100
+oylik = round(S * r / (1 - (1 + r) ** -n))
+print(f"Oylik: {oylik} so‘m")
+print(f"Ortiqcha: {oylik * n - S} so‘m")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"<code>17 // 5 + 17 % 5</code> natijasi?","o":["5","3","2","3.4"],"a":0,"e":"17 // 5 = 3, 17 % 5 = 2, yig‘indi 5."},
+   {"q":"<code>2 + 3 * 2 ** 2</code> natijasi?","o":["14","20","100","26"],"a":0,"e":"2 ** 2 = 4, 3 * 4 = 12, 2 + 12 = 14."},
+   {"q":"<code>type(9 / 3)</code> qaysi tur?","o":["float","int","str","bool"],"a":0,"e":"/ har doim float: 3.0."},
+   {"q":"<code>-9 // 2</code> natijasi?","o":["-5","-4","-4.5","4"],"a":0,"e":"−4.5 pastga yaxlitlanadi: −5."},
+   {"q":"<code>math.floor(-3.2)</code> natijasi?","o":["-4","-3","3","-3.0"],"a":0,"e":"floor — kichikroq butun songa: −4."},
+   {"q":"30° ning sinusini to‘g‘ri hisoblaydigan yozuv qaysi?","o":["<code>math.sin(math.radians(30))</code>","<code>math.sin(30)</code>","<code>math.sin(30°)</code>","<code>math.degrees(math.sin(30))</code>"],"a":0,"e":"math.sin radian qabul qiladi."},
+   {"q":"<code>\"abc\" &lt; \"abd\"</code> natijasi?","o":["True","False","TypeError","None"],"a":0,"e":"Uchinchi harf: c (99) &lt; d (100)."},
+   {"q":"<code>x = 7</code>; <code>print(1 &lt; x &lt; 5)</code> natijasi?","o":["False","True","Xato","7"],"a":0,"e":"1 &lt; 7 and 7 &lt; 5 → True and False → False."},
+   {"q":"<code>False or not False and True</code> natijasi?","o":["True","False","Xato","None"],"a":0,"e":"not False = True; True and True = True; False or True = True."},
+   {"q":"Qaysi ifoda «son 10 dan 20 gacha (ikkalasi ham kiradi) oraliqda emas» degani?","o":["<code>not (10 &lt;= n &lt;= 20)</code>","<code>n &lt; 10 and n &gt; 20</code>","<code>not 10 &lt;= n or n &lt;= 20</code>","<code>10 &gt; n &gt; 20</code>"],"a":0,"e":"Teng kuchli variant: n &lt; 10 or n &gt; 20 (De Morgan). and bilan yozilgani hech qachon True bo‘lmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Python’dagi 7 ta arifmetik operatorni sanang.</summary><p><code>+</code> qo‘shish, <code>-</code> ayirish, <code>*</code> ko‘paytirish, <code>/</code> bo‘lish, <code>//</code> butun bo‘lish, <code>%</code> qoldiq, <code>**</code> daraja.</p></details>
+    <details class="qa"><summary>/ va // ning farqi nimada? Misol keltiring.</summary><p><code>/</code> aniq bo‘lish, natija doim float: 7 / 2 = 3.5. <code>//</code> butun bo‘lish, pastga yaxlitlanadi: 7 // 2 = 3, −7 // 2 = −4.</p></details>
+    <details class="qa"><summary>% operatori qanday amaliy masalalarda ishlatiladi?</summary><p>Juft-toqlikni, bo‘linishni tekshirish, oxirgi raqamni olish, vaqt/soat hisoblari, davriy jarayonlar.</p></details>
+    <details class="qa"><summary>Arifmetik amallar ustuvorligini ayting. ** ning o‘ziga xosligi nimada?</summary><p>() → ** → unar minus → * / // % → + −. ** o‘ngdan chapga bajariladi: 2 ** 3 ** 2 = 2 ** 9; −2 ** 2 = −4.</p></details>
+    <details class="qa"><summary>math modulidan qanday foydalaniladi? 5 ta funksiyasini ayting.</summary><p><code>import math</code>, keyin <code>math.funksiya()</code>. sqrt, ceil, floor, factorial, gcd, sin, cos, radians, pi, log10.</p></details>
+    <details class="qa"><summary>math.floor, math.ceil, int va round farqi?</summary><p>floor — pastga, ceil — yuqoriga, int (trunc) — nolga tomon kesish, round — eng yaqin butunga (teng masofada juftga).</p></details>
+    <details class="qa"><summary>Taqqoslash operatorlarini sanang. Ular qanday turdagi qiymat qaytaradi?</summary><p>==, !=, &lt;, &gt;, &lt;=, &gt;=; natija — bool (True yoki False).</p></details>
+    <details class="qa"><summary>Satrlar qanday solishtiriladi? Nima uchun "10" &lt; "9"?</summary><p>Leksikografik, belgilarning Unicode kodlari bo‘yicha, chapdan o‘ngga. Birinchi belgilar "1" (49) va "9" (57) — 49 &lt; 57.</p></details>
+    <details class="qa"><summary>and, or, not ning haqiqat jadvalini tushuntiring.</summary><p>and — faqat ikkalasi True bo‘lsa True; or — faqat ikkalasi False bo‘lsa False; not — qiymatni teskarisiga o‘zgartiradi.</p></details>
+    <details class="qa"><summary>Qisqa tutashuv (short-circuit) nima va undan qanday foydalaniladi?</summary><p>Natija aniq bo‘lishi bilan hisoblashning to‘xtashi: False and X, True or X da X hisoblanmaydi. Xavfli amaldan oldin himoya sharti qo‘yiladi: <code>x != 0 and 10 / x &gt; 1</code>.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzulari: <b>«math moduli va uning funksiyalari. Taqqoslash operatorlari»</b> va <b>«Mantiqiy operatorlar (and, or, not)»</b> (har biri 4 soat).</p>
+  <ol class="num-list">
+    <li><code>help(math)</code> yoki <code>dir(math)</code> buyrug‘i bilan math modulidagi funksiyalar ro‘yxatini oling. Darsda o‘tilmagan 5 tasini tanlab, har biriga misol yozing.</li>
+    <li>«Qadamma-qadam hisoblash» vidjetida o‘zingiz tuzgan 5 ta murakkab ifodani (kamida 4 xil amal bilan) hisoblang, qadamlarni daftarga yozing va Python natijasi bilan solishtiring.</li>
+    <li>3 o‘zgaruvchili (A, B, C) istalgan ikkita mantiqiy ifoda uchun haqiqat jadvalini qo‘lda tuzing va «Haqiqat jadvali konstruktori» bilan tekshiring.</li>
+    <li>Quyidagi individual variant bo‘yicha dastur yozing: natijani son va mantiqiy (True/False) ko‘rinishda chiqaring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Mobil tarif: daqiqalar soni va tarif narxini kiritib, oylik to‘lovni hisoblang; «to‘lov 50 000 so‘mdan oshdimi?» savoliga True/False chiqaring.","Taksi: masofa (km) va vaqt (daqiqa) kiritiladi; narx = 5000 + km × 2500 + daqiqa × 300. «Narx 30 000 dan kam va masofa 10 km dan ko‘p» shartini chiqaring.","Uchburchak: 3 tomon kiritiladi; uchburchak mavjudligi, perimetri va Geron formulasi bo‘yicha yuzini (math.sqrt) chiqaring.","Vaqt: daqiqalar kiritiladi; «X kun Y soat Z daqiqa» ko‘rinishida chiqaring va «bir haftadan ko‘pmi?» shartini tekshiring.","Kredit: summa, yillik foiz va muddatni kiritib, annuitet to‘lovini chiqaring; «to‘lov daromadning 40% idan oshmaydimi?» ni tekshiring.","Omonat: summa, yillik foiz va yillar soni; murakkab foiz S × (1 + p/100)ⁿ bo‘yicha yakuniy summa, «ikki baravar oshdimi?» shartini chiqaring.","Aylana: radius kiritiladi; yuzi, uzunligi (math.pi) va «yuzi 100 dan kattami va radius butun sonmi (r % 1 == 0)?» shartini chiqaring.","Imtihon: 3 fan ballari; o‘rtacha, eng katta va eng kichik ball (max, min) va «hamma fan 55 dan yuqori yoki o‘rtacha 90 dan yuqori» shartini chiqaring.","BMI: massa va bo‘y kiritiladi; BMI ni 1 xona aniqlikda va 4 ta toifadan har biriga tegishlilikni (True/False) chiqaring.","Qavat: binoda 9 qavat, har qavatda 4 xonadon. Xonadon raqami kiritilganda qavat va podyezdni // va % bilan aniqlang; «birinchi qavatmi?» ni chiqaring.","Trigonometriya: burchak (gradus) kiritiladi; sin, cos, tan ni 3 xona aniqlikda va «burchak o‘tkirmi (0 < a < 90)?» shartini chiqaring.","Kasr: ikki kasrning surat va maxrajlari kiritiladi; yig‘indisini math.gcd bilan qisqartirib chiqaring va «natija 1 dan kattami?» shartini tekshiring."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hisob formulasi va natija to‘g‘ri, dastur xatosiz ishlaydi</td><td>2</td></tr>
+    <tr><td>Mantiqiy shart to‘g‘ri tuzilgan va chegaraviy qiymatlarda tekshirilgan (kamida 3 ta test)</td><td>1</td></tr>
+    <tr><td>math modulidan va o‘rnatilgan funksiyalardan o‘rinli foydalanilgan</td><td>1</td></tr>
+    <tr><td>Natija formatlangan (round, f-satr), o‘zgaruvchilar ma’noli, izohlar bor</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>7 ta amal</b>+ − * / // % **; / doim float, // pastga yaxlitlaydi.</div>
+    <div><b>Ustuvorlik</b>() → ** → −x → * / // % → + −; ** o‘ngdan chapga.</div>
+    <div><b>O‘rnatilgan funksiyalar</b>abs, round (juftga), pow, divmod, max, min.</div>
+    <div><b>math</b>sqrt, pi, ceil, floor, factorial, gcd, sin/cos (radian!).</div>
+    <div><b>Formula → kod</b>Kredit, BMI, chegirma, vaqt: qavslar va tur haqida o‘ylang.</div>
+    <div><b>Taqqoslash</b>== != &lt; &gt; &lt;= &gt;= → bool; zanjir 1 &lt; x &lt; 10; satrlar Unicode bo‘yicha.</div>
+    <div><b>Mantiq</b>and — hammasi, or — bittasi, not — teskari; not → and → or.</div>
+    <div><b>Qisqa tutashuv</b>Natija aniq bo‘lsa to‘xtaydi — himoya shartlari uchun.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, kodlarni ishga tushiring va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><small>← Oldingi dars</small><b>4-ma’ruza. Python tilida kiritish va chiqarish operatorlari. Dastlabki dasturlarni yozish. O‘zgaruvchilar tushunchasi, nomlash qoidalari, ma’lumot turlari va ular ustida amallar</b></a><a class="next" href="06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><small>Keyingi dars →</small><b>6-ma’ruza. Python dasturlarida shartli va takrorlanuvchi operatorlar (if, if...else, va if...elif...else) yordamida tarmoqlanuvchi algoritmlar tuzish</b></a></nav>
+<footer class="foot">«Dasturlash asoslari» fan dasturi (DA11106) asosida · Hakimov B.M. · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'da26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'da26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('da26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('da26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=f32816c3"></script>
+</body>
+</html>

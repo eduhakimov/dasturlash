@@ -1,0 +1,2119 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11-ma’ruza. Pythonda grafik obyektlarini yaratish va ishlash — Dasturlash asoslari</title>
+<meta name="description" content="Instagram’dagi har bir rasm, Telegram stikeri, PUBG’dagi har bir kadr — bular millionlab rangli nuqtalardan yasalgan grafik obyektlar. Bu darsda ekran qanday «chiziladi»: piksel, koordinata va RGB rang nima ekanini tushunasiz, turtle toshbaqasi bilan shakllar, yulduzlar, gullar va O‘zbekiston bayrog">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html">
+<meta name="theme-color" content="#0B1020">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
+<script src="../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+
+/* ===== Dasturlash asoslari — «Neon terminal» mavzusi (asos.css ustidan) ===== */
+:root{
+  --accent:#39FF88; --accent-2:#A78BFA; --accent-rgb:57,255,136;
+  --bg:#0B1020; --bg-2:#10172B; --surface:rgba(148,163,255,.055); --surface-2:rgba(148,163,255,.09);
+  --line:rgba(148,163,255,.14); --line-2:rgba(148,163,255,.24);
+  --text:#E8ECFF; --text-2:#AEB6D6; --muted:#7A84A8;
+  --ok:#39FF88; --bad:#FF5C7A; --warn:#FACC15; --info:#60A5FA;
+  --code-bg:#070B17; --code-line:#1B2440;
+  --f-display:"Unbounded","Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+[data-theme="light"]{
+  --accent:#0E9F57; --accent-2:#7C3AED; --accent-rgb:14,159,87;
+  --bg:#F5F7FF; --bg-2:#EBEFFD; --surface:#FFFFFF; --surface-2:#F0F3FF;
+  --line:rgba(30,40,90,.12); --line-2:rgba(30,40,90,.22);
+  --text:#121735; --text-2:#3E4670; --muted:#6A7299;
+  --ok:#0E9F57; --bad:#D93356; --warn:#B58105; --info:#2563EB;
+  --code-bg:#0B1020; --code-line:#1B2440;
+}
+body[data-prog="py"]{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(167,139,250,.14),transparent 60%),radial-gradient(900px 420px at -10% 10%,rgba(57,255,136,.08),transparent 60%);background-attachment:fixed}
+[data-theme="light"] body[data-prog="py"]{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(124,58,237,.08),transparent 60%)}
+.brand .logo{background:linear-gradient(135deg,#39FF88,#A78BFA)!important;color:#0B1020!important;font-family:var(--f-mono)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+.hero .num{font-family:var(--f-mono)!important}
+h2,h3{letter-spacing:-.015em}
+.kicker{font-family:var(--f-mono)}
+code{color:var(--accent)}
+[data-theme="light"] code{color:#0B7A43}
+
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:#39FF88;resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(57,255,136,.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(57,255,136,.55);box-shadow:0 0 0 3px rgba(57,255,136,.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,#39FF88,#22C55E);color:#06210F;border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(57,255,136,.10);border:1px solid rgba(57,255,136,.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(57,255,136,.14);border-left-color:#39FF88}
+.iz-l.on .iz-no:before{content:"➜ ";color:#39FF88}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:#39FF88}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(57,255,136,.10),rgba(167,139,250,.12));border:1px solid rgba(57,255,136,.28)}
+.hook:before{content:"⚡";position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(57,255,136,.5);background:rgba(57,255,136,.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"🐍";font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"👾 ";}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+</style>
+</head>
+<body data-prog="py">
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "Pythonda grafik obyektlarini yaratish va ishlash", "lead": "Instagram’dagi har bir rasm, Telegram stikeri, PUBG’dagi har bir kadr — bular millionlab rangli nuqtalardan yasalgan <b>grafik obyektlar</b>. Bu darsda ekran qanday «chiziladi»: piksel, koordinata va RGB rang nima ekanini tushunasiz, <b>turtle</b> toshbaqasi bilan shakllar, yulduzlar, gullar va O‘zbekiston bayrog‘ini chizasiz, so‘ng haqiqiy o‘yinlar yoziladigan <b>pygame</b> kutubxonasining «o‘yin sikli» bilan tanishasiz. Turtle kodlari shu sahifaning o‘zida ishlaydi.", "duration": "4 akademik soat (160 daqiqa)", "goals": ["grafik obyekt, piksel, ekran o‘lchami (rezolyutsiya), RGB rang va HEX kod tushunchalarini misollar bilan tushuntira olasiz", "turtle (markaz — (0, 0), y yuqoriga) va ekran (chap yuqori burchak — (0, 0), y pastga) koordinata tizimlarini farqlab, nuqtani biridan ikkinchisiga o‘tkaza olasiz", "vektor va raster grafikaning farqi, afzallik va kamchiliklarini ayta olasiz", "turtle buyruqlari (forward, left, goto, circle, color, begin_fill, write) va for siklidan foydalanib ko‘pburchak, yulduz, spiral, gul va bayroq chiza olasiz", "bir nechta Turtle() obyekti va funksiyalar yordamida murakkab rasmni qismlarga ajratib chiza olasiz", "pygame dasturining tuzilishini (init, set_mode, o‘yin sikli: hodisalar → yangilash → chizish → flip, FPS) tushuntira va o‘z kompyuteringizda ishga tushira olasiz"], "plan": ["Grafik obyekt tushunchasi", "Turtle kutubxonasida grafik obyektlar chizish", "Pygame orqali grafik obyektlar hosil qilish"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Dasturlash asoslari</span></a>
+  <span class="crumb">/ Ma’ruza darsi / 11-ma’ruza</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Mundarija">
+  <div class="toc-title">Mundarija</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">O‘zlashtirish: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Ma’ruza darsi · Python</span>
+  <h1>Pythonda grafik obyektlarini yaratish va ishlash</h1>
+  <p class="lead">Instagram’dagi har bir rasm, Telegram stikeri, PUBG’dagi har bir kadr — bular millionlab rangli nuqtalardan yasalgan <b>grafik obyektlar</b>. Bu darsda ekran qanday «chiziladi»: piksel, koordinata va RGB rang nima ekanini tushunasiz, <b>turtle</b> toshbaqasi bilan shakllar, yulduzlar, gullar va O‘zbekiston bayrog‘ini chizasiz, so‘ng haqiqiy o‘yinlar yoziladigan <b>pygame</b> kutubxonasining «o‘yin sikli» bilan tanishasiz. Turtle kodlari shu sahifaning o‘zida ishlaydi.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>11-ma’ruza</b></span>
+    <span class="chip">⏱ <b>4 akademik soat (160 daqiqa)</b></span>
+    <span class="chip">🐍 <b>Python 3</b> · brauzerda ishlaydi</span>
+    <span class="chip">⚡ Kod bilan rasm chizamiz</span>
+  </div>
+  <div class="num">11</div>
+</header>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>grafik obyekt, piksel, ekran o‘lchami (rezolyutsiya), RGB rang va HEX kod tushunchalarini misollar bilan tushuntira olasiz</li><li>turtle (markaz — (0, 0), y yuqoriga) va ekran (chap yuqori burchak — (0, 0), y pastga) koordinata tizimlarini farqlab, nuqtani biridan ikkinchisiga o‘tkaza olasiz</li><li>vektor va raster grafikaning farqi, afzallik va kamchiliklarini ayta olasiz</li><li>turtle buyruqlari (forward, left, goto, circle, color, begin_fill, write) va for siklidan foydalanib ko‘pburchak, yulduz, spiral, gul va bayroq chiza olasiz</li><li>bir nechta Turtle() obyekti va funksiyalar yordamida murakkab rasmni qismlarga ajratib chiza olasiz</li><li>pygame dasturining tuzilishini (init, set_mode, o‘yin sikli: hodisalar → yangilash → chizish → flip, FPS) tushuntira va o‘z kompyuteringizda ishga tushira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Reja (fan dasturi bo‘yicha)</h4><ol class="plan"><li>Grafik obyekt tushunchasi</li><li>Turtle kutubxonasida grafik obyektlar chizish</li><li>Pygame orqali grafik obyektlar hosil qilish</li></ol></div></div><div class="pyto"><p>Bugun men toshbaqaga aylanaman 🐢. Turtle bloklarida ▶ ni bosing — rasm kod ostida chiziladi. Raqamlarni (burchak, uzunlik, rang) o‘zgartirib, qayta bosing: grafikani o‘rganishning eng tez yo‘li — <b>tajriba</b>.</p></div></section>
+<div class="hook"><b class="q">Telefoningiz ekranida nechta «nuqta» bor?</b><p>Oddiy smartfon ekrani 1080 × 2400 o‘lchamda — bu <b>2,5 milliondan ortiq</b> kichkina rangli nuqta (piksel). Har bir kadrda, sekundiga 60 marta, protsessor ularning har biriga «qaysi rangda yonasan?» deb buyruq beradi. Siz Instagram lentasini aylantirganingizda, o‘yinda qahramon yugurganida aynan shu jarayon ketadi. Bugun bu sehrning kalitini qo‘lga olamiz: Python’da <b>o‘zimiz chizamiz</b>.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="12 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Grafik obyekt","d":"Ekranda tasvirlanadigan va o‘z xossalariga (joylashuv, o‘lcham, rang, shakl) ega bo‘lgan element: nuqta, chiziq, doira, matn, rasm, o‘yin qahramoni."},
+   {"t":"Piksel (pixel)","d":"«Picture element» — raster tasvirning eng kichik, bir xil rangli nuqtasi. Ekran pikselllardan iborat to‘r (panjara)."},
+   {"t":"Rezolyutsiya (o‘lcham)","d":"Tasvirdagi piksellar soni: eni × bo‘yi. Full HD — 1920 × 1080 = 2 073 600 piksel."},
+   {"t":"Koordinata tizimi","d":"Nuqtaning o‘rnini (x, y) sonlar juftligi bilan ko‘rsatish qoidasi. Turtle’da (0, 0) — markazda, pygame’da — chap yuqori burchakda."},
+   {"t":"RGB","d":"Red, Green, Blue — rangni qizil, yashil va ko‘k nurlarning yorqinligi (har biri 0–255) bilan ifodalash modeli."},
+   {"t":"HEX rang","d":"RGB ning 16 lik yozuvi: <code>#FF0000</code> — qizil. Har ikki belgi bitta kanal: FF = 255."},
+   {"t":"Raster grafika","d":"Tasvir piksellar to‘ri sifatida saqlanadi (PNG, JPG). Kattalashtirilsa, «katakchalar» ko‘rinib qoladi."},
+   {"t":"Vektor grafika","d":"Tasvir geometrik formulalar (chiziq, egri, doira) bilan saqlanadi (SVG, PDF). Istalgancha kattalashtirsa ham tiniq qoladi."},
+   {"t":"turtle","d":"Python’ning standart kutubxonasi: ekrandagi «toshbaqa» buyruqlar bo‘yicha yurib, iz qoldiradi va chizadi."},
+   {"t":"pygame","d":"2D o‘yinlar va multimedia dasturlari yaratish uchun tashqi kutubxona (<code>pip install pygame</code>). SDL kutubxonasi ustiga qurilgan."},
+   {"t":"O‘yin sikli (game loop)","d":"O‘yin ishlab turgan paytda to‘xtovsiz takrorlanadigan sikl: hodisalarni o‘qish → holatni yangilash → chizish → ekranga chiqarish."},
+   {"t":"FPS","d":"Frames Per Second — sekundiga ko‘rsatiladigan kadrlar soni. 60 FPS — har kadrga ≈16,7 millisekund."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Grafik obyekt tushunchasi" data-sub="11.1-mavzu">
+  <h2>Grafik obyekt tushunchasi</h2>
+  <p class="lead-p">Kompyuter grafikasi (computer graphics) — kompyuter yordamida tasvirlarni yaratish, saqlash va o‘zgartirish sohasi. Undagi eng kichik «g‘isht» — <b>grafik obyekt</b>.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Grafik obyekt</strong> — ekranda tasvirlanadigan va o‘z <b>xossalariga</b> (koordinatalari, o‘lchami, rangi, chiziq qalinligi, ko‘rinishi) ega bo‘lgan element. Nuqta, chiziq, to‘rtburchak, doira, ko‘pburchak, matn, rasm va o‘yindagi qahramon — barchasi grafik obyektlar. Dastur ularni <b>yaratadi</b>, xossalarini <b>o‘zgartiradi</b> (siljitadi, bo‘yaydi, aylantiradi) va <b>chizadi</b>.</p></div>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📍</div><h4>Qayerda?</h4><p>Koordinatalar: <code>(x, y)</code>. Masalan, doira markazi <code>(120, 80)</code>.</p></div>
+    <div class="feature"><div class="ic">📏</div><h4>Qanday katta?</h4><p>O‘lcham: radius, eni, bo‘yi, chiziq qalinligi (<code>pensize</code>).</p></div>
+    <div class="feature"><div class="ic">🎨</div><h4>Qanday rangda?</h4><p>Chiziq rangi va ichki rang: <code>"red"</code>, <code>(255, 0, 0)</code>, <code>"#FF0000"</code>.</p></div>
+  </div>
+
+  <h3>Piksel va ekran o‘lchami</h3>
+  <p>Monitor yoki telefon ekrani — juda mayda kataklardan tuzilgan to‘r. Har bir katak <b>piksel</b> deyiladi va bir vaqtda faqat bitta rangda yonadi. Ekran o‘lchami (rezolyutsiya) «eni × bo‘yi» ko‘rinishida yoziladi.</p>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Mashhur ekran o‘lchamlari</div>
+  <table><thead><tr><th>Nomi</th><th>O‘lcham (piksel)</th><th>Piksellar soni</th><th>Qayerda uchraydi</th></tr></thead><tbody>
+    <tr><td>HD</td><td>1280 × 720</td><td>921 600</td><td>arzon noutbuklar, YouTube 720p</td></tr>
+    <tr><td>Full HD</td><td>1920 × 1080</td><td>2 073 600</td><td>ko‘pchilik monitorlar, televizorlar</td></tr>
+    <tr><td>Smartfon</td><td>1080 × 2400</td><td>2 592 000</td><td>o‘rta toifali telefonlar</td></tr>
+    <tr><td>4K UHD</td><td>3840 × 2160</td><td>8 294 400</td><td>zamonaviy televizorlar, o‘yin konsollari</td></tr>
+    <tr><td>Turtle maydoni (shu darslikda)</td><td>480 × 360</td><td>172 800</td><td>pastdagi turtle bloklari</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-1" data-title="Piksellarni sanaymiz" data-desc="Ekran o‘lchamidan piksellar sonini va bitta kadr xotirada qancha joy olishini hisoblang. Har piksel 3 bayt (R, G, B).">
+  <script type="text/plain" class="kod">
+eni, boyi = 1920, 1080
+piksel = eni * boyi
+print("Piksellar soni:", piksel)
+bayt = piksel * 3                     # har piksel: R, G, B — 3 bayt
+print("Bitta kadr:", round(bayt / 1024 / 1024, 1), "MB")
+print("60 FPS da 1 sekundda:", round(bayt * 60 / 1024 / 1024), "MB")
+  </script></div>
+  <p>Ko‘rdingizmi: Full HD o‘yin sekundiga 350 MB dan ortiq ma’lumotni ekranga «quyadi». Shuning uchun o‘yinlarda alohida grafik protsessor (GPU, videokarta) ishlatiladi.</p>
+
+  <h3>Koordinata tizimlari: ikki xil «xarita»</h3>
+  <p>Grafik obyektning o‘rni koordinatalar bilan beriladi. Lekin kutubxonalar «nol nuqta»ni turli joyga qo‘yadi — bu yangi boshlovchilarning eng ko‘p chalkashadigan joyi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 260" role="img" aria-label="Turtle va ekran koordinata tizimlari">
+      <defs><marker id="m11ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#39FF88"/></marker>
+      <marker id="m11ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#60A5FA"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="13">
+        <rect x="20" y="30" width="280" height="200" rx="10" fill="#0B1020" stroke="#39FF88" stroke-opacity=".5"/>
+        <line x1="30" y1="130" x2="292" y2="130" stroke="#39FF88" stroke-width="2" marker-end="url(#m11ar)"/>
+        <line x1="160" y1="222" x2="160" y2="38" stroke="#39FF88" stroke-width="2" marker-end="url(#m11ar)"/>
+        <circle cx="160" cy="130" r="5" fill="#FDE68A"/><text x="168" y="148" fill="#FDE68A">(0, 0)</text>
+        <circle cx="240" cy="80" r="5" fill="#F472B6"/><text x="196" y="72" fill="#F472B6">(80, 50)</text>
+        <text x="276" y="122" fill="#39FF88">x</text><text x="168" y="50" fill="#39FF88">y ↑</text>
+        <text x="160" y="20" fill="#E6E9F5" text-anchor="middle" font-size="14">turtle (matematika kabi)</text>
+        <rect x="360" y="30" width="280" height="200" rx="10" fill="#0B1020" stroke="#60A5FA" stroke-opacity=".5"/>
+        <line x1="370" y1="40" x2="632" y2="40" stroke="#60A5FA" stroke-width="2" marker-end="url(#m11ar2)"/>
+        <line x1="370" y1="40" x2="370" y2="222" stroke="#60A5FA" stroke-width="2" marker-end="url(#m11ar2)"/>
+        <circle cx="370" cy="40" r="5" fill="#FDE68A"/><text x="378" y="60" fill="#FDE68A">(0, 0)</text>
+        <circle cx="560" cy="160" r="5" fill="#F472B6"/><text x="500" y="186" fill="#F472B6">(190, 120)</text>
+        <text x="616" y="58" fill="#60A5FA">x</text><text x="378" y="214" fill="#60A5FA">y ↓</text>
+        <text x="500" y="20" fill="#E6E9F5" text-anchor="middle" font-size="14">pygame, tkinter Canvas (ekran)</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> Turtle’da (0, 0) — maydon markazi, y yuqoriga o‘sadi. Pygame va boshqa ko‘p kutubxonalarda (0, 0) — chap yuqori burchak, y <b>pastga</b> o‘sadi.</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Ikki koordinata tizimini solishtirish</div>
+  <table><thead><tr><th>Xususiyat</th><th>turtle</th><th>pygame / tkinter Canvas / ekran</th></tr></thead><tbody>
+    <tr><td>(0, 0) nuqta</td><td>maydon markazi</td><td>chap yuqori burchak</td></tr>
+    <tr><td>y o‘qi</td><td>yuqoriga o‘sadi</td><td>pastga o‘sadi</td></tr>
+    <tr><td>Manfiy koordinata</td><td>oddiy hol (chap va past yarmi)</td><td>ekrandan tashqarida (ko‘rinmaydi)</td></tr>
+    <tr><td>Bizning 480 × 360 maydonda chegaralar</td><td>x: −240…240, y: −180…180</td><td>x: 0…480, y: 0…360</td></tr>
+    <tr><td>O‘tkazish formulasi</td><td colspan="2"><code>ekran_x = x + 240</code>, <code>ekran_y = 180 − y</code> (maydon eni 480, bo‘yi 360 bo‘lganda)</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m11koord">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Koordinata tekisligi: bosing — kod tayyor</span></div>
+    <p class="w-desc">Sichqonchani maydon ustida yurgizing: pastda nuqtaning <b>turtle</b> va <b>ekran (pygame)</b> koordinatalari chiqadi. Maydonni bir necha marta bosing — nuqtalar chiziq bilan tutashadi va shu shaklni chizadigan turtle kodi avtomatik yoziladi. Kodni nusxalab, pastdagi istalgan turtle blokiga qo‘yib ishga tushiring!</p>
+    <canvas id="m11kv" width="480" height="360" style="display:block;width:100%;max-width:480px;margin:0 auto;border-radius:12px;border:1px solid var(--line-2);background:#fff;cursor:crosshair;touch-action:manipulation"></canvas>
+    <p id="m11kxy" style="text-align:center;font-family:var(--f-mono);margin:10px 0">Sichqonchani maydon ustiga olib boring…</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px">
+      <button class="btn sm" type="button" id="m11kyop">⭘ Shaklni yopish</button>
+      <button class="btn sm" type="button" id="m11korq">↶ Oxirgi nuqtani o‘chirish</button>
+      <button class="btn sm" type="button" id="m11ktoz">🗑 Tozalash</button>
+      <button class="btn sm primary" type="button" id="m11knus">📋 Kodni nusxalash</button>
+    </p>
+    <pre class="code" id="m11kkod" style="max-height:220px;overflow:auto"># Hali nuqta yo‘q — maydonni bosing</pre>
+  </div>
+  <script>
+  (function(){
+    var cv=document.getElementById("m11kv"); if(!cv) return; var g=cv.getContext("2d");
+    var W=480,H=360,pts=[],hover=null,closed=false;
+    function T(px,py){ return [Math.round((px-W/2)/10)*10, Math.round((H/2-py)/10)*10]; }
+    function P(x,y){ return [x+W/2, H/2-y]; }
+    function draw(){
+      g.fillStyle="#fff"; g.fillRect(0,0,W,H);
+      g.lineWidth=1; g.strokeStyle="#E5E7EB";
+      for(var x=0;x<=W;x+=40){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+      for(var y=0;y<=H;y+=40){ g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+      g.strokeStyle="#94A3B8"; g.lineWidth=1.5;
+      g.beginPath(); g.moveTo(0,H/2); g.lineTo(W,H/2); g.moveTo(W/2,0); g.lineTo(W/2,H); g.stroke();
+      g.fillStyle="#64748B"; g.font="11px JetBrains Mono, monospace"; g.textAlign="center";
+      [-200,-120,-40,40,120,200].forEach(function(v){ var p=P(v,0); g.fillText(v,p[0],p[1]+14); });
+      [-160,-80,80,160].forEach(function(v){ var p=P(0,v); g.fillText(v,p[0]+18,p[1]+4); });
+      g.fillText("x",W-8,H/2-6); g.fillText("y",W/2+10,12);
+      if(pts.length){
+        g.strokeStyle="#16A34A"; g.lineWidth=3; g.beginPath();
+        pts.forEach(function(t,i){ var p=P(t[0],t[1]); if(i){g.lineTo(p[0],p[1]);}else{g.moveTo(p[0],p[1]);} });
+        if(closed){ g.closePath(); g.fillStyle="rgba(22,163,74,.15)"; g.fill(); }
+        g.stroke();
+        pts.forEach(function(t,i){ var p=P(t[0],t[1]); g.fillStyle=i?"#2563EB":"#DC2626"; g.beginPath(); g.arc(p[0],p[1],4.5,0,7); g.fill(); });
+      }
+      if(hover){ var p=P(hover[0],hover[1]); g.strokeStyle="rgba(220,38,38,.6)"; g.lineWidth=1; g.setLineDash([4,4]);
+        g.beginPath(); g.moveTo(p[0],H/2); g.lineTo(p[0],p[1]); g.lineTo(W/2,p[1]); g.stroke(); g.setLineDash([]);
+        g.fillStyle="#DC2626"; g.beginPath(); g.arc(p[0],p[1],3,0,7); g.fill(); }
+    }
+    function kod(){
+      var k=document.getElementById("m11kkod");
+      if(!pts.length){ k.textContent="# Hali nuqta yo‘q — maydonni bosing"; return; }
+      var s="import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.color(\"green\")\nt.penup()\nt.goto("+pts[0][0]+", "+pts[0][1]+")\nt.pendown()\n";
+      if(closed){ s+="t.begin_fill()\n"; }
+      for(var i=1;i<pts.length;i++){ s+="t.goto("+pts[i][0]+", "+pts[i][1]+")\n"; }
+      if(closed){ s+="t.goto("+pts[0][0]+", "+pts[0][1]+")\nt.end_fill()\n"; }
+      s+="\nturtle.done()";
+      k.textContent=s;
+    }
+    function joy(e){ var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]; }
+    cv.addEventListener("mousemove",function(e){ var q=joy(e); hover=T(q[0],q[1]); var px=Math.round(q[0]),py=Math.round(q[1]);
+      document.getElementById("m11kxy").innerHTML="turtle: <b style=\"color:var(--accent)\">("+hover[0]+", "+hover[1]+")</b> &nbsp;|&nbsp; ekran / pygame: <b style=\"color:var(--info)\">("+(hover[0]+W/2)+", "+(H/2-hover[1])+")</b>"; draw(); });
+    cv.addEventListener("mouseleave",function(){ hover=null; draw(); });
+    cv.addEventListener("click",function(e){ var q=joy(e); if(closed){closed=false;} pts.push(T(q[0],q[1])); hover=T(q[0],q[1]);
+      document.getElementById("m11kxy").innerHTML="Qo‘shildi: turtle <b style=\"color:var(--accent)\">("+hover[0]+", "+hover[1]+")</b> → ekran <b style=\"color:var(--info)\">("+(hover[0]+W/2)+", "+(H/2-hover[1])+")</b> · nuqtalar: "+pts.length; draw(); kod(); });
+    document.getElementById("m11kyop").addEventListener("click",function(){ if(pts.length>2){closed=true; draw(); kod();} });
+    document.getElementById("m11korq").addEventListener("click",function(){ pts.pop(); closed=false; draw(); kod(); });
+    document.getElementById("m11ktoz").addEventListener("click",function(){ pts=[]; closed=false; draw(); kod(); });
+    document.getElementById("m11knus").addEventListener("click",function(){ var t=document.getElementById("m11kkod").textContent;
+      try{ navigator.clipboard.writeText(t); this.textContent="✓ Nusxalandi"; var b=this; setTimeout(function(){b.textContent="📋 Kodni nusxalash";},1500);}catch(err){} });
+    draw();
+  })();
+  </script>
+
+  <h3>Rang: RGB modeli</h3>
+  <p>Ekrandagi har bir piksel aslida uchta mitti chiroqdan iborat: <b style="color:#ef4444">qizil (R)</b>, <b style="color:#22c55e">yashil (G)</b> va <b style="color:#3b82f6">ko‘k (B)</b>. Ularning har biri 0 (o‘chiq) dan 255 (eng yorqin) gacha yonadi. Uchala nur aralashib, ko‘zimizga bitta rang bo‘lib ko‘rinadi. Bu <b>additiv (qo‘shiluvchi)</b> model: hammasi 255 bo‘lsa — oq, hammasi 0 bo‘lsa — qora.</p>
+  <div class="callout info"><span class="ct">Hisoblab ko‘ramiz</span><p>Har kanal 256 ta qiymat oladi, demak ranglar soni <code>256 × 256 × 256 = 16 777 216</code> — 16,7 million. Har kanal 1 bayt (8 bit) bo‘lgani uchun bu «24 bitli rang» deyiladi.</p></div>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Rang yozishning uch usuli</div>
+  <table><thead><tr><th>Rang</th><th>Nomi (turtle, tkinter)</th><th>RGB (0–255)</th><th>HEX</th></tr></thead><tbody>
+    <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#FF0000;vertical-align:middle"></span></td><td><code>"red"</code></td><td><code>(255, 0, 0)</code></td><td><code>#FF0000</code></td></tr>
+    <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#FFFF00;vertical-align:middle"></span></td><td><code>"yellow"</code></td><td><code>(255, 255, 0)</code></td><td><code>#FFFF00</code></td></tr>
+    <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#FFFFFF;border:1px solid #888;vertical-align:middle"></span></td><td><code>"white"</code></td><td><code>(255, 255, 255)</code></td><td><code>#FFFFFF</code></td></tr>
+    <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#000;border:1px solid #888;vertical-align:middle"></span></td><td><code>"black"</code></td><td><code>(0, 0, 0)</code></td><td><code>#000000</code></td></tr>
+    <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#0099B5;vertical-align:middle"></span></td><td>—</td><td><code>(0, 153, 181)</code></td><td><code>#0099B5</code> (bayroqdagi ko‘k)</td></tr>
+    <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#1EB53A;vertical-align:middle"></span></td><td>—</td><td><code>(30, 181, 58)</code></td><td><code>#1EB53A</code> (bayroqdagi yashil)</td></tr>
+  </tbody></table></div>
+
+  <div class="widget" id="m11rgb">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">RGB aralashtirgich</span></div>
+    <p class="w-desc">Slayderlarni suring va rang qanday hosil bo‘lishini kuzating. Pastda shu rangni Python’da yozishning uch usuli chiqadi. Tayyor ranglarni ham sinab ko‘ring.</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center">
+      <div>
+        <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><b style="width:18px;color:#ef4444">R</b><input type="range" min="0" max="255" value="0" id="m11r" style="flex:1;accent-color:#ef4444"><code id="m11rv" style="width:3ch">0</code></label>
+        <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><b style="width:18px;color:#22c55e">G</b><input type="range" min="0" max="255" value="153" id="m11g" style="flex:1;accent-color:#22c55e"><code id="m11gv" style="width:3ch">153</code></label>
+        <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><b style="width:18px;color:#3b82f6">B</b><input type="range" min="0" max="255" value="181" id="m11b" style="flex:1;accent-color:#3b82f6"><code id="m11bv" style="width:3ch">181</code></label>
+      </div>
+      <div id="m11sw" style="height:130px;border-radius:16px;border:1px solid var(--line-2);box-shadow:var(--shadow)"></div>
+    </div>
+    <p style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0" id="m11pre">
+      <button class="btn sm" type="button" data-c="0,153,181">Bayroq ko‘ki</button>
+      <button class="btn sm" type="button" data-c="30,181,58">Bayroq yashili</button>
+      <button class="btn sm" type="button" data-c="206,17,38">Bayroq qizili</button>
+      <button class="btn sm" type="button" data-c="255,255,0">R+G = ?</button>
+      <button class="btn sm" type="button" data-c="255,0,255">R+B = ?</button>
+      <button class="btn sm" type="button" data-c="0,255,255">G+B = ?</button>
+      <button class="btn sm" type="button" data-c="128,128,128">Kulrang</button>
+    </p>
+    <pre class="code" id="m11rk" style="margin:0"></pre>
+  </div>
+  <script>
+  (function(){
+    var r=document.getElementById("m11r"),g=document.getElementById("m11g"),b=document.getElementById("m11b"); if(!r) return;
+    function h2(n){ return ("0"+(+n).toString(16).toUpperCase()).slice(-2); }
+    function upd(){
+      var R=+r.value,G=+g.value,B=+b.value, hex="#"+h2(R)+h2(G)+h2(B);
+      document.getElementById("m11rv").textContent=R; document.getElementById("m11gv").textContent=G; document.getElementById("m11bv").textContent=B;
+      document.getElementById("m11sw").style.background="rgb("+R+","+G+","+B+")";
+      document.getElementById("m11rk").textContent="# 1) HEX satr — turtle, tkinter, pygame ham tushunadi\nt.color(\""+hex+"\")\n\n# 2) 0–255 oralig‘ida (avval rejimni o‘zgartiramiz)\nturtle.colormode(255)\nt.color("+R+", "+G+", "+B+")\n\n# 3) turtle’ning sukutdagi rejimi: 0.0–1.0 oralig‘ida\nt.color("+(R/255).toFixed(2)+", "+(G/255).toFixed(2)+", "+(B/255).toFixed(2)+")\n\n# pygame’da: pygame.draw.circle(ekran, ("+R+", "+G+", "+B+"), (x, y), r)";
+    }
+    [r,g,b].forEach(function(s){ s.addEventListener("input",upd); });
+    Array.prototype.forEach.call(document.querySelectorAll("#m11pre button"),function(btn){ btn.addEventListener("click",function(){ var c=btn.getAttribute("data-c").split(","); r.value=c[0]; g.value=c[1]; b.value=c[2]; upd(); }); });
+    upd();
+  })();
+  </script>
+  <p>HEX yozuvdagi har ikki belgi — 16 lik sanoq sistemasidagi son. Python’da uni <code>int(satr, 16)</code> bilan o‘nlikka aylantirish mumkin. Bu bilim pastdagi kod topshirig‘ida kerak bo‘ladi:</p>
+  <div class="w-py" id="py-2" data-title="HEX ni RGB ga aylantirish" data-desc="Satr kesish (slicing) va int(…, 16) yordamida HEX rangni uchta songa ajratamiz. Boshqa rang kodini yozib ko‘ring.">
+  <script type="text/plain" class="kod">
+rang = "#0099B5"            # O‘zbekiston bayrog‘idagi ko‘k
+r = int(rang[1:3], 16)      # "00" → 0
+g = int(rang[3:5], 16)      # "99" → 153
+b = int(rang[5:7], 16)      # "B5" → 181
+print("RGB:", r, g, b)
+print("Qaytadan HEX:", "#%02X%02X%02X" % (r, g, b))
+  </script></div>
+
+  <h3>Raster va vektor grafika</h3>
+  <p>Tasvirni kompyuterda saqlashning ikki asosiy usuli bor. <b>Raster</b> tasvir — har bir pikselning rangi yozilgan katta jadval (telefoningizdagi fotosuratlar). <b>Vektor</b> tasvir — «markazi (50, 50), radiusi 40 bo‘lgan qizil doira» kabi geometrik buyruqlar ro‘yxati (logotiplar, shriftlar, ikonkalar). Quyidagi tajribada farqni o‘z ko‘zingiz bilan ko‘ring:</p>
+  <div class="widget" id="m11zoom">
+    <div class="w-head"><span class="w-badge">Interaktiv</span><span class="w-title">Kattalashtiring: raster va vektor</span></div>
+    <p class="w-desc">Ikkala rasm ham bir xil logotip. Chapdagisi 32 × 32 pikselli raster (PNG kabi), o‘ngdagisi vektor (SVG). Slayder bilan kattalashtiring.</p>
+    <label style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span>🔍 Kattalashtirish:</span><input type="range" id="m11zs" min="1" max="8" step="0.5" value="1" style="flex:1;accent-color:var(--accent)"><b id="m11zv" style="font-family:var(--f-mono)">×1</b></label>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">
+      <figure style="margin:0;text-align:center"><canvas id="m11zc" width="192" height="192" style="width:192px;height:192px;border-radius:12px;border:1px solid var(--line-2);background:#fff;image-rendering:pixelated"></canvas><figcaption style="font-size:.9rem;color:var(--text-2)">Raster (piksellar)</figcaption></figure>
+      <figure style="margin:0;text-align:center"><svg id="m11zsvg" viewBox="0 0 32 32" width="192" height="192" style="border-radius:12px;border:1px solid var(--line-2);background:#fff"><circle cx="16" cy="16" r="13" fill="#0099B5"/><circle cx="16" cy="16" r="9" fill="#fff"/><path d="M9 21 L16 7 L23 21 Z" fill="#1EB53A"/><circle cx="16" cy="17" r="2.2" fill="#CE1126"/></svg><figcaption style="font-size:.9rem;color:var(--text-2)">Vektor (formulalar)</figcaption></figure>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var c=document.getElementById("m11zc"); if(!c) return; var g=c.getContext("2d");
+    var off=document.createElement("canvas"); off.width=32; off.height=32; var q=off.getContext("2d");
+    q.fillStyle="#fff"; q.fillRect(0,0,32,32);
+    q.fillStyle="#0099B5"; q.beginPath(); q.arc(16,16,13,0,7); q.fill();
+    q.fillStyle="#fff"; q.beginPath(); q.arc(16,16,9,0,7); q.fill();
+    q.fillStyle="#1EB53A"; q.beginPath(); q.moveTo(9,21); q.lineTo(16,7); q.lineTo(23,21); q.closePath(); q.fill();
+    q.fillStyle="#CE1126"; q.beginPath(); q.arc(16,17,2.2,0,7); q.fill();
+    var s=document.getElementById("m11zs"), svg=document.getElementById("m11zsvg");
+    function upd(){ var z=+s.value, w=32/z, o=16-w/2; document.getElementById("m11zv").textContent="×"+z;
+      g.imageSmoothingEnabled=false; g.clearRect(0,0,192,192); g.drawImage(off,o,o,w,w,0,0,192,192);
+      svg.setAttribute("viewBox",o+" "+o+" "+w+" "+w); }
+    s.addEventListener("input",upd); upd();
+  })();
+  </script>
+  <div class="table-wrap"><div class="cap">11.4-jadval. Raster va vektor grafikani solishtirish</div>
+  <table><thead><tr><th>Mezon</th><th>Raster</th><th>Vektor</th></tr></thead><tbody>
+    <tr><td>Nimani saqlaydi</td><td>har bir pikselning rangini</td><td>shakllarning formulalari va xossalarini</td></tr>
+    <tr><td>Kattalashtirganda</td><td>«katakchalar» ko‘rinadi, xiralashadi</td><td>istalgancha tiniq</td></tr>
+    <tr><td>Nimaga qulay</td><td>fotosurat, murakkab rang o‘tishlari</td><td>logotip, ikonka, chizma, shrift, xarita</td></tr>
+    <tr><td>Fayl formatlari</td><td>PNG, JPG, GIF, BMP, WEBP</td><td>SVG, PDF, AI, EPS</td></tr>
+    <tr><td>Dasturlar</td><td>Photoshop, GIMP, telefon kamerasi</td><td>Illustrator, Figma, Inkscape, CorelDRAW</td></tr>
+    <tr><td>Python’da</td><td>pygame (Surface — piksellar to‘ri), Pillow</td><td>turtle buyruqlari, matplotlib (SVG eksport)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Qiziq fakt</span><p>Turtle’ga beradigan buyruqlaringiz (<code>forward(100)</code>, <code>circle(50)</code>) aslida <b>vektor</b> tavsif. Ammo natija ekranga chiqishda baribir piksellarga aylanadi — bu jarayon <b>rasterizatsiya</b> deyiladi. Har qanday grafika oxir-oqibat piksellar orqali ko‘rinadi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 11.1-mavzu"><script type="application/json">
+  [{"s":"Turtle’da (0, 0) nuqta maydonning chap yuqori burchagida joylashgan.","a":false,"e":"Turtle’da (0, 0) — markazda. Chap yuqori burchakda (0, 0) pygame va tkinter Canvas’da bo‘ladi."},
+   {"s":"RGB modelida <code>(255, 255, 255)</code> — oq rang.","a":true,"e":"Uchala nur ham eng yorqin — qo‘shilib oq hosil bo‘ladi."},
+   {"s":"<code>#00FF00</code> — ko‘k rang.","a":false,"e":"Ikkinchi juftlik (G) = FF = 255, qolganlari 0 — bu yashil."},
+   {"s":"Vektor tasvirni kattalashtirsa ham tiniqligi buzilmaydi.","a":true,"e":"U formulalar bilan saqlanadi va har safar yangi o‘lchamda qayta hisoblanadi."},
+   {"s":"Pygame’da y koordinatasi oshgani sari obyekt ekranda pastga tushadi.","a":true,"e":"Ekran koordinatalarida y pastga qarab o‘sadi."}]
+  </script></div>
+  <div class="w-match" data-title="Moslashtiring: tushuncha va misol"><script type="application/json">
+  [["Raster format","PNG, JPG"],["Vektor format","SVG"],["Qizil (HEX)","#FF0000"],["Full HD","1920 × 1080"],["Turtle markazi","(0, 0)"],["24 bitli rang","16 777 216 ta rang"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Turtle bilan chizish" data-sub="11.2-mavzu">
+  <h2>Turtle kutubxonasida grafik obyektlar chizish</h2>
+  <p class="lead-p">Tasavvur qiling: qumli maydonda dumiga qalam bog‘langan toshbaqa turibdi. Siz unga «100 qadam yur», «90° chapga buril» deb buyruq berasiz — u yurgan joyida iz qoladi. <b>turtle</b> kutubxonasi aynan shunday ishlaydi.</p>
+  <div class="callout info"><span class="ct">Tarixdan</span><p>«Toshbaqa grafikasi» g‘oyasi 1967-yilda bolalarni dasturlashga o‘rgatish uchun yaratilgan <b>Logo</b> tilidan kelib chiqqan (Seymour Papert, Wally Feurzeig, Cynthia Solomon). Python’ning <code>turtle</code> moduli shu g‘oyaning davomi: u <b>standart kutubxonada</b> bor — hech narsa o‘rnatish shart emas, IDLE’da ham darhol ishlaydi.</p></div>
+
+  <h3>Birinchi rasm: toshbaqani yurgizamiz</h3>
+  <p>Toshbaqa boshida maydon markazida — <code>(0, 0)</code> nuqtada turadi va <b>o‘ngga</b> (sharqqa, 0°) qaraydi. Burchaklar soat miliga <b>teskari</b> o‘lchanadi: 90° — yuqoriga, 180° — chapga, 270° — pastga.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Turtle yo‘nalishlari">
+      <g font-family="JetBrains Mono, monospace" font-size="13">
+        <circle cx="120" cy="100" r="70" fill="none" stroke="#2A3352" stroke-dasharray="4 4"/>
+        <line x1="120" y1="100" x2="200" y2="100" stroke="#39FF88" stroke-width="3"/><text x="206" y="104" fill="#39FF88">0° (boshlang‘ich)</text>
+        <line x1="120" y1="100" x2="120" y2="20" stroke="#A78BFA" stroke-width="3"/><text x="128" y="20" fill="#A78BFA">90°</text>
+        <line x1="120" y1="100" x2="40" y2="100" stroke="#60A5FA" stroke-width="3"/><text x="4" y="92" fill="#60A5FA">180°</text>
+        <line x1="120" y1="100" x2="120" y2="180" stroke="#FDBA74" stroke-width="3"/><text x="128" y="190" fill="#FDBA74">270°</text>
+        <path d="M120 100 m-9 -7 l20 7 l-20 7 l5 -7 z" fill="#39FF88" stroke="#0B1020"/>
+        <text x="380" y="50" fill="#E6E9F5">left(90)  — chapga 90° buriladi</text>
+        <text x="380" y="80" fill="#E6E9F5">right(90) — o‘ngga 90° buriladi</text>
+        <text x="380" y="110" fill="#E6E9F5">forward(d) — qaragan tomoniga d qadam</text>
+        <text x="380" y="140" fill="#E6E9F5">setheading(90) — aniq 90° ga qarat</text>
+      </g>
+    </svg>
+    <figcaption><b>11.2-rasm.</b> Toshbaqaning yo‘nalishlari (standart rejim). Burilish joriy yo‘nalishga nisbatan hisoblanadi.</figcaption>
+  </figure>
+  <div class="w-py" id="py-3" data-title="Birinchi chizma: to‘g‘ri to‘rtburchak" data-desc="▶ ni bosing va toshbaqani kuzating. Keyin 150 va 100 sonlarini o‘zgartiring yoki left o‘rniga right yozib ko‘ring.">
+  <script type="text/plain" class="kod">
+import turtle
+
+t = turtle.Turtle()     # yangi toshbaqa (grafik obyekt) yaratamiz
+t.shape("turtle")
+t.color("green")
+t.pensize(3)            # chiziq qalinligi
+
+t.forward(150)          # 150 qadam oldinga
+t.left(90)              # 90° chapga burilish
+t.forward(100)
+t.left(90)
+t.forward(150)
+t.left(90)
+t.forward(100)
+
+turtle.done()           # oynani ochiq qoldirish
+  </script></div>
+  <p>E’tibor bering: <code>t = turtle.Turtle()</code> — bu <b>obyekt yaratish</b>. <code>t</code> — grafik obyekt, uning xossalari bor (joylashuvi, yo‘nalishi, rangi, qalinligi) va metodlari bor (<code>forward</code>, <code>left</code>, …). Bu — obyektga yo‘naltirilgan dasturlashning (OYD) eng sodda ko‘rinishi.</p>
+
+  <h3>Asosiy buyruqlar</h3>
+  <div class="table-wrap"><div class="cap">11.5-jadval. turtle kutubxonasining eng ko‘p ishlatiladigan buyruqlari</div>
+  <table><thead><tr><th>Buyruq</th><th>Qisqa nomi</th><th>Vazifasi</th></tr></thead><tbody>
+    <tr><td><code>forward(d)</code> / <code>backward(d)</code></td><td><code>fd</code> / <code>bk</code></td><td>d qadam oldinga / orqaga yurish</td></tr>
+    <tr><td><code>left(a)</code> / <code>right(a)</code></td><td><code>lt</code> / <code>rt</code></td><td>a gradusga chapga / o‘ngga burilish</td></tr>
+    <tr><td><code>goto(x, y)</code></td><td><code>setpos</code></td><td>to‘g‘ridan-to‘g‘ri (x, y) nuqtaga borish</td></tr>
+    <tr><td><code>setheading(a)</code></td><td><code>seth</code></td><td>yo‘nalishni aniq a gradusga qo‘yish</td></tr>
+    <tr><td><code>penup()</code> / <code>pendown()</code></td><td><code>pu</code> / <code>pd</code></td><td>qalamni ko‘tarish (iz qoldirmaydi) / tushirish</td></tr>
+    <tr><td><code>circle(r)</code>, <code>circle(r, 180)</code></td><td>—</td><td>r radiusli aylana / yoy. Markaz toshbaqaning <b>chap</b> tomonida, r masofada</td></tr>
+    <tr><td><code>dot(o‘lcham, rang)</code></td><td>—</td><td>joriy nuqtada to‘ldirilgan doiracha</td></tr>
+    <tr><td><code>color(c)</code>, <code>color(c1, c2)</code></td><td>—</td><td>chiziq va ichki rang (ikkita bo‘lsa: chiziq, ichki)</td></tr>
+    <tr><td><code>pencolor(c)</code> / <code>fillcolor(c)</code></td><td>—</td><td>faqat chiziq / faqat ichki rang</td></tr>
+    <tr><td><code>pensize(w)</code></td><td><code>width</code></td><td>chiziq qalinligi</td></tr>
+    <tr><td><code>begin_fill()</code> … <code>end_fill()</code></td><td>—</td><td>orasida chizilgan yopiq shaklni ichki rang bilan bo‘yash</td></tr>
+    <tr><td><code>write(matn, align=…, font=…)</code></td><td>—</td><td>joriy nuqtaga matn yozish</td></tr>
+    <tr><td><code>speed(s)</code></td><td>—</td><td>tezlik: 1 (sekin) … 10 (tez), 0 — eng tez (animatsiyasiz)</td></tr>
+    <tr><td><code>hideturtle()</code> / <code>showturtle()</code></td><td><code>ht</code> / <code>st</code></td><td>toshbaqani yashirish / ko‘rsatish</td></tr>
+    <tr><td><code>position()</code>, <code>xcor()</code>, <code>ycor()</code>, <code>heading()</code></td><td><code>pos</code></td><td>joriy joylashuv va yo‘nalishni bilish</td></tr>
+    <tr><td><code>turtle.bgcolor(c)</code>, <code>turtle.Screen()</code></td><td>—</td><td>fon rangi; ekran (oyna) obyekti</td></tr>
+    <tr><td><code>turtle.done()</code></td><td><code>mainloop</code></td><td>chizish tugagach oynani ochiq ushlab turish</td></tr>
+  </tbody></table></div>
+
+  <h3>Sikl + toshbaqa = ko‘pburchak</h3>
+  <p>Kvadrat chizishda bir xil ikki buyruq 4 marta takrorlandi. Takrorlanish bo‘lsa — <code>for</code> sikli! Endi muhim savol: <b>muntazam n burchakli shakl</b> chizish uchun har safar qancha burilish kerak? Toshbaqa shaklni aylanib chiqib, boshlang‘ich yo‘nalishiga qaytishi uchun jami 360° ga burilishi kerak. Demak, har bir uchda:</p>
+  <div class="callout def"><span class="ct">Formula</span><p>Muntazam n burchakning <b>tashqi burchagi</b> (toshbaqaning burilishi) = <code>360 / n</code>; <b>ichki burchagi</b> = <code>180 − 360 / n</code> = <code>(n − 2) · 180 / n</code>. Masalan, oltiburchakda burilish 60°, ichki burchak 120°.</p></div>
+  <div class="w-py" id="py-4" data-title="Muntazam ko‘pburchak" data-desc="n ni 3, 5, 8, 12 qilib ko‘ring. n = 36 bo‘lsa nima hosil bo‘ladi? (a ni 15 qiling)">
+  <script type="text/plain" class="kod">
+import turtle
+
+n = 6          # tomonlar soni
+a = 80         # tomon uzunligi
+
+t = turtle.Turtle()
+t.pensize(3)
+t.color("purple")
+t.penup()
+t.goto(-a / 2, -150)   # pastroqdan boshlaymiz — shakl maydonga sig‘sin
+t.pendown()
+
+for i in range(n):
+    t.forward(a)
+    t.left(360 / n)
+
+print("Tomonlar:", n, "| burilish:", 360 / n, "| ichki burchak:", 180 - 360 / n)
+turtle.done()
+  </script></div>
+  <p>n katta bo‘lgan sari ko‘pburchak aylanaga o‘xshab boradi. Aslida <code>circle()</code> buyrug‘i ham ichida aynan shunday ishlaydi: aylanani juda ko‘p kichik kesmalar bilan chizadi.</p>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin tekshiring"><script type="application/json">
+  [{"t":"Uchburchak burilishi","task":"<p>Muntazam uchburchak chizish uchun <code>for i in range(3):</code> ichida <code>t.forward(100)</code> va <code>t.left(?)</code> yozilishi kerak.</p>","predict":{"q":"? o‘rniga qaysi son?","o":["60","120","180","90"],"a":1},"result":"<code>t.left(120)</code>","why":"Toshbaqa ichki burchak (60°) ga emas, <b>tashqi</b> burchakka buriladi: 360 / 3 = 120°. «Muntazam ko‘pburchak» blokida n = 3 qilib tekshiring."},
+   {"t":"Yulduzcha sirri","task":"<p>Kod: <code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"Nima chiziladi?","o":["Beshburchak","Besh uchli yulduz","Yopilmagan siniq chiziq","Doira"],"a":1},"result":"Besh uchli yulduz ⭐","why":"5 × 144° = 720° — toshbaqa 2 marta to‘liq aylanadi va har ikkinchi uchni tutashtiradi. Beshburchak uchun 72° (5 × 72 = 360) kerak edi."},
+   {"t":"circle markazi qayerda?","task":"<p>Toshbaqa (0, 0) da, o‘ngga qarab turibdi. Buyruq: <code>t.circle(50)</code></p>","predict":{"q":"Aylananing markazi qaysi nuqtada?","o":["(0, 0)","(0, 50)","(50, 0)","(0, −50)"],"a":1},"result":"Markaz — <code>(0, 50)</code>","why":"Aylana markazi toshbaqaning <b>chap</b> tomonida, radius masofasida bo‘ladi. O‘ngga qarab turganda chap tomon — yuqori. Shuning uchun doirani markazga chizish uchun avval <code>goto(x, y − r)</code> qilinadi."},
+   {"t":"penup unutilsa","task":"<p>Toshbaqa (0, 0) da. <code>t.goto(100, 100)</code>, keyin <code>t.circle(30)</code>.</p>","predict":{"q":"Ekranda nimalar ko‘rinadi?","o":["Faqat doira","Diagonal chiziq va doira","Hech narsa","Faqat chiziq"],"a":1},"result":"(0, 0) dan (100, 100) gacha chiziq + doira","why":"Qalam tushirilgan (pendown) holatda <code>goto</code> ham iz qoldiradi. «Sakrash» uchun <code>penup() → goto() → pendown()</code> ketma-ketligi kerak."}]
+  </script></div>
+
+  <h3>Ranglar va to‘ldirish</h3>
+  <p>Yopiq shaklni bo‘yash uchun uni <code>begin_fill()</code> va <code>end_fill()</code> orasida chizing. Ichki rang <code>fillcolor()</code> yoki <code>color(chiziq, ichki)</code> bilan beriladi.</p>
+  <div class="w-py" id="py-5" data-title="Bo‘yalgan shakllar" data-desc="Uchta bo‘yalgan shakl. Ranglarni o‘zgartiring; nomli ranglar: red, orange, gold, green, teal, blue, navy, purple, pink, brown, gray…">
+  <script type="text/plain" class="kod">
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(3)
+
+# 1) Kvadrat
+t.penup(); t.goto(-200, -50); t.pendown()
+t.color("darkred", "tomato")      # chiziq — to‘q qizil, ichi — pomidor rang
+t.begin_fill()
+for i in range(4):
+    t.forward(110)
+    t.left(90)
+t.end_fill()
+
+# 2) Doira (markazi (5, 5), radiusi 55)
+t.penup(); t.goto(5, -50); t.pendown()
+t.color("darkgreen", "lightgreen")
+t.begin_fill()
+t.circle(55)
+t.end_fill()
+
+# 3) Uchburchak
+t.penup(); t.goto(90, -50); t.pendown()
+t.color("navy", "#60A5FA")        # HEX ham bo‘ladi
+t.begin_fill()
+for i in range(3):
+    t.forward(120)
+    t.left(120)
+t.end_fill()
+
+t.hideturtle()
+turtle.done()
+  </script></div>
+  <div class="w-order" data-title="Kodni yig‘ing: bo‘yalgan kvadrat" data-desc="Qatorlarni shunday tartiblangki, dastur sariq rangga bo‘yalgan kvadrat chizsin."><script type="application/json">
+  ["<code>import turtle</code>","<code>t = turtle.Turtle()</code>","<code>t.color(\"black\", \"yellow\")</code>","<code>t.begin_fill()</code>","<code>for i in range(4):</code>","<code>    t.forward(100)</code>","<code>    t.left(90)</code>","<code>t.end_fill()</code>"]
+  </script></div>
+
+  <h3>Yulduz va spiral: sikl bilan san’at</h3>
+  <div class="grid c2">
+    <div class="w-py" id="py-6" data-title="Oltin yulduz" data-desc="5 marta 144° — yulduz. 7 uchli yulduz uchun range(7) va burilishni 180 − 180/7 qiling.">
+    <script type="text/plain" class="kod">
+import turtle
+
+turtle.bgcolor("midnightblue")
+t = turtle.Turtle()
+t.color("gold", "orange")
+t.pensize(2)
+t.penup(); t.goto(-110, 35); t.pendown()
+
+t.begin_fill()
+for i in range(5):
+    t.forward(220)
+    t.right(144)
+t.end_fill()
+
+t.hideturtle()
+turtle.done()
+    </script></div>
+    <div class="w-py" id="py-7" data-title="Rangli spiral" data-desc="Har qadamda chiziq uzunlashadi. 59 ni 90, 91, 121 ga almashtirib ko‘ring!">
+    <script type="text/plain" class="kod">
+import turtle
+
+turtle.bgcolor("black")
+t = turtle.Turtle()
+t.speed(0)
+ranglar = ["red", "yellow", "lime", "cyan", "magenta", "orange"]
+
+for i in range(110):
+    t.color(ranglar[i % 6])   # ranglar navbatma-navbat
+    t.forward(i * 1.6)
+    t.left(59)
+
+t.hideturtle()
+turtle.done()
+    </script></div>
+  </div>
+  <p>Spiralda <code>i % 6</code> qoldiq amali ranglar ro‘yxatini aylanma tarzda ishlatishga yordam berdi: i = 0, 1, …, 5, 6, 7 … uchun indeks 0, 1, …, 5, 0, 1 … bo‘ladi. Bu usul o‘yinlarda ham ko‘p uchraydi (masalan, animatsiya kadrlarini almashtirish).</p>
+
+  <h3>Gul (rozetka): aylanalarni aylantiramiz</h3>
+  <div class="w-py" id="py-8" data-title="Rangli gul" data-desc="36 ta aylana, har biri 10° ga burilgan. 36 va 10 ni 12 va 30 ga almashtiring (12 × 30 = 360).">
+  <script type="text/plain" class="kod">
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(2)
+ranglar = ["#E11D48", "#F59E0B", "#10B981", "#3B82F6", "#8B5CF6", "#EC4899"]
+
+for i in range(36):
+    t.color(ranglar[i % len(ranglar)])
+    t.circle(75)
+    t.left(10)          # 36 × 10° = 360° — to‘liq aylana
+
+t.penup(); t.goto(0, 0)
+t.dot(30, "gold")       # gul markazi
+t.hideturtle()
+turtle.done()
+  </script></div>
+
+  <h3>Funksiyalar bilan katta rasm: O‘zbekiston bayrog‘i</h3>
+  <p>Murakkab rasmni bir uzun ro‘yxat bilan chizish noqulay. Professional usul — <b>takrorlanadigan qismni funksiyaga ajratish</b>: <code>tortburchak()</code>, <code>doira()</code>, <code>yulduz()</code>. Keyin rasm shu «g‘ishtlar»dan yig‘iladi. Davlat bayrog‘imiz 1991-yil 18-noyabrda qabul qilingan; uning tomonlar nisbati 1 : 2, unda ko‘k, oq va yashil yo‘llar, ular orasida ingichka qizil hoshiyalar, yangi oy va 12 ta yulduz bor.</p>
+  <div class="w-py" id="py-9" data-title="O‘zbekiston bayrog‘i (taxminiy chizma)" data-desc="Bayroq 400 × 200 o‘lchamda chiziladi. Funksiyalarga e’tibor bering: har bir obyekt bitta chaqiruv bilan chiziladi." data-rows="20">
+  <script type="text/plain" class="kod">
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.hideturtle()
+
+def tortburchak(x, y, eni, boyi, rang):
+    """(x, y) — chap yuqori burchak"""
+    t.penup(); t.goto(x, y); t.pendown()
+    t.color(rang)
+    t.begin_fill()
+    for i in range(2):
+        t.forward(eni); t.right(90)
+        t.forward(boyi); t.right(90)
+    t.end_fill()
+
+def doira(x, y, r, rang):
+    """(x, y) — doira markazi"""
+    t.penup(); t.goto(x, y - r); t.pendown()
+    t.color(rang)
+    t.begin_fill()
+    t.circle(r)
+    t.end_fill()
+
+def yulduz(x, y, a, rang):
+    t.penup(); t.goto(x, y); t.pendown()
+    t.color(rang)
+    t.begin_fill()
+    for i in range(5):
+        t.forward(a); t.right(144)
+    t.end_fill()
+
+KOK, OQ, YASHIL, QIZIL = "#0099B5", "white", "#1EB53A", "#CE1126"
+
+# Yo‘llar (yuqoridan pastga): ko‘k, qizil, oq, qizil, yashil
+tortburchak(-200, 100, 400, 66, KOK)
+tortburchak(-200, 34, 400, 4, QIZIL)
+tortburchak(-200, 30, 400, 60, OQ)
+tortburchak(-200, -30, 400, 4, QIZIL)
+tortburchak(-200, -34, 400, 66, YASHIL)
+
+# Yangi oy: oq doira ustidan ko‘k doira
+doira(-160, 67, 24, OQ)
+doira(-151, 67, 22, KOK)
+
+# 12 ta yulduz: 3 + 4 + 5 (o‘ng tomondan tekislangan)
+for soni, y in [(3, 88), (4, 72), (5, 56)]:
+    for k in range(soni):
+        yulduz(-66 - k * 16, y, 9, OQ)
+
+# Chegara va yozuv
+t.pensize(1)
+t.penup(); t.goto(-200, 100); t.pendown(); t.color("gray")
+for i in range(2):
+    t.forward(400); t.right(90); t.forward(200); t.right(90)
+t.penup(); t.goto(0, -140); t.color("black")
+t.write("O‘zbekiston Respublikasi Davlat bayrog‘i", align="center", font=("Arial", 14, "bold"))
+turtle.done()
+  </script></div>
+  <div class="callout note"><span class="ct">Dizayn eslatmasi</span><p>Bu — o‘quv maqsadidagi <b>taxminiy</b> chizma. Rasmiy bayroqda yulduzlar va yangi oyning o‘lchamlari qonun bilan aniq belgilangan. Rasmiy tasvirni rasmiy manbalardan oling.</p></div>
+
+  <h3>Bir nechta toshbaqa: obyektlar bilan ishlash</h3>
+  <p><code>turtle.Turtle()</code> ni har chaqirganda <b>yangi, mustaqil obyekt</b> paydo bo‘ladi: har birining o‘z joyi, rangi va yo‘nalishi bor. Bu o‘yinlardagi «bir nechta qahramon» g‘oyasining aynan o‘zi. Keling, toshbaqalar poygasini o‘tkazamiz:</p>
+  <div class="w-py" id="py-10" data-title="Toshbaqalar poygasi 🏁" data-desc="Har ishga tushirishda g‘olib boshqacha bo‘lishi mumkin — random modulidan foydalanilgan. Beshinchi toshbaqa qo‘shib ko‘ring.">
+  <script type="text/plain" class="kod">
+import turtle, random
+
+turtle.bgcolor("honeydew")
+hakam = turtle.Turtle()
+hakam.hideturtle(); hakam.speed(0)
+hakam.penup(); hakam.goto(180, 130); hakam.pendown()
+hakam.pensize(4); hakam.color("red")
+hakam.goto(180, -130)                      # marra chizig‘i
+
+ranglar = ["red", "blue", "green", "orange"]
+ismlar = ["Qizil", "Ko‘k", "Yashil", "To‘q sariq"]
+toshbaqalar = []
+for i in range(4):
+    t = turtle.Turtle()
+    t.shape("turtle")
+    t.color(ranglar[i])
+    t.penup(); t.goto(-200, 90 - i * 60); t.pendown()
+    toshbaqalar.append(t)                  # obyektlarni ro‘yxatda saqlaymiz
+
+golib = None
+while golib is None:
+    for i in range(4):
+        toshbaqalar[i].forward(random.randint(2, 12))
+        if toshbaqalar[i].xcor() >= 180:
+            golib = i
+            break
+
+print("G‘olib:", ismlar[golib], "toshbaqa! 🏆")
+turtle.done()
+  </script></div>
+
+  <h3>Matn yozish: ma’lumotdan diagramma</h3>
+  <p>Grafika faqat chiroyli rasm emas — u <b>ma’lumotni ko‘rsatish</b> vositasi ham. <code>write()</code> va to‘rtburchaklar yordamida guruhning fanlar bo‘yicha o‘rtacha ballini ustunli diagrammada ko‘rsatamiz:</p>
+  <div class="w-py" id="py-11" data-title="Ustunli diagramma" data-desc="Ro‘yxatlardagi ballarni o‘zgartiring — diagramma o‘zi moslashadi. Yangi fan qo‘shsangiz, x qadamini kichiklashtiring.">
+  <script type="text/plain" class="kod">
+import turtle
+
+fanlar = ["Matem.", "Fizika", "Dastur.", "Ingliz", "Tarix"]
+ballar = [78, 65, 92, 85, 70]
+ranglar = ["#3B82F6", "#F59E0B", "#10B981", "#EC4899", "#8B5CF6"]
+
+t = turtle.Turtle()
+t.speed(0)
+t.hideturtle()
+
+def ustun(x, balandlik, rang):
+    t.penup(); t.goto(x, -140); t.pendown()
+    t.color(rang)
+    t.begin_fill()
+    for tomon in [60, balandlik, 60, balandlik]:
+        t.forward(tomon)
+        t.left(90)
+    t.end_fill()
+
+x = -200
+for i in range(len(fanlar)):
+    h = ballar[i] * 2                    # 1 ball = 2 piksel
+    ustun(x, h, ranglar[i])
+    t.penup(); t.color("black")
+    t.goto(x + 30, -140 + h + 6)
+    t.write(ballar[i], align="center", font=("Arial", 12, "bold"))
+    t.goto(x + 30, -162)
+    t.write(fanlar[i], align="center", font=("Arial", 10, "normal"))
+    x += 85
+
+t.goto(0, 150)
+t.write("Guruhning o‘rtacha ballari", align="center", font=("Arial", 16, "bold"))
+turtle.done()
+  </script></div>
+
+  <h3>Klaviatura va animatsiya (kompyuteringizda sinang)</h3>
+  <p>Haqiqiy turtle oynasi hodisalarni ham tushunadi: klavish bosilishi (<code>onkey</code>), sichqoncha bosilishi (<code>onclick</code>) va taymer (<code>ontimer</code>). Brauzerdagi soddalashtirilgan turtle’imiz rasmni bir martada chizadi, shuning uchun bu kodni <b>o‘z kompyuteringizda</b> (IDLE yoki VS Code) ishga tushiring:</p>
+  <pre class="code"><span class="code-cap">turtle_boshqaruv.py — strelkalar bilan boshqariladigan toshbaqa</span><span class="tk">import</span> turtle
+
+ekran = turtle.Screen()
+ekran.title("Strelkalar bilan boshqaring<span class="ts">")
+t = turtle.Turtle()
+t.shape("</span>turtle<span class="ts">")
+t.color("</span>green")
+t.pensize(<span class="tn">3</span>)
+
+<span class="tk">def</span> oldinga():
+    t.forward(<span class="tn">20</span>)
+
+<span class="tk">def</span> orqaga():
+    t.backward(<span class="tn">20</span>)
+
+<span class="tk">def</span> chapga():
+    t.left(<span class="tn">30</span>)
+
+<span class="tk">def</span> ongga():
+    t.right(<span class="tn">30</span>)
+
+<span class="tk">def</span> tozala():
+    t.clear()
+
+ekran.listen()                     <span class="tc"># klaviaturani "eshitish"ni yoqamiz</span>
+ekran.onkey(oldinga, <span class="ts">"Up"</span>)
+ekran.onkey(orqaga, "Down")
+ekran.onkey(chapga, <span class="ts">"Left"</span>)
+ekran.onkey(ongga, <span class="ts">"Right"</span>)
+ekran.onkey(tozala, <span class="ts">"c"</span>)
+ekran.mainloop()</pre>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Faylingizni <code>turtle.py</code> deb nomlamang! Aks holda <code>import turtle</code> Python kutubxonasini emas, sizning faylingizni yuklaydi va <code>AttributeError: module 'turtle' has no attribute 'Turtle'</code> xatosi chiqadi. Xuddi shu qoida <code>pygame.py</code>, <code>tkinter.py</code>, <code>random.py</code> uchun ham amal qiladi.</p></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: turtle"><script type="application/json">
+  [{"q":"Muntazam sakkizburchak chizish uchun har uchda toshbaqa necha gradusga burilishi kerak?","o":["45","135","60","8"],"a":0,"e":"360 / 8 = 45°."},
+   {"q":"Toshbaqa iz qoldirmasdan boshqa joyga o‘tishi uchun qaysi ketma-ketlik to‘g‘ri?","o":["penup() → goto(x, y) → pendown()","pendown() → goto(x, y) → penup()","goto(x, y) → penup()","hideturtle() → goto(x, y)"],"a":0,"e":"Qalam ko‘tariladi, o‘tiladi, qayta tushiriladi. hideturtle faqat toshbaqani yashiradi, iz qolaveradi."},
+   {"q":"<code>t.color(\"red\", \"yellow\")</code> nimani anglatadi?","o":["Chiziq qizil, ichki rang sariq","Ichki rang qizil, chiziq sariq","Fon qizil, chiziq sariq","Xato — color bitta qiymat oladi"],"a":0,"e":"Ikkita qiymat berilsa: birinchisi — pencolor, ikkinchisi — fillcolor."},
+   {"q":"<code>turtle.Turtle()</code> ikki marta chaqirilsa nima bo‘ladi?","o":["Ikkita mustaqil toshbaqa obyekti yaratiladi","Ikkinchisi birinchisini o‘chiradi","Xato chiqadi","Bitta toshbaqa ikki barobar tez yuradi"],"a":0,"e":"Har chaqiriq — yangi obyekt, o‘z holatiga ega."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Pygame bilan grafika" data-sub="11.3-mavzu">
+  <h2>Pygame orqali grafik obyektlar hosil qilish</h2>
+  <p class="lead-p">Turtle — o‘rganish uchun ajoyib, lekin o‘yin yaratishga sekin. <b>Pygame</b> esa sekundiga o‘nlab kadr chizadigan, klaviatura, sichqoncha, tovush va rasmlar bilan ishlaydigan haqiqiy 2D o‘yin kutubxonasi. Ilon (Snake), Tetris, Flappy Bird kabi o‘yinlarning talabalar versiyalari ko‘pincha aynan pygame’da yoziladi.</p>
+  <div class="callout info"><span class="ct">Pygame haqida</span><p>Pygame’ni 2000-yilda Pete Shinners boshlagan. U C tilida yozilgan <b>SDL</b> (Simple DirectMedia Layer) kutubxonasi ustiga qurilgan — shuning uchun tez ishlaydi. Pygame standart kutubxonada <b>yo‘q</b>, uni alohida o‘rnatish kerak. Brauzerdagi Python’da pygame ishlamaydi, shu sababli bu bo‘limdagi kodlarni <b>o‘z kompyuteringizda</b> sinaysiz.</p></div>
+
+  <h3>O‘rnatish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Terminalni oching</div><p>Windows’da: <b>Win + R</b> → <code>cmd</code> → Enter. VS Code yoki PyCharm’da pastdagi «Terminal» oynasidan foydalanish mumkin.</p></li>
+    <li><div class="st-title">pip bilan o‘rnating</div><p>Quyidagi buyruqni yozing (internet kerak). Ba’zi kompyuterlarda <code>pip</code> o‘rniga <code>py -m pip</code> yoki <code>python -m pip</code> ishlaydi.</p>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd</span></div><pre>C:\Users\Talaba&gt; pip install pygame
+Collecting pygame
+  Downloading pygame-2.6.1-cp312-cp312-win_amd64.whl (10.6 MB)
+Successfully installed pygame-2.6.1</pre></div></li>
+    <li><div class="st-title">Tekshiring</div><p>Tayyor namunaviy o‘yinni ishga tushiring — oyna ochilsa, hammasi joyida:</p>
+      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd</span></div><pre>C:\Users\Talaba&gt; python -m pygame.examples.aliens
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html</pre></div></li>
+  </ol>
+
+  <h3>Pygame dasturining skeleti</h3>
+  <p>Har qanday pygame dasturi bir xil «qolip»dan boshlanadi. Uni yod olib qo‘ysangiz, istalgan o‘yinning asosini 1 daqiqada yozasiz:</p>
+  <pre class="code"><span class="code-cap">oyna.py — bo‘sh pygame oynasi</span><span class="tk">import</span> pygame
+
+pygame.init()                                  <span class="tc"># 1. Kutubxonani ishga tushirish</span>
+ekran = pygame.display.set_mode((<span class="tn">800</span>, <span class="tn">600</span>))    <span class="tc"># 2. 800 x 600 oyna (Surface obyekti)</span>
+pygame.display.set_caption("Mening birinchi o‘yinim")
+soat = pygame.time.Clock()                     <span class="tc"># FPS ni boshqarish uchun</span>
+
+ishlayapti = <span class="tk">True</span>
+<span class="tk">while</span> ishlayapti:                              <span class="tc"># 3. O‘YIN SIKLI</span>
+    <span class="tk">for</span> hodisa <span class="tk">in</span> pygame.event.get():          <span class="tc">#    a) hodisalarni o‘qish</span>
+        <span class="tk">if</span> hodisa.type == pygame.QUIT:         <span class="tc">#       oyna yopildi (✕)</span>
+            ishlayapti = <span class="tk">False</span>
+
+    ekran.fill((<span class="tn">30</span>, <span class="tn">30</span>, <span class="tn">60</span>))                   <span class="tc">#    b) fonni bo‘yash</span>
+    pygame.draw.circle(ekran, (<span class="tn">255</span>, <span class="tn">200</span>, <span class="tn">0</span>), (<span class="tn">400</span>, <span class="tn">300</span>), <span class="tn">50</span>)   <span class="tc"># c) chizish</span>
+    pygame.display.flip()                      <span class="tc">#    d) kadrni ekranga chiqarish</span>
+    soat.tick(<span class="tn">60</span>)                              <span class="tc">#    e) sekundiga 60 kadrdan oshmasin</span>
+
+pygame.quit()                                  <span class="tc"># 4. Yakunlash</span></pre>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Surface (sirt)</h4><p style="margin:0"><code>set_mode()</code> qaytaradigan <code>ekran</code> — <b>Surface</b> obyekti, ya’ni piksellar to‘ri (raster «kanvas»). Barcha chizish funksiyalari birinchi argument sifatida qaysi Surface’ga chizishni so‘raydi. Rasmlar (<code>pygame.image.load</code>) va matnlar ham Surface bo‘ladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">Ikki buferli chizish</h4><p style="margin:0">Hamma narsa avval «yashirin» buferga chiziladi, <code>pygame.display.flip()</code> esa tayyor kadrni bir zumda ekranga chiqaradi. Shu tufayli tasvir miltillamaydi. <code>flip()</code> unutilsa — oyna qora qoladi!</p></div>
+  </div>
+
+  <h3>O‘yin sikli (game loop)</h3>
+  <p>Turtle dasturi chizib bo‘lib to‘xtaydi. O‘yin esa <b>to‘xtamaydi</b>: u sekundiga 30–60 marta bir xil 4 qadamni takrorlaydi. Bu — kompyuter o‘yinlarining yuragi. Quyidagi simulyatorda pygame o‘yin siklini «sekinlashtirib» kuzating:</p>
+  <div class="widget" id="m11loop">
+    <div class="w-head"><span class="w-badge">Simulyator</span><span class="w-title">O‘yin sikli ichida nima bo‘ladi?</span></div>
+    <p class="w-desc">FPS ni 1–2 ga tushiring: o‘ngdagi kodda hozir qaysi qadam bajarilayotgani yonadi. Maydonni bossangiz — MOUSEBUTTONDOWN hodisasi, ← → strelkalar (yoki tugmalar) — KEYDOWN hodisasi. Koordinatalar pygame tizimida (0, 0 — chap yuqori).</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start">
+      <div>
+        <canvas id="m11lc" width="480" height="300" tabindex="0" style="display:block;width:100%;border-radius:12px;border:1px solid var(--line-2);background:#141832;outline:none;cursor:crosshair"></canvas>
+        <p style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;align-items:center">
+          <button class="btn sm" type="button" id="m11lchap">◀</button><button class="btn sm" type="button" id="m11long">▶</button>
+          <button class="btn sm" type="button" id="m11lpau">⏸ Pauza</button><button class="btn sm" type="button" id="m11lqad">1 kadr</button>
+          <label style="display:flex;gap:6px;align-items:center;flex:1;min-width:160px">FPS <input type="range" id="m11lfps" min="1" max="60" value="30" style="flex:1;accent-color:var(--accent)"><b id="m11lfv" style="font-family:var(--f-mono);width:2.5ch">30</b></label>
+        </p>
+      </div>
+      <div>
+        <pre class="code" id="m11lkod" style="margin:0;font-size:.82rem"><span data-f="0">while ishlayapti:
+    for hodisa in pygame.event.get():  # 1
+        ...  # QUIT, KEYDOWN, MOUSEBUTTONDOWN</span>
+<span data-f="1">    top_x += tezlik_x                  # 2
+    top_y += tezlik_y                  # yangilash
+    if top_x &lt; r or top_x &gt; 480 - r:
+        tezlik_x = -tezlik_x</span>
+<span data-f="2">    ekran.fill(FON)                    # 3
+    pygame.draw.circle(ekran, SARIQ, (top_x, top_y), r)
+    pygame.draw.rect(ekran, YASHIL, oyinchi)</span>
+<span data-f="3">    pygame.display.flip()              # 4
+    soat.tick(FPS)</span></pre>
+        <div id="m11linfo" style="font-family:var(--f-mono);font-size:.85rem;margin-top:10px;line-height:1.7"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var cv=document.getElementById("m11lc"); if(!cv) return; var g=cv.getContext("2d"), W=480, H=300;
+    var top={x:120,y:90,vx:4,vy:3,r:16}, pl={x:200,y:270,w:80,h:14}, kadr=0, fps=30, pauza=false, oxirgi=0, acc=0, kuch=0;
+    var log=[], mouse=null, korinadi=true, bosilgan={};
+    var spans=Array.prototype.slice.call(document.querySelectorAll("#m11lkod span[data-f]"));
+    function yoz(s){ log.unshift(s); if(log.length>4){log.pop();} }
+    function yangila(){ // bitta kadr
+      kadr++;
+      if(bosilgan.L){ pl.x=Math.max(0,pl.x-12); } if(bosilgan.R){ pl.x=Math.min(W-pl.w,pl.x+12); }
+      top.x+=top.vx; top.y+=top.vy;
+      if(top.x<top.r||top.x>W-top.r){ top.vx=-top.vx; top.x=Math.max(top.r,Math.min(W-top.r,top.x)); }
+      if(top.y<top.r){ top.vy=-top.vy; top.y=top.r; }
+      if(top.y>pl.y-top.r && top.y<pl.y+pl.h && top.x>pl.x && top.x<pl.x+pl.w && top.vy>0){ top.vy=-top.vy; kuch++; yoz("to‘qnashuv! ochko = "+kuch); }
+      if(top.y>H+top.r){ top.x=W/2; top.y=60; top.vy=3; yoz("to‘p tushib ketdi — qaytadan"); }
+      bosilgan.L=bosilgan.L==="bir"?false:bosilgan.L; bosilgan.R=bosilgan.R==="bir"?false:bosilgan.R;
+    }
+    function chiz(){
+      g.fillStyle="#141832"; g.fillRect(0,0,W,H);
+      g.strokeStyle="rgba(255,255,255,.06)"; for(var x=0;x<W;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();} for(var y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+      g.fillStyle="#FDE047"; g.beginPath(); g.arc(top.x,top.y,top.r,0,7); g.fill();
+      g.fillStyle="#22C55E"; g.fillRect(pl.x,pl.y,pl.w,pl.h);
+      g.fillStyle="#E2E8F0"; g.font="12px JetBrains Mono, monospace"; g.fillText("(0, 0)",4,14); g.fillText("ochko: "+kuch,W-90,16);
+      if(mouse){ g.fillStyle="#F472B6"; g.fillText("("+mouse[0]+", "+mouse[1]+")",Math.min(mouse[0]+8,W-90),Math.max(mouse[1]-6,28)); }
+    }
+    function info(f){
+      spans.forEach(function(s,i){ s.style.background=(i===f)?"rgba(57,255,136,.22)":"transparent"; s.style.borderRadius="4px"; });
+      document.getElementById("m11linfo").innerHTML="kadr: <b>"+kadr+"</b> · FPS: <b>"+fps+"</b> · 1 kadr ≈ <b>"+Math.round(1000/fps)+" ms</b><br>to‘p: ("+Math.round(top.x)+", "+Math.round(top.y)+") · tezlik: ("+top.vx+", "+top.vy+")<br><span style=\"color:var(--text-2)\">hodisalar: "+(log.length?log.join(" | "):"—")+"</span>";
+    }
+    function sikl(t){
+      if(!oxirgi){oxirgi=t;} var dt=t-oxirgi; oxirgi=t;
+      if(korinadi && !pauza){ acc+=dt; var dav=1000/fps; while(acc>=dav){ acc-=dav; yangila(); } chiz(); info(Math.min(3,Math.floor(acc/dav*4))); }
+      requestAnimationFrame(sikl);
+    }
+    function poz(e){ var r=cv.getBoundingClientRect(); return [Math.round((e.clientX-r.left)*W/r.width),Math.round((e.clientY-r.top)*H/r.height)]; }
+    cv.addEventListener("mousemove",function(e){ mouse=poz(e); if(pauza){chiz();} });
+    cv.addEventListener("mouseleave",function(){ mouse=null; });
+    cv.addEventListener("click",function(e){ var p=poz(e); top.x=p[0]; top.y=p[1]; yoz("MOUSEBUTTONDOWN pos=("+p[0]+", "+p[1]+")"); cv.focus(); if(pauza){chiz();info(0);} });
+    cv.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft"){bosilgan.L=true;yoz("KEYDOWN K_LEFT");e.preventDefault();} if(e.key==="ArrowRight"){bosilgan.R=true;yoz("KEYDOWN K_RIGHT");e.preventDefault();} });
+    cv.addEventListener("keyup",function(e){ if(e.key==="ArrowLeft"){bosilgan.L=false;} if(e.key==="ArrowRight"){bosilgan.R=false;} });
+    document.getElementById("m11lchap").addEventListener("click",function(){ bosilgan.L="bir"; pl.x=Math.max(0,pl.x-30); yoz("KEYDOWN K_LEFT"); });
+    document.getElementById("m11long").addEventListener("click",function(){ bosilgan.R="bir"; pl.x=Math.min(W-pl.w,pl.x+30); yoz("KEYDOWN K_RIGHT"); });
+    document.getElementById("m11lpau").addEventListener("click",function(){ pauza=!pauza; this.textContent=pauza?"▶ Davom":"⏸ Pauza"; });
+    document.getElementById("m11lqad").addEventListener("click",function(){ pauza=true; document.getElementById("m11lpau").textContent="▶ Davom"; yangila(); chiz(); info(3); });
+    var fs=document.getElementById("m11lfps"); fs.addEventListener("input",function(){ fps=+fs.value; document.getElementById("m11lfv").textContent=fps; });
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(en){ korinadi=en[0].isIntersecting; }).observe(cv); }
+    chiz(); info(0); requestAnimationFrame(sikl);
+  })();
+  </script>
+  <div class="w-order" data-title="O‘yin siklining qadamlarini tartiblang" data-desc="Bitta kadr ichida qadamlar qanday ketma-ketlikda bajariladi?"><script type="application/json">
+  ["Hodisalarni o‘qish: <code>for hodisa in pygame.event.get()</code>","Holatni yangilash: koordinatalarni o‘zgartirish, to‘qnashuvni tekshirish","Fonni tozalash: <code>ekran.fill(rang)</code>","Obyektlarni chizish: <code>pygame.draw…</code>, <code>ekran.blit(…)</code>","Kadrni ko‘rsatish: <code>pygame.display.flip()</code>","Kutish: <code>soat.tick(60)</code>"]
+  </script></div>
+
+  <h3>Grafik primitivlar: pygame.draw</h3>
+  <div class="table-wrap"><div class="cap">11.6-jadval. pygame.draw modulining asosiy funksiyalari</div>
+  <table><thead><tr><th>Funksiya</th><th>Nima chizadi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>to‘g‘ri to‘rtburchak; (x, y) — chap yuqori burchak</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
+    <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>doira; (x, y) — <b>markaz</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
+    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>kesma</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
+    <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>ko‘pburchak</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
+    <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>to‘rtburchakka ichki chizilgan ellips</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
+  </tbody></table></div>
+  <p><code>qalinlik=0</code> (sukut) — shakl to‘liq bo‘yaladi; musbat son — faqat shu qalinlikdagi chegara chiziladi. Rang uchun <code>(R, G, B)</code> kortej, <code>"#RRGGBB"</code> yoki nom (<code>"red"</code>) berish mumkin.</p>
+  <pre class="code"><span class="code-cap">manzara.py — pygame.draw bilan tungi shahar</span><span class="tk">import</span> pygame
+
+pygame.init()
+ekran = pygame.display.set_mode((<span class="tn">800</span>, <span class="tn">500</span>))
+pygame.display.set_caption("Tungi Andijon")
+soat = pygame.time.Clock()
+
+OSMON = (<span class="tn">15</span>, <span class="tn">20</span>, <span class="tn">50</span>)
+OY = (<span class="tn">250</span>, <span class="tn">240</span>, <span class="tn">200</span>)
+ishlayapti = <span class="tk">True</span>
+<span class="tk">while</span> ishlayapti:
+    <span class="tk">for</span> hodisa <span class="tk">in</span> pygame.event.get():
+        <span class="tk">if</span> hodisa.type == pygame.QUIT:
+            ishlayapti = <span class="tk">False</span>
+
+    ekran.fill(OSMON)
+    pygame.draw.circle(ekran, OY, (<span class="tn">650</span>, <span class="tn">90</span>), <span class="tn">45</span>)            <span class="tc"># oy</span>
+    pygame.draw.circle(ekran, OSMON, (<span class="tn">630</span>, <span class="tn">80</span>), <span class="tn">40</span>)          <span class="tc"># yangi oy shakli</span>
+    pygame.draw.rect(ekran, (<span class="tn">40</span>, <span class="tn">40</span>, <span class="tn">40</span>), (<span class="tn">0</span>, <span class="tn">420</span>, <span class="tn">800</span>, <span class="tn">80</span>)) <span class="tc"># yo‘l</span>
+    <span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(<span class="tn">6</span>):                                       <span class="tc"># binolar</span>
+        x = <span class="tn">30</span> + i * <span class="tn">130</span>
+        bal = <span class="tn">150</span> + (i % <span class="tn">3</span>) * <span class="tn">60</span>
+        pygame.draw.rect(ekran, (<span class="tn">60</span>, <span class="tn">70</span>, <span class="tn">110</span>), (x, <span class="tn">420</span> - bal, <span class="tn">100</span>, bal))
+        <span class="tk">for</span> qavat <span class="tk">in</span> <span class="tb">range</span>(bal // <span class="tn">40</span>):                       <span class="tc"># derazalar</span>
+            pygame.draw.rect(ekran, (<span class="tn">255</span>, <span class="tn">210</span>, <span class="tn">80</span>), (x + <span class="tn">15</span>, <span class="tn">430</span> - bal + qavat * <span class="tn">40</span>, <span class="tn">25</span>, <span class="tn">18</span>))
+            pygame.draw.rect(ekran, (<span class="tn">255</span>, <span class="tn">210</span>, <span class="tn">80</span>), (x + <span class="tn">60</span>, <span class="tn">430</span> - bal + qavat * <span class="tn">40</span>, <span class="tn">25</span>, <span class="tn">18</span>))
+    pygame.draw.line(ekran, <span class="ts">"white"</span>, (<span class="tn">0</span>, <span class="tn">460</span>), (<span class="tn">800</span>, <span class="tn">460</span>), <span class="tn">4</span>) <span class="tc"># yo‘l chizig‘i</span>
+
+    pygame.display.flip()
+    soat.tick(<span class="tn">30</span>)
+
+pygame.quit()</pre>
+
+  <h3>Harakat: obyektni yangilash</h3>
+  <p>Animatsiya — bu har kadrda obyekt koordinatasini ozgina o‘zgartirib, qayta chizish. Kino ham shunday: sekundiga 24 ta biroz farqli surat. Devorga urilganda tezlik ishorasini o‘zgartirsak, to‘p «sakraydi»:</p>
+  <pre class="code"><span class="code-cap">top.py — devorlardan qaytuvchi to‘p</span><span class="tk">import</span> pygame
+
+pygame.init()
+EN, BOY = <span class="tn">800</span>, <span class="tn">600</span>
+ekran = pygame.display.set_mode((EN, BOY))
+soat = pygame.time.Clock()
+
+x, y = <span class="tn">100</span>, <span class="tn">100</span>          <span class="tc"># to‘p markazi</span>
+dx, dy = <span class="tn">5</span>, <span class="tn">4</span>            <span class="tc"># tezlik: har kadrda necha piksel siljiydi</span>
+r = <span class="tn">25</span>
+
+ishlayapti = <span class="tk">True</span>
+<span class="tk">while</span> ishlayapti:
+    <span class="tk">for</span> hodisa <span class="tk">in</span> pygame.event.get():
+        <span class="tk">if</span> hodisa.type == pygame.QUIT:
+            ishlayapti = <span class="tk">False</span>
+
+    x += dx                          <span class="tc"># holatni yangilash</span>
+    y += dy
+    <span class="tk">if</span> x - r &lt; <span class="tn">0</span> <span class="tk">or</span> x + r &gt; EN:      <span class="tc"># chap yoki o‘ng devor</span>
+        dx = -dx
+    <span class="tk">if</span> y - r &lt; <span class="tn">0</span> <span class="tk">or</span> y + r &gt; BOY:     <span class="tc"># yuqori yoki pastki devor</span>
+        dy = -dy
+
+    ekran.fill((<span class="tn">20</span>, <span class="tn">20</span>, <span class="tn">35</span>))
+    pygame.draw.circle(ekran, (<span class="tn">255</span>, <span class="tn">200</span>, <span class="tn">0</span>), (x, y), r)
+    pygame.display.flip()
+    soat.tick(<span class="tn">60</span>)                    <span class="tc"># 60 FPS: sekundiga 300 piksel</span>
+
+pygame.quit()</pre>
+  <div class="callout tip"><span class="ct">Nima uchun soat.tick(60)?</span><p>Usiz sikl kompyuter imkoni boricha tez aylanadi: kuchli kompyuterda to‘p ko‘zga ilg‘amas tezlikda uchadi, protsessor 100% band bo‘ladi. <code>tick(60)</code> har kadrdan keyin kerakli vaqt kutib, o‘yin tezligini barcha kompyuterlarda bir xil qiladi.</p></div>
+
+  <h3>Hodisalar: klaviatura va sichqoncha</h3>
+  <div class="table-wrap"><div class="cap">11.7-jadval. Ko‘p ishlatiladigan hodisalar</div>
+  <table><thead><tr><th>Hodisa turi</th><th>Qachon yuz beradi</th><th>Qo‘shimcha ma’lumot</th></tr></thead><tbody>
+    <tr><td><code>pygame.QUIT</code></td><td>oynaning ✕ tugmasi bosildi</td><td>—</td></tr>
+    <tr><td><code>pygame.KEYDOWN</code> / <code>KEYUP</code></td><td>klavish bosildi / qo‘yib yuborildi</td><td><code>hodisa.key</code>: <code>pygame.K_LEFT</code>, <code>K_SPACE</code>, <code>K_a</code> …</td></tr>
+    <tr><td><code>pygame.MOUSEBUTTONDOWN</code></td><td>sichqoncha tugmasi bosildi</td><td><code>hodisa.pos</code> — (x, y), <code>hodisa.button</code> — 1 chap, 3 o‘ng</td></tr>
+    <tr><td><code>pygame.MOUSEMOTION</code></td><td>sichqoncha harakatlandi</td><td><code>hodisa.pos</code></td></tr>
+  </tbody></table></div>
+  <p>Klavish <b>bosib turilganda</b> uzluksiz harakat uchun <code>pygame.key.get_pressed()</code> qulayroq: u barcha klavishlarning hozirgi holatini qaytaradi. Quyida ikkalasidan foydalanilgan mini-o‘yin — «Olma terish»:</p>
+  <pre class="code"><span class="code-cap">olma.py — mini-o‘yin: savat bilan olma terish</span><span class="tk">import</span> pygame, random
+
+pygame.init()
+EN, BOY = <span class="tn">600</span>, <span class="tn">400</span>
+ekran = pygame.display.set_mode((EN, BOY))
+pygame.display.set_caption(<span class="ts">"Olma terish"</span>)
+soat = pygame.time.Clock()
+shrift = pygame.font.SysFont(<span class="ts">"arial"</span>, <span class="tn">28</span>)
+
+savat = pygame.Rect(<span class="tn">260</span>, <span class="tn">360</span>, <span class="tn">80</span>, <span class="tn">20</span>)     <span class="tc"># Rect — to‘rtburchak obyekt</span>
+olma = pygame.Rect(random.randint(<span class="tn">0</span>, EN - <span class="tn">20</span>), <span class="tn">0</span>, <span class="tn">20</span>, <span class="tn">20</span>)
+ochko = <span class="tn">0</span>
+
+ishlayapti = <span class="tk">True</span>
+<span class="tk">while</span> ishlayapti:
+    <span class="tk">for</span> hodisa <span class="tk">in</span> pygame.event.get():
+        <span class="tk">if</span> hodisa.type == pygame.QUIT:
+            ishlayapti = <span class="tk">False</span>
+        <span class="tk">if</span> hodisa.type == pygame.KEYDOWN <span class="tk">and</span> hodisa.key == pygame.K_r:
+            ochko = <span class="tn">0</span>                     <span class="tc"># R — qaytadan boshlash</span>
+
+    tugmalar = pygame.key.get_pressed()
+    <span class="tk">if</span> tugmalar[pygame.K_LEFT] <span class="tk">and</span> savat.left &gt; <span class="tn">0</span>:
+        savat.x -= <span class="tn">7</span>
+    <span class="tk">if</span> tugmalar[pygame.K_RIGHT] <span class="tk">and</span> savat.right &lt; EN:
+        savat.x += <span class="tn">7</span>
+
+    olma.y += <span class="tn">5</span>                           <span class="tc"># olma tushmoqda</span>
+    <span class="tk">if</span> olma.colliderect(savat):           <span class="tc"># to‘qnashuv!</span>
+        ochko += <span class="tn">1</span>
+        olma.topleft = (random.randint(<span class="tn">0</span>, EN - <span class="tn">20</span>), <span class="tn">0</span>)
+    <span class="tk">elif</span> olma.top &gt; BOY:                  <span class="tc"># tushib ketdi</span>
+        olma.topleft = (random.randint(<span class="tn">0</span>, EN - <span class="tn">20</span>), <span class="tn">0</span>)
+
+    ekran.fill((<span class="tn">200</span>, <span class="tn">235</span>, <span class="tn">255</span>))
+    pygame.draw.rect(ekran, (<span class="tn">139</span>, <span class="tn">69</span>, <span class="tn">19</span>), savat)
+    pygame.draw.ellipse(ekran, (<span class="tn">220</span>, <span class="tn">30</span>, <span class="tn">30</span>), olma)
+    matn = shrift.render(<span class="ts">"Ochko: "</span> + <span class="tb">str</span>(ochko), <span class="tk">True</span>, (<span class="tn">0</span>, <span class="tn">0</span>, <span class="tn">0</span>))
+    ekran.blit(matn, (<span class="tn">10</span>, <span class="tn">10</span>))            <span class="tc"># matn Surface’ini ekranga "yopishtirish"</span>
+    pygame.display.flip()
+    soat.tick(<span class="tn">60</span>)
+
+pygame.quit()</pre>
+  <div class="callout note"><span class="ct">Rect obyekti</span><p><code>pygame.Rect(x, y, eni, boyi)</code> — to‘rtburchak grafik obyekt. Uning foydali xossalari bor: <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, <code>center</code>, <code>topleft</code>, metodlari: <code>colliderect()</code> (ikki to‘rtburchak kesishadimi?), <code>collidepoint(x, y)</code> (nuqta ichidami?). O‘yinlardagi «to‘qnashuvni aniqlash» (collision detection) shu bilan bajariladi.</p></div>
+
+  <h3>Qaysi kutubxonani tanlash kerak?</h3>
+  <div class="table-wrap"><div class="cap">11.8-jadval. Python grafik kutubxonalarini solishtirish</div>
+  <table><thead><tr><th>Mezon</th><th>turtle</th><th>pygame</th><th>tkinter Canvas</th></tr></thead><tbody>
+    <tr><td>O‘rnatish</td><td>standart (shart emas)</td><td><code>pip install pygame</code></td><td>standart</td></tr>
+    <tr><td>Koordinatalar</td><td>markazda (0, 0), y ↑</td><td>chap yuqorida (0, 0), y ↓</td><td>chap yuqorida (0, 0), y ↓</td></tr>
+    <tr><td>Tezlik</td><td>sekin</td><td>tez (sekundiga 60+ kadr)</td><td>o‘rtacha</td></tr>
+    <tr><td>Kimga / nimaga</td><td>o‘rganish, geometrik naqshlar, fraktallar</td><td>2D o‘yinlar, simulyatsiyalar, multimedia</td><td>ilovadagi diagramma, chizma (GUI ichida)</td></tr>
+    <tr><td>Asosiy g‘oya</td><td>toshbaqa yo‘nalishi va yurishi</td><td>o‘yin sikli, Surface, hodisalar</td><td>vidjet ichidagi obyektlar</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Moslashtiring: pygame buyruqlari"><script type="application/json">
+  [["<code>pygame.init()</code>","Kutubxona modullarini ishga tushiradi"],["<code>pygame.display.set_mode((800, 600))</code>","Oyna yaratib, Surface qaytaradi"],["<code>pygame.event.get()</code>","Navbatdagi hodisalar ro‘yxati"],["<code>ekran.fill(rang)</code>","Butun sirtni bitta rangga bo‘yaydi"],["<code>pygame.display.flip()</code>","Tayyor kadrni ekranga chiqaradi"],["<code>soat.tick(60)</code>","FPS ni 60 bilan cheklaydi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Natija</th><th>Tuzatish</th></tr></thead><tbody>
+    <tr><td>Faylni <code>turtle.py</code> yoki <code>pygame.py</code> deb nomlash</td><td>AttributeError: module has no attribute …</td><td>Faylga boshqa nom bering, yonidagi <code>turtle.pyc</code>/<code>__pycache__</code> ni o‘chiring</td></tr>
+    <tr><td><code>t.begin_fill</code> (qavssiz)</td><td>xato chiqmaydi, lekin shakl bo‘yalmaydi</td><td><code>t.begin_fill()</code> — funksiyani chaqirish uchun qavs shart</td></tr>
+    <tr><td><code>end_fill()</code> unutilgan</td><td>shakl bo‘yalmaydi</td><td>yopiq shakl chizilgach <code>end_fill()</code></td></tr>
+    <tr><td>Ko‘pburchakda ichki burchakka burilish: <code>left(120)</code> oltiburchak uchun</td><td>uchburchak chiziladi</td><td>burilish = <code>360 / n</code> = 60</td></tr>
+    <tr><td><code>t.color(255, 0, 0)</code> (colormode o‘rnatilmagan)</td><td>TurtleGraphicsError: bad color sequence</td><td>avval <code>turtle.colormode(255)</code> yoki <code>t.color(1, 0, 0)</code> / <code>"#FF0000"</code></td></tr>
+    <tr><td>penup() siz goto()</td><td>keraksiz chiziq qoladi</td><td><code>penup() → goto() → pendown()</code></td></tr>
+    <tr><td>Pygame: <code>pygame.event.get()</code> chaqirilmaydi</td><td>oyna «javob bermayapti» bo‘lib qotadi</td><td>har kadrda hodisalarni o‘qing</td></tr>
+    <tr><td>Pygame: <code>display.flip()</code> unutilgan</td><td>oyna qora qoladi</td><td>chizib bo‘lgach <code>pygame.display.flip()</code></td></tr>
+    <tr><td>Pygame: <code>ekran.fill()</code> unutilgan</td><td>harakatlanuvchi obyekt «iz» qoldiradi</td><td>har kadr boshida fonni bo‘yang</td></tr>
+    <tr><td>Pygame’da y ni turtle kabi tushunish</td><td>obyekt teskari tomonga harakatlanadi</td><td>pygame’da y oshsa — pastga</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-12" data-bug data-title="Bug hunt 🐞: 3 ta xatoni toping" data-desc="Dastur n ni o‘qib, muntazam n burchakni chizishi, bo‘yashi va «Tashqi burchak: 60.0» kabi qatorni chiqarishi kerak (n = 6 da). Uchta xatoni toping: shakl to‘liq yopilsin, bo‘yalsin, burchak to‘g‘ri bo‘lsin." data-stdin="6">
+  <script type="text/plain" class="kod">
+import turtle
+
+n = int(input())
+t = turtle.Turtle()
+t.color("teal", "lightblue")
+t.begin_fill
+for i in range(n - 1):
+    t.forward(80)
+    t.left(360 * n)
+t.end_fill()
+print("Tashqi burchak:", 360 * n)
+turtle.done()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"oltiburchak"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"beshburchak"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
+  <script type="text/plain" class="yechim">
+import turtle
+
+n = int(input())
+t = turtle.Turtle()
+t.color("teal", "lightblue")
+t.begin_fill()
+for i in range(n):
+    t.forward(80)
+    t.left(360 / n)
+t.end_fill()
+print("Tashqi burchak:", 360 / n)
+turtle.done()
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Grafik obyekt = joylashuv + o‘lcham + rang + shakl. Ekran — piksellar to‘ri.</li>
+    <li>Turtle: (0, 0) markazda, y ↑. Pygame/ekran: (0, 0) chap yuqorida, y ↓.</li>
+    <li>RGB: har kanal 0–255; <code>#RRGGBB</code> — o‘sha sonlarning 16 lik yozuvi.</li>
+    <li>Raster — piksellar (PNG, JPG), vektor — formulalar (SVG).</li>
+    <li>Muntazam n burchak: <code>for i in range(n): forward(a); left(360 / n)</code>.</li>
+    <li>Bo‘yash: <code>begin_fill()</code> … yopiq shakl … <code>end_fill()</code>.</li>
+    <li>Pygame o‘yin sikli: hodisalar → yangilash → chizish → <code>flip()</code> → <code>tick(FPS)</code>.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎮</span><b>O‘yinlar</b>Har bir qahramon, o‘q, tanga — koordinatasi, o‘lchami va rasmi bor grafik obyekt; o‘yin sikli ularni sekundiga 60 marta qayta chizadi.</div>
+    <div><span class="e">🗺️</span><b>Yandex xarita, Google Maps</b>Yo‘llar va binolar vektor ko‘rinishida keladi — shuning uchun kattalashtirganda ham tiniq.</div>
+    <div><span class="e">📊</span><b>Hisobotlar</b>Bank ilovasidagi xarajatlar diagrammasi — biz turtle’da chizgan ustunli diagrammaning «kattasi».</div>
+    <div><span class="e">🏭</span><b>Ishlab chiqarish</b>Avtomatlashtirish tizimlarining operator ekranida (SCADA) quvurlar, datchiklar, rezervuarlar grafik obyektlar sifatida chiziladi va rangi holatga qarab o‘zgaradi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"<code>turtle</code> kutubxonasini ishlatish uchun avval <code>pip install turtle</code> qilish kerak.","a":false,"e":"turtle standart kutubxonada bor. pip faqat pygame kabi tashqi kutubxonalar uchun kerak."},
+   {"s":"<code>t.circle(50)</code> chizgan aylananing markazi toshbaqa turgan nuqtada bo‘ladi.","a":false,"e":"Markaz toshbaqaning chap tomonida, 50 birlik masofada."},
+   {"s":"Pygame’da <code>pygame.draw.rect</code> ga beriladigan (x, y) — to‘rtburchakning chap yuqori burchagi.","a":true,"e":"Doirada esa (x, y) — markaz."},
+   {"s":"Pygame dasturidan <code>soat.tick(60)</code> olib tashlansa, o‘yin barcha kompyuterlarda bir xil tezlikda ishlaydi.","a":false,"e":"Aksincha: tezlik kompyuter quvvatiga bog‘liq bo‘lib qoladi."},
+   {"s":"<code>for i in range(5): t.forward(100); t.left(72)</code> beshburchak chizadi.","a":true,"e":"5 × 72° = 360°."},
+   {"s":"Bitta dasturda bir nechta <code>Turtle()</code> obyekti yaratib, har birini alohida boshqarish mumkin.","a":true,"e":"Har biri mustaqil obyekt: o‘z joyi, rangi va yo‘nalishi bor."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kod topshiriqlari" data-sub="Amaliyot">
+  <h2>Kod topshiriqlari</h2>
+  <p class="lead-p">Har bir topshiriqni yozing va <b>🧪 Tekshirish</b> tugmasini bosing. Testlar dasturingizni turli qiymatlar bilan sinaydi. <code>input()</code> ni taklif matnisiz yozing.</p>
+  <div class="w-py" id="py-13" data-title="1. Turtle → pygame koordinatasi" data-desc="Maydon 480 × 360. Turtle koordinatalari x va y (butun sonlar, alohida qatorlarda) kiritiladi. Shu nuqtaning ekran (pygame) koordinatalarini bitta qatorda probel bilan chiqaring. Masalan, (0, 0) → 240 180." data-stdin="80\n50">
+  <script type="text/plain" class="kod">
+x = int(input())
+y = int(input())
+# ekran_x = ?, ekran_y = ?
+  </script>
+  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"markaz"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"chap yuqori burchak"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
+  <script type="text/plain" class="yechim">
+x = int(input())
+y = int(input())
+ekran_x = x + 240
+ekran_y = 180 - y
+print(ekran_x, ekran_y)
+  </script></div>
+  <div class="w-py" id="py-14" data-title="2. HEX → RGB" data-desc="«#RRGGBB» ko‘rinishidagi rang kodi kiritiladi (harflar katta yoki kichik bo‘lishi mumkin). R, G, B qiymatlarini probel bilan chiqaring." data-stdin="#1EB53A">
+  <script type="text/plain" class="kod">
+rang = input()
+# int(…, 16) dan foydalaning
+  </script>
+  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"bayroq yashili"},{"in":"#FF0000","out":"255 0 0","nom":"qizil"},{"in":"#ffffff","out":"255 255 255","nom":"oq (kichik harf)"},{"in":"#0099B5","out":"0 153 181","nom":"bayroq ko‘ki"}]</script>
+  <script type="text/plain" class="yechim">
+rang = input()
+r = int(rang[1:3], 16)
+g = int(rang[3:5], 16)
+b = int(rang[5:7], 16)
+print(r, g, b)
+  </script></div>
+  <div class="w-py" id="py-15" data-title="3. Muntazam ko‘pburchak hisobchisi" data-desc="Tomonlar soni n va tomon uzunligi a (butun sonlar) kiritiladi. Namunadagidek uch qator chiqaring: tashqi burchak (360 / n), ichki burchak (180 − 360 / n), perimetr (n · a). Burchaklarni round(…, 1) bilan yaxlitlang." data-stdin="5\n50">
+  <script type="text/plain" class="kod">
+n = int(input())
+a = int(input())
+# Tashqi burchak: 72.0
+# Ichki burchak: 108.0
+# Perimetr: 250
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"beshburchak"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"oltiburchak"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"uchburchak"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+a = int(input())
+tashqi = 360 / n
+print("Tashqi burchak:", round(tashqi, 1))
+print("Ichki burchak:", round(180 - tashqi, 1))
+print("Perimetr:", n * a)
+  </script></div>
+  <div class="w-py" id="py-16" data-title="4. n uchli yulduz (turtle)" data-desc="Toq son n (n ≥ 5) kiritiladi. n uchli yulduz chizing: n marta forward(200) va right(180 − 180 / n). So‘ng «Burilish: 144.0» ko‘rinishida burilish burchagini chiqaring (round(…, 1)). Testlar chiqishni tekshiradi, rasmni esa ▶ bilan ko‘ring." data-stdin="5">
+  <script type="text/plain" class="kod">
+import turtle
+
+n = int(input())
+t = turtle.Turtle()
+t.color("red", "gold")
+t.penup(); t.goto(-100, 30); t.pendown()
+# shu yerdan davom ettiring
+
+turtle.done()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"5 uchli"},{"in":"7","out":"Burilish: 154.3","nom":"7 uchli"},{"in":"9","out":"Burilish: 160.0","nom":"9 uchli"}]</script>
+  <script type="text/plain" class="yechim">
+import turtle
+
+n = int(input())
+t = turtle.Turtle()
+t.color("red", "gold")
+t.penup(); t.goto(-100, 30); t.pendown()
+burilish = 180 - 180 / n
+t.begin_fill()
+for i in range(n):
+    t.forward(200)
+    t.right(burilish)
+t.end_fill()
+print("Burilish:", round(burilish, 1))
+turtle.done()
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Grafik obyekt deb nimaga aytiladi?","o":["Ekranda tasvirlanadigan va joylashuv, o‘lcham, rang kabi xossalarga ega element","Faqat fotosurat fayli","Python’dagi har qanday o‘zgaruvchi","Monitorning o‘zi"],"a":0,"e":"Nuqta, chiziq, doira, matn, o‘yin qahramoni — xossalari bor grafik elementlar."},
+   {"q":"Full HD (1920 × 1080) ekranda nechta piksel bor?","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2 073 600. 8 294 400 — 4K."},
+   {"q":"RGB modelida <code>(0, 0, 0)</code> qaysi rang?","o":["Qora","Oq","Kulrang","Ko‘k"],"a":0,"e":"Barcha nurlar o‘chiq — qora."},
+   {"q":"<code>#00FF00</code> qaysi rang?","o":["Yashil","Qizil","Ko‘k","Sariq"],"a":0,"e":"R = 00, G = FF, B = 00."},
+   {"q":"Qaysi format vektor grafikaga tegishli?","o":["SVG","PNG","JPG","BMP"],"a":0,"e":"SVG — Scalable Vector Graphics."},
+   {"q":"Turtle’da toshbaqa boshida qayerda va qaysi tomonga qarab turadi?","o":["(0, 0) da, o‘ngga (0°)","(0, 0) da, yuqoriga (90°)","Chap yuqori burchakda, o‘ngga","Pastki chap burchakda, yuqoriga"],"a":0,"e":"Markazda, sharqqa qarab."},
+   {"q":"Muntazam o‘nburchak chizish uchun har uchda burilish burchagi qancha?","o":["36°","144°","10°","72°"],"a":0,"e":"360 / 10 = 36°."},
+   {"q":"Yopiq shaklni bo‘yash uchun qaysi juftlik ishlatiladi?","o":["begin_fill() va end_fill()","penup() va pendown()","color() va pensize()","fill() va done()"],"a":0,"e":"Shakl shu ikkisi orasida chiziladi."},
+   {"q":"Pygame o‘yin siklida <code>pygame.display.flip()</code> nima qiladi?","o":["Chizilgan kadrni ekranga chiqaradi","Oynani yopadi","Hodisalarni o‘qiydi","Ekranni teskari aylantiradi"],"a":0,"e":"Yashirin buferdagi tayyor kadr ekranga ko‘chiriladi."},
+   {"q":"480 × 360 maydonda turtle nuqtasi (−240, 180) pygame koordinatalarida qayerda?","o":["(0, 0)","(240, 180)","(480, 360)","(−240, 180)"],"a":0,"e":"x + 240 = 0, 180 − y = 0 — chap yuqori burchak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Grafik obyekt nima? Uning qanday xossalari bor?</summary><p>Ekranda tasvirlanadigan element (nuqta, chiziq, shakl, matn, rasm). Xossalari: koordinatalari, o‘lchami, rangi (chiziq va ichki), chiziq qalinligi, ko‘rinishi; dastur ularni yaratadi, o‘zgartiradi va chizadi.</p></details>
+    <details class="qa"><summary>Piksel va rezolyutsiya nima? Misol keltiring.</summary><p>Piksel — raster tasvirning eng kichik bir rangli nuqtasi. Rezolyutsiya — eni × bo‘yi piksellar soni: Full HD 1920 × 1080 = 2 073 600 piksel.</p></details>
+    <details class="qa"><summary>Turtle va pygame koordinata tizimlarining farqi nimada?</summary><p>Turtle’da (0, 0) — markazda, y yuqoriga o‘sadi. Pygame’da (0, 0) — chap yuqori burchakda, y pastga o‘sadi. 480 × 360 maydon uchun: ekran_x = x + 240, ekran_y = 180 − y.</p></details>
+    <details class="qa"><summary>RGB modeli qanday ishlaydi? Nechta rang hosil qilish mumkin?</summary><p>Rang qizil, yashil va ko‘k nurlarning yorqinligi (0–255) bilan beriladi; nurlar qo‘shiladi. 256³ = 16 777 216 ta rang. HEX yozuv: <code>#RRGGBB</code>.</p></details>
+    <details class="qa"><summary>Raster va vektor grafikaning farqlari va qo‘llanilishi.</summary><p>Raster piksellarni saqlaydi (foto, PNG/JPG), kattalashtirsa xiralashadi. Vektor formulalarni saqlaydi (logotip, shrift, SVG/PDF), istalgancha tiniq.</p></details>
+    <details class="qa"><summary>Turtle’da muntazam n burchak qanday chiziladi? Burilish nima uchun 360 / n?</summary><p><code>for i in range(n): t.forward(a); t.left(360 / n)</code>. Shaklni aylanib chiqqanda toshbaqa jami 360° ga buriladi va n ta uchda teng bo‘linadi (tashqi burchak).</p></details>
+    <details class="qa"><summary>penup(), pendown(), goto() qanday birga ishlatiladi?</summary><p>Iz qoldirmasdan boshqa joyga o‘tish uchun: <code>penup()</code> → <code>goto(x, y)</code> → <code>pendown()</code>. Aks holda goto ham chiziq chizadi.</p></details>
+    <details class="qa"><summary>Shakl qanday bo‘yaladi? Ranglar qanday beriladi?</summary><p><code>color(chiziq, ichki)</code> yoki <code>fillcolor()</code>, so‘ng <code>begin_fill()</code> … yopiq shakl … <code>end_fill()</code>. Rang nomi, HEX yoki (r, g, b) kortej bilan beriladi (0–255 uchun <code>colormode(255)</code>).</p></details>
+    <details class="qa"><summary>Pygame dasturining asosiy tuzilishini (skeletini) ayting.</summary><p><code>pygame.init()</code> → <code>set_mode()</code> → o‘yin sikli: hodisalarni o‘qish (<code>event.get()</code>, QUIT), holatni yangilash, <code>fill()</code> va chizish, <code>display.flip()</code>, <code>clock.tick(FPS)</code> → <code>pygame.quit()</code>.</p></details>
+    <details class="qa"><summary>FPS nima va pygame’da u qanday boshqariladi?</summary><p>Sekundiga kadrlar soni. <code>soat = pygame.time.Clock()</code> va siklda <code>soat.tick(60)</code> — 60 FPS dan oshirmaydi; o‘yin tezligi kompyuterga bog‘liq bo‘lmaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Pythonda grafik obyektlar yaratish: turtle va pygame kutubxonalari yordamida shakllar, naqshlar va oddiy animatsiyalar»</b>.</p>
+  <ol class="num-list">
+    <li>Kompyuteringizga <code>pip install pygame</code> bilan pygame o‘rnating va darsdagi «devorlardan qaytuvchi to‘p» dasturini ishga tushiring. To‘pni ikkita qiling (har biri o‘z rangi va tezligi bilan).</li>
+    <li>Koordinata tekisligi vidjetidan foydalanib, ismingizning bosh harfini nuqtalar bilan chizing, hosil bo‘lgan kodni turtle’da ishga tushiring.</li>
+    <li>Quyidagi individual topshiriqni turtle’da bajaring (kamida 2 ta funksiya, sikl va bo‘yash bilan), natija rasmini saqlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Uycha: kvadrat devor, uchburchak tom, deraza va eshik (har biri o‘z rangida). Funksiya: tortburchak(x, y, eni, boyi, rang).","Svetofor: qora to‘rtburchak ichida qizil, sariq, yashil doiralar. Funksiya: doira(x, y, r, rang).","Shaxmat taxtasi 8 × 8: kataklar navbatma-navbat oq va qora (ichma-ich sikl).","Quyosh: markazda sariq doira va atrofida 12 ta nur (har biri 30° burilib).","Qor parchasi: 6 ta «shox», har shoxda 3 ta kichik tarmoq (funksiya bilan).","Olimpiya halqalari: 5 ta rangli aylana to‘g‘ri joylashuv bilan.","Daraxt: jigarrang tana va 3 qavat yashil uchburchak barglar, yonida 2 ta olma.","Mashina: korpus (to‘rtburchak), 2 ta g‘ildirak (doira), oynalar.","Ustunli diagramma: 6 oylik stipendiya xarajatlaringiz (ro‘yxatdan), har ustun ustida qiymat.","Kapalak naqshi: circle(r, 180) yoylari yordamida simmetrik qanotlar.","Ko‘pburchaklar minorasi: 3 dan 10 gacha burchakli shakllar bitta nuqtadan, har biri boshqa rangda.","Tungi osmon: qora fon, 20 ta turli o‘lchamdagi yulduz (random.seed(7) bilan) va yangi oy."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Rasm topshiriqqa to‘liq mos, dastur xatosiz ishlaydi</td><td>2</td></tr>
+    <tr><td>Takrorlanadigan qismlar sikl va funksiyalar bilan yozilgan (kamida 2 ta funksiya)</td><td>1</td></tr>
+    <tr><td>Koordinatalar puxta tanlangan: rasm maydondan chiqib ketmaydi, ranglar va bo‘yash ishlatilgan</td><td>1</td></tr>
+    <tr><td>Kod o‘qishli: ma’noli nomlar, izohlar (#); pygame qo‘shimcha topshirig‘i bajarilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Grafik obyekt</b>Joylashuv, o‘lcham, rang va shaklga ega element; dastur uni yaratadi, o‘zgartiradi, chizadi.</div>
+    <div><b>Piksel va RGB</b>Ekran — piksellar to‘ri; rang (R, G, B), har biri 0–255, yoki #RRGGBB.</div>
+    <div><b>Ikki koordinata</b>Turtle: markaz (0, 0), y ↑. Pygame/ekran: chap yuqori (0, 0), y ↓.</div>
+    <div><b>Raster va vektor</b>Piksellar (PNG, JPG) va formulalar (SVG): vektor kattalashtirsa ham tiniq.</div>
+    <div><b>Turtle</b>forward, left/right, goto, penup/pendown, circle, color, begin_fill/end_fill, write.</div>
+    <div><b>Sikl + burchak</b>Muntazam n burchak: burilish 360 / n; yulduz: 144°; gul — aylanalarni aylantirish.</div>
+    <div><b>Funksiya va obyektlar</b>Katta rasm funksiyalarga bo‘linadi; har Turtle() — mustaqil obyekt.</div>
+    <div><b>Pygame</b>O‘yin sikli: hodisalar → yangilash → fill va draw → flip → tick(FPS).</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Darsdagi natijangiz</h2>
+  <p style="color:var(--text-2);margin:0">Natijalar shu brauzerda saqlanadi. Barcha bo‘limlarni o‘qing, kodlarni ishga tushiring va topshiriqlarni bajaring.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>Shaxsiy eslatmalarim</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
+</section>
+<nav class="pager"><a class="prev" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>← Oldingi dars</small><b>10-ma’ruza. Pythonda belgilar (characters) va matnlar (string) bilan ishlash. Pythonda fayllardan ma’lumotlarini o‘qish va yozish</b></a><a class="next" href="12_Pythonda_GUI_grafik_interfeys_yaratish.html"><small>Keyingi dars →</small><b>12-ma’ruza. Pythonda GUI (grafik interfeys) yaratish</b></a></nav>
+<footer class="foot">«Dasturlash asoslari» fan dasturi (DA11106) asosida · Hakimov B.M. · Andijon davlat universiteti · 2026</footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Yuqoriga">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'da26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'da26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('da26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('da26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Bo\'lim'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' bo\'lim'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Bilimingizni tekshiring');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Savol '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>To\'g\'ri!</b> ':'<b>Noto\'g\'ri.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Oldingi'); var nextBtn=el('button','btn sm primary','Keyingi →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Natija':'Keyingi →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'A\'lo! Mavzuni yaxshi o\'zlashtirgansiz.':p>=71?'Yaxshi natija. Xato qilgan savollaringizni qayta ko\'rib chiqing.':p>=56?'Qoniqarli. Mavzuni yana bir bor o\'qib chiqing.':'Mavzuni qaytadan o\'qib, testni yana ishlang.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' ta to\'g\'ri javob ('+data.length+' tadan)</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Qayta ishlash</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Oldingi natija: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'To\'g\'ri / Noto\'g\'ri','Fikr to\'g\'rimi?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">To\'g\'ri</button><button class="btn sm" type="button" data-v="0">Noto\'g\'ri</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'To\'g\'ri':'Noto\'g\'ri')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'To\'g\'ri/Noto\'g\'ri'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Qayta'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Moslashtirish','Juftini toping');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Chap ustundagi elementni, so\'ng unga mos keladigan o\'ng ustundagi elementni bosing.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Avval chap ustundan tanlang'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Barakalla!</b> Hammasi moslashtirildi. Xatolar soni: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Moslashtirish'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Ketma-ketlik','To\'g\'ri tartibga keltiring');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Elementlarni sudrab yoki ↑ ↓ tugmalari bilan to\'g\'ri tartibga joylashtiring, so\'ng «Tekshirish»ni bosing.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Tekshirish'), rs=el('button','btn sm','↻ Aralashtirish'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>To\'g\'ri tartib!</b> Ajoyib.':'<b>'+got+' / '+data.length+'</b> ta element o\'z joyida. Qizil belgilanganlarni qayta joylashtiring.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Ketma-ketlik'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Tayanch iboralar','Kartani bosib, ta\'rifini ko\'ring');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>bosing — ta\'rifi</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Hammasini ochish'), b=el('button','btn sm','Hammasini yopish'), s=el('button','btn sm','↻ Aralashtirish'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Tezkor tugmalarni yodlang');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>Barcha tezkor tugmalar ro\'yxati</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Amal</th><th>Tugma</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Qaysi tugma?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>To\'g\'ri: <b>'+right+'</b> / '+total+'</span><span>Ketma-ket: <b>'+streak+'</b></span><span>Rekord: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Tezkor tugmalar'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interfeys xaritasi','Nuqtalarni bosib o\'rganing');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Nuqtani tanlang</b><p>Rasm ustidagi raqamli nuqtalarni bosing — har bir element vazifasi shu yerda chiqadi.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' o\'rganildi'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual topshiriq','Variantingizni toping');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Jurnaldagi tartib raqamingiz:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="masalan, 7"><button class="btn primary sm" type="button">Ko\'rsatish</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Raqam kiriting');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Sizning variantingiz — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+'-raqam ro\'yxatning qaytadan takrorlanishi bo\'yicha '+(k+1)+'-variantga to\'g\'ri keladi.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Bajardim'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Bajarildi':'Bajardim'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' ball'):(n+' / '+items.length+' bajarildi'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' b</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Boshlash</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Davom etish';return;} bs[0].textContent='Pauza'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Boshlash';toast('⏰ Vaqt tugadi!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Boshlash'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saqlanmoqda…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saqlandi'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>o\'qilgan bo\'limlar</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>bajarilgan mashqlar</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>mashqlardagi umumiy natija</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>bajarilgan amaliy qadamlar</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Shu darsdagi barcha natija va belgilarni o\'chirasizmi?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Sinov ishlari</span><span class="w-title">'+esc(w.dataset.title||'Sinab koʻring va izohlang')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Har bir sinovni dasturda bajaring: avval natijani <b>bashorat qiling</b>, soʻng <b>kuzating</b>, keyin <b>izohni</b> oching va oʻz xulosangizni yozing. Barcha belgilar shu brauzerda saqlanadi.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Hammasini ochish</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Bajarildi: <b>'+d+' / '+data.length+'</b>'+(p?' · Toʻgʻri bashorat: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Sinov bashoratlari'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Hammasini yopish':'Hammasini ochish'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Sinov '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Topshiriq — bajaring</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Avval bashorat qilsangiz, oʻrganish samaraliroq boʻladi. Baribir izohni ochasizmi?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Bajarildi':'Bajardim'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=f32816c3"></script>
+</body>
+</html>
