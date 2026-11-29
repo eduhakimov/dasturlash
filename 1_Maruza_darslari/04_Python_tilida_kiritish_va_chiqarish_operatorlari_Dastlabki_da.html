@@ -586,7 +586,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
 @media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
 
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
 </style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "py", "title": "Python tilida kiritish va chiqarish operatorlari. Dastlabki dasturlarni yozish. O‘zgaruvchilar tushunchasi, nomlash qoidalari, ma’lumot turlari va ular ustida amallar", "lead": "Telegram bot ismingizni so‘rab, «Salom, Aziz!» deb javob qaytaradi. Do‘kon ilovasi narxni so‘raydi va chegirmani hisoblaydi. Bunday dasturlarning hammasi uchta g‘ishtdan quriladi: <b>kiritish</b>, <b>xotirada saqlash</b> va <b>chiqarish</b>. Bu darsda print() va input() bilan kompyuter bilan «gaplashish»ni, ma’lumotni o‘zgaruvchilarga joylashni va ma’lumot turlarini o‘rganasiz. Kodlarning barchasi shu sahifaning o‘zida ishlaydi.", "duration": "4 akademik soat (160 daqiqa)", "goals": ["print() funksiyasi bilan matn, son va bir nechta qiymatni kerakli ko‘rinishda (sep, end, f-satr) chiqara olasiz", "input() funksiyasi bilan foydalanuvchidan ma’lumot olib, uni kerakli turga aylantira olasiz", "«kiritish → ishlov berish → chiqarish» tartibida dastlabki dasturlarni mustaqil yoza olasiz", "o‘zgaruvchi yaratish, qiymatini o‘zgartirish va nomlash qoidalarini qo‘llay olasiz", "int, float, str, bool turlarini farqlab, type() bilan tekshira olasiz", "turlar ustidagi amallar va int(), float(), str() bilan turni o‘zgartirishdagi xatolarni oldini ola olasiz"], "plan": ["Pythonda kiritish operatori", "Pythonda chiqarish operatori", "Dastlabki dasturlarni yozish", "O‘zgaruvchi tushunchasi va Python tilida qo‘llanilishi", "Ma’lumot turlari haqida umumiy tushuncha", "Ma’lumot turlari ustida bajariladigan amallar"], "file": "04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"}</script>
@@ -1369,7 +1384,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

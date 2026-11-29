@@ -586,7 +586,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
 @media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
 
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
 </style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "Ichma-ich sikllardan foydalanish. Murakkab takrorlanuvchi jarayonlar va jadval ko‘rinishidagi natijalarni shakllantirish", "lead": "Soatda daqiqa mili to‘liq aylanganda soat mili bir qadam siljiydi. Kinoteatrda har bir <b>qator</b> ichida <b>o‘rindiqlar</b> sanaladi. Shaxmat taxtasi — 8 qator × 8 ustun. Bularning hammasi — <b>sikl ichidagi sikl</b>. Bugun ichma-ich sikllar bilan naqshlar (piramida, shaxmat, ramka) chizasiz, Pifagor jadvalini chiroyli ustunlarda chiqarasiz va o‘z <b>kinoteatr bron tizimingiz</b>ni yasaysiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["ichma-ich sikllarning bajarilish tartibini (tashqi bir qadam — ichki to‘liq aylanish) tushuntira va jami iteratsiyalar sonini hisoblay olasiz", "ichki sikl chegarasi tashqi sikl o‘zgaruvchisiga bog‘liq bo‘lgan naqshlarni (uchburchak, piramida) chiza olasiz", "f-satr kenglik va tekislash parametrlari ({x:4}, {x:&lt;8}, {x:^6}, {x:02d}) bilan jadval ko‘rinishidagi natijalarni shakllantira olasiz", "barcha kombinatsiyalarni tekshirish (to‘liq saralash) usulida masalalar yecha olasiz", "ichma-ich sikllarda break va continue qaysi siklga ta’sir qilishini bilib, bayroq yordamida ikkala sikldan chiqa olasiz"], "plan": ["Ichma-ich sikllardan foydalanish", "Murakkab takrorlanuvchi jarayonlar va jadval ko‘rinishidagi natijalarni shakllantirish"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
@@ -685,7 +700,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <h3>Namunaviy topshiriq 1. Kinoteatr o‘rindiqlari</h3>
   <p>Zalda 3 qator, har qatorda 4 o‘rin bor. Barcha o‘rindiqlar raqamini «qator-o‘rin» ko‘rinishida chiqaramiz. 👣 rejimida <code>i</code> va <code>j</code> ni kuzating: <code>j</code> 1→4 gacha yuguradi, keyin <code>i</code> bittaga oshadi va <code>j</code> yana 1 dan boshlanadi.</p>
-  <div class="w-py" id="py-1" data-title="Namuna 1: zal sxemasi" data-trace data-desc="Qatorlar va o‘rinlar sonini o‘zgartiring. Ichki print(end=\" \") va tashqi print() ning vazifasini tushuntiring.">
+  <div class="w-py" id="py-1" data-title="Namuna 1: zal sxemasi" data-trace data-desc="Qatorlar va o‘rinlar sonini o‘zgartiring. Ichki print(end=&quot; &quot;) va tashqi print() ning vazifasini tushuntiring.">
   <script type="text/plain" class="kod">
 qatorlar = 3
 orinlar = 4
@@ -814,7 +829,7 @@ for a in range(1, 10):
             topildi = True
             break          # faqat ichki sikldan chiqadi
     if topildi:
-        break              # endi tashqisidan ham
+        break              # endi tashqarisidan ham
 print("Oxirgi a =", a)
   </script></div>
 
@@ -967,7 +982,7 @@ for i in range(1, n + 1):
     print()
   </script></div>
 
-  <div class="w-py" id="py-12" data-title="4. Ko‘paytirish jadvali n × n" data-desc="n kiritiladi. n × n ko‘paytirish jadvalini chiqaring: har bir katak f\"{i * j:4}\" (4 belgilik), qatorlar orasida bo‘sh qator yo‘q." data-stdin="3">
+  <div class="w-py" id="py-12" data-title="4. Ko‘paytirish jadvali n × n" data-desc="n kiritiladi. n × n ko‘paytirish jadvalini chiqaring: har bir katak f&quot;{i * j:4}&quot; (4 belgilik), qatorlar orasida bo‘sh qator yo‘q." data-stdin="3">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -1543,7 +1558,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

@@ -586,7 +586,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
 @media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
 
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
 </style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "Funksiyalar yaratish va parametrlar bilan ishlash. Funksiya argumentlari va qaytariluvchi qiymatlardan foydalanish", "lead": "8-ma’ruzada funksiya nima ekanini bildingiz. Endi uni <b>qo‘lda</b> mustahkamlaymiz: tana massasi indeksi, tub son, chegirma, GPA va imtihon hisoboti kabi hayotiy masalalarni funksiyalar yordamida yechasiz. Har bir topshiriqni avtomatik testlar tekshiradi.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["masala shartidan funksiya nomi, parametrlari va qaytariladigan qiymatini mustaqil aniqlay olasiz", "bir va bir nechta parametrli funksiyalar yozib, ularni kiritilgan ma’lumotlar bilan chaqira olasiz", "pozitsion, kalitli va standart qiymatli argumentlardan o‘rinli foydalana olasiz", "funksiyadan son, satr, bool va bir nechta qiymat (kortej) qaytarib, natijani asosiy kodda ishlata olasiz", "bir funksiyani boshqasi ichida chaqirib, masalani kichik qismlarga ajrata olasiz", "funksiyalar bilan bog‘liq tipik xatolarni (None, TypeError, NameError) topib tuzata olasiz"], "plan": ["Funksiyalar yaratish va parametrlar bilan ishlash", "Funksiya argumentlari va qaytariluvchi qiymatlardan foydalanish"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
@@ -914,7 +929,7 @@ print("Yuza:", s)
 print("Perimetr:", p)
   </script></div>
 
-  <div class="w-py" id="py-11" data-title="7. GPA kalkulyatori" data-desc="Bir qatorda 100 ballik natijalar kiritiladi. baho(ball): 86+ → 5, 71+ → 4, 56+ → 3, aks holda 2. gpa(ballar) baho() ni har bir ball uchun chaqirib, baholar o‘rtachasini qaytarsin. Chiqish 2 xona aniqlikda: «GPA: 4.25»." data-stdin="91 74 88 60">
+  <div class="w-py" id="py-11" data-title="7. GPA kalkulyatori" data-desc="Bir qatorda 100 ballik natijalar kiritiladi. baho(ball): 86+ → 5, 71+ → 4, 55+ → 3, aks holda 2. gpa(ballar) baho() ni har bir ball uchun chaqirib, baholar o‘rtachasini qaytarsin. Chiqish 2 xona aniqlikda: «GPA: 4.25»." data-stdin="91 74 88 60">
   <script type="text/plain" class="kod">
 def baho(ball):
     pass
@@ -932,7 +947,7 @@ def baho(ball):
         return 5
     elif ball >= 71:
         return 4
-    elif ball >= 56:
+    elif ball >= 55:
         return 3
     return 2
 
@@ -1015,7 +1030,7 @@ print("Juftlar yig‘indisi: " + str(juft_yigindi(sonlar)))
   <h2>Boss level: imtihon hisobotchisi</h2>
   <div class="boss">
     <h3>Boss level: dekanat uchun hisobot</h3>
-    <p>Birinchi qatorda talabalar soni <code>n</code>, keyingi <code>n</code> qatorda «Ism ball» kiritiladi. Kamida uchta funksiya yozing: <code>baho(ball)</code> (86+ → 5, 71+ → 4, 56+ → 3, aks holda 2), <code>statistika(ballar)</code> — o‘rtacha (1 xona aniqlikda) va o‘tganlar sonini (baho &gt; 2) qaytarsin, <code>eng_yaxshi(talabalar)</code> — eng yuqori ball olgan talaba ismi va balini qaytarsin (teng bo‘lsa — birinchisi). Chiqish namunasi: <span class="xp">+80 XP</span></p>
+    <p>Birinchi qatorda talabalar soni <code>n</code>, keyingi <code>n</code> qatorda «Ism ball» kiritiladi. Kamida uchta funksiya yozing: <code>baho(ball)</code> (86+ → 5, 71+ → 4, 55+ → 3, aks holda 2), <code>statistika(ballar)</code> — o‘rtacha (1 xona aniqlikda) va o‘tganlar sonini (baho &gt; 2) qaytarsin, <code>eng_yaxshi(talabalar)</code> — eng yuqori ball olgan talaba ismi va balini qaytarsin (teng bo‘lsa — birinchisi). Chiqish namunasi: <span class="xp">+80 XP</span></p>
     <pre class="code">Aziz: 91 → 5
 Malika: 74 → 4
 Jasur: 48 → 2
@@ -1040,14 +1055,14 @@ for _ in range(n):
     talabalar.append((ism, int(ball)))
 # hisobotni chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"namuna"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 2\nO‘rtacha: 72.8\nO‘tganlar: 3/4\nEng yaxshi: Sardor (88)","nom":"teng ballar"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"bitta talaba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"namuna"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"teng ballar"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"bitta talaba"}]</script>
     <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
         return 5
     elif ball >= 71:
         return 4
-    elif ball >= 56:
+    elif ball >= 55:
         return 3
     return 2
 
@@ -1468,7 +1483,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

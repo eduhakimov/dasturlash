@@ -586,7 +586,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
 @media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
 
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
 </style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Pythonda funksiya yaratish va ulardan foydalanish", "lead": "Uzum Market har bir buyurtmada yetkazib berish narxini, Payme har bir to‘lovda komissiyani, Telegram har bir xabarda yuborilgan vaqtni hisoblaydi — kuniga millionlab marta, lekin <b>bitta</b> kod bilan. Bu qanday mumkin? Javob — <b>funksiyalar</b>. Bu ma’ruzada o‘z funksiyalaringizni yaratishni, ularga ma’lumot berishni (parametrlar), natija olishni (<code>return</code>) va katta dasturni «lego» bo‘laklaridek yig‘ishni o‘rganasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["funksiya nima ekanini va uning afzalliklarini (DRY tamoyili) hayotiy misollar bilan tushuntira olasiz", "def kalit so‘zi bilan funksiya e’lon qilib, uni turli argumentlar bilan chaqira olasiz", "parametr va argument, pozitsion va kalitli (keyword) argumentlar hamda standart qiymatlarni farqlay olasiz", "return va print farqini tushunib, funksiyadan bitta yoki bir nechta qiymat qaytara olasiz", "docstring yozib funksiyani hujjatlashtira olasiz va chaqiruvlar stekini vizualizatorda kuzata olasiz", "real masalalarni (baho, komissiya, parol, statistika) kichik funksiyalarga bo‘lib yecha olasiz"], "plan": ["Funksiya tushunchasi va afzalliklari", "Pythonda funksiyalarni e’lon qilish va chaqirish", "Funksiyalardan amaliy foydalanish"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
@@ -756,7 +771,7 @@ print("Zaryadlovchi:", chegirma(49000))
       kvadrat:{p:"x",son:true,ich:"x * x",def:"def kvadrat(x):\n    return x * x",f:function(v){return v.n*v.n;},flt:function(v){return v.flt;},m:"7"},
       chegirma:{p:"narx",son:true,ich:"narx * 0.8",def:"def chegirma(narx):\n    \"\"\"20% chegirmali narx\"\"\"\n    return narx * 0.8",f:function(v){return v.n*0.8;},flt:function(){return true;},m:"150000"},
       salomlash:{p:"ism",son:false,ich:"\"Salom, \" + ism",def:"def salomlash(ism):\n    return \"Salom, \" + ism + \"!\"",f:function(v){return "'Salom, "+v.s+"!'";},m:"Aziz"},
-      baho:{p:"ball",son:true,ich:"86+→5 71+→4 56+→3",def:"def baho(ball):\n    if ball >= 86:\n        return 5\n    elif ball >= 71:\n        return 4\n    elif ball >= 56:\n        return 3\n    return 2",f:function(v){var b=v.n;return b>=86?5:b>=71?4:b>=56?3:2;},flt:function(){return false;},m:"78"}
+      baho:{p:"ball",son:true,ich:"86+→5 71+→4 55+→3",def:"def baho(ball):\n    if ball >= 86:\n        return 5\n    elif ball >= 71:\n        return 4\n    elif ball >= 55:\n        return 3\n    return 2",f:function(v){var b=v.n;return b>=86?5:b>=71?4:b>=56?3:2;},flt:function(){return false;},m:"78"}
     };
     var $=function(i){return document.getElementById(i);};
     var cur="kvadrat",ochiq=false,band=false,tarix=[];
@@ -975,7 +990,7 @@ def baho(ball):
         return 5
     elif ball >= 71:
         return 4
-    elif ball >= 56:
+    elif ball >= 55:
         return 3
     return 2
 
@@ -1617,7 +1632,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

@@ -586,7 +586,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
 @media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
 
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
 </style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Pythonda massivlar (list, array) bilan ishlash", "lead": "Spotify’dagi pleylist, Telegram’dagi chatlar ro‘yxati, guruhdagi 30 talabaning baholari — bularning barchasi <b>ro‘yxat</b>lar. Agar har bir qiymat uchun alohida o‘zgaruvchi ochsak, dastur yuzlab qatorga cho‘zilib ketadi. Bu darsda bitta nom ostida istalgancha qiymatni saqlaydigan <b>massivlar</b> bilan tanishasiz: Python’ning <code>list</code> turi, <code>array</code> moduli va ilmiy hisoblashlar yulduzi — <b>NumPy</b>.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["massiv tushunchasini va Python’dagi list turining xossalarini (tartiblangan, o‘zgaruvchan) tushuntira olasiz", "list yaratish, musbat va manfiy indeks bilan elementga murojaat qilish va kesim (slicing) olishni bajara olasiz", "append, insert, remove, pop, sort, len, in kabi amallar bilan ro‘yxatni o‘zgartira olasiz", "for sikli yordamida ro‘yxat elementlarini qayta ishlab, yig‘indi, eng katta va eng kichik qiymatni topa olasiz", "array moduli bilan bir turdagi sonlar massivini yarata olasiz va uning list’dan farqini ayta olasiz", "NumPy massivlarini yaratib, vektor amallarini, shape va ikki o‘lchamli massiv asoslarini qo‘llay olasiz"], "plan": ["Massiv tushunchasi va Python’da list ma’lumot turi", "List yaratish, elementlarga murojaat qilish va List ustida amallar bajarish", "Array kutubxonasi va NumPy yordamida massivlar bilan ishlash"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
@@ -1631,7 +1646,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

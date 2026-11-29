@@ -586,7 +586,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 .xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
 @media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
 
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
 </style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "Stringlar ustida amallar bajarish va matnlarni qayta ishlash. Satr metodlari, belgilar va so‘zlarni qidirish hamda almashtirish", "lead": "Telegram username’ingiz qabul qilinmadi, parolingiz «juda oddiy» deb rad etildi, Instagram izohdagi so‘kinish yulduzchalar bilan yopildi — bularning hammasini <b>satrlar bilan ishlaydigan</b> kichik dasturlar bajaradi. Bu amaliyotda matnni indekslash, kesish, satr metodlari bilan qidirish va almashtirishni o‘rganasiz hamda o‘z shifrlash dasturingizni yozasiz.", "duration": "2 akademik soat (80 daqiqa)", "goals": ["satr belgilariga indeks va kesim orqali murojaat qila olasiz, satrning o‘zgarmasligini hisobga olasiz", "sikl bilan satr belgilarini aylanib, ularni isalpha, isdigit, isupper kabi metodlar bilan tasniflay olasiz", "upper, lower, title, strip, replace, find, count, split, join, startswith metodlarini to‘g‘ri qo‘llay olasiz", "matnda so‘z va belgilarni qidirish hamda almashtirish masalalarini yecha olasiz", "palindrom, parol kuchi, username tekshiruvi kabi amaliy tekshiruvchi dasturlar yoza olasiz", "ord() va chr() yordamida Sezar shifrini amalga oshirib, uni «buza» olasiz"], "plan": ["Stringlar ustida amallar bajarish va matnlarni qayta ishlash", "Satr metodlari, belgilar va so‘zlarni qidirish hamda almashtirish"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
@@ -757,7 +772,7 @@ print("a" > "Z")
   </script></div>
 
   <h3>Mustaqil topshiriqlar</h3>
-  <div class="w-py" id="py-5" data-title="1. Palindrom detektori" data-desc="Bir qatorda so‘z yoki gap kiritiladi. Bo‘sh joylar va katta-kichik harf hisobga olinmasin. Palindrom bo‘lsa «Ha», aks holda «Yo‘q» deb chiqaring. Maslahat: lower() va replace(\" \", \"\")." data-stdin="Nur un">
+  <div class="w-py" id="py-5" data-title="1. Palindrom detektori" data-desc="Bir qatorda so‘z yoki gap kiritiladi. Bo‘sh joylar va katta-kichik harf hisobga olinmasin. Palindrom bo‘lsa «Ha», aks holda «Yo‘q» deb chiqaring. Maslahat: lower() va replace(&quot; &quot;, &quot;&quot;)." data-stdin="Nur un">
   <script type="text/plain" class="kod">
 s = input()
   </script>
@@ -1569,7 +1584,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
     if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Kuzating</div><p>'+x.observe+'</p></div>';
     if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Avval bashorat qiling</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
     h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Natija</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Nima uchun shunday? — izoh</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Yana sinab koʻring</div><p>'+x.more+'</p></div>':'')+'</div>';
-    h+='<div class="tr-part tr-note"><div class="tr-lab t5">✎ Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: Mening kuzatishim va xulosam</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
     h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Natija va izohni koʻrsatish</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Bajarildi':'Bajardim')+'</button></div></div>';
     c.innerHTML=h; list.appendChild(c);
     c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };

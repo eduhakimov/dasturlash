@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 8. Creating and Using Functions in Python — Programming Fundamentals</title>
+<meta name="description" content="Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with a single piece of code. How is that possible? The answer is functions. In this lecture you will learn to create your own functions, pass data to them, get results back">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
+<meta name="theme-color" content="#0B1020">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pager a{display:block;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+
+/* ===== Dasturlash asoslari — «Neon terminal» mavzusi (asos.css ustidan) ===== */
+:root{
+  --accent:#39FF88; --accent-2:#A78BFA; --accent-rgb:57,255,136;
+  --bg:#0B1020; --bg-2:#10172B; --surface:rgba(148,163,255,.055); --surface-2:rgba(148,163,255,.09);
+  --line:rgba(148,163,255,.14); --line-2:rgba(148,163,255,.24);
+  --text:#E8ECFF; --text-2:#AEB6D6; --muted:#7A84A8;
+  --ok:#39FF88; --bad:#FF5C7A; --warn:#FACC15; --info:#60A5FA;
+  --code-bg:#070B17; --code-line:#1B2440;
+  --f-display:"Unbounded","Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+[data-theme="light"]{
+  --accent:#0E9F57; --accent-2:#7C3AED; --accent-rgb:14,159,87;
+  --bg:#F5F7FF; --bg-2:#EBEFFD; --surface:#FFFFFF; --surface-2:#F0F3FF;
+  --line:rgba(30,40,90,.12); --line-2:rgba(30,40,90,.22);
+  --text:#121735; --text-2:#3E4670; --muted:#6A7299;
+  --ok:#0E9F57; --bad:#D93356; --warn:#B58105; --info:#2563EB;
+  --code-bg:#0B1020; --code-line:#1B2440;
+}
+body[data-prog="py"]{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(167,139,250,.14),transparent 60%),radial-gradient(900px 420px at -10% 10%,rgba(57,255,136,.08),transparent 60%);background-attachment:fixed}
+[data-theme="light"] body[data-prog="py"]{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(124,58,237,.08),transparent 60%)}
+.brand .logo{background:linear-gradient(135deg,#39FF88,#A78BFA)!important;color:#0B1020!important;font-family:var(--f-mono)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+.hero .num{font-family:var(--f-mono)!important}
+h2,h3{letter-spacing:-.015em}
+.kicker{font-family:var(--f-mono)}
+code{color:var(--accent)}
+[data-theme="light"] code{color:#0B7A43}
+
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:#39FF88;resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(57,255,136,.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(57,255,136,.55);box-shadow:0 0 0 3px rgba(57,255,136,.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,#39FF88,#22C55E);color:#06210F;border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(57,255,136,.10);border:1px solid rgba(57,255,136,.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(57,255,136,.14);border-left-color:#39FF88}
+.iz-l.on .iz-no:before{content:"➜ ";color:#39FF88}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:#39FF88}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(57,255,136,.10),rgba(167,139,250,.12));border:1px solid rgba(57,255,136,.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(57,255,136,.5);background:rgba(57,255,136,.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pager a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+
+</style>
+
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
+</head>
+<body data-prog="py">
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Creating and Using Functions in Python", "lead": "Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain what a function is and what its advantages are (the DRY principle) using real-life examples", "you can declare a function with the def keyword and call it with different arguments", "you can tell apart a parameter and an argument, positional and keyword arguments, and default values", "you understand the difference between return and print, and can return one or several values from a function", "you can document a function by writing a docstring and trace the call stack in the visualizer", "you can solve real tasks (grades, commission, password, statistics) by splitting them into small functions"], "plan": ["The concept and advantages of functions", "Declaring and calling functions in Python", "Using functions in practice"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
+  <span class="crumb">/ Lecture / Lecture 8</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Mastery: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Lecture · Python</span>
+  <h1>Creating and Using Functions in Python</h1>
+  <p class="lead">Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.</p>
+  <div class="meta">
+    <span class="chip">📘 <b>Lecture 8</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
+    <span class="chip">⚡ Write once — call a thousand times</span>
+  </div>
+  <div class="num">08</div>
+</header>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain what a function is and what its advantages are (the DRY principle) using real-life examples</li><li>you can declare a function with the def keyword and call it with different arguments</li><li>you can tell apart a parameter and an argument, positional and keyword arguments, and default values</li><li>you understand the difference between return and print, and can return one or several values from a function</li><li>you can document a function by writing a docstring and trace the call stack in the visualizer</li><li>you can solve real tasks (grades, commission, password, statistics) by splitting them into small functions</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept and advantages of functions</li><li>Declaring and calling functions in Python</li><li>Using functions in practice</li></ol></div></div><div class="pyto"><p>A function is a new command that you create yourself. Someone wrote <code>print()</code>, and now it is your turn! Be sure to click the <b>👣 Step by step</b> button in the visualizer and watch how the program «jumps into» a function and how it returns.</p></div></section>
+<div class="hook"><b class="q">Writing the same code 25 times?</b><p>There are 25 students in your group. If you copy and paste the 6-line code that calculates each student’s average score and works out the grade for every student, you get 150 lines. And what if the dean’s office changes the grading criteria tomorrow? You would have to fix it in 25 places, you are guaranteed to forget one, and a wrong grade will come out 😬. Programmers do not do this: they write the code <b>once</b> as a function and <b>call it</b> wherever it is needed. Today we will learn exactly this «superpower».</p></div>
+
+<section class="sec" data-toc="Key terms" data-sub="Glossary">
+  <h2>Key terms</h2>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
+  <div class="w-flip" data-title="11 key terms"><script type="application/json">
+  [
+   {"t":"Function","d":"A named, reusable block of code. It performs a specific task: <code>len()</code>, <code>print()</code> or your own <code>chegirma()</code> [discount]."},
+   {"t":"def","d":"«define». The keyword that declares a new function: <code>def salom():</code>"},
+   {"t":"Parameter","d":"The variable name in parentheses in a function declaration: the <code>x</code> in <code>def kvadrat(x):</code>. It is an «empty slot»."},
+   {"t":"Argument","d":"The actual value given to a parameter at call time: the <code>5</code> in <code>kvadrat(5)</code>. It is the value placed into the slot."},
+   {"t":"Call","d":"Running a function: its name and parentheses — <code>salom()</code>. If you write it without parentheses, the function does not run."},
+   {"t":"return","d":"The operator that sends a result from the function back to the place where it was called and ends the function immediately."},
+   {"t":"None","d":"A special value meaning «nothing». A function with no <code>return</code> automatically returns <code>None</code>."},
+   {"t":"Default value","d":"The value used when no argument is given: <code>def salom(ism=\"do‘stim\"):</code>"},
+   {"t":"Keyword argument","d":"An argument passed by name: <code>taqdimot(yosh=19, ism=\"Aziz\")</code>. The order does not matter."},
+   {"t":"Docstring","d":"The <code>\"\"\"…\"\"\"</code> documentation comment on the first line of a function body. <code>help()</code> displays it."},
+   {"t":"DRY tamoyili","d":"«Don’t Repeat Yourself». The rule of moving code into a function instead of copying the same code."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="The concept of a function" data-sub="Topic 8.1">
+  <h2>The concept and advantages of functions</h2>
+  <p class="lead-p">Think of a <b>recipe</b> in the kitchen. The «Plov» recipe has ingredients (rice, meat, carrots), the order of preparation, and the result — ready plov. The recipe is written once, but you can «use» it as many times as you like: for 300 people at a wedding or for 5 people at home. In programming, the name of the recipe is a <b>function</b>.</p>
+
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>function</strong> is a named, reusable block of code that performs a specific task. It accepts input values (<b>parameters</b>), performs operations on them, and can return a result (<b>the returned value</b>) to the place where it was called.</p></div>
+
+  <p>Another analogy is a <b>blender</b>. You put in a banana and milk (input), press the button (call), and get a smoothie (result). You do not need to know how the blade spins inside the blender — this is called <b>abstraction</b>. You do not know what is written inside <code>print()</code>, yet you use it freely.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 660 200" role="img" aria-label="A function: input, black box and output">
+      <rect x="0" y="0" width="660" height="200" rx="14" fill="#0B1020"/>
+      <g font-family="JetBrains Mono, monospace" font-size="14">
+        <rect x="24" y="72" width="130" height="56" rx="28" fill="#39FF88" fill-opacity=".14" stroke="#39FF88"/>
+        <text x="89" y="96" fill="#39FF88" text-anchor="middle">argument</text>
+        <text x="89" y="116" fill="#FDE68A" text-anchor="middle">5</text>
+        <path d="M160 100 H222" stroke="#7A84A8" stroke-width="2.5" marker-end="url(#m08ar)"/>
+        <rect x="230" y="38" width="200" height="124" rx="18" fill="#151B33" stroke="#A78BFA" stroke-width="2.5"/>
+        <text x="330" y="28" fill="#A78BFA" text-anchor="middle">def kvadrat(x):</text>
+        <text x="330" y="92" fill="#E6EAFF" text-anchor="middle">x = 5</text>
+        <text x="330" y="118" fill="#E6EAFF" text-anchor="middle">return x * x</text>
+        <text x="330" y="148" fill="#7A84A8" font-size="12" text-anchor="middle">body (black box)</text>
+        <path d="M436 100 H498" stroke="#7A84A8" stroke-width="2.5" marker-end="url(#m08ar)"/>
+        <rect x="506" y="72" width="130" height="56" rx="28" fill="#60A5FA" fill-opacity=".14" stroke="#60A5FA"/>
+        <text x="571" y="96" fill="#60A5FA" text-anchor="middle">return</text>
+        <text x="571" y="116" fill="#FDE68A" text-anchor="middle">25</text>
+        <text x="330" y="190" fill="#7A84A8" font-size="12" text-anchor="middle">natija = kvadrat(5)   →   natija = 25</text>
+      </g>
+      <defs><marker id="m08ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7A84A8"/></marker></defs>
+    </svg>
+    <figcaption><b>Figure 8.1.</b> A function is an «input → processing → output» machine. The argument goes into the parameter, the body runs, and return sends the result back.</figcaption>
+  </figure>
+
+  <h3>You are already using functions</h3>
+  <p><code>print()</code>, <code>input()</code>, <code>len()</code>, <code>int()</code>, <code>max()</code>, <code>sum()</code> that you used in earlier lessons are all functions. They are «built into» Python (built-in). Now you will add your own functions to them.</p>
+  <div class="table-wrap"><div class="cap">Table 8.1. Three kinds of functions</div>
+  <table><thead><tr><th>Kind</th><th>Examples</th><th>Who wrote it?</th></tr></thead><tbody>
+    <tr><td>Built-in functions</td><td><code>print()</code>, <code>len()</code>, <code>max()</code>, <code>round()</code>, <code>sorted()</code></td><td>Python’s creators; always available (over 70)</td></tr>
+    <tr><td>Module functions</td><td><code>math.sqrt()</code>, <code>random.randint()</code></td><td>Library authors; connected with <code>import</code> (Lecture 9)</td></tr>
+    <tr><td>User-defined functions</td><td><code>chegirma()</code>, <code>baho_hisobla()</code>, <code>salomlash()</code></td><td><b>You</b> — using <code>def</code></td></tr>
+  </tbody></table></div>
+
+  <h3>DRY: «Don’t Repeat Yourself»</h3>
+  <p>See the biggest benefit of functions in the following example. A shop wants to give a 15% discount on three products and print the rounded price:</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Without a function (copy-paste)</h4><pre class="code">narx1 = <span class="tn">120000</span>
+yangi1 = <span class="tb">round</span>(narx1 * (<span class="tn">1</span> - <span class="tn">15</span> / <span class="tn">100</span>))
+<span class="tb">print</span>(<span class="ts">"Telefon g‘ilofi:"</span>, yangi1)
+narx2 = <span class="tn">85000</span>
+yangi2 = <span class="tb">round</span>(narx2 * (<span class="tn">1</span> - <span class="tn">15</span> / <span class="tn">100</span>))
+<span class="tb">print</span>(<span class="ts">"Quloqchin:"</span>, yangi2)
+narx3 = <span class="tn">49000</span>
+yangi3 = <span class="tb">round</span>(narx3 * (<span class="tn">1</span> - <span class="tn">15</span> / <span class="tn">100</span>))
+<span class="tb">print</span>(<span class="ts">"Zaryadlovchi:"</span>, yangi3)</pre><p style="margin:0">If the discount becomes 20%, you have to change it in 3 places.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ With a function</h4><pre class="code"><span class="tk">def</span> <span class="tb">chegirma</span>(narx):
+    <span class="tk">return</span> <span class="tb">round</span>(narx * (<span class="tn">1</span> - <span class="tn">15</span> / <span class="tn">100</span>))
+
+<span class="tb">print</span>(<span class="ts">"Telefon g‘ilofi:"</span>, chegirma(<span class="tn">120000</span>))
+<span class="tb">print</span>(<span class="ts">"Quloqchin:"</span>, chegirma(<span class="tn">85000</span>))
+<span class="tb">print</span>(<span class="ts">"Zaryadlovchi:"</span>, chegirma(<span class="tn">49000</span>))</pre><p style="margin:0">If the rule changes, it is fixed in only <b>1 place</b>.</p></div>
+  </div>
+  <p>Run the code on the right. Then change the discount to 20% — make sure that replacing just one number is enough.</p>
+  <div class="w-py" id="py-1" data-title="DRY in action: the discount function" data-desc="Replace 15 with 20 and run again. Try adding one more product — only a single line is needed.">
+  <script type="text/plain" class="kod">
+def chegirma(narx):
+    return round(narx * (1 - 15 / 100))
+
+print("Telefon g‘ilofi:", chegirma(120000))
+print("Quloqchin:", chegirma(85000))
+print("Zaryadlovchi:", chegirma(49000))
+  </script></div>
+
+  <h3>Four advantages of a function</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Reuse</h4><p>Code written once can be called anywhere in the program, as many times as you like. The code gets shorter.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Easy to read</h4><p><code>baho = baho_hisobla(ball)</code> is easier to understand than 10 lines of <code>if</code>. The name tells you the task.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Fix a bug in one place</h4><p>If a bug is found, you fix it once inside the function — and it is corrected everywhere the function is used.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Teamwork and testing</h4><p>A big project is split into functions: one handles the payment, another writes the message. Each function can be tested separately.</p></div>
+  </div>
+
+  <h3>Interactive: the function machine</h3>
+  <p>Play with the «machine» below. First the function is shown as a «black box» — you only see the input and the output (just like when you use <code>print()</code>). Then use the «🔍 Look inside» button to see the code inside.</p>
+  <div class="widget" id="m08fm">
+    <div class="w-head"><span class="w-badge">Interactive</span><span class="w-title">Function machine: argument → body → return</span></div>
+    <p class="w-desc">Choose a function, enter an argument, and click «▶ Call». Try giving text to a function that expects a number too — what will happen?</p>
+    <div class="demo">
+      <div class="stage">
+        <svg viewBox="0 0 520 230" role="img" aria-label="Function machine animation" style="width:100%;height:auto;display:block">
+          <rect x="0" y="0" width="520" height="230" fill="#0B1020"/>
+          <line x1="20" y1="170" x2="500" y2="170" stroke="#2A3352" stroke-width="6" stroke-linecap="round"/>
+          <rect id="m08fm-box" x="180" y="46" width="160" height="112" rx="16" fill="#151B33" stroke="#A78BFA" stroke-width="2.5"/>
+          <text id="m08fm-nom" x="260" y="34" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">kvadrat(x)</text>
+          <text id="m08fm-ich" x="260" y="114" fill="#7A84A8" font-family="JetBrains Mono, monospace" font-size="36" text-anchor="middle">?</text>
+          <g id="m08fm-in" transform="translate(80,140)"><rect id="m08fm-inr" x="-50" y="-17" width="100" height="34" rx="17" fill="#39FF88" fill-opacity=".15" stroke="#39FF88"/><text id="m08fm-int" x="0" y="5" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">7</text></g>
+          <g id="m08fm-out" transform="translate(440,140)" opacity="0"><rect id="m08fm-outr" x="-50" y="-17" width="100" height="34" rx="17" fill="#60A5FA" fill-opacity=".15" stroke="#60A5FA"/><text id="m08fm-outt" x="0" y="5" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle"></text></g>
+          <text x="80" y="205" fill="#7A84A8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">argument (input)</text>
+          <text x="440" y="205" fill="#7A84A8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">return (result)</text>
+        </svg>
+      </div>
+      <div class="controls">
+        <div class="seg" id="m08fm-seg"><button type="button" class="on" data-f="kvadrat">kvadrat</button><button type="button" data-f="chegirma">chegirma</button><button type="button" data-f="salomlash">salomlash</button><button type="button" data-f="baho">baho</button></div>
+        <div class="ctrl"><label for="m08fm-arg">Argument <output id="m08fm-par">x</output></label><input class="inp" id="m08fm-arg" value="7" style="width:100%"></div>
+        <p style="margin:0;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary sm" id="m08fm-run">▶ Call</button><button type="button" class="btn sm" id="m08fm-open">🔍 Look inside</button></p>
+        <pre class="code" id="m08fm-def" style="margin:0"></pre>
+        <pre class="code" id="m08fm-log" style="margin:0;min-height:60px"><span class="code-cap">call history</span></pre>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var F={
+      kvadrat:{p:"x",son:true,ich:"x * x",def:"def kvadrat(x):\n    return x * x",f:function(v){return v.n*v.n;},flt:function(v){return v.flt;},m:"7"},
+      chegirma:{p:"narx",son:true,ich:"narx * 0.8",def:"def chegirma(narx):\n    \"\"\"20% chegirmali narx\"\"\"\n    return narx * 0.8",f:function(v){return v.n*0.8;},flt:function(){return true;},m:"150000"},
+      salomlash:{p:"ism",son:false,ich:"\"Salom, \" + ism",def:"def salomlash(ism):\n    return \"Salom, \" + ism + \"!\"",f:function(v){return "'Salom, "+v.s+"!'";},m:"Aziz"},
+      baho:{p:"ball",son:true,ich:"86+→5 71+→4 55+→3",def:"def baho(ball):\n    if ball >= 86:\n        return 5\n    elif ball >= 71:\n        return 4\n    elif ball >= 55:\n        return 3\n    return 2",f:function(v){var b=v.n;return b>=86?5:b>=71?4:b>=56?3:2;},flt:function(){return false;},m:"78"}
+    };
+    var $=function(i){return document.getElementById(i);};
+    var cur="kvadrat",ochiq=false,band=false,tarix=[];
+    function pyf(x,flt){ if(!flt) return String(x); return Number.isInteger(x)?x.toFixed(1):String(x); }
+    function oqi(s){ s=s.trim(); if(/^-?\d+$/.test(s)) return {n:parseInt(s,10),flt:false,lit:s};
+      if(/^-?\d*\.\d+$/.test(s)) return {n:parseFloat(s),flt:true,lit:s}; return {s:s,lit:JSON.stringify(s)}; }
+    function kenglik(r,t){ var w=Math.max(84,t.length*8.6+26); r.setAttribute("x",-w/2); r.setAttribute("width",w); }
+    function chiz(){ var f=F[cur]; $("m08fm-nom").textContent=cur+"("+f.p+")"; $("m08fm-par").textContent=f.p;
+      $("m08fm-def").textContent=f.def; var ich=$("m08fm-ich");
+      if(ochiq){ ich.textContent=f.ich; ich.setAttribute("font-size","14"); ich.setAttribute("fill","#E6EAFF"); }
+      else { ich.textContent="?"; ich.setAttribute("font-size","36"); ich.setAttribute("fill","#7A84A8"); }
+      $("m08fm-open").textContent=ochiq?"🙈 Close":"🔍 Look inside"; }
+    function harakat(g,x0,x1,o0,o1,ms,keyin){ var t0=null; function q(t){ if(t0===null)t0=t; var k=Math.min(1,(t-t0)/ms);
+        g.setAttribute("transform","translate("+(x0+(x1-x0)*k)+",140)"); g.setAttribute("opacity",o0+(o1-o0)*k);
+        if(k<1) requestAnimationFrame(q); else if(keyin) keyin(); } requestAnimationFrame(q); }
+    function ishga(){ if(band) return; var f=F[cur], v=oqi($("m08fm-arg").value), natija, xato=false;
+      if(f.son && v.s!==undefined){ natija="TypeError"; xato=true; }
+      else if(!f.son && v.s===undefined){ natija="TypeError"; xato=true; }
+      else { natija=f.f(v); if(f.son) natija=pyf(natija,f.flt(v)); }
+      band=true; var gi=$("m08fm-in"), go=$("m08fm-out"), box=$("m08fm-box");
+      $("m08fm-int").textContent=v.lit; kenglik($("m08fm-inr"),v.lit); go.setAttribute("opacity","0");
+      harakat(gi,80,80,0,1,150,function(){ harakat(gi,80,260,1,0,650,function(){
+        box.setAttribute("stroke",xato?"#FF5C7A":"#39FF88");
+        setTimeout(function(){ box.setAttribute("stroke","#A78BFA");
+          var col=xato?"#FF5C7A":"#60A5FA"; $("m08fm-outt").textContent=natija; $("m08fm-outt").setAttribute("fill",col);
+          $("m08fm-outr").setAttribute("stroke",col); $("m08fm-outr").setAttribute("fill",col); kenglik($("m08fm-outr"),String(natija));
+          harakat(go,260,440,0,1,650,function(){ band=false; harakat(gi,80,80,0,1,200); });
+          tarix.unshift(">>> "+cur+"("+v.lit+")\n"+(xato?"TypeError: "+(f.son?"a number was expected, text was given":"this example expects text (a name)"):natija));
+          if(tarix.length>4) tarix.pop();
+          var lg=$("m08fm-log"); lg.textContent=""; var c=document.createElement("span"); c.className="code-cap"; c.textContent="call history"; lg.appendChild(c);
+          lg.appendChild(document.createTextNode(tarix.join("\n"))); },450); }); }); }
+    var bs=$("m08fm-seg").querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){ bs[i].addEventListener("click",function(){ for(var j=0;j<bs.length;j++) bs[j].classList.remove("on");
+      this.classList.add("on"); cur=this.getAttribute("data-f"); $("m08fm-arg").value=F[cur].m; chiz(); }); }
+    $("m08fm-run").addEventListener("click",ishga);
+    $("m08fm-arg").addEventListener("keydown",function(e){ if(e.key==="Enter") ishga(); });
+    $("m08fm-open").addEventListener("click",function(){ ochiq=!ochiq; chiz(); });
+    chiz();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Did you know?</span><p>The term «function» comes from mathematics: <i>f(x) = x²</i> is also a rule that takes an input (x) and gives a result (x²). In Python it is written as <code>def f(x): return x ** 2</code>. The difference is that a function in programming can also do «side jobs» such as printing to the screen or writing to a file.</p></div>
+
+  <div class="w-tf" data-title="Quick check: Topic 8.1"><script type="application/json">
+  [{"s":"<code>len()</code> and <code>print()</code> are functions too.","a":true,"e":"They are functions built into Python (built-in)."},
+   {"s":"According to the DRY principle, it is good to copy and paste the same code wherever it is needed.","a":false,"e":"DRY means «Don’t Repeat Yourself». Repeated code is moved into a function."},
+   {"s":"To use a function, you must know the code inside it.","a":false,"e":"A function is a «black box»: it is enough to know its name, what it accepts and what it returns (abstraction)."},
+   {"s":"If we fix a bug inside a function, the result is corrected everywhere it is called.","a":true,"e":"The code lives in one place — so the fix is in one place too."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Declaring and calling" data-sub="Topic 8.2">
+  <h2>Declaring and calling functions in Python</h2>
+  <p class="lead-p">Working with a function has two stages: first you <b>declare it</b> (write the recipe), then you <b>call it</b> (cook a dish by the recipe). The <code>def</code> keyword is used to declare it.</p>
+
+  <pre class="code"><span class="code-cap">anatomy of a function</span><span class="tk">def</span> <span class="tb">tanishtir</span>(ism, yosh):            <span class="tc"># 1) def  2) name  3) parameters  4) colon</span>
+    <span class="ts">"""Talaba haqida bir qatorli matn qaytaradi."""</span>   <span class="tc"># 5) docstring (optional)</span>
+    matn = <span class="ts">f"{ism}, {yosh} yosh"</span>     <span class="tc"># 6) body — indented with 4 spaces</span>
+    <span class="tk">return</span> matn                      <span class="tc"># 7) return — returns the result</span>
+
+natija = tanishtir(<span class="ts">"Aziz"</span>, <span class="tn">18</span>)     <span class="tc"># call: the arguments are "Aziz" and 18</span>
+<span class="tb">print</span>(natija)                         <span class="tc"># Aziz, 18 yosh</span></pre>
+  <div class="table-wrap"><div class="cap">Table 8.2. Parts of a function declaration</div>
+  <table><thead><tr><th>Part</th><th>Purpose</th><th>Rule</th></tr></thead><tbody>
+    <tr><td><code>def</code></td><td>A marker saying «a new function starts here»</td><td>Always in lowercase</td></tr>
+    <tr><td>Name</td><td>Used to call the function</td><td>Variable naming rules + usually a verb: <code>hisobla</code> [calculate], <code>tekshir</code> [check]</td></tr>
+    <tr><td><code>( )</code> parameters</td><td>Names of the values the function accepts</td><td>Separated by commas; the parentheses are written even with no parameters: <code>def salom():</code></td></tr>
+    <tr><td><code>:</code></td><td>The header ends, the body begins</td><td>If forgotten — SyntaxError</td></tr>
+    <tr><td>Body</td><td>The commands the function performs</td><td>Indented with 4 spaces (just like in <code>if</code>, <code>for</code>)</td></tr>
+    <tr><td><code>return</code></td><td>Returns the result and ends the function</td><td>Optional; if absent, <code>None</code> is returned</td></tr>
+  </tbody></table></div>
+
+  <h3>Declaring ≠ running</h3>
+  <p>A very important point: <code>def</code> only <b>remembers</b> the function and does not execute it. The body runs only when the function is <b>called</b> — anew on every call. In the code below, the function is declared once but called three times:</p>
+  <div class="w-py" id="py-2" data-title="Declared once — called three times" data-desc="Delete the last three lines and run: nothing appears on the screen, because the function was not called." data-trace>
+  <script type="text/plain" class="kod">
+def ogohlantir():
+    print("⚠ Batareya 15%")
+    print("Quvvatlagichni ulang!")
+    print("-" * 20)
+
+ogohlantir()
+ogohlantir()
+ogohlantir()
+  </script></div>
+  <div class="callout warn"><span class="ct">Watch out: declaration first, then the call</span><p>Python reads code from top to bottom. If a function is called <b>before</b> it is declared, you get the error <code>NameError: name 'ogohlantir' is not defined</code>. That is why functions are usually written at the top of the file. And <code>ogohlantir</code> written without parentheses does not call the function — it is simply the function object itself (<code>&lt;function ogohlantir at 0x…&gt;</code>).</p></div>
+
+  <h3>Parameter and argument</h3>
+  <p>A parameter is the <b>name of an empty slot</b> in the function declaration, and an argument is the <b>value placed into it</b> at call time. During the call, Python assigns each argument to the matching parameter: when <code>kvadrat(5)</code> is called, <code>x = 5</code> inside the function.</p>
+  <div class="table-wrap"><div class="cap">Table 8.3. Parameter vs. argument</div>
+  <table><thead><tr><th></th><th>Parameter</th><th>Argument</th></tr></thead><tbody>
+    <tr><td>Where?</td><td>In the declaration: <code>def kvadrat(<b>x</b>):</code></td><td>In the call: <code>kvadrat(<b>5</b>)</code></td></tr>
+    <tr><td>What?</td><td>A variable name</td><td>A concrete value or expression: <code>5</code>, <code>a + 1</code>, <code>"Aziz"</code></td></tr>
+    <tr><td>Analogy</td><td>The «Name: ______» field on a form</td><td>«Aziz» written into the field</td></tr>
+  </tbody></table></div>
+
+  <h3>return — returning a result</h3>
+  <p><code>return</code> does two things: (1) it «hands the result back» to the place where the function was called, and (2) it <b>ends the function immediately</b> — the lines after it are not executed. <code>print</code>, on the other hand, only writes the result to the screen; the program cannot use that value afterwards.</p>
+  <div class="table-wrap"><div class="cap">Table 8.4. The difference between return and print</div>
+  <table><thead><tr><th></th><th><code>return</code></th><th><code>print()</code></th></tr></thead><tbody>
+    <tr><td>Where does the result go?</td><td>To the calling code (it can be saved in a variable and used in calculations)</td><td>Only to the screen (for the user)</td></tr>
+    <tr><td>Does it end the function?</td><td>Yes, immediately</td><td>No, the next lines continue</td></tr>
+    <tr><td>Reusing the result</td><td><code>jami = narx(3) + narx(5)</code> ✓</td><td>Not possible — the function returns <code>None</code></td></tr>
+    <tr><td>Analogy</td><td>The cook puts the plov on a plate and <b>hands it to you</b></td><td>The cook only <b>shows</b> you the plov</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Predict: return and print"><script type="application/json">
+  [{"t":"What does a function that prints return?","task":"<p>Run it in the lab:</p><pre class=\"code\">def ikkilantir(x):\n    print(x * 2)\n\nnatija = ikkilantir(4)\nprint(\"natija =\", natija)</pre>","predict":{"q":"What is shown on the screen?","o":["8 and natija = 8","8 and natija = None","only natija = 8","Error"],"a":1},"result":"<code>8</code><br><code>natija = None</code>","why":"The function <b>printed</b> 8 to the screen, but <b>returned</b> nothing. Without return, a function automatically returns <code>None</code>.","more":"Fix: write <code>return x * 2</code> instead of <code>print(x * 2)</code>."},
+   {"t":"The line after return","task":"<pre class=\"code\">def test():\n    return \"birinchi\"\n    print(\"ikkinchi\")\n\nprint(test())</pre>","predict":{"q":"What will be printed?","o":["birinchi","birinchi and ikkinchi","ikkinchi","Nothing"],"a":0},"result":"<code>birinchi</code>","why":"<code>return</code> ends the function immediately. The <code>print</code> after it is never executed — such code is called «dead code»."},
+   {"t":"Calculating with None","task":"<pre class=\"code\">def yarim(x):\n    x / 2\n\nprint(yarim(10) + 1)</pre>","predict":{"q":"What is the result?","o":["6.0","6","5.0","TypeError"],"a":3},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'NoneType' and 'int'","why":"<code>x / 2</code> was calculated, but not returned. <code>yarim(10)</code> → <code>None</code>, and <code>None + 1</code> is impossible.","more":"This is the most common mistake among students: forgetting <code>return</code>."}]
+  </script></div>
+  <div class="w-py" id="py-3" data-title="Lab" data-desc="Run the tests above here." data-rows="7">
+  <script type="text/plain" class="kod">
+def ikkilantir(x):
+    print(x * 2)
+
+natija = ikkilantir(4)
+print("natija =", natija)
+  </script></div>
+
+  <h3>Calling a function inside a function and the call stack</h3>
+  <p>A function can call another function. Python remembers which function it is in using the <b>call stack</b>: a new call is placed on top of the stack and removed when <code>return</code> happens — just like plates stacked on top of each other. In the visualizer, look at the «📚 Call stack» row: <code>asosiy → gipotenuza → kvadrat</code>.</p>
+  <div class="w-trace" data-title="Call stack: gipotenuza and kvadrat">
+  <script type="text/plain" class="kod">
+def kvadrat(x):
+    return x * x
+
+def gipotenuza(a, b):
+    yigindi = kvadrat(a) + kvadrat(b)
+    return yigindi ** 0.5
+
+c = gipotenuza(3, 4)
+print("Gipotenuza:", c)
+  </script></div>
+  <p>Watch: the variables <code>a</code>, <code>b</code>, <code>yigindi</code> inside the function «disappear» when the function ends. They are <b>local</b> variables — they live only inside the function (more on this in Practical class 16).</p>
+
+  <h3>Positional and keyword arguments</h3>
+  <p>Arguments can be passed in two ways. <b>Positional</b> — by order: the first argument goes to the first parameter, the second to the second. <b>Keyword</b> — by parameter name: <code>yosh=19</code>. With keyword arguments the order does not matter and the code is clearer.</p>
+  <div class="w-py" id="py-4" data-title="Positional and keyword arguments" data-desc="Swap the order of the arguments on the fourth line: tanishtir(19, &quot;Malika&quot;). The result becomes nonsense — with positional arguments, order matters.">
+  <script type="text/plain" class="kod">
+def tanishtir(ism, yosh):
+    return f"{ism} — {yosh} yosh"
+
+print(tanishtir("Malika", 19))            # pozitsion
+print(tanishtir(yosh=20, ism="Jasur"))    # kalitli: tartib muhim emas
+print(tanishtir("Dilnoza", yosh=18))      # aralash: avval pozitsion
+  </script></div>
+
+  <h3>Parameters with default values</h3>
+  <p>Some parameters often take the same value. You can give them a <b>default value</b> — if no argument is passed, that value is used. You already know this: <code>sep=" "</code> and <code>end="\n"</code> in <code>print()</code> are exactly keyword parameters with default values!</p>
+  <div class="w-py" id="py-5" data-title="Default value: the Payme commission" data-desc="The commission is 1% by default. In the third call, foiz=0.5 is passed. Add one more call of your own.">
+  <script type="text/plain" class="kod">
+def komissiya(summa, foiz=1):
+    """summa dan foiz % komissiyani hisoblaydi."""
+    return summa * foiz / 100
+
+print(komissiya(200000))            # foiz=1 (standart)
+print(komissiya(200000, 2))         # foiz=2
+print(komissiya(200000, foiz=0.5))  # kalitli argument
+  </script></div>
+  <div class="callout warn"><span class="ct">Rule</span><p>Parameters with default values must come <b>last</b>: <code>def f(a, b=2):</code> ✓, <code>def f(a=1, b):</code> ✕ — <code>SyntaxError: parameter without a default follows parameter with a default</code>.</p></div>
+
+  <h3>Returning several values</h3>
+  <p>In Python a function can return several values at once — they are written separated by commas and are actually returned as a single <b>tuple</b>. When receiving, you can «unpack» the tuple: <code>a, b = f()</code>.</p>
+  <div class="w-py" id="py-6" data-title="Returning min, max and the average together">
+  <script type="text/plain" class="kod">
+def statistika(ballar):
+    orta = sum(ballar) / len(ballar)
+    return min(ballar), max(ballar), round(orta, 1)
+
+guruh = [78, 92, 65, 88, 71]
+eng_past, eng_yuqori, ortacha = statistika(guruh)
+print("Eng past:", eng_past)
+print("Eng yuqori:", eng_yuqori)
+print("O‘rtacha:", ortacha)
+print(statistika([50, 100]))   # kortej ko‘rinishida
+  </script></div>
+
+  <h3>Docstring — the function’s «instruction manual»</h3>
+  <p>If you write a triple-quoted text on the first line of a function body, it becomes a <b>docstring</b> (documentation string). Unlike an ordinary comment, it «sticks» to the function: it can be read through <code>help(funksiya)</code> or <code>funksiya.__doc__</code>. In big projects your teammates learn what your function does exactly this way.</p>
+  <div class="w-py" id="py-7" data-title="Docstring and help()">
+  <script type="text/plain" class="kod">
+def doira_yuzi(r):
+    """Radiusi r bo‘lgan doira yuzini qaytaradi.
+
+    Misol: doira_yuzi(2) -> 12.566...
+    """
+    return 3.14159 * r ** 2
+
+print(doira_yuzi.__doc__)
+help(len)
+  </script></div>
+
+  <div class="w-order" data-title="Assemble the function (Parsons exercise)" data-desc="Put the lines of a function that calculates the area of a triangle, and its call, in the correct order."><script type="application/json">
+  ["<code>def uchburchak_yuzi(asos, balandlik):</code>","<code>    \"\"\"Uchburchak yuzini qaytaradi.\"\"\"</code>","<code>    yuz = asos * balandlik / 2</code>","<code>    return yuz</code>","<code>s = uchburchak_yuzi(6, 4)</code>","<code>print(s)   # 12.0</code>"]
+  </script></div>
+
+  <div class="w-quiz" data-title="Quick check: Topic 8.2"><script type="application/json">
+  [{"q":"If <code>def f(a, b=3): return a * b</code>, what is <code>f(2)</code> equal to?","o":["6","5","2","TypeError"],"a":0,"e":"b was not passed — the default value 3 is used: 2 * 3 = 6."},
+   {"q":"What does a function with no <code>return</code> return?","o":["None","0","An empty string","It raises an error"],"a":0,"e":"Python automatically returns <code>None</code>."},
+   {"q":"What is <code>ism</code> in <code>def salom(ism):</code> called?","o":["parametr","argument","docstring","keyword"],"a":0,"e":"The name in the declaration is a parameter; the value in the call is an argument."},
+   {"q":"<code>def f(): return 1, 2</code>; <code>x = f()</code>. What is the type of x?","o":["tuple","list","int","str"],"a":0,"e":"Values returned separated by commas become a tuple: (1, 2)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Practical use" data-sub="Topic 8.3">
+  <h2>Using functions in practice</h2>
+  <p class="lead-p">Real programs are assembled from dozens or hundreds of small functions. Splitting a big task into small pieces that can be tested separately is called <b>decomposition</b>. Each function has one clear task.</p>
+
+  <h3>Example 1: exam results (score → grade)</h3>
+  <p>At the university, a 100-point system is converted into a 5-point grade. We put this rule into one function and then call it inside a loop for the whole group. If a function returns a <b>bool</b> or a number, it can be used directly inside <code>if</code> or any other expression.</p>
+  <div class="w-py" id="py-8" data-title="Group gradebook" data-trace>
+  <script type="text/plain" class="kod">
+def baho(ball):
+    """100 ballik natijani 5 ballik bahoga aylantiradi."""
+    if ball >= 86:
+        return 5
+    elif ball >= 71:
+        return 4
+    elif ball >= 55:
+        return 3
+    return 2
+
+def otdimi(ball):
+    return baho(ball) > 2
+
+jurnal = {"Aziz": 91, "Malika": 74, "Jasur": 48}
+for ism, ball in jurnal.items():
+    holat = "o‘tdi ✅" if otdimi(ball) else "qayta topshiradi ❌"
+    print(f"{ism}: {ball} ball → {baho(ball)} ({holat})")
+  </script></div>
+
+  <h3>Example 2: checking password strength</h3>
+  <p>When you sign up, the site warns «The password is too simple». One function does this: the password must be at least 8 characters long and contain a digit and a capital letter. The result is <code>True</code> or <code>False</code>.</p>
+  <div class="w-py" id="py-9" data-title="Password checker" data-desc="Try it with strings that resemble your own password (but not the real one!).">
+  <script type="text/plain" class="kod">
+def parol_kuchlimi(parol):
+    if len(parol) < 8:
+        return False
+    raqam_bor = False
+    katta_bor = False
+    for belgi in parol:
+        if belgi.isdigit():
+            raqam_bor = True
+        if belgi.isupper():
+            katta_bor = True
+    return raqam_bor and katta_bor
+
+for p in ["qwerty", "andijon2026", "Andijon2026", "SALOM123"]:
+    print(p, "→", "kuchli 💪" if parol_kuchlimi(p) else "zaif ⚠")
+  </script></div>
+  <p>Note: if <code>len(parol) &lt; 8</code>, the function leaves immediately with <code>return False</code>. This kind of «early return» saves the code from nested <code>if</code> statements.</p>
+
+  <h3>Example 3: assembling «lego» from functions</h3>
+  <p>A café receipt: calculating the price of each dish, adding the service charge and printing the receipt nicely — three different tasks, three different functions. The main code calls them one after another and reads like a «story».</p>
+  <div class="w-py" id="py-10" data-title="Café receipt" data-stdin="3">
+  <script type="text/plain" class="kod">
+def taomlar_narxi(buyurtma, menyu):
+    return sum(menyu[taom] * soni for taom, soni in buyurtma)
+
+def xizmat_bilan(summa, foiz=10):
+    return round(summa * (1 + foiz / 100))
+
+def chek_chiqar(summa, odam):
+    print("=" * 26)
+    print(f"Jami:       {summa:>10} so‘m")
+    print(f"Har kishiga:{summa // odam:>10} so‘m")
+    print("=" * 26)
+
+menyu = {"osh": 35000, "choy": 5000, "somsa": 8000}
+buyurtma = [("osh", 3), ("choy", 2), ("somsa", 4)]
+odam = int(input())
+chek_chiqar(xizmat_bilan(taomlar_narxi(buyurtma, menyu)), odam)
+  </script></div>
+
+  <h3>lambda — a one-line «mini function»</h3>
+  <p>For a very short, one-off function, Python has the <code>lambda</code> expression: <code>lambda parameters: expression</code>. It creates a nameless function and automatically returns the result of the expression. It is often used in the <code>key</code> parameter of functions such as <code>sorted()</code> and <code>max()</code> — for example, when sorting students by score.</p>
+  <div class="w-py" id="py-11" data-title="Sorting with lambda">
+  <script type="text/plain" class="kod">
+kvadrat = lambda x: x * x
+print(kvadrat(9))
+
+talabalar = [("Aziz", 91), ("Malika", 74), ("Jasur", 88)]
+reyting = sorted(talabalar, key=lambda t: t[1], reverse=True)
+for orin, (ism, ball) in enumerate(reyting, 1):
+    print(orin, ism, ball)
+  </script></div>
+  <div class="callout tip"><span class="ct">When to use lambda and when def?</span><p>A <code>lambda</code> can contain only <b>a single expression</b> (no <code>if</code> blocks, no loops, no multiple lines). If the logic is longer than one line or the function is used in several places, always write a named function with <code>def</code>. PEP 8 also recommends <code>def</code> instead of <code>kvadrat = lambda x: …</code> — the first line above is for demonstration only.</p></div>
+
+  <h3>Rules for writing good functions</h3>
+  <div class="table-wrap"><div class="cap">Table 8.5. 6 rules for a «clean» function</div>
+  <table><thead><tr><th>Rule</th><th>Good ✓</th><th>Bad ✕</th></tr></thead><tbody>
+    <tr><td>The name has a verb and tells the task</td><td><code>hisobla_stipendiya()</code>, <code>tekshir_parol()</code></td><td><code>f1()</code>, <code>funksiya()</code></td></tr>
+    <tr><td>One function — one task</td><td><code>baho()</code> only calculates the grade</td><td>It calculates, writes to a file and sends a message all at once</td></tr>
+    <tr><td>Make the result <code>return</code></td><td><code>return jami</code></td><td>Only <code>print(jami)</code> — it cannot be reused</td></tr>
+    <tr><td>Keep it short</td><td>5–20 lines</td><td>A 100-line «monster»</td></tr>
+    <tr><td>Take data through parameters</td><td><code>def chegirma(narx, foiz):</code></td><td>Depending on variables outside the function</td></tr>
+    <tr><td>Write a docstring</td><td><code>"""Narxni chegirma bilan qaytaradi."""</code></td><td>No comments at all</td></tr>
+  </tbody></table></div>
+
+  <div class="boss">
+    <h3>Mini-task: delivery price</h3>
+    <p>Courier service: write the function <code>yetkazish(masofa)</code> [delivery(distance)]. Up to 3 km (3 included) it costs 10000 soums, and for every km after that, another 2500 soums (the distance is an integer). The program should read the distance and print it in the form <code>Yetkazish: 15000 so‘m</code> [Delivery: 15000 soums]. The function should <b>return</b> the result, and the printing should be in the main code <span class="xp">+30 XP</span></p>
+    <div class="w-py" id="py-12" data-title="Delivery price" data-stdin="5">
+    <script type="text/plain" class="kod">
+def yetkazish(masofa):
+    # shu yerga yozing
+    pass
+
+km = int(input())
+print(f"Yetkazish: {yetkazish(km)} so‘m")
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 km (chegara)"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
+    <script type="text/plain" class="yechim">
+def yetkazish(masofa):
+    if masofa <= 3:
+        return 10000
+    return 10000 + (masofa - 3) * 2500
+
+km = int(input())
+print(f"Yetkazish: {yetkazish(km)} so‘m")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Common mistakes" data-sub="Warning">
+  <h2>Common mistakes</h2>
+  <div class="table-wrap"><table><thead><tr><th>Faulty code</th><th>Error type</th><th>Fixed version</th></tr></thead><tbody>
+    <tr><td><code>def salom()</code> (without the colon)</td><td>SyntaxError: expected ':'</td><td><code>def salom():</code></td></tr>
+    <tr><td>Body written without indentation</td><td>IndentationError: expected an indented block</td><td>Indent the body with 4 spaces</td></tr>
+    <tr><td>Function called before it is declared</td><td>NameError: name '…' is not defined</td><td>First <code>def</code>, then the call</td></tr>
+    <tr><td><code>salom</code> (without parentheses)</td><td>Not an error, but the function does not run</td><td><code>salom()</code></td></tr>
+    <tr><td><code>def f(a, b)</code> → <code>f(1)</code></td><td>TypeError: f() missing 1 required positional argument: 'b'</td><td>Pass all arguments or set a default value</td></tr>
+    <tr><td><code>print</code> instead of <code>return</code></td><td>The result becomes <code>None</code> → then TypeError</td><td><code>return natija</code></td></tr>
+    <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError (default parameter placed first)</td><td><code>def f(b, a=1):</code></td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: find 3 mistakes" data-desc="Three scores are entered, and the program should print the average with 1 decimal place: «O‘rtacha: 90.0» [Average: 90.0]. The code has 3 errors — run it, read the message and fix them." data-stdin="80\n90\n100">
+  <script type="text/plain" class="kod">
+def orta_ball(a, b, c)
+    yigindi = a + b + c
+    print(yigindi / 3)
+
+x = int(input())
+y = int(input())
+z = int(input())
+natija = orta_ball(x, y)
+print("O‘rtacha:", round(natija, 1))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"80\n90\n100","out":"O‘rtacha: 90.0","nom":"80, 90, 100"},{"in":"75\n88\n91","out":"O‘rtacha: 84.7","nom":"75, 88, 91"}]</script>
+  <script type="text/plain" class="yechim">
+def orta_ball(a, b, c):
+    yigindi = a + b + c
+    return yigindi / 3
+
+x = int(input())
+y = int(input())
+z = int(input())
+natija = orta_ball(x, y, z)
+print("O‘rtacha:", round(natija, 1))
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Reinforcement" data-sub="Exercises">
+  <h2>Reinforcement</h2>
+  <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
+    <li>A function is a named, reusable block of code. DRY: move repeated code into a function.</li>
+    <li>Declaration: <code>def name(parameters):</code> + a body indented with 4 spaces. Call: <code>name(arguments)</code>.</li>
+    <li><code>return</code> returns the result and ends the function; if it is absent — <code>None</code>.</li>
+    <li>Arguments: positional (by order) and keyword (<code>name=value</code>); those with default values go last.</li>
+    <li><code>return a, b</code> → a tuple; unpack it with <code>x, y = f()</code>. A docstring is <code>"""…"""</code>.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🛒</span><b>Uzum, Yandex Eats</b>On every order, functions such as <code>yetkazish_narxi(masofa)</code> [delivery_price(distance)] and <code>chegirma(narx, promokod)</code> [discount(price, promo_code)] are called.</div>
+    <div><span class="e">🤖</span><b>Telegram bots</b>Every command (<code>/start</code>, <code>/help</code>) is a separate function. The bot calls the function that matches the message.</div>
+    <div><span class="e">🏭</span><b>Automation</b>The function <code>haroratni_tekshir(t)</code> [check_temperature(t)] analyzes the value coming from a sensor and issues a warning.</div>
+  </div>
+  <div class="w-match" data-title="Term and its meaning"><script type="application/json">
+  [["<code>def</code>","the keyword that declares a function"],["parametr","the name in parentheses in the declaration"],["argument","the value passed at call time"],["<code>return</code>","returns the result and ends the function"],["<code>None</code>","the result of a function with no return"],["<code>lambda</code>","a nameless function with one expression"]]
+  </script></div>
+  <div class="w-tf" data-title="True or false?"><script type="application/json">
+  [{"s":"A function declared with <code>def</code> is executed immediately.","a":false,"e":"def only creates the function; the body is executed when it is called."},
+   {"s":"A single function can have several <code>return</code> statements.","a":true,"e":"For example, in <code>baho()</code> each branch of the condition has its own return. Whichever is reached first is the one that runs."},
+   {"s":"In <code>print(f(3))</code>, if <code>f</code> does not return anything, <code>None</code> appears on the screen.","a":true,"e":"The function’s result is None, and print displays it."},
+   {"s":"Order matters in keyword arguments.","a":false,"e":"Because they are passed by name, the order does not matter: <code>f(b=2, a=1)</code>."},
+   {"s":"You can write a <code>for</code> loop inside a <code>lambda</code>.","a":false,"e":"lambda accepts only a single expression."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Coding tasks" data-sub="Practice">
+  <h2>Coding tasks</h2>
+  <p class="lead-p">In each task, complete the function template and click <b>🧪 Check</b>. The main code (input and print) is ready — you only write the function body. <code>input()</code> is used without a prompt.</p>
+  <div class="w-py" id="py-14" data-title="1. Cube" data-desc="Let the function kub(n) return the cube of n. The program reads n and prints the result." data-stdin="3">
+  <script type="text/plain" class="kod">
+def kub(n):
+    pass   # o‘rniga yozing
+
+n = int(input())
+print(kub(n))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3","out":"27"},{"in":"-2","out":"-8"},{"in":"10","out":"1000"}]</script>
+  <script type="text/plain" class="yechim">
+def kub(n):
+    return n ** 3
+
+n = int(input())
+print(kub(n))
+  </script></div>
+  <div class="w-py" id="py-15" data-title="2. Celsius to Fahrenheit" data-desc="Let the function farengeyt(c) return F = C × 9/5 + 32. The result has 1 decimal place: «36.6°C = 97.9°F»." data-stdin="36.6">
+  <script type="text/plain" class="kod">
+def farengeyt(c):
+    pass
+
+c = float(input())
+print(f"{c}°C = {round(farengeyt(c), 1)}°F")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"36.6","out":"36.6°C = 97.9°F"},{"in":"0","out":"0.0°C = 32.0°F"},{"in":"-40","out":"-40.0°C = -40.0°F"},{"in":"100","out":"100.0°C = 212.0°F"}]</script>
+  <script type="text/plain" class="yechim">
+def farengeyt(c):
+    return c * 9 / 5 + 32
+
+c = float(input())
+print(f"{c}°C = {round(farengeyt(c), 1)}°F")
+  </script></div>
+  <div class="w-py" id="py-16" data-title="3. Even or not?" data-desc="Let the function juftmi(n) return True or False. Write the main code yourself: if the number is even, print «juft» [even], otherwise «toq» [odd] (use the function inside an if)." data-stdin="14">
+  <script type="text/plain" class="kod">
+def juftmi(n):
+    pass
+
+n = int(input())
+# juftmi() dan foydalanib chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"14","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft"},{"in":"-3","out":"toq"}]</script>
+  <script type="text/plain" class="yechim">
+def juftmi(n):
+    return n % 2 == 0
+
+n = int(input())
+if juftmi(n):
+    print("juft")
+else:
+    print("toq")
+  </script></div>
+  <div class="w-py" id="py-17" data-title="4. Score statistics" data-desc="Scores separated by spaces are entered on one line. Let the function tahlil(ballar) return three values: the smallest, the largest and the average (round(…, 1)). Output: «min=65 max=92 orta=78.8» [orta = average]." data-stdin="78 92 65 88 71">
+  <script type="text/plain" class="kod">
+def tahlil(ballar):
+    pass
+
+ballar = list(map(int, input().split()))
+kichik, katta, orta = tahlil(ballar)
+print(f"min={kichik} max={katta} orta={orta}")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"78 92 65 88 71","out":"min=65 max=92 orta=78.8"},{"in":"100","out":"min=100 max=100 orta=100.0"},{"in":"55 60","out":"min=55 max=60 orta=57.5"}]</script>
+  <script type="text/plain" class="yechim">
+def tahlil(ballar):
+    orta = round(sum(ballar) / len(ballar), 1)
+    return min(ballar), max(ballar), orta
+
+ballar = list(map(int, input().split()))
+kichik, katta, orta = tahlil(ballar)
+print(f"min={kichik} max={katta} orta={orta}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Final test" data-sub="Review">
+  <h2>Final test</h2>
+  <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
+  [{"q":"Which keyword is used to declare a function in Python?","o":["def","function","func","define"],"a":0,"e":"<code>def</code> is short for the word «define»."},
+   {"q":"<code>def f(x): return x + 1</code>; what is the result of <code>print(f(f(2)))</code>?","o":["4","3","5","Error"],"a":0,"e":"First the inner call: f(2) = 3, then f(3) = 4."},
+   {"q":"What does the DRY principle mean?","o":["Not repeating code, moving it into a function","Writing code without comments","Writing only one function","Repeating variables"],"a":0,"e":"Don’t Repeat Yourself."},
+   {"q":"What happens after <code>return</code> is executed in a function?","o":["The function ends immediately","The following lines are executed too","The program stops completely","The function starts over"],"a":0,"e":"return ends the function and returns the result to the place where it was called."},
+   {"q":"<code>def salom(ism=\"mehmon\"): return \"Salom, \" + ism</code>; <code>salom()</code> = ?","o":["\"Salom, mehmon\"","\"Salom, \"","TypeError","None"],"a":0,"e":"No argument was passed — the default value is used."},
+   {"q":"Which declaration is wrong?","o":["<code>def f(a=1, b):</code>","<code>def f(a, b=1):</code>","<code>def f():</code>","<code>def f(a, b, c=0, d=0):</code>"],"a":0,"e":"A parameter without a default value cannot come after a parameter with a default value."},
+   {"q":"<code>def f(): print(5)</code>; <code>x = f()</code>. What is the value of x?","o":["None","5","\"5\"","0"],"a":0,"e":"f only prints and does not return — x = None (and 5 appears on the screen)."},
+   {"q":"<code>def mm(a, b): return min(a, b), max(a, b)</code>; <code>p, q = mm(9, 4)</code>. p = ?","o":["4","9","(4, 9)","Error"],"a":0,"e":"The tuple (4, 9) is unpacked: p = 4, q = 9."},
+   {"q":"What are the arguments in the call <code>tanishtir(yosh=18, ism=\"Ali\")</code> called?","o":["keyword","pozitsion","standart","lokal"],"a":0,"e":"Arguments given by name are keyword arguments."},
+   {"q":"What does <code>sorted(t, key=lambda x: x[1])</code> do?","o":["Sorts by the 2nd part of each element","Returns only the 2nd element","Reverses the list","It raises an error"],"a":0,"e":"For each element, lambda returns the sort key — x[1]."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Review questions" data-sub="Q&A">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>What is a function? Explain it with an everyday example.</summary><p>A named, reusable block of code that performs a specific task. Example: a recipe produces a finished dish (the result) from ingredients (parameters); it is written once and used many times.</p></details>
+    <details class="qa"><summary>What are the advantages of using functions?</summary><p>Code is not repeated (DRY), the program becomes shorter and easier to read, a bug is fixed in one place, and a big project can be split into parts so a team can work on it and each part can be tested separately.</p></details>
+    <details class="qa"><summary>What parts does a function declaration consist of?</summary><p>The <code>def</code> keyword, the function name, the parameters in parentheses, a colon, and a body indented with 4 spaces (with an optional docstring and return).</p></details>
+    <details class="qa"><summary>What is the difference between a parameter and an argument?</summary><p>A parameter is the variable name in the declaration (the x in <code>def f(x)</code>); an argument is the actual value given at call time (the 5 in <code>f(5)</code>).</p></details>
+    <details class="qa"><summary>What is the difference between return and print?</summary><p>return sends the result back to the calling code and ends the function — the result can be stored and used in calculations. print only outputs to the screen; the function then returns None.</p></details>
+    <details class="qa"><summary>What does a function with no return return?</summary><p>The special value <code>None</code>.</p></details>
+    <details class="qa"><summary>Explain positional and keyword arguments with an example.</summary><p>Positional: <code>tanishtir("Ali", 18)</code> — by order. Keyword: <code>tanishtir(yosh=18, ism="Ali")</code> — by name, the order does not matter. When they are mixed, the positional ones come first.</p></details>
+    <details class="qa"><summary>What is a parameter with a default value and what restriction applies to it?</summary><p>A parameter with a value that is used when no argument is passed: <code>def f(a, b=2)</code>. Parameters with defaults must be written after those without defaults.</p></details>
+    <details class="qa"><summary>How does a function return several values?</summary><p><code>return a, b, c</code> — the values are returned as a tuple and unpacked in the form <code>x, y, z = f()</code>.</p></details>
+    <details class="qa"><summary>What is the call stack?</summary><p>A structure in which Python remembers which functions it is currently inside: every new call is added on top of the stack, removed when return happens, and control goes back to the calling function.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Independent work" data-sub="Assignment">
+  <h2>Independent work</h2>
+  <p>Independent work topic (functions block): <b>«Creating functions in Python: declaration, parameters, default and keyword arguments, return values. Splitting a program into functions (decomposition)»</b>.</p>
+  <ol class="num-list">
+    <li>Rewrite any 2 programs from earlier lessons (for example, a cash register or a calculator) using functions: at least 3 functions, each with a docstring.</li>
+    <li>Study 10 of the built-in functions (<code>abs</code>, <code>round</code>, <code>sorted</code>, <code>sum</code>, <code>min</code>, <code>max</code>, <code>len</code>, <code>pow</code>, <code>divmod</code>, <code>enumerate</code>) with <code>help()</code> and write one example for each.</li>
+    <li>Complete the following individual task: split the problem into at least 2 functions, and one of them should have a parameter with a default value.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual assignment"><script type="application/json">
+  ["Taxi: <code>yol_haqi(km, tarif=\"ekonom\")</code> [fare] — economy 2000, comfort 3000 soums/km, minimum fare 8000 soums. Print the total amount for several trips.","Scholarship: <code>stipendiya(orta_baho, asosiy=600000)</code> [scholarship(average_grade, base=600000)] — +25% if it is 5.0, +10% if above 4.5, 0 if below 3.0. Print a table for the group.","Kommunal: <code>elektr_tolov(kvt, tarif=1000)</code> va <code>gaz_tolov(m3, tarif=1500)</code>; oylik umumiy to‘lovni hisoblang.","Valyuta: <code>almashtir(summa, kurs, komissiya=0.5)</code> — komissiya foizini ayirib natijani qaytaring; 3 xil valyuta uchun sinang.","Sports: let <code>tezlik(masofa_m, vaqt_s)</code> [speed(distance_m, time_s)] return km/h, and <code>natija_bahosi(tezlik)</code> [result_rating(speed)] return «a’lo/yaxshi/qoniqarli» [excellent/good/satisfactory].","Shop: <code>savat_jami(narxlar, chegirma=0)</code> [cart_total(prices, discount=0)] and <code>qqs_bilan(summa, qqs=12)</code> [with_vat(amount, vat=12)]; print the receipt.","Geometriya: <code>tortburchak(a, b)</code> yuza va perimetrni birga qaytarsin; <code>kvadratmi(a, b)</code> bool qaytarsin.","Exam: <code>baho(ball)</code> [grade(score)] (5-point scale) and <code>reyting(ballar)</code> [rating(scores)] (min, max, average) — print the group report.","Phone plan: <code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code> [monthly_payment(minutes, sms, internet_gb, subscription=30000)] — calculate anything over the limit at the extra price.","Loan: <code>oylik_tolov(summa, oy, foiz=24)</code> [monthly_payment(amount, months, rate=24)] — return each monthly payment and the total overpayment using simple interest.","Parol: <code>parol_bahosi(parol)</code> 0–4 ball qaytarsin (uzunlik, raqam, katta harf, belgi); <code>maslahat(ball)</code> matn qaytarsin.","Age: <code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> [calculate_age(birth_year, current_year=2026)] and <code>toifa(yosh)</code> [category(age)] (bola/o‘smir/yosh/katta [child/teen/young/adult]) — print for 5 people."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
+  <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
+    <tr><td>The program runs without errors and gives the correct result</td><td>2</td></tr>
+    <tr><td>The problem is correctly split into at least 2 functions, and the result is returned with <code>return</code></td><td>1</td></tr>
+    <tr><td>Default values and keyword arguments are used appropriately</td><td>1</td></tr>
+    <tr><td>Functions have meaningful names (verbs, snake_case) and docstrings are written</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Summary" data-sub="Wrap-up">
+  <h2>Summary</h2>
+  <div class="takeaways">
+    <div><b>Function</b>A named, reusable block of code — a «recipe» or a «blender».</div>
+    <div><b>DRY</b>Repeated code is moved into a function: short, clear, fixed in one place.</div>
+    <div><b>def</b><code>def name(parameters):</code> + an indented body. Declaring ≠ executing.</div>
+    <div><b>Parameter / argument</b>The name in the declaration / the value in the call.</div>
+    <div><b>return</b>Returns the result and ends the function; if absent — None.</div>
+    <div><b>Arguments</b>Positional, keyword (<code>name=value</code>) and with default values.</div>
+    <div><b>Many values</b><code>return a, b</code> → tuple; <code>x, y = f()</code>.</div>
+    <div><b>Stack and lambda</b>The call stack remembers the sequence of functions; lambda is a mini function with one expression.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Your lesson results</h2>
+  <p style="color:var(--text-2);margin:0">Results are saved in this browser. Read all the sections, run the code and complete the tasks.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>← Previous lesson</small><b>Lecture 7. Working with arrays (list, array) in Python</b></a><a class="next" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>Next lesson →</small><b>Lecture 9. Importing and using additional libraries in Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'da26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'da26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('da26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('da26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' sections'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Test your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Result':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'Good result. Review the questions you got wrong.':p>=56?'Satisfactory. Read the topic through once more.':'Reread the topic and take the test again.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers (out of '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Try again</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'Incorrect')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Again'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Pick from the left column first'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequence','Put in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items or use the ↑ ↓ buttons to put them in the right order, then click “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Great job.':'<b>'+got+' / '+data.length+'</b> items are in the right place. Rearrange the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequence'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which key?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>Streak: <b>'+streak+'</b></span><span>Best: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Keyboard shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Click the dots to explore');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Pick a dot</b><p>Click the numbered dots on the image — what each element does will appear here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' learned'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual assignment','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g., 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your variant — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — as the list repeats, this number matches variant '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Done'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Done'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' pts'):(n+' / '+items.length+' done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Continue';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time’s up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall exercise score</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all results and marks for this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Experiment predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Collapse all':'Expand all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Experiment '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — complete it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is that? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: My observations and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Done')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Predicting first makes learning more effective. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Done'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=45e6655f"></script>
+</body>
+</html>
