@@ -1192,3 +1192,12 @@
 })();
 /* ===ASBOBLAR_OXIRI=== */
 /* ASBOB-OXIR */
+
+/* GoatCounter: tashriflar statistikasi (cookie ishlatmaydi) */
+(function () {
+  if (!/github\.io$/.test(location.hostname) || document.querySelector("script[data-goatcounter]")) return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://eduhakimov.goatcounter.com/count");
+  document.head.appendChild(s);
+})();
