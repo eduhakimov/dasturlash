@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лекция 11. Создание графических объектов в Python и работа с ними — Основы программирования</title>
+<title>Лекция 11. Создание графических объектов и работа с ними в Python — Основы программирования</title>
 <meta name="description" content="Каждая картинка в Instagram, стикер в Telegram, каждый кадр в PUBG — это графические объекты, составленные из миллионов цветных точек. На этом уроке вы поймёте, как «рисуется» экран, узнаете, что такое пиксель, координаты и цвет RGB, нарисуете с помощью черепашки turtle фигуры, звёзды, цветы и флаг Узбекистана">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "Создание графических объектов в Python и работа с ними", "lead": "Каждая картинка в Instagram, стикер в Telegram, каждый кадр в PUBG — это миллионы цветных точек, из которых составлены <b>графические объекты</b>. На этом уроке вы поймёте, как «рисуется» экран: что такое пиксель, координаты и цвет RGB, нарисуете с помощью черепашки <b>turtle</b> фигуры, звёзды, цветы и флаг Узбекистана, а затем познакомитесь с «игровым циклом» библиотеки <b>pygame</b>, на которой пишут настоящие игры. Код turtle работает прямо на этой странице.", "duration": "4 академических часа (160 минут)", "goals": ["вы сможете на примерах объяснить понятия графического объекта, пикселя, размера экрана (разрешения), цвета RGB и HEX-кода", "вы сможете различать системы координат turtle (центр — (0, 0), ось y вверх) и экрана (левый верхний угол — (0, 0), ось y вниз) и переносить точку из одной в другую", "вы сможете назвать различия между векторной и растровой графикой, их преимущества и недостатки", "вы сможете с помощью команд turtle (forward, left, goto, circle, color, begin_fill, write) и цикла for нарисовать многоугольник, звезду, спираль, цветок и флаг", "вы сможете, используя несколько объектов Turtle() и функции, разбить сложный рисунок на части и нарисовать его", "вы сможете объяснить структуру программы pygame (init, set_mode, игровой цикл: события → обновление → отрисовка → flip, FPS) и запустить её на своём компьютере"], "plan": ["Понятие графического объекта", "Рисование графических объектов в библиотеке Turtle", "Создание графических объектов с помощью Pygame"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "Создание графических объектов и работа с ними в Python", "lead": "Каждая картинка в Instagram, стикер в Telegram, каждый кадр в PUBG — это миллионы цветных точек, из которых составлены <b>графические объекты</b>. На этом уроке вы поймёте, как «рисуется» экран: что такое пиксель, координаты и цвет RGB, нарисуете с помощью черепашки <b>turtle</b> фигуры, звёзды, цветы и флаг Узбекистана, а затем познакомитесь с «игровым циклом» библиотеки <b>pygame</b>, на которой пишут настоящие игры. Код turtle работает прямо на этой странице.", "duration": "4 академических часа (160 минут)", "goals": ["вы сможете на примерах объяснить понятия графического объекта, пикселя, размера экрана (разрешения), цвета RGB и HEX-кода", "вы сможете различать системы координат turtle (центр — (0, 0), ось y вверх) и экрана (левый верхний угол — (0, 0), ось y вниз) и переносить точку из одной в другую", "вы сможете назвать различия между векторной и растровой графикой, их преимущества и недостатки", "вы сможете с помощью команд turtle (forward, left, goto, circle, color, begin_fill, write) и цикла for нарисовать многоугольник, звезду, спираль, цветок и флаг", "вы сможете, используя несколько объектов Turtle() и функции, разбить сложный рисунок на части и нарисовать его", "вы сможете объяснить структуру программы pygame (init, set_mode, игровой цикл: события → обновление → отрисовка → flip, FPS) и запустить её на своём компьютере"], "plan": ["Понятие графического объекта", "Рисование графических объектов в библиотеке Turtle", "Создание графических объектов с помощью Pygame"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -624,8 +624,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционное занятие · Python</span>
-  <h1>Создание графических объектов в Python и работа с ними</h1>
+  <span class="kicker">Лекция · Python</span>
+  <h1>Создание графических объектов и работа с ними в Python</h1>
   <p class="lead">Каждая картинка в Instagram, стикер в Telegram, каждый кадр в PUBG — это миллионы цветных точек, из которых составлены <b>графические объекты</b>. На этом уроке вы поймёте, как «рисуется» экран: что такое пиксель, координаты и цвет RGB, нарисуете с помощью черепашки <b>turtle</b> фигуры, звёзды, цветы и флаг Узбекистана, а затем познакомитесь с «игровым циклом» библиотеки <b>pygame</b>, на которой пишут настоящие игры. Код turtle работает прямо на этой странице.</p>
   <div class="meta">
     <span class="chip">📘 <b>Лекция 11</b></span>
@@ -960,7 +960,7 @@ turtle.done()           # oynani ochiq qoldirish
     <tr><td><code>pencolor(c)</code> / <code>fillcolor(c)</code></td><td>—</td><td>только цвет линии / только цвет заливки</td></tr>
     <tr><td><code>pensize(w)</code></td><td><code>width</code></td><td>толщина линии</td></tr>
     <tr><td><code>begin_fill()</code> … <code>end_fill()</code></td><td>—</td><td>закрашивание замкнутой фигуры, нарисованной между ними, цветом заливки</td></tr>
-    <tr><td><code>write(текст, align=…, font=…)</code></td><td>—</td><td>написать текст в текущей точке</td></tr>
+    <tr><td><code>write(matn, align=…, font=…)</code></td><td>—</td><td>написать текст в текущей точке</td></tr>
     <tr><td><code>speed(s)</code></td><td>—</td><td>скорость: 1 (медленно) … 10 (быстро), 0 — самая быстрая (без анимации)</td></tr>
     <tr><td><code>hideturtle()</code> / <code>showturtle()</code></td><td><code>ht</code> / <code>st</code></td><td>скрыть / показать черепашку</td></tr>
     <tr><td><code>position()</code>, <code>xcor()</code>, <code>ycor()</code>, <code>heading()</code></td><td><code>pos</code></td><td>узнать текущее положение и направление</td></tr>
@@ -1002,7 +1002,7 @@ turtle.done()
   </script></div>
 
   <h3>Цвета и заливка</h3>
-  <p>Чтобы закрасить замкнутую фигуру, рисуйте её между <code>begin_fill()</code> и <code>end_fill()</code>. Цвет заливки задаётся с помощью <code>fillcolor()</code> или <code>color(линия, заливка)</code>.</p>
+  <p>Чтобы закрасить замкнутую фигуру, рисуйте её между <code>begin_fill()</code> и <code>end_fill()</code>. Цвет заливки задаётся с помощью <code>fillcolor()</code> или <code>color(chiziq, ichki)</code>.</p>
   <div class="w-py" id="py-5" data-title="Закрашенные фигуры" data-desc="Три закрашенные фигуры. Меняйте цвета; названия цветов: red, orange, gold, green, teal, blue, navy, purple, pink, brown, gray…">
   <script type="text/plain" class="kod">
 import turtle
@@ -1419,13 +1419,13 @@ pygame.quit()                                  <span class="tc"># 4. Завер�
   <h3>Графические примитивы: pygame.draw</h3>
   <div class="table-wrap"><div class="cap">Таблица 11.6. Основные функции модуля pygame.draw</div>
   <table><thead><tr><th>Функция</th><th>Что рисует</th><th>Пример</th></tr></thead><tbody>
-    <tr><td><code>rect(поверхность, цвет, (x, y, ширина, высота), толщина=0)</code></td><td>прямоугольник; (x, y) — левый верхний угол</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
-    <tr><td><code>circle(поверхность, цвет, (x, y), r, толщина=0)</code></td><td>круг; (x, y) — <b>центр</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
-    <tr><td><code>line(поверхность, цвет, начало, конец, толщина=1)</code></td><td>отрезок</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
-    <tr><td><code>polygon(поверхность, цвет, точки, толщина=0)</code></td><td>многоугольник</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
-    <tr><td><code>ellipse(поверхность, цвет, (x, y, ширина, высота), толщина=0)</code></td><td>эллипс, вписанный в прямоугольник</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
+    <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>прямоугольник; (x, y) — левый верхний угол</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
+    <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>круг; (x, y) — <b>центр</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
+    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>отрезок</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
+    <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>многоугольник</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
+    <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>эллипс, вписанный в прямоугольник</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
   </tbody></table></div>
-  <p><code>толщина=0</code> (по умолчанию) — фигура закрашивается полностью; положительное число — рисуется только граница такой толщины. Цвет можно задать кортежем <code>(R, G, B)</code>, <code>"#RRGGBB"</code> или названием (<code>"red"</code>).</p>
+  <p><code>qalinlik=0</code> — фигура закрашивается полностью; положительное число — рисуется только граница такой толщины. Цвет можно задать кортежем <code>(R, G, B)</code>, <code>"#RRGGBB"</code> или названием (<code>"red"</code>).</p>
   <pre class="code"><span class="code-cap">manzara.py — ночной город с помощью pygame.draw</span><span class="tk">import</span> pygame
 
 pygame.init()
@@ -1545,12 +1545,12 @@ ishlayapti = <span class="tk">True</span>
     soat.tick(<span class="tn">60</span>)
 
 pygame.quit()</pre>
-  <div class="callout note"><span class="ct">Объект Rect</span><p><code>pygame.Rect(x, y, ширина, высота)</code> — графический объект-прямоугольник. У него есть полезные свойства: <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, <code>center</code>, <code>topleft</code>, и методы: <code>colliderect()</code> (пересекаются ли два прямоугольника?), <code>collidepoint(x, y)</code> (находится ли точка внутри?). «Обнаружение столкновений» (collision detection) в играх выполняется именно так.</p></div>
+  <div class="callout note"><span class="ct">Объект Rect</span><p><code>pygame.Rect(x, y, eni, boyi)</code> — графический объект-прямоугольник. У него есть полезные свойства: <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, <code>center</code>, <code>topleft</code>, и методы: <code>colliderect()</code> (пересекаются ли два прямоугольника?), <code>collidepoint(x, y)</code> (находится ли точка внутри?). «Обнаружение столкновений» (collision detection) в играх выполняется именно так.</p></div>
 
   <h3>Какую библиотеку выбрать?</h3>
   <div class="table-wrap"><div class="cap">Таблица 11.8. Сравнение графических библиотек Python</div>
   <table><thead><tr><th>Критерий</th><th>turtle</th><th>pygame</th><th>tkinter Canvas</th></tr></thead><tbody>
-    <tr><td>Установка</td><td>стандартная (не обязательно)</td><td><code>pip install pygame</code></td><td>стандартная</td></tr>
+    <tr><td>Установка</td><td>стандартная (не обязательно)</td><td><code>pip install pygame</code></td><td>стандарт</td></tr>
     <tr><td>Координаты</td><td>(0, 0) в центре, y ↑</td><td>(0, 0) в левом верхнем углу, y ↓</td><td>(0, 0) в левом верхнем углу, y ↓</td></tr>
     <tr><td>Скорость</td><td>медленно</td><td>быстро (60+ кадров в секунду)</td><td>средне</td></tr>
     <tr><td>Для кого / для чего</td><td>обучение, геометрические узоры, фракталы</td><td>2D-игры, симуляции, мультимедиа</td><td>диаграмма, чертёж в приложении (внутри GUI)</td></tr>
@@ -1738,7 +1738,7 @@ turtle.done()
     <details class="qa"><summary>Различия и применение растровой и векторной графики.</summary><p>Растр хранит пиксели (фото, PNG/JPG), при увеличении размывается. Вектор хранит формулы (логотип, шрифт, SVG/PDF), чёток при любом увеличении.</p></details>
     <details class="qa"><summary>Как в turtle рисуется правильный n-угольник? Почему поворот равен 360 / n?</summary><p><code>for i in range(n): t.forward(a); t.left(360 / n)</code>. При обходе фигуры черепашка поворачивается суммарно на 360°, и этот угол делится поровну между n вершинами (внешний угол).</p></details>
     <details class="qa"><summary>Как вместе используются penup(), pendown(), goto()?</summary><p>Чтобы перейти в другое место, не оставляя следа: <code>penup()</code> → <code>goto(x, y)</code> → <code>pendown()</code>. Иначе goto тоже нарисует линию.</p></details>
-    <details class="qa"><summary>Как закрашивается фигура? Как задаются цвета?</summary><p><code>color(линия, заливка)</code> или <code>fillcolor()</code>, затем <code>begin_fill()</code> … замкнутая фигура … <code>end_fill()</code>. Цвет задаётся названием, HEX или кортежем (r, g, b) (для 0–255 — <code>colormode(255)</code>).</p></details>
+    <details class="qa"><summary>Как закрашивается фигура? Как задаются цвета?</summary><p><code>color(chiziq, ichki)</code> или <code>fillcolor()</code>, затем <code>begin_fill()</code> … замкнутая фигура … <code>end_fill()</code>. Цвет задаётся названием, HEX или кортежем (r, g, b) (для 0–255 — <code>colormode(255)</code>).</p></details>
     <details class="qa"><summary>Назовите основную структуру (скелет) программы Pygame.</summary><p><code>pygame.init()</code> → <code>set_mode()</code> → игровой цикл: чтение событий (<code>event.get()</code>, QUIT), обновление состояния, <code>fill()</code> и рисование, <code>display.flip()</code>, <code>clock.tick(FPS)</code> → <code>pygame.quit()</code>.</p></details>
     <details class="qa"><summary>Что такое FPS и как им управляют в pygame?</summary><p>Количество кадров в секунду. <code>soat = pygame.time.Clock()</code> и <code>soat.tick(60)</code> в цикле — не превысит 60 FPS; скорость игры не будет зависеть от компьютера.</p></details>
   </div>
@@ -1786,8 +1786,8 @@ turtle.done()
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>← Предыдущий урок</small><b>Лекция 10. Работа с символами (characters) и текстами (string) в Python. Чтение и запись данных из файлов в Python</b></a><a class="next" href="12_Pythonda_GUI_grafik_interfeys_yaratish.html"><small>Следующий урок →</small><b>Лекция 12. Создание GUI (графического интерфейса) в Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>← Предыдущее занятие</small><b>Лекция 10. Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python</b></a><a class="next" href="12_Pythonda_GUI_grafik_interfeys_yaratish.html"><small>Следующее занятие →</small><b>Лекция 12. Создание GUI (графического интерфейса) в Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

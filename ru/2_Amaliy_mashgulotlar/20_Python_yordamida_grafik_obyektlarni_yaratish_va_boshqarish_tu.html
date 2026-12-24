@@ -1265,7 +1265,7 @@ oyna.mainloop()
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Признак</th><th>Исправление</th></tr></thead><tbody>
     <tr><td>Внутри функции нет <code>setheading(0)</code></td><td>вторая фигура рисуется криво</td><td>восстанавливайте направление в начале каждой фигуры</td></tr>
-    <tr><td>Нет <code>penup()</code> перед <code>goto</code></td><td>лишние линии между фигурами</td><td><code>penup() → goto() → pendown()</code></td></tr>
+    <tr><td>Нет <code>goto</code> перед <code>penup()</code></td><td>лишние линии между фигурами</td><td><code>penup() → goto() → pendown()</code></td></tr>
     <tr><td>Рисование круга от <code>goto(x, y)</code></td><td>центр круга выше на r</td><td><code>goto(x, y - r)</code></td></tr>
     <tr><td>Измерение расстояния после <code>goto</code></td><td>получается расстояние 0</td><td>сначала <code>distance()</code>, затем <code>goto()</code></td></tr>
     <tr><td><code>range(1, n)</code> — вместо n получается n − 1</td><td>фигура не замыкается / на одну меньше</td><td><code>range(n)</code> или <code>range(1, n + 1)</code></td></tr>
@@ -1414,7 +1414,7 @@ turtle.done()
     <details class="qa"><summary>Что вы понимаете под «управлением» графическим объектом? Приведите пример.</summary><p>Изменение и чтение состояния объекта: меняем с помощью <code>t.goto()</code>, <code>t.setheading()</code>, <code>t.color()</code>; читаем с помощью <code>t.position()</code>, <code>t.heading()</code>, <code>t.distance()</code>.</p></details>
     <details class="qa"><summary>В чём разница между left/right и setheading?</summary><p>left/right поворачивают относительно текущего направления; setheading же устанавливает направление на точный угол независимо от прежнего состояния.</p></details>
     <details class="qa"><summary>Почему heading() возвращает 270, а не −90?</summary><p>Угол хранится по модулю 360 и всегда лежит в диапазоне 0…360: (0 − 90) % 360 = 270.</p></details>
-    <details class="qa"><summary>Как перевести угол часов в направление turtle?</summary><p>Угол часов измеряется от 12 (сверху) по часовой стрелке, а в turtle — от направления вправо против часовой: <code>направление = 90 − угол_часов</code>.</p></details>
+    <details class="qa"><summary>Как перевести угол часов в направление turtle?</summary><p>Угол часов измеряется от 12 (сверху) по часовой стрелке, а в turtle — от направления вправо против часовой: <code>yo‘nalish = 90 − soat_burchagi</code>.</p></details>
     <details class="qa"><summary>Как вычислить внутренний угол, периметр и площадь правильного n-угольника?</summary><p>Внутренний: 180 − 360 / n; периметр: n · a; площадь: n · a² / (4 · tg(π / n)).</p></details>
     <details class="qa"><summary>На что обращать внимание при написании функции, рисующей фигуру?</summary><p>Параметры (положение, размер, цвет); в начале penup → goto → setheading(0) → pendown; пара begin_fill/end_fill для закраски; при необходимости — return результата вычислений.</p></details>
     <details class="qa"><summary>Как определить цвет клетки на шахматной доске?</summary><p>По чётности суммы индексов строки i и столбца j: <code>(i + j) % 2</code>.</p></details>
@@ -1459,7 +1459,7 @@ turtle.done()
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>← Предыдущее занятие</small><b>Практическое занятие 19. Обработка ошибок и исключений. Управление ошибками в программе с помощью операторов try, except, finally</b></a><a class="next" href="21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><small>Следующее занятие →</small><b>Практическое занятие 21. Создание графического интерфейса с помощью GUI-элементов. Разработка простых программ с графическим интерфейсом с помощью библиотеки Tkinter</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

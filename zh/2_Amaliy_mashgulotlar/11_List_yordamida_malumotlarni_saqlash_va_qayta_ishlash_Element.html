@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 11。用 List 存储和处理数据。元素的添加、删除、查找和排序 — 程序设计基础</title>
+<title>实践课 11. 用 List 存储和处理数据。添加、删除、查找和排序元素 — 程序设计基础</title>
 <meta name="description" content="今天你将对列表“亲手操作”：统计小组成绩，管理播放列表，模拟排队，并编写你的第一个排序算法。每道题都由自动测试来检查。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "用 List 存储和处理数据。元素的添加、删除、查找和排序", "lead": "今天你将对列表“亲手操作”：统计小组成绩，管理播放列表，模拟排队，并编写你的第一个<b>排序算法</b>。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["你能把输入的一行转换成数字列表，并用 sum、max、min、len 计算统计量", "你能用循环遍历列表，按条件统计元素，并把元素收集到新的列表中", "你能用 append、insert、remove、pop 无差错地添加和删除元素", "你能用 in、index、count 解决查找和确定位置的题目", "你能用 sort、sorted、reverse 进行排序，并讲清楚冒泡排序算法", "你能找出并修正使用列表时的典型错误（sort() → None、在循环中删除元素）"], "plan": ["用 List 存储和处理数据", "元素的添加、删除、查找和排序"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "用 List 存储和处理数据。添加、删除、查找和排序元素", "lead": "今天你将对列表“亲手操作”：统计小组成绩，管理播放列表，模拟排队，并编写你的第一个<b>排序算法</b>。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["你能把输入的一行转换成数字列表，并用 sum、max、min、len 计算统计量", "你能用循环遍历列表，按条件统计元素，并把元素收集到新的列表中", "你能用 append、insert、remove、pop 无差错地添加和删除元素", "你能用 in、index、count 解决查找和确定位置的题目", "你能用 sort、sorted、reverse 进行排序，并讲清楚冒泡排序算法", "你能找出并修正使用列表时的典型错误（sort() → None、在循环中删除元素）"], "plan": ["用 List 存储和处理数据", "元素的添加、删除、查找和排序"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">用 List 存储和处理数据。元素的添加、删除、查找和排序</h1>
+  <h1 class="uzun">用 List 存储和处理数据。添加、删除、查找和排序元素</h1>
   <p class="lead">今天你将对列表“亲手操作”：统计小组成绩，管理播放列表，模拟排队，并编写你的第一个<b>排序算法</b>。每道题都由自动测试来检查。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 11</b></span>
@@ -654,14 +654,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">我们把第 7 讲中最有用的内容汇总成一张表。做题时请随时回来查看这张表。</p>
   <div class="table-wrap"><div class="cap">表 11.1　List 使用“小抄”</div>
   <table><thead><tr><th>任务</th><th>代码</th><th>说明</th></tr></thead><tbody>
     <tr><td>从一行读入数字</td><td><code>a = list(map(int, input().split()))</code></td><td>«5 3 9» → <code>[5, 3, 9]</code></td></tr>
     <tr><td>从一行读入单词</td><td><code>a = input().split()</code></td><td>元素是字符串</td></tr>
-    <tr><td>统计</td><td><code>sum(a)</code>、<code>len(a)</code>、<code>max(a)</code>、<code>min(a)</code></td><td>平均值 = <code>sum(a) / len(a)</code></td></tr>
+    <tr><td>统计学</td><td><code>sum(a)</code>、<code>len(a)</code>、<code>max(a)</code>、<code>min(a)</code></td><td>平均值 = <code>sum(a) / len(a)</code></td></tr>
     <tr><td>添加</td><td><code>a.append(x)</code>、<code>a.insert(i, x)</code></td><td>添加到末尾 / 添加到第 i 个位置</td></tr>
     <tr><td>删除</td><td><code>a.remove(x)</code>、<code>a.pop()</code>、<code>a.pop(i)</code></td><td>按值删除 / 删除最后一个 / 按下标删除</td></tr>
     <tr><td>查找</td><td><code>x in a</code>、<code>a.index(x)</code>、<code>a.count(x)</code></td><td>index——如果 x 不存在，会报 ValueError</td></tr>
@@ -725,7 +725,7 @@ a = [4, 5, 5]
 print(sum(a) / len(a))
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-3" data-title="1. 平均分" data-desc="在一行中输入分数。以“O‘rtacha: X”（O‘rtacha = 平均）的格式输出，小数点后保留 1 位。" data-stdin="85 90 78">
   <script type="text/plain" class="kod">
 ballar = list(map(int, input().split()))
@@ -809,8 +809,8 @@ print("Jami:", jami)
     <div class="a11-maq" id="a11-maqsad">🎯 目标模式已关闭。你可以自由尝试，或者点击“目标”按钮。</div>
     <div class="a11-q" id="a11-qator"></div>
     <div class="a11-ctl">
-      <label>x = <input type="text" id="a11-x" value="Lola" aria-label="值"></label>
-      <label>i = <input type="text" class="kichik" id="a11-i" value="0" aria-label="下标"></label>
+      <label>x = <input type="text" id="a11-x" value="Lola" aria-label="数值"></label>
+      <label>i = <input type="text" class="kichik" id="a11-i" value="0" aria-label="索引"></label>
     </div>
     <div class="a11-ctl">
       <button class="btn sm" type="button" data-m="append">append(x)</button>
@@ -970,7 +970,7 @@ print(a.sort())
 print(a)
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-9" data-title="5. 联系人查找" data-desc="第 1 行输入联系人的名字，第 2 行输入要查找的名字。如果存在，输出“Topildi: k-o‘rinda”（找到了：在第 k 个位置）（第一次出现的位置，从 1 开始数），否则输出“Topilmadi”（未找到）。" data-stdin="Aziz Malika Jasur Dilnoza\nJasur">
   <script type="text/plain" class="kod">
 kontaktlar = input().split()
@@ -1189,8 +1189,8 @@ print(f"O‘rtacha: {ortacha:.1f}")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><small>← 上一课</small><b>实践课 10。使用嵌套循环。复杂的重复过程与表格形式结果的生成</b></a><a class="next" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>下一课 →</small><b>实践课 12。用数组和多维数组处理数据。二维数组的使用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><small>← 上一课</small><b>实践课 10. 使用嵌套循环。复杂的重复过程以及生成表格形式的结果</b></a><a class="next" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>下一课 →</small><b>实践课 12. 用 Array 和多维数组处理数据。处理二维数组</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

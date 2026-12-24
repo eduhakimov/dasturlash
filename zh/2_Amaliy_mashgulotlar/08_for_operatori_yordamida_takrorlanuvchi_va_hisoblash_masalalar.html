@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 8。使用 for 语句编写循环和计算类程序 — 程序设计基础</title>
+<title>实践课 8. 用 for 语句编写重复和计算类题目的程序 — 程序设计基础</title>
 <meta name="description" content="每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是重复性的计算。今天你将借助 for 和 range() 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写用于校验 Payme ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "py", "title": "使用 for 语句编写循环和计算类程序", "lead": "每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能根据题目要求合理选择 range(start, stop, step) 的参数", "你能正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们", "你能在循环中用 input() 读取 n 个值并进行统计计算", "你能用 for 遍历字符串中的字符，并对它们进行计算", "你能编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序"], "plan": ["使用 for 语句编写循环和计算类程序"], "file": "08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "py", "title": "用 for 语句编写重复和计算类题目的程序", "lead": "每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能根据题目要求合理选择 range(start, stop, step) 的参数", "你能正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们", "你能在循环中用 input() 读取 n 个值并进行统计计算", "你能用 for 遍历字符串中的字符，并对它们进行计算", "你能编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序"], "plan": ["用 for 语句编写重复和计算类题目的程序"], "file": "08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1>使用 for 语句编写循环和计算类程序</h1>
+  <h1>用 for 语句编写重复和计算类题目的程序</h1>
   <p class="lead">每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 8</b></span>
@@ -635,12 +635,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能根据题目要求合理选择 range(start, stop, step) 的参数</li><li>你能正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们</li><li>你能在循环中用 input() 读取 n 个值并进行统计计算</li><li>你能用 for 遍历字符串中的字符，并对它们进行计算</li><li>你能编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用 for 语句编写循环和计算类程序</li></ol></div></div><div class="pyto"><p>遇到每道循环题，都先问自己三个问题：<b>1）什么在重复？2）重复几次（range 怎么写）？3）结果累积在哪个变量里？</b> 这三个问题有了答案，代码也就写好了。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能根据题目要求合理选择 range(start, stop, step) 的参数</li><li>你能正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们</li><li>你能在循环中用 input() 读取 n 个值并进行统计计算</li><li>你能用 for 遍历字符串中的字符，并对它们进行计算</li><li>你能编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 for 语句编写重复和计算类题目的程序</li></ol></div></div><div class="pyto"><p>遇到每道循环题，都先问自己三个问题：<b>1）什么在重复？2）重复几次（range 怎么写）？3）结果累积在哪个变量里？</b> 这三个问题有了答案，代码也就写好了。</p></div></section>
 <div class="hook"><b class="q">1 到 1 000 000 的所有数之和是多少？</b><p>如果手工相加，每秒加一个数，大约需要 11.5 天。而 Python 用 <code>for</code> 循环，不到一秒钟就能完成。计算机真正的力量在于<b>把枯燥的工作无差错地重复一百万遍</b>。今天的实践课，我们就来学习如何运用这种力量。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"循环体（loop body）","d":"<code>for</code> 那一行之后带缩进书写的、每次迭代都会执行的代码行。"},
    {"t":"循环变量","d":"<code>for i in …</code> 中的 <code>i</code>。每次迭代都取序列中的下一个值。"},
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <pre class="code"><span class="code-cap">for——总体形式</span><span class="tk">for</span> 变量 <span class="tk">in</span> 序列:
     循环体          <span class="tc"># 每个元素执行一次</span>
 循环之后的代码      <span class="tc"># 循环结束后执行一次</span></pre>
@@ -664,8 +664,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>求和</td><td><code>s = 0</code></td><td><code>s += x</code></td><td>每月支出总额</td></tr>
     <tr><td>求积</td><td><code>p = 1</code></td><td><code>p *= x</code></td><td>阶乘、乘方</td></tr>
     <tr><td>计数</td><td><code>k = 0</code></td><td><code>if shart: k += 1</code></td><td>通过考试的人数</td></tr>
-    <tr><td>最大值</td><td><code>eng = 第一个值</code></td><td><code>if x &gt; eng: eng = x</code></td><td>最高分</td></tr>
-    <tr><td>最小值</td><td><code>eng = 第一个值</code></td><td><code>if x &lt; eng: eng = x</code></td><td>最便宜的价格</td></tr>
+    <tr><td>最大值</td><td><code>eng = birinchi qiymat</code></td><td><code>if x &gt; eng: eng = x</code></td><td>最高分</td></tr>
+    <tr><td>最小值</td><td><code>eng = birinchi qiymat</code></td><td><code>if x &lt; eng: eng = x</code></td><td>最便宜的价格</td></tr>
     <tr><td>标志</td><td><code>bor = False</code></td><td><code>if shart: bor = True</code></td><td>有没有欠费的学生？</td></tr>
     <tr><td>拼接字符串</td><td><code>t = ""</code></td><td><code>t += belgi</code></td><td>把文本倒着写</td></tr>
   </tbody></table></div>
@@ -679,7 +679,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </section>
 
 <section class="sec" data-toc="用 for 做计算" data-sub="实践课 8">
-  <h2>使用 for 语句编写循环和计算类程序</h2>
+  <h2>用 for 语句编写重复和计算类题目的程序</h2>
   <p class="lead-p">四道示例题：每道题先回答“三个问题”，然后看代码并逐步观察运行。</p>
 
   <h3>游戏：猜出 range()</h3>
@@ -802,8 +802,8 @@ for yil in range(1, yillar + 1):
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习题" data-sub="练习">
-  <h2>自主练习题</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">8 道题——由易到难。<code>input()</code> 不带提示语。输出格式要和示例一致。</p>
 
   <div class="w-py" id="py-4" data-title="1. 倒计时" data-desc="输入 n。把从 n 到 1 的数各占一行输出，最后输出“Start!”（开始！）。" data-stdin="5">
@@ -903,7 +903,7 @@ for _ in range(n):
 print()
   </script></div>
 
-  <div class="w-py" id="py-10" data-title="7. 是素数吗？" data-desc="输入自然数 n。如果它是素数，输出“Tub”（素数），否则输出“Tub emas”（不是素数）。（1 不是素数。）用 for 数一数因数，或者使用“标志”。" data-stdin="97">
+  <div class="w-py" id="py-10" data-title="7. 是素数吗？" data-desc="输入一个自然数 n。如果是质数输出 «Tub»，否则输出 «Tub emas»。（1 不是质数。）用 for 统计因数，或使用“标志变量”。" data-stdin="97">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -920,7 +920,7 @@ else:
     print("Tub emas")
   </script></div>
 
-  <div class="w-py" id="py-11" data-title="8. 把字符串倒着写" data-desc="输入一个单词。倒序输出它，并在下一行写：如果是回文就输出“Palindrom”（回文），否则输出“Palindrom emas”（不是回文）（不区分大小写）。不要使用切片（[::-1]）——用 for 和字符串拼接来完成。" data-stdin="Kiyik">
+  <div class="w-py" id="py-11" data-title="8. 把字符串倒着写" data-desc="输入一个单词。将它倒序输出，下一行如果是回文输出 «Palindrom»，否则输出 «Palindrom emas»（不区分大小写）。不要使用切片（[::-1]）——用 for 和字符串拼接完成。" data-stdin="Kiyik">
   <script type="text/plain" class="kod">
 soz = input()
   </script>
@@ -1011,7 +1011,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"<code>for i in range(2, 20, 5): print(i, end=\" \")</code> 的结果是？","o":["2 7 12 17","2 7 12 17 22","5 10 15","2 5 10 15"],"a":0,"e":"从 2 开始，步长为 5，小于 20 的数：2, 7, 12, 17。"},
    {"q":"<code>p = 1</code>；<code>for i in range(1, 5): p *= 2</code>；p = ？","o":["16","8","32","10"],"a":0,"e":"循环执行 4 次：1·2·2·2·2 = 16。"},
    {"q":"如果不需要循环变量，建议用什么名字？","o":["_","i","x","None"],"a":0,"e":"<code>for _ in range(n):</code>——表示“我不需要这个值”的约定。"},
@@ -1081,8 +1081,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><small>← 上一课</small><b>实践课 7。使用 if、if...else 和 if...elif...else 语句编写分支程序</b></a><a class="next" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>下一课 →</small><b>实践课 9。使用 while 语句编写循环程序。处理无限循环和条件循环</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><small>← 上一课</small><b>实践课 7. 借助 if、if...else 和 if...elif...else 语句编写分支程序</b></a><a class="next" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>下一课 →</small><b>实践课 9. 用 while 语句编写循环类题目的程序。使用无限循环和条件循环</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

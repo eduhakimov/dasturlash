@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 12. Creating a GUI (Graphical Interface) in Python — Programming Fundamentals</title>
+<title>Lecture 12. Creating a GUI (graphical interface) in Python — Programming Fundamentals</title>
 <meta name="description" content="Click, Payme, Telegram, Uzum: none of them asks you to type a command. You press a button, type into a field, choose from a list. These are graphical user interfaces (GUI). In this lesson you will understand how a GUI &quot;thinks&quot; (event-driven programming), create a window, text, buttons and input fields with Tkinter">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "py", "title": "Creating a GUI (Graphical Interface) in Python", "lead": "Click, Payme, Telegram, Uzum: none of them asks you to type a command. You press a button, type into a field, choose from a list. These are a <b>graphical user interface (GUI)</b>. In this lesson you will understand how a GUI \"thinks\" (event-driven programming), create a window, text, buttons and input fields with <b>Tkinter</b> (they run right on this page), and get to know the professional <b>PyQt5</b> library.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between GUI and CLI interfaces, and the advantages and main elements (widgets) of a GUI", "describe, with examples, the concepts of event-driven programming, the event loop (mainloop) and the callback function", "create the Tk window and the Label, Button, Entry, Checkbutton, Radiobutton and Spinbox widgets in Tkinter, and connect functions to them through command", "arrange widgets neatly using the pack() and grid() layout managers", "write a simple application that interacts with the user using StringVar/IntVar and messagebox", "explain the structure of a PyQt5 program (QApplication, QWidget, layout, signal–slot, exec_) and compare it with Tkinter"], "plan": ["The concept and importance of GUI", "Creating a GUI with the Tkinter library", "Using the PyQt5 library"], "file": "12_Pythonda_GUI_grafik_interfeys_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "py", "title": "Creating a GUI (graphical interface) in Python", "lead": "Click, Payme, Telegram, Uzum: none of them asks you to type a command. You press a button, type into a field, choose from a list. These are a <b>graphical user interface (GUI)</b>. In this lesson you will understand how a GUI \"thinks\" (event-driven programming), create a window, text, buttons and input fields with <b>Tkinter</b> (they run right on this page), and get to know the professional <b>PyQt5</b> library.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the difference between GUI and CLI interfaces, and the advantages and main elements (widgets) of a GUI", "describe, with examples, the concepts of event-driven programming, the event loop (mainloop) and the callback function", "create the Tk window and the Label, Button, Entry, Checkbutton, Radiobutton and Spinbox widgets in Tkinter, and connect functions to them through command", "arrange widgets neatly using the pack() and grid() layout managers", "write a simple application that interacts with the user using StringVar/IntVar and messagebox", "explain the structure of a PyQt5 program (QApplication, QWidget, layout, signal–slot, exec_) and compare it with Tkinter"], "plan": ["The concept and importance of GUI", "Creating a GUI with the Tkinter library", "Using the PyQt5 library"], "file": "12_Pythonda_GUI_grafik_interfeys_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1>Creating a GUI (Graphical Interface) in Python</h1>
+  <h1>Creating a GUI (graphical interface) in Python</h1>
   <p class="lead">Click, Payme, Telegram, Uzum: none of them asks you to type a command. You press a button, type into a field, choose from a list. These are a <b>graphical user interface (GUI)</b>. In this lesson you will understand how a GUI "thinks" (event-driven programming), create a window, text, buttons and input fields with <b>Tkinter</b> (they run right on this page), and get to know the professional <b>PyQt5</b> library.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 12</b></span>
@@ -808,14 +808,14 @@ oyna.mainloop()                      # 3. Hodisalar sikli
   <div class="callout warn"><span class="ct">Important</span><p>Creating a widget (<code>tk.Label(...)</code>) does not yet <b>show</b> it in the window! Be sure to place it with a layout manager: <code>.pack()</code>, <code>.grid()</code> or <code>.place()</code>. And finally <code>mainloop()</code>: without it, on your computer the window opens and closes immediately.</p></div>
   <div class="table-wrap"><div class="cap">Table 12.3. Common widget parameters</div>
   <table><thead><tr><th>Parameter</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
-    <tr><td><code>text</code></td><td>the visible text</td><td><code>text="Send"</code></td></tr>
+    <tr><td><code>text</code></td><td>the visible text</td><td><code>text="Yuborish"</code></td></tr>
     <tr><td><code>font</code></td><td>font: (name, size, style)</td><td><code>font=("Arial", 14, "bold")</code></td></tr>
     <tr><td><code>fg</code> / <code>bg</code></td><td>text color / background color</td><td><code>fg="white", bg="#0099B5"</code></td></tr>
     <tr><td><code>width</code></td><td>width (in text widgets, the number of characters)</td><td><code>width=20</code></td></tr>
     <tr><td><code>padx</code> / <code>pady</code></td><td>inner padding</td><td><code>padx=10</code></td></tr>
     <tr><td><code>command</code></td><td>the function called when the button is pressed</td><td><code>command=hisobla</code> (no parentheses!)</td></tr>
   </tbody></table></div>
-  <p>You can change a widget's parameters even after it has been created: <code>yozuv.config(text="New text")</code> or <code>yozuv["text"] = "New text"</code>. Almost all the "liveliness" in a GUI works exactly like this.</p>
+  <p>You can change a widget's parameters even after it has been created: <code>yozuv.config(text="Yangi matn")</code> or <code>yozuv["text"] = "Yangi matn"</code>. Almost all the "liveliness" in a GUI works exactly like this.</p>
 
   <h3>Button and callback</h3>
   <p>We attach a function to a button through the <code>command</code> parameter. Note: the function name is written <b>without parentheses</b>. We are not calling the function; we are handing it to Tkinter with the instruction "call this when pressed".</p>
@@ -846,7 +846,7 @@ oyna.mainloop()
   </script></div>
 
   <h3>Input field: Entry</h3>
-  <p><code>Entry</code> is a single-line text field. It has three main methods: <code>get()</code> gets the text inside (always a <b>str</b>, just like <code>input()</code>!), <code>insert(0, text)</code> inserts text, <code>delete(0, tk.END)</code> clears it.</p>
+  <p><code>Entry</code> is a single-line text field. It has three main methods: <code>get()</code> gets the text inside (always a <b>str</b>, just like <code>input()</code>!), <code>insert(0, matn)</code> inserts text, <code>delete(0, tk.END)</code> clears it.</p>
   <div class="w-py" id="py-3" data-title="A greeting form" data-desc="Type your name and press the button or the Enter key. bind() attaches a function to a key event, not only to a button.">
   <script type="text/plain" class="kod">
 import tkinter as tk
@@ -1015,9 +1015,9 @@ oyna.mainloop()
   </script></div>
   <div class="table-wrap"><div class="cap">Table 12.5. messagebox functions</div>
   <table><thead><tr><th>Function</th><th>Appearance</th><th>Returns</th></tr></thead><tbody>
-    <tr><td><code>messagebox.showinfo(title, text)</code></td><td>ℹ information</td><td><code>"ok"</code></td></tr>
+    <tr><td><code>messagebox.showinfo(sarlavha, matn)</code></td><td>ℹ information</td><td><code>"ok"</code></td></tr>
     <tr><td><code>messagebox.showwarning(...)</code> / <code>showerror(...)</code></td><td>⚠ warning / ✕ error</td><td><code>"ok"</code></td></tr>
-    <tr><td><code>messagebox.askyesno(title, question)</code></td><td>A Yes / No question</td><td><code>True</code> or <code>False</code></td></tr>
+    <tr><td><code>messagebox.askyesno(sarlavha, savol)</code></td><td>A Yes / No question</td><td><code>True</code> or <code>False</code></td></tr>
   </tbody></table></div>
 
   <div class="w-trials" data-title="Predict, then check"><script type="application/json">
@@ -1046,27 +1046,27 @@ C:\Users\Talaba&gt; python -c "from PyQt5.QtCore import QT_VERSION_STR; print(QT
   <pre class="code"><span class="code-cap">salom_qt.py — the first PyQt5 window</span><span class="tk">import</span> sys
 <span class="tk">from</span> PyQt5.QtWidgets <span class="tk">import</span> QApplication, QWidget, QLabel, QPushButton, QVBoxLayout
 
-app = QApplication(sys.argv)          <span class="tc"># 1. The application object (one per program)</span>
+app = QApplication(sys.argv)          <span class="tc"># 1. Ilova obyekti (har dasturda bitta)</span>
 
-oyna = QWidget()                      <span class="tc"># 2. The main window</span>
-oyna.setWindowTitle(<span class="ts">"Hello, PyQt5!"</span>)
+oyna = QWidget()                      <span class="tc"># 2. Asosiy oyna</span>
+oyna.setWindowTitle(<span class="ts">"Salom, PyQt5!"</span>)
 oyna.resize(<span class="tn">320</span>, <span class="tn">150</span>)
 
-yozuv = QLabel("Press the button")      <span class="tc"># 3. Widgets</span>
-tugma = QPushButton("Click<span class="ts">")
+yozuv = QLabel("Tugmani bosing")      <span class="tc"># 3. Vidjetlar</span>
+tugma = QPushButton("Bosing<span class="ts">")
 
 def bosildi():                        # slot (callback)
-    yozuv.setText("</span>Hello, Andijon! 👋")
+    yozuv.setText("</span>Salom, Andijon! 👋")
 
 tugma.clicked.connect(bosildi)        <span class="tc"># 4. signal → slot</span>
 
-joy = QVBoxLayout()                   <span class="tc"># 5. Layout</span>
+joy = QVBoxLayout()                   <span class="tc"># 5. Joylashtirish (layout)</span>
 joy.addWidget(yozuv)
 joy.addWidget(tugma)
 oyna.setLayout(joy)
 
-oyna.show()                           <span class="tc"># 6. Show</span>
-sys.exit(app.exec_())                 <span class="tc"># 7. The event loop (like mainloop in Tkinter)</span></pre>
+oyna.show()                           <span class="tc"># 6. Ko‘rsatish</span>
+sys.exit(app.exec_())                 <span class="tc"># 7. Hodisalar sikli (Tkinter’dagi mainloop)</span></pre>
   <p>The structure is very similar to Tkinter: window → widgets → layout → event loop. The main difference is the <b>signal and slot</b> mechanism.</p>
   <figure class="fig">
     <svg viewBox="0 0 640 150" role="img" aria-label="Signal and slot">
@@ -1242,7 +1242,7 @@ oyna.mainloop()
 <section class="sec" data-toc="Coding tasks" data-sub="Practice">
   <h2>Coding tasks</h2>
   <p class="lead-p">In professional GUI programs, the <b>logic</b> (calculations, checks) is written separately from the interface: first you write the logic in the console and pass the tests, then you connect it to a button. The tasks below are the "brains" of the apps in the next practical class. Write <code>input()</code> without a prompt.</p>
-  <div class="w-py" id="py-9" data-title="1. Calculator logic" data-desc="The first number a, the operation (+, -, *, /) and the second number b are entered on separate lines (the numbers may be fractions). Print the result with round(…, 2). On division by zero, print “Xato: nolga bo‘lish mumkin emas” (Error: division by zero is not possible); for an unknown operation, print “Noma’lum amal” (Unknown operation)." data-stdin="7\n*\n6">
+  <div class="w-py" id="py-9" data-title="1. Calculator logic" data-desc="The first number a, the operation (+, -, *, /) and the second number b are entered on separate lines (the numbers may be decimals). Print the result with round(…, 2). On division by zero print «Xato: nolga bo‘lish mumkin emas», and for an unknown operation print «Noma’lum amal»." data-stdin="7\n*\n6">
   <script type="text/plain" class="kod">
 a = float(input())
 amal = input()
@@ -1422,8 +1422,8 @@ oyna.mainloop()
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>← Previous lesson</small><b>Lecture 11. Creating and Working with Graphic Objects in Python</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>← Previous lesson</small><b>Lecture 11. Creating and working with graphical objects in Python</b></a><span class="ph"></span></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

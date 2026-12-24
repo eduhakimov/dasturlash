@@ -645,7 +645,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"open()","d":"Открывает файл и возвращает файловый объект: <code>open(nom, rejim, encoding=\"utf-8\")</code>."},
    {"t":"режим \"w\"","d":"Запись: если файла нет — создаёт, если есть — <b>очищает его содержимое</b>."},
    {"t":"режим \"a\"","d":"Добавление (append): старые данные сохраняются, новые пишутся в конец."},
-   {"t":"режим \"r\"","d":"Чтение (по умолчанию). Если файла нет — FileNotFoundError."},
+   {"t":"режим \"r\"","d":"Чтение. Если файла нет — FileNotFoundError."},
    {"t":"with … as f","d":"По окончании блока автоматически закрывает файл — записанные данные попадают на диск."},
    {"t":"write()","d":"Записывает в файл <b>строку</b> и не переходит на новую строку — <code>\"\\n\"</code> вы добавляете сами."},
    {"t":"strip()","d":"Убирает пробелы по краям строки и <code>\\n</code>. Нужен для каждой строки, прочитанной из файла."},
@@ -722,7 +722,7 @@ print("Jami:", jami)
   <h3>Проверочные задания: предскажите результат</h3>
   <div class="w-trials" data-title="4 проверки с файлом"><script type="application/json">
   [{"t":"Два раза \"w\"","task":"<p>Напишите в лаборатории:</p><pre>with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"bir\\n\")\nwith open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"ikki\\n\")\nprint(open(\"t.txt\", encoding=\"utf-8\").read())</pre>","predict":{"q":"Что будет выведено?","o":["bir ikki","только ikki","только bir","Ошибка"],"a":1},"result":"<code>ikki</code>","why":"Второй <code>\"w\"</code> очистил файл и записал заново. «bir» пропало. Чтобы сохранить, нужен был <code>\"a\"</code>."},
-   {"t":"Запись без \\n","task":"<p>Напишите: <code>внутри with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:</code> сделайте <code>f.write(\"a\")</code> и <code>f.write(\"b\")</code>, затем прочитайте файл с помощью <code>readlines()</code> и выведите длину.</p>","predict":{"q":"Чему равно len(readlines())?","o":["2","1","0","Ошибка"],"a":1},"result":"<code>1</code> — содержимое файла <code>ab</code>","why":"<code>write()</code> не переходит на новую строку. Добавляйте <code>\"\\n\"</code> в конец каждой записи."},
+   {"t":"Запись без \\n","task":"<p>Напишите: <code>with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:</code> сделайте <code>f.write(\"a\")</code> и <code>f.write(\"b\")</code>, затем прочитайте файл с помощью <code>readlines()</code> и выведите длину.</p>","predict":{"q":"Чему равно len(readlines())?","o":["2","1","0","Ошибка"],"a":1},"result":"<code>1</code> — содержимое файла <code>ab</code>","why":"<code>write()</code> не переходит на новую строку. Добавляйте <code>\"\\n\"</code> в конец каждой записи."},
    {"t":"print и пустые строки","task":"<p>Содержимое файла <code>olma\\nanor\\n</code>. Используется <code>for q in f: print(q)</code>.</p>","predict":{"q":"Сколько строк будет на экране (включая пустые)?","o":["2","4","3","1"],"a":1},"result":"olma, пустая строка, anor, пустая строка","why":"Собственный <code>\\n</code> строки + <code>\\n</code> от print = дважды. Решение: <code>print(q.strip())</code> или <code>print(q, end=\"\")</code>."},
    {"t":"Запись числа","task":"<p>Напишите: <code>f.write(2026)</code> (файл открыт в режиме \"w\").</p>","predict":{"q":"Что произойдёт?","o":["В файл запишется 2026","TypeError","Файл останется пустым, без ошибки","ValueError"],"a":1},"result":"<b>TypeError</b>: write() argument must be str, not int","why":"<code>write()</code> принимает только строку: <code>f.write(str(2026))</code> или <code>f.write(f\"{2026}\\n\")</code>."}]
   </script></div>
@@ -835,7 +835,7 @@ print(f"Eng ko‘p: {eng[0]} ({eng[1]} marta)")
   <p><b>Задача.</b> В файле <code>jurnal.txt</code> есть строки вида «имя;балл». Введённому студенту нужно добавить 5 бонусных баллов (не больше 100), сохранить файл и вывести обновлённый журнал.</p>
   <ol class="steps">
     <li><div class="st-title">Шаг 1: создание исходного файла</div><p>В примере файл создаёт сама программа. В реальной жизни он заранее лежит на диске.</p></li>
-    <li><div class="st-title">Шаг 2: чтение и разбиение</div><p>Каждую строку превращаем в пару <code>[ism, ball]</code> с помощью <code>strip().split(";")</code>.</p></li>
+    <li><div class="st-title">Шаг 2: чтение и разбиение</div><p>Каждую строку превращаем в пару <code>strip().split(";")</code> с помощью <code>[ism, ball]</code>.</p></li>
     <li><div class="st-title">Шаг 3: изменение в памяти</div><p>Находим нужное имя и записываем <code>min(ball + 5, 100)</code>.</p></li>
     <li><div class="st-title">Шаг 4: перезапись в режиме «w»</div><p>Записываем все пары обратно в файл в виде «имя;балл» и снова читаем, чтобы проверить результат.</p></li>
   </ol>
@@ -989,7 +989,7 @@ sut;10;12500
 tuxum;30;1500</pre>
     <p>Затем вводятся q — число команд — и q команд:</p>
     <ul>
-      <li><code>sotish NOM SON</code> [продать НАЗВАНИЕ КОЛ-ВО] — если хватает, уменьшает количество и выводит «Sotildi: NOM SON ta» [Продано: НАЗВАНИЕ КОЛ-ВО шт.]; если не хватает — «Yetarli emas: NOM» [Недостаточно: НАЗВАНИЕ].</li>
+      <li><code>sotish NOM SON</code> — если товара достаточно, уменьшает количество и пишет «Sotildi: NOM SON ta»; если не хватает — «Yetarli emas: NOM».</li>
       <li><code>keltirish NOM SON</code> [привезти НАЗВАНИЕ КОЛ-ВО] — увеличивает количество и выводит «Keltirildi: NOM SON ta» [Привезено: НАЗВАНИЕ КОЛ-ВО шт.].</li>
       <li>Если товара нет на складе (в обеих командах) — «Topilmadi: NOM» [Не найдено: НАЗВАНИЕ].</li>
     </ul>
@@ -1109,7 +1109,7 @@ print(f"Ombor qiymati: {jami} so‘m")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><small>← Предыдущее занятие</small><b>Практическое занятие 17. Подключение и использование библиотек Python. Работа со стандартными модулями, такими как math, random, datetime</b></a><a class="next" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>Следующее занятие →</small><b>Практическое занятие 19. Обработка ошибок и исключений. Управление ошибками в программе с помощью операторов try, except, finally</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

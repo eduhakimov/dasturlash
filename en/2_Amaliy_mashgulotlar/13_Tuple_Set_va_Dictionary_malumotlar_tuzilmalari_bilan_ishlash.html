@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">You already know the list. The table below puts the four main structures side by side — it is the «map» of today's lesson.</p>
   <div class="table-wrap"><div class="cap">Table 13.1. Python's four main data structures</div>
   <table><thead><tr><th>Feature</th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr></thead><tbody>
@@ -663,7 +663,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>Empty state</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
     <tr><td>Order</td><td>yes (index)</td><td>yes (index)</td><td>no</td><td>insertion order is preserved</td></tr>
     <tr><td>Changing</td><td>possible</td><td><b>not possible</b></td><td>adding/removing is possible</td><td>possible</td></tr>
-    <tr><td>Duplicates</td><td>allowed</td><td>allowed</td><td><b>no</b></td><td>keys are unique</td></tr>
+    <tr><td>Duplicates</td><td>resolution</td><td>resolution</td><td><b>no</b></td><td>keys are unique</td></tr>
     <tr><td>Access</td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>only <code>in</code></td><td><code>d["kalit"]</code></td></tr>
     <tr><td>Real-life example</td><td>playlist</td><td>GPS coordinates, a date</td><td>unique followers</td><td>contacts, a dictionary</td></tr>
   </tbody></table></div>
@@ -800,7 +800,7 @@ print(type({}), type(set()))   # {} — lug‘at!
   });
   </script>
   <div class="table-wrap"><div class="cap">Table 13.2. Set operations</div>
-  <table><thead><tr><th>Operation</th><th>Operator</th><th>Method</th><th>Meaning</th></tr></thead><tbody>
+  <table><thead><tr><th>Operation</th><th>Statement</th><th>Method</th><th>Meaning</th></tr></thead><tbody>
     <tr><td>Union</td><td><code>A | B</code></td><td><code>A.union(B)</code></td><td>in A or in B</td></tr>
     <tr><td>Intersection</td><td><code>A &amp; B</code></td><td><code>A.intersection(B)</code></td><td>in both A and B</td></tr>
     <tr><td>Difference</td><td><code>A - B</code></td><td><code>A.difference(B)</code></td><td>in A, not in B</td></tr>
@@ -1122,7 +1122,7 @@ print("Birinchi so‘z:", chastota[sozlar[0]])
     <p>The warehouse of a small online shop is managed with a dictionary (key — product, value — quantity). The 1st line contains the number of commands <code>n</code>, then <code>n</code> commands:</p>
     <ul class="checklist">
       <li data-pts="1"><code>+ nom son</code> — product received (added if new, the quantity increases if it exists);</li>
-      <li data-pts="1"><code>- nom son</code> — sale: if the product does not exist print <code>Mahsulot yo‘q: nom</code> [No such product: nom]; if there is not enough print <code>Yetarli emas: nom</code> [Not enough: nom]; otherwise the quantity decreases (if it becomes 0 — it is removed from the dictionary);</li>
+      <li data-pts="1"><code>- nom son</code> — a sale: if there is no such product <code>Mahsulot yo‘q: nom</code>; if there is not enough <code>Yetarli emas: nom</code>; otherwise the quantity is reduced (if it becomes 0, the item is removed from the dictionary);</li>
       <li data-pts="1"><code>? nom</code> — print <code>nom: son</code> [name: quantity] (if it does not exist — <code>nom: 0</code>).</li>
     </ul>
     <p>After the commands, print the line <code>Ombor:</code> [Warehouse:] and the remaining products in alphabetical order in the form <code>nom: son</code> (if the warehouse is empty — <code>bo‘sh</code> [empty]).</p>
@@ -1227,8 +1227,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>← Previous lesson</small><b>Practical class 12. Processing data with arrays and multidimensional arrays. Working with two-dimensional arrays</b></a><a class="next" href="14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><small>Next lesson →</small><b>Practical class 14. Performing operations on strings and processing texts. String methods, searching for and replacing characters and words</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>← Previous lesson</small><b>Practical class 12. Processing data with arrays and multidimensional arrays. Working with two-dimensional arrays</b></a><a class="next" href="14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><small>Next lesson →</small><b>Practical class 14. Performing operations on strings and processing text. String methods, searching for and replacing characters and words</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

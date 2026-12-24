@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 20。用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形 — 程序设计基础</title>
+<title>实践课 20. 用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形 — 程序设计基础</title>
 <meta name="description" content="在讲座中你认识了小乌龟——现在我们让它动起来。今天你要绘制快递员的路线，用命令控制机器人，计算钟表指针的角度，制作国际象棋棋盘和柱状图。每幅图背后都有确切的几何知识——所以很多作业中，计算机会自动检查结果。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html">
@@ -640,7 +640,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"Turtle() 对象","d":"<code>t = turtle.Turtle()</code> ——一个图形对象，有属性（位置、方向、颜色）和方法（forward、left……）。"},
    {"t":"状态（state）","d":"对象当前的属性：<code>t.position()</code>、<code>t.heading()</code>、<code>t.pencolor()</code>、<code>t.isdown()</code>。"},
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">实践课之前，我们把第 11 讲中最需要的内容汇总到一起。</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">Turtle 画布（本教材中）</h4><p style="margin:0">480 × 360。中心为 (0, 0)；x：−240…240，y：−180…180。初始方向为 0°（向右）。<code>left</code> ——逆时针转动。</p></div>
@@ -742,7 +742,7 @@ print(t.heading())
 turtle.done()
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-3" data-title="1.1. 距离与方向" data-desc="输入两点的坐标 x1, y1, x2, y2（整数，各占一行）。按示例的格式输出：距离（用 round(…, 1)）和从第一个点指向第二个点的方向（0–359 度，四舍五入为整数）。这正是 t.distance() 和 t.towards() 的计算。" data-stdin="0\n0\n3\n4">
   <script type="text/plain" class="kod">
 import math
@@ -983,7 +983,7 @@ turtle.done()
    {"t":"Canvas 中的 y","task":"<p>tkinter Canvas：<code>c.create_oval(50, 20, 90, 60)</code> 和 <code>c.create_oval(50, 120, 90, 160)</code></p>","predict":{"q":"哪个圆在屏幕上更靠上？","o":["第一个（y = 20…60）","第二个（y = 120…160）","两个在同一水平线上","两个都看不见"],"a":0},"result":"Birinchisi","why":"Canvas 中 y 向下增大：y 越小越靠上。而在 turtle 中则正好相反。"}]
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-8" data-title="2.1. 多边形档案" data-desc="输入 n（边数，n ≥ 3）和 a（边长）。输出四行：内角（round 1）、周长、面积（round 2）、对角线条数 n · (n − 3) / 2（整数）。" data-stdin="6\n10">
   <script type="text/plain" class="kod">
 import math
@@ -1399,7 +1399,7 @@ turtle.done()
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"乌龟在 (0, 0)。<code>t.distance(-30, 40)</code> 返回什么？","o":["50.0","10.0","70.0","−50.0"],"a":0,"e":"√(30² + 40²) = 50。距离永远不会是负数。"},
    {"q":"6:00 时，时针的角度（从 12 点起顺时针）是多少？","o":["180°","90°","360°","60°"],"a":0,"e":"6 · 30 = 180°."},
    {"q":"要画一个圆心为 (0, 0)、半径为 50 的圆，乌龟应该从哪里、朝哪个方向开始 <code>circle(50)</code>？","o":["从 (0, −50) 出发，朝向 0°","从 (0, 0) 出发，朝向 0°","从 (50, 0) 出发，朝向 90°","从 (0, 50) 出发，朝向 0°"],"a":0,"e":"圆心位于乌龟的左侧，距离为 r。"},
@@ -1458,8 +1458,8 @@ turtle.done()
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>← 上一课</small><b>实践课 19。错误与异常处理。用 try、except、finally 语句管理程序中的错误</b></a><a class="next" href="21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><small>下一课 →</small><b>实践课 21。用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>← 上一课</small><b>实践课 19. 错误与异常处理。用 try、except、finally 语句管理程序中的错误</b></a><a class="next" href="21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><small>下一课 →</small><b>实践课 21. 用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

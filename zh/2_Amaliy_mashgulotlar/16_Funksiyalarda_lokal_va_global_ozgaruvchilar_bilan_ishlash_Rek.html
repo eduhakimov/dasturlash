@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 16。在函数中使用局部变量和全局变量。基于递归函数解决简单问题 — 程序设计基础</title>
+<title>实践课 16. 在函数中使用局部变量和全局变量。基于递归函数解决简单问题 — 程序设计基础</title>
 <meta name="description" content="在函数内部创建的变量，为什么在外面看不到？在函数内部修改全局变量，为什么会报错？如果函数调用它自己，会发生什么？在本次实践课中，你将揭开作用域（scope）的秘密，并用编程中最“神奇”的思想之一——递归">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
@@ -654,21 +654,21 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">Python 看到一个变量名时，会按固定的顺序去找它——就像你找钥匙，先翻口袋，再翻包，再回家找。这个顺序就叫 <b>LEGB</b> 规则。</p>
   <figure class="fig">
     <svg viewBox="0 0 660 300" role="img" aria-label="LEGB 作用域">
       <rect x="0" y="0" width="660" height="300" rx="14" fill="#0B1020"/>
       <g font-family="JetBrains Mono, monospace" font-size="14">
         <rect x="14" y="14" width="632" height="272" rx="16" fill="#60A5FA" fill-opacity=".07" stroke="#60A5FA" stroke-width="2"/>
-        <text x="30" y="40" fill="#60A5FA">B — Built-in: print, len, max, int …</text>
+        <text x="30" y="40" fill="#60A5FA">B — Built-in：print、len、max、int …</text>
         <rect x="40" y="56" width="580" height="216" rx="14" fill="#A78BFA" fill-opacity=".08" stroke="#A78BFA" stroke-width="2"/>
         <text x="56" y="82" fill="#A78BFA">G — Global（文件）: balans = 100000</text>
         <rect x="66" y="98" width="528" height="160" rx="12" fill="#FDBA74" fill-opacity=".08" stroke="#FDBA74" stroke-width="2"/>
         <text x="82" y="124" fill="#FDBA74">E — Enclosing（外层函数）</text>
         <rect x="92" y="140" width="476" height="104" rx="10" fill="#39FF88" fill-opacity=".10" stroke="#39FF88" stroke-width="2"/>
-        <text x="108" y="166" fill="#39FF88">L — Local: def tolov(summa):</text>
+        <text x="108" y="166" fill="#39FF88">L — Local：def tolov(summa):</text>
         <text x="132" y="192" fill="#E6EAFF">komissiya = summa * 0.01   # 局部</text>
         <text x="132" y="218" fill="#E6EAFF">print(balans)              # 在 G 中找到</text>
         <text x="460" y="236" fill="#7A84A8" font-size="12">查找：L → E → G → B</text>
@@ -681,7 +681,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>在哪里创建？</td><td>在函数内部（形参也是局部的！）</td><td>在函数之外</td></tr>
     <tr><td>在哪里可见？</td><td>只在这个函数内部</td><td>到处（用于读取）</td></tr>
     <tr><td>存活多久？</td><td>在函数调用期间；每次调用都重新创建</td><td>直到程序结束</td></tr>
-    <tr><td>在函数内部修改</td><td>随意</td><td>只有在声明 <code>global 变量名</code> 之后才行</td></tr>
+    <tr><td>在函数内部修改</td><td>随意</td><td>只有在声明 <code>global nom</code> 之后才行</td></tr>
   </tbody></table></div>
   <p>关于递归的简要说明：每个递归函数都必须有<b>两个部分</b>——(1) <b>基准情形</b>：答案直接已知，调用停止；(2) <b>递归步骤</b>：把问题化为更小的同类问题，并用这个更小的问题调用函数自身。</p>
   <pre class="code"><span class="code-cap">递归模板</span><span class="tk">def</span> <span class="tb">yech</span>(masala):
@@ -710,7 +710,7 @@ print(a, b)
   <ol class="steps">
     <li><div class="st-title">第 1 步。读取全局变量</div><p>在函数内部，<code>foiz</code> 不是局部的——Python 会按 LEGB 在全局作用域中找到它。<b>读取</b>不需要任何声明。</p></li>
     <li><div class="st-title">第 2 步。局部变量每次调用都重新创建</div><p>第二次调用时，<code>komissiya</code> 和 <code>jami</code> 会被重新创建——之前的值不会被“记住”。</p></li>
-    <li><div class="st-title">第 3 步。修改全局变量</div><p>要在函数内部给全局变量<b>赋新值</b>，要写 <code>global 变量名</code>。否则 Python 会把每个被赋值的名称都当作局部的。</p></li>
+    <li><div class="st-title">第 3 步。修改全局变量</div><p>要在函数内部给全局变量<b>赋新值</b>，要写 <code>global nom</code>。否则 Python 会把每个被赋值的名称都当作局部的。</p></li>
   </ol>
   <div class="w-py" id="py-1" data-title="global 关键字：点赞计数器" data-trace>
   <script type="text/plain" class="kod">
@@ -744,7 +744,7 @@ bos()
   </script></div>
   <div class="callout warn"><span class="ct">global——最后的手段</span><p>专业的程序员会尽量避免使用 <code>global</code>：如果任何函数都能修改全局变量，查找错误就会变成“大海捞针”。更好的做法是通过<b>形参</b>传入值，再用 <b>return</b> 返回新的值。而不变的设置（常量）可以是全局的，通常用大写字母书写：<code>QQS = 12</code>（QQS 即增值税 VAT）。</p></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-3" data-title="1. 银行卡（全局变量）" data-desc="初始余额为 100000。第一行是操作数 n，接下来的 n 行是“+ summa”（充值）或“- summa”（取款）。函数 toldir() 和 yech() 使用全局的 balans。yech() 在余额足够时取款并返回 True，否则返回 False——此时输出“Rad etildi: summa”（即“已拒绝：金额”）。最后输出：“Balans: … so‘m”（即“余额：… 苏姆”）。" data-stdin="3\n+ 50000\n- 120000\n- 70000">
   <script type="text/plain" class="kod">
 balans = 100000
@@ -992,7 +992,7 @@ print(s(4))
     <tr><td>风险</td><td>忘了基准情形——RecursionError</td><td>条件不对——无限循环</td></tr>
   </tbody></table></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p class="lead-p">下面所有的题目都请<b>不使用循环</b>，只用递归来解决。每道题都要先写出基准情形！</p>
   <div class="w-py" id="py-8" data-title="4. 阶乘" data-desc="让 faktorial(n) 递归地进行计算（0! = 1）。输入 n（0 ≤ n ≤ 20）。" data-stdin="5">
   <script type="text/plain" class="kod">
@@ -1072,7 +1072,7 @@ n = int(input())
 print(*[fib(i) for i in range(n + 1)])
   </script></div>
 
-  <div class="w-py" id="py-12" data-title="8. 反转单词（回文）" data-desc="teskari(s) 要递归地把字符串反转：基准——空字符串；否则 teskari(s[1:]) + s[0]。程序输出单词的反转形式，如果是回文则输出“palindrom ✓”（即“是回文”），否则输出“palindrom emas”（即“不是回文”）。" data-stdin="kiyik">
+  <div class="w-py" id="py-12" data-title="8. 反转单词（回文）" data-desc="让 teskari(s) 递归地反转字符串：基线条件是空字符串；否则返回 teskari(s[1:]) + s[0]。程序输出反转后的单词，如果是回文输出 «palindrom ✓»，否则输出 «palindrom emas»。" data-stdin="kiyik">
   <script type="text/plain" class="kod">
 def teskari(s):
     pass
@@ -1099,7 +1099,7 @@ print("palindrom ✓" if t == soz else "palindrom emas")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>修正</th></tr></thead><tbody>
-    <tr><td><code>UnboundLocalError</code></td><td>函数里对全局名称有赋值，但没有 <code>global</code></td><td><code>global 变量名</code>，或者改用形参 + return</td></tr>
+    <tr><td><code>UnboundLocalError</code></td><td>函数里对全局名称有赋值，但没有 <code>global</code></td><td><code>global nom</code>，或者改用形参 + return</td></tr>
     <tr><td>函数之后出现 <code>NameError</code></td><td>在外面使用了局部变量</td><td>把值用 <code>return</code> 返回</td></tr>
     <tr><td>全局变量没有改变</td><td>函数里创建了同名的局部变量（shadowing）</td><td><code>global</code> 声明或者 return</td></tr>
     <tr><td><code>RecursionError</code></td><td>没有基准情形，或者到不了基准情形</td><td>检查基准条件：<code>&lt;=</code>，n 在减小吗？</td></tr>
@@ -1226,7 +1226,7 @@ print(f"Jami: {yurishlar} ta yurish")
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>局部</b>在函数内部产生，并随函数一起消失；形参也是局部的。</div>
-    <div><b>全局</b>到处都可读取；要修改需要 <code>global 变量名</code>。</div>
+    <div><b>全局</b>到处都可读取；要修改需要 <code>global nom</code>。</div>
     <div><b>LEGB</b>名称查找：Local → Enclosing → Global → Built-in。</div>
     <div><b>UnboundLocalError</b>有赋值——名称就是局部的；不能先读取。</div>
     <div><b>好习惯</b>用形参 + return 代替 global；常量用大写字母。</div>
@@ -1244,8 +1244,8 @@ print(f"Jami: {yurishlar} ta yurish")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><small>← 上一课</small><b>实践课 15。创建函数并使用参数。使用函数的实参与返回值</b></a><a class="next" href="17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><small>下一课 →</small><b>实践课 17。引入并使用 Python 库。使用 math、random、datetime 等标准模块</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><small>← 上一课</small><b>实践课 15. 创建函数并使用参数。使用函数参数和返回值</b></a><a class="next" href="17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><small>下一课 →</small><b>实践课 17. 引入并使用 Python 库。使用 math、random、datetime 等标准模块</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

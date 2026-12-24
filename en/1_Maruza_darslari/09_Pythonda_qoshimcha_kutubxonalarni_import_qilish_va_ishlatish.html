@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 9. Importing and Using Additional Libraries in Python — Programming Fundamentals</title>
+<title>Lecture 9. Importing and using additional libraries in Python — Programming Fundamentals</title>
 <meta name="description" content="When you buy a new phone, it already has a camera, a calculator and a clock — you download the rest from Play Market. Python works the same way: hundreds of ready-made modules are available «straight out of the box», and over 600 thousand more libraries can be installed with a single command. In this lecture you will learn what a module and a library are, the four ways to import them, and how to install external libraries with pip.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Importing and Using Additional Libraries in Python", "lead": "When you buy a new phone, it already has a camera, a calculator and a clock — you download the rest from Play Market. Python works the same way: hundreds of ready-made <b>modules</b> are available «straight out of the box», and over 600 thousand more <b>libraries</b> can be installed with a single command. In this lecture you will learn what a module and a library are, the four ways to <code>import</code> them, and how to install external libraries with <code>pip</code>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell apart the concepts of module, package, library and standard library, and give examples", "you can choose the main modules of the standard library (math, random, datetime, statistics, calendar, os, sys, json) by their purpose", "you can use import, from … import, as and * and explain their advantages and disadvantages", "you can explore an unfamiliar module on your own with dir() and help()", "you can create your own module and connect it to another file", "you know how to install and manage external libraries with pip, PyPI and a virtual environment (venv)"], "plan": ["The concept of a library and a module", "Ways to import modules", "Installing external libraries"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Importing and using additional libraries in Python", "lead": "When you buy a new phone, it already has a camera, a calculator and a clock — you download the rest from Play Market. Python works the same way: hundreds of ready-made <b>modules</b> are available «straight out of the box», and over 600 thousand more <b>libraries</b> can be installed with a single command. In this lecture you will learn what a module and a library are, the four ways to <code>import</code> them, and how to install external libraries with <code>pip</code>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell apart the concepts of module, package, library and standard library, and give examples", "you can choose the main modules of the standard library (math, random, datetime, statistics, calendar, os, sys, json) by their purpose", "you can use import, from … import, as and * and explain their advantages and disadvantages", "you can explore an unfamiliar module on your own with dir() and help()", "you can create your own module and connect it to another file", "you know how to install and manage external libraries with pip, PyPI and a virtual environment (venv)"], "plan": ["The concept of a library and a module", "Ways to import modules", "Installing external libraries"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1>Importing and Using Additional Libraries in Python</h1>
+  <h1>Importing and using additional libraries in Python</h1>
   <p class="lead">When you buy a new phone, it already has a camera, a calculator and a clock — you download the rest from Play Market. Python works the same way: hundreds of ready-made <b>modules</b> are available «straight out of the box», and over 600 thousand more <b>libraries</b> can be installed with a single command. In this lecture you will learn what a module and a library are, the four ways to <code>import</code> them, and how to install external libraries with <code>pip</code>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 9</b></span>
@@ -862,7 +862,7 @@ print(floor(7.9), ceil(7.1))
   <h3>Creating your own module</h3>
   <p>Any <code>.py</code> file is a module. For example, you can write grade-calculating functions in the file <code>talaba_utils.py</code> and import them in <code>main.py</code> in the same folder:</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">📄 talaba_utils.py</h4><pre class="code"><span class="ts">"""Talabalar bahosi bilan ishlash moduli."""</span>
+    <div class="card"><h4 style="margin-top:0">📄 talaba_utils.py</h4><pre class="code"><span class="ts">"""Module for working with student grades."""</span>
 KAFEDRA = <span class="ts">"Kompyuter injiniringi"</span>
 
 <span class="tk">def</span> <span class="tb">baho</span>(ball):
@@ -921,7 +921,7 @@ print(talaba_utils.baho(77), talaba_utils.baho(93))
 
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>PyPI — the repository</h4><p><b>pypi.org</b> — over 600 thousand projects. The «Play Market» for Python: you search, and see the description, version and number of downloads.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>pip — the installer</h4><p>It comes with Python. In the terminal you say <code>pip install name</code> — it downloads and installs the library and the other packages it needs.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>pip — the installer</h4><p>It comes with Python. In the terminal you say <code>pip install nom</code> — it downloads and installs the library and the other packages it needs.</p></div>
     <div class="feature"><div class="ic">3</div><h4>import — using it</h4><p>An installed library is connected just like a standard module: <code>import requests</code>.</p></div>
   </div>
 
@@ -953,7 +953,7 @@ Requires: certifi, charset-normalizer, idna, urllib3</pre></div>
     <tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Save the list of the project’s packages to a file</td></tr>
     <tr><td><code>pip install -r requirements.txt</code></td><td>Install all the packages on the list at once (on your teammate’s computer)</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">If «pip is not recognized» appears on Windows</span><p>This means that the «Add python.exe to PATH» box was not ticked when Python was being installed. The most reliable way: <code>py -m pip install name</code> (Windows) or <code>python3 -m pip install name</code> (macOS/Linux). <code>-m pip</code> runs the pip that belongs to exactly this Python. And never write <code>pip install</code> inside Python (after the <code>&gt;&gt;&gt;</code> sign) — it gives a <code>SyntaxError</code>.</p></div>
+  <div class="callout warn"><span class="ct">If «pip is not recognized» appears on Windows</span><p>This means that the «Add python.exe to PATH» box was not ticked when Python was being installed. The most reliable way: <code>py -m pip install nom</code> (Windows) or <code>python3 -m pip install nom</code> (macOS/Linux). <code>-m pip</code> runs the pip that belongs to exactly this Python. And never write <code>pip install</code> inside Python (after the <code>&gt;&gt;&gt;</code> sign) — it gives a <code>SyntaxError</code>.</p></div>
 
   <h3>Virtual environment (venv): a separate «room» for each project</h3>
   <p>Imagine one of your projects works with <code>Django 4</code> and another with <code>Django 5</code>. If everything is installed into one shared Python, the versions collide. The solution is a <b>virtual environment</b>: a separate copy of Python inside the project folder, with its own libraries.</p>
@@ -1050,7 +1050,7 @@ print("√a =", round(sqrt(a), 2))
     <li>The standard library comes with Python: math, random, datetime, statistics, os, sys, json…</li>
     <li>4 ways: <code>import m</code> → <code>m.f()</code>; <code>from m import f</code> → <code>f()</code>; <code>import m as x</code>; <code>from m import *</code> (not recommended).</li>
     <li>An unfamiliar module: <code>dir()</code>, <code>help()</code>, docs.python.org.</li>
-    <li>An external library: <code>pip install name</code> from PyPI (in the terminal!), and for a project — <code>venv</code>.</li>
+    <li>An external library: <code>pip install nom</code> from PyPI (in the terminal!), and for a project — <code>venv</code>.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">🤖</span><b>Telegram bot</b><code>pip install aiogram</code> — and a working bot is ready in a few dozen lines.</div>
@@ -1123,7 +1123,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
   [{"q":"What is a module in Python?","o":["A .py file in which Python code is stored","Only a function","A folder","A terminal command"],"a":0,"e":"Every .py file can be a module."},
@@ -1131,7 +1131,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
    {"q":"After <code>from math import sqrt</code>, which of these raises an error?","o":["<code>math.sqrt(4)</code>","<code>sqrt(4)</code>","<code>print(sqrt(9))</code>","<code>x = sqrt(2)</code>"],"a":0,"e":"The name math was not imported — NameError."},
    {"q":"After <code>import random as r</code>, how do you write rolling a die?","o":["<code>r.randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>randint(1, 6)</code>","<code>r(1, 6)</code>"],"a":0,"e":"The module is used through the alias r."},
    {"q":"What is PyPI?","o":["The official online repository of Python packages","A Python version","A code editor","A standard module"],"a":0,"e":"Python Package Index — pypi.org."},
-   {"q":"Where is an external library installed?","o":["In the terminal: <code>pip install name</code>","In Python code: <code>install name</code>","<code>import pip name</code>","In the browser"],"a":0,"e":"pip is a terminal program."},
+   {"q":"Where is an external library installed?","o":["In the terminal: <code>pip install nom</code>","In Python code: <code>install nom</code>","<code>import pip nom</code>","In the browser"],"a":0,"e":"pip is a terminal program."},
    {"q":"What does <code>ModuleNotFoundError: No module named 'pandas'</code> mean?","o":["The library is not installed (or was installed into another environment)","A syntax error in the code","There is no function inside pandas","No internet"],"a":0,"e":"First run <code>pip install pandas</code>."},
    {"q":"Why is a virtual environment (venv) needed?","o":["To keep each project’s libraries separate","To speed up the code","To connect to the internet","To encrypt a file"],"a":0,"e":"The versions of different projects do not collide."},
    {"q":"Which function gives the list of names inside a module?","o":["<code>dir()</code>","<code>list()</code>","<code>help()</code>","<code>type()</code>"],"a":0,"e":"while help() shows the documentation."},
@@ -1183,7 +1183,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <div><b>Namespace</b>Each method adds a different name to the program — that is where NameError comes from.</div>
     <div><b>Exploring</b><code>dir()</code>, <code>help()</code>, docs.python.org.</div>
     <div><b>Your own module</b>File name = module name; <code>__name__ == "__main__"</code>.</div>
-    <div><b>pip and PyPI</b>In the terminal <code>pip install name</code>; on Windows <code>py -m pip</code>.</div>
+    <div><b>pip and PyPI</b>In the terminal <code>pip install nom</code>; on Windows <code>py -m pip</code>.</div>
     <div><b>venv</b>A separate environment for each project; shared with <code>requirements.txt</code>.</div>
   </div>
 </section>
@@ -1196,8 +1196,8 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>← Previous lesson</small><b>Lecture 8. Creating and Using Functions in Python</b></a><a class="next" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>Next lesson →</small><b>Lecture 10. Working with Characters and Strings in Python. Reading and Writing File Data in Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>← Previous lesson</small><b>Lecture 8. Creating and using functions in Python</b></a><a class="next" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>Next lesson →</small><b>Lecture 10. Working with characters and text (strings) in Python. Reading and writing data from files in Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

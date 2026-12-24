@@ -624,7 +624,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционное занятие · Python</span>
+  <span class="kicker">Лекция · Python</span>
   <h1>Создание GUI (графического интерфейса) в Python</h1>
   <p class="lead">Click, Payme, Telegram, Uzum — ни одно из этих приложений не просит вас писать команды: вы нажимаете кнопку, пишете в поле, выбираете из списка. Это <b>графический пользовательский интерфейс (GUI)</b>. На этом уроке вы поймёте, как «думает» GUI (событийно-ориентированное программирование), создадите с помощью <b>Tkinter</b> окно, надписи, кнопки и поля ввода — они работают прямо на этой странице — и познакомитесь с профессиональной библиотекой <b>PyQt5</b>.</p>
   <div class="meta">
@@ -687,7 +687,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
         <line x1="160" y1="115" x2="215" y2="115" stroke="#39FF88" stroke-width="2" marker-end="url(#m12ar)"/>
         <rect x="220" y="70" width="140" height="90" rx="12" fill="#0B1020" stroke="#FDBA74"/>
         <text x="290" y="98" fill="#FDBA74" text-anchor="middle">Очередь</text>
-        <text x="290" y="116" fill="#FDBA74" text-anchor="middle">событий</text>
+        <text x="290" y="116" fill="#FDBA74" text-anchor="middle">очередь</text>
         <text x="290" y="142" fill="#E6E9F5" text-anchor="middle" font-size="11">[нажатие][клавиша]</text>
         <line x1="360" y1="115" x2="415" y2="115" stroke="#39FF88" stroke-width="2" marker-end="url(#m12ar)"/>
         <rect x="420" y="60" width="130" height="110" rx="55" fill="rgba(57,255,136,.08)" stroke="#39FF88" stroke-width="2"/>
@@ -808,14 +808,14 @@ oyna.mainloop()                      # 3. Hodisalar sikli
   <div class="callout warn"><span class="ct">Важно</span><p>Создание виджета (<code>tk.Label(...)</code>) ещё <b>не показывает</b> его в окне! Обязательно разместите его с помощью менеджера размещения: <code>.pack()</code>, <code>.grid()</code> или <code>.place()</code>. И в конце — <code>mainloop()</code>: без него на вашем компьютере окно откроется и сразу закроется.</p></div>
   <div class="table-wrap"><div class="cap">Таблица 12.3. Общие параметры виджетов</div>
   <table><thead><tr><th>Параметр</th><th>Значение</th><th>Пример</th></tr></thead><tbody>
-    <tr><td><code>text</code></td><td>отображаемый текст</td><td><code>text="Отправить"</code></td></tr>
+    <tr><td><code>text</code></td><td>отображаемый текст</td><td><code>text="Yuborish"</code></td></tr>
     <tr><td><code>font</code></td><td>шрифт: (название, размер, стиль)</td><td><code>font=("Arial", 14, "bold")</code></td></tr>
     <tr><td><code>fg</code> / <code>bg</code></td><td>цвет текста / цвет фона</td><td><code>fg="white", bg="#0099B5"</code></td></tr>
     <tr><td><code>width</code></td><td>ширина (у текстовых виджетов — число символов)</td><td><code>width=20</code></td></tr>
     <tr><td><code>padx</code> / <code>pady</code></td><td>внутренний отступ</td><td><code>padx=10</code></td></tr>
     <tr><td><code>command</code></td><td>функция, вызываемая при нажатии кнопки</td><td><code>command=hisobla</code> (без скобок!)</td></tr>
   </tbody></table></div>
-  <p>Параметры виджета можно изменить и после его создания: <code>yozuv.config(text="Новый текст")</code> или <code>yozuv["text"] = "Новый текст"</code>. Практически вся «живость» GUI устроена именно так.</p>
+  <p>Параметры виджета можно изменить и после его создания: <code>yozuv.config(text="Yangi matn")</code> или <code>yozuv["text"] = "Yangi matn"</code>. Практически вся «живость» GUI устроена именно так.</p>
 
   <h3>Кнопка и callback</h3>
   <p>Функцию привязываем к кнопке через параметр <code>command</code>. Внимание: имя функции пишется <b>без скобок</b> — мы не вызываем функцию, а передаём её Tkinter со словами «вызови это при нажатии».</p>
@@ -846,7 +846,7 @@ oyna.mainloop()
   </script></div>
 
   <h3>Поле ввода: Entry</h3>
-  <p><code>Entry</code> — однострочное текстовое поле. Три его основных метода: <code>get()</code> — получить текст внутри (всегда <b>str</b>, как и <code>input()</code>!), <code>insert(0, текст)</code> — вставить текст, <code>delete(0, tk.END)</code> — очистить.</p>
+  <p><code>Entry</code> — однострочное текстовое поле. Три его основных метода: <code>get()</code> — получить текст внутри (всегда <b>str</b>, как и <code>input()</code>!), <code>insert(0, matn)</code> — вставить текст, <code>delete(0, tk.END)</code> — очистить.</p>
   <div class="w-py" id="py-3" data-title="Форма приветствия" data-desc="Напишите своё имя и нажмите кнопку или клавишу Enter. bind() привязывает функцию не только к кнопке, но и к событию клавиши.">
   <script type="text/plain" class="kod">
 import tkinter as tk
@@ -1015,15 +1015,15 @@ oyna.mainloop()
   </script></div>
   <div class="table-wrap"><div class="cap">Таблица 12.5. Функции messagebox</div>
   <table><thead><tr><th>Функция</th><th>Вид</th><th>Возвращает</th></tr></thead><tbody>
-    <tr><td><code>messagebox.showinfo(заголовок, текст)</code></td><td>ℹ информация</td><td><code>"ok"</code></td></tr>
+    <tr><td><code>messagebox.showinfo(sarlavha, matn)</code></td><td>ℹ информация</td><td><code>"ok"</code></td></tr>
     <tr><td><code>messagebox.showwarning(...)</code> / <code>showerror(...)</code></td><td>⚠ предупреждение / ✕ ошибка</td><td><code>"ok"</code></td></tr>
-    <tr><td><code>messagebox.askyesno(заголовок, вопрос)</code></td><td>Вопрос Да / Нет</td><td><code>True</code> или <code>False</code></td></tr>
+    <tr><td><code>messagebox.askyesno(sarlavha, savol)</code></td><td>Вопрос Да / Нет</td><td><code>True</code> или <code>False</code></td></tr>
   </tbody></table></div>
 
   <div class="w-trials" data-title="Предскажите, затем проверьте"><script type="application/json">
-  [{"t":"command со скобками","task":"Написано <p><code>tk.Button(oyna, text=\"Нажми\", command=salomla())</code>.</p>","predict":{"q":"Что произойдёт?","o":["salomla() сразу один раз вызывается при запуске программы, а кнопка ничего не делает","Кнопка работает как обычно","Появится синтаксическая ошибка","Кнопка не будет видна"],"a":0},"result":"Функция вызывается сразу, кнопка «мёртвая»","why":"<code>salomla()</code> — это вызов; его результат (<code>None</code>) передаётся в command. Правильно: <code>command=salomla</code>, а если нужен аргумент — <code>command=lambda: salomla(\"Aziz\")</code>."},
+  [{"t":"command со скобками","task":"Написано <p><code>tk.Button(oyna, text=\"Bos\", command=salomla())</code>.</p>","predict":{"q":"Что произойдёт?","o":["salomla() сразу один раз вызывается при запуске программы, а кнопка ничего не делает","Кнопка работает как обычно","Появится синтаксическая ошибка","Кнопка не будет видна"],"a":0},"result":"Функция вызывается сразу, кнопка «мёртвая»","why":"<code>salomla()</code> — это вызов; его результат (<code>None</code>) передаётся в command. Правильно: <code>command=salomla</code>, а если нужен аргумент — <code>command=lambda: salomla(\"Aziz\")</code>."},
    {"t":"Тип Entry.get()","task":"<p>В поле <code>25</code> записано. <code>yosh = maydon.get()</code>, затем <code>yosh + 1</code>.</p>","predict":{"q":"Результат?","o":["26","TypeError","\"251\"","25"],"a":1},"result":"<b>TypeError</b>","why":"<code>get()</code>, как и <code>input()</code>, всегда возвращает строку. Нужно <code>int(maydon.get())</code>."},
-   {"t":"Забыли pack()","task":"Написано <p><code>tk.Label(oyna, text=\"Привет\")</code>, но <code>.pack()</code> не вызвано.</p>","predict":{"q":"Будет ли «Привет» видно в окне?","o":["Ha","Нет","Только в заголовке","Появится ошибка"],"a":1},"result":"Не будет видно","why":"Виджет создан в памяти, но не размещён. Нужны pack/grid/place."}]
+   {"t":"Забыли pack()","task":"Написано <p><code>tk.Label(oyna, text=\"Salom\")</code>, но <code>.pack()</code> не вызвано.</p>","predict":{"q":"Будет ли «Привет» видно в окне?","o":["Ha","Нет","Только в заголовке","Появится ошибка"],"a":1},"result":"Не будет видно","why":"Виджет создан в памяти, но не размещён. Нужны pack/grid/place."}]
   </script></div>
 </section>
 
@@ -1043,7 +1043,7 @@ C:\Users\Talaba&gt; python -c "from PyQt5.QtCore import QT_VERSION_STR; print(QT
 5.15.2</pre></div>
 
   <h3>Первая программа PyQt5</h3>
-  <pre class="code"><span class="code-cap">salom_qt.py — первое окно PyQt5</span><span class="tk">import</span> sys
+  <pre class="code"><span class="code-cap">salom_qt.py — первое окно на PyQt5</span><span class="tk">import</span> sys
 <span class="tk">from</span> PyQt5.QtWidgets <span class="tk">import</span> QApplication, QWidget, QLabel, QPushButton, QVBoxLayout
 
 app = QApplication(sys.argv)          <span class="tc"># 1. Объект приложения (один на программу)</span>
@@ -1242,7 +1242,7 @@ oyna.mainloop()
 <section class="sec" data-toc="Задания по коду" data-sub="Практика">
   <h2>Задания по коду</h2>
   <p class="lead-p">В профессиональных GUI-программах <b>логика</b> (вычисления, проверки) пишется отдельно от интерфейса: сначала вы пишете логику в консоли и прогоняете через тесты, потом подключаете её к кнопке. Задания ниже — «мозг» приложений следующего практического занятия. <code>input()</code> пишите без приглашения.</p>
-  <div class="w-py" id="py-9" data-title="1. Логика калькулятора" data-desc="В отдельных строках вводятся первое число a, операция (+, -, *, /) и второе число b (числа могут быть дробными). Выведите результат с помощью round(…, 2). При делении на ноль должно выводиться «Xato: nolga bo‘lish mumkin emas» [«Ошибка: делить на ноль нельзя»], при неизвестной операции — «Noma’lum amal» [«Неизвестная операция»]." data-stdin="7\n*\n6">
+  <div class="w-py" id="py-9" data-title="1. Логика калькулятора" data-desc="Первое число a, операция (+, -, *, /) и второе число b вводятся в отдельных строках (числа могут быть дробными). Выведите результат с round(…, 2). При делении на ноль должно выводиться «Xato: nolga bo‘lish mumkin emas», при неизвестной операции — «Noma’lum amal»." data-stdin="7\n*\n6">
   <script type="text/plain" class="kod">
 a = float(input())
 amal = input()
@@ -1422,8 +1422,8 @@ oyna.mainloop()
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>← Предыдущий урок</small><b>Лекция 11. Создание графических объектов в Python и работа с ними</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>← Предыдущее занятие</small><b>Лекция 11. Создание графических объектов и работа с ними в Python</b></a><span class="ph"></span></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

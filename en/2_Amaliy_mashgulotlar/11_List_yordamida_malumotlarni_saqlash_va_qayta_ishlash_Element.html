@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 11. Storing and Processing Data Using Lists. Adding, Deleting, Searching and Sorting Elements — Programming Fundamentals</title>
+<title>Practical class 11. Storing and processing data with a list. Adding, deleting, searching and sorting elements — Programming Fundamentals</title>
 <meta name="description" content="Today you will do some hands-on work with lists: print statistics for a group’s grades, manage a playlist, simulate a queue and write your very first sorting algorithm. Every task is checked by automatic tests.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "Storing and Processing Data Using Lists. Adding, Deleting, Searching and Sorting Elements", "lead": "Today you will do some hands-on work with lists: print statistics for a group’s grades, manage a playlist, simulate a queue and write your very first <b>sorting algorithm</b>. Every task is checked by automatic tests.", "duration": "2 academic hours (80 minutes)", "goals": ["you can create a list of numbers from an input line and calculate statistics with sum, max, min, len", "you can loop over a list, count elements by a condition and collect them into a new list", "you can add and delete elements without mistakes with append, insert, remove, pop", "you can solve search and position-finding problems with in, index, count", "you can sort with sort, sorted, reverse and explain the bubble sort algorithm", "you can find and fix typical mistakes when working with lists (sort() → None, deleting inside a loop)"], "plan": ["Storing and Processing Data Using Lists", "Adding, Deleting, Searching and Sorting Elements"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "Storing and processing data with a list. Adding, deleting, searching and sorting elements", "lead": "Today you will do some hands-on work with lists: print statistics for a group’s grades, manage a playlist, simulate a queue and write your very first <b>sorting algorithm</b>. Every task is checked by automatic tests.", "duration": "2 academic hours (80 minutes)", "goals": ["you can create a list of numbers from an input line and calculate statistics with sum, max, min, len", "you can loop over a list, count elements by a condition and collect them into a new list", "you can add and delete elements without mistakes with append, insert, remove, pop", "you can solve search and position-finding problems with in, index, count", "you can sort with sort, sorted, reverse and explain the bubble sort algorithm", "you can find and fix typical mistakes when working with lists (sort() → None, deleting inside a loop)"], "plan": ["Storing and Processing Data Using Lists", "Adding, Deleting, Searching and Sorting Elements"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Python</span>
-  <h1 class="uzun">Storing and Processing Data Using Lists. Adding, Deleting, Searching and Sorting Elements</h1>
+  <h1 class="uzun">Storing and processing data with a list. Adding, deleting, searching and sorting elements</h1>
   <p class="lead">Today you will do some hands-on work with lists: print statistics for a group’s grades, manage a playlist, simulate a queue and write your very first <b>sorting algorithm</b>. Every task is checked by automatic tests.</p>
   <div class="meta">
     <span class="chip">📘 <b>Practical class 11</b></span>
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">We have gathered the most necessary things from Lecture 7 into one table. Come back to this table while doing the tasks.</p>
   <div class="table-wrap"><div class="cap">Table 11.1. A “cheat sheet” for working with lists</div>
   <table><thead><tr><th>Task</th><th>Code</th><th>Note</th></tr></thead><tbody>
@@ -719,7 +719,7 @@ print("Eng katta:", eng, "| o‘rni:", orni + 1)
    {"t":"An empty list","task":"<p>Write: <code>print(max([]))</code></p>","predict":{"q":"What will happen?","o":["0","None","ValueError","[]"],"a":2},"result":"<b>ValueError</b>: max() iterable argument is empty","why":"An empty list has no largest element. That is why real programs first check with <code>if a:</code>."},
    {"t":"count()","task":"<p>Write: <code>print([5, 4, 5, 3, 5].count(5))</code></p>","predict":{"q":"Result?","o":["3","1","0","[0, 2, 4]"],"a":0},"result":"<code>3</code>","why":"count(x) returns how many times x occurs in the list."}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="Laboratory" data-rows="5" data-desc="Do the experiments here.">
+  <div class="w-py" id="py-2" data-title="Lab" data-rows="5" data-desc="Do the experiments here.">
   <script type="text/plain" class="kod">
 a = [4, 5, 5]
 print(sum(a) / len(a))
@@ -963,7 +963,7 @@ print(a)
    {"t":"insert() out of bounds","task":"<p>Write: <code>a = [1, 2]</code>, <code>a.insert(10, 9)</code>, <code>print(a)</code></p>","predict":{"q":"What will happen?","o":["IndexError","[1, 2, 9]","[9, 1, 2]","[1, 2, None, …, 9]"],"a":1},"result":"<code>[1, 2, 9]</code>","why":"If the index of insert() is larger than the length, the element is simply put at the end — no error."},
    {"t":"pop(0) — a queue","task":"<p>Write: <code>q = [\"Aziz\", \"Malika\"]</code>, <code>print(q.pop(0), q)</code></p>","predict":{"q":"Result?","o":["Aziz ['Malika']","Malika ['Aziz']","0 ['Aziz', 'Malika']","Error"],"a":0},"result":"<code>Aziz ['Malika']</code>","why":"pop(0) removes and returns the first element — the first person in the queue has been served."}]
   </script></div>
-  <div class="w-py" id="py-8" data-title="Laboratory" data-rows="5" data-desc="Do the experiments here.">
+  <div class="w-py" id="py-8" data-title="Lab" data-rows="5" data-desc="Do the experiments here.">
   <script type="text/plain" class="kod">
 a = [3, 1, 2]
 print(a.sort())
@@ -1189,8 +1189,8 @@ print(f"O‘rtacha: {ortacha:.1f}")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><small>← Previous class</small><b>Practical class 10. Using Nested Loops. Complex Repetitive Processes and Forming Results in Tabular Form</b></a><a class="next" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>Next class →</small><b>Practical class 12. Processing Data Using Arrays and Multidimensional Arrays. Working with Two-Dimensional Arrays</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><small>← Previous lesson</small><b>Practical class 10. Using nested loops. Complex repetitive processes and producing results in table form</b></a><a class="next" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>Next lesson →</small><b>Practical class 12. Processing data with arrays and multidimensional arrays. Working with two-dimensional arrays</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

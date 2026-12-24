@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Импорт и использование дополнительных библиотек в Python", "lead": "Когда вы покупаете новый телефон, в нём уже есть камера, калькулятор, часы — остальное вы скачиваете из Play Market. Python устроен так же: в нём «из коробки» есть сотни готовых <b>модулей</b>, а ещё более 600 тысяч <b>библиотек</b> можно установить одной командой. В этой лекции вы узнаете, что такое модуль и библиотека, четыре способа их <code>импорта</code> и как устанавливать внешние библиотеки с помощью <code>pip</code>.", "duration": "2 академических часа (80 минут)", "goals": ["сможете различать понятия модуля, пакета, библиотеки и стандартной библиотеки и приводить примеры", "сможете выбирать основные модули стандартной библиотеки (math, random, datetime, statistics, calendar, os, sys, json) по их назначению", "сможете применять способы import, from … import, as и * и объяснять их достоинства и недостатки", "сможете самостоятельно изучить незнакомый модуль с помощью dir() и help()", "сможете создать собственный модуль и подключить его к другому файлу", "будете знать порядок установки и управления внешними библиотеками с помощью pip, PyPI и виртуального окружения (venv)"], "plan": ["Понятие библиотеки и модуля", "Способы импорта модулей", "Установка внешних библиотек"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Импорт и использование дополнительных библиотек в Python", "lead": "Когда вы покупаете новый телефон, в нём уже есть камера, калькулятор, часы — остальное вы скачиваете из Play Market. Python устроен так же: в нём «из коробки» есть сотни готовых <b>модулей</b>, а ещё более 600 тысяч <b>библиотек</b> можно установить одной командой. В этой лекции вы узнаете, что такое модуль и библиотека, четыре способа их <code>import</code> и как устанавливать внешние библиотеки с помощью <code>pip</code>.", "duration": "2 академических часа (80 минут)", "goals": ["сможете различать понятия модуля, пакета, библиотеки и стандартной библиотеки и приводить примеры", "сможете выбирать основные модули стандартной библиотеки (math, random, datetime, statistics, calendar, os, sys, json) по их назначению", "сможете применять способы import, from … import, as и * и объяснять их достоинства и недостатки", "сможете самостоятельно изучить незнакомый модуль с помощью dir() и help()", "сможете создать собственный модуль и подключить его к другому файлу", "будете знать порядок установки и управления внешними библиотеками с помощью pip, PyPI и виртуального окружения (venv)"], "plan": ["Понятие библиотеки и модуля", "Способы импорта модулей", "Установка внешних библиотек"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -624,9 +624,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционное занятие · Python</span>
+  <span class="kicker">Лекция · Python</span>
   <h1>Импорт и использование дополнительных библиотек в Python</h1>
-  <p class="lead">Когда вы покупаете новый телефон, в нём уже есть камера, калькулятор, часы — остальное вы скачиваете из Play Market. Python устроен так же: в нём «из коробки» есть сотни готовых <b>модулей</b>, а ещё более 600 тысяч <b>библиотек</b> можно установить одной командой. В этой лекции вы узнаете, что такое модуль и библиотека, четыре способа их <code>импорта</code> и как устанавливать внешние библиотеки с помощью <code>pip</code>.</p>
+  <p class="lead">Когда вы покупаете новый телефон, в нём уже есть камера, калькулятор, часы — остальное вы скачиваете из Play Market. Python устроен так же: в нём «из коробки» есть сотни готовых <b>модулей</b>, а ещё более 600 тысяч <b>библиотек</b> можно установить одной командой. В этой лекции вы узнаете, что такое модуль и библиотека, четыре способа их <code>import</code> и как устанавливать внешние библиотеки с помощью <code>pip</code>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Лекция 9</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
@@ -748,7 +748,7 @@ help(math.hypot)
   <h2>Способы импорта модулей</h2>
   <p class="lead-p">Есть четыре способа подключить модуль. Их различие — в том, <b>какое имя</b> добавляется в пространство имён вашей программы и <b>как вы вызываете функцию</b>.</p>
   <div class="table-wrap"><div class="cap">Таблица 9.2. Четыре способа импорта</div>
-  <table><thead><tr><th>Способ</th><th>Добавляемое имя</th><th>Вызов</th><th>Когда удобно?</th></tr></thead><tbody>
+  <table><thead><tr><th>Метод</th><th>Добавляемое имя</th><th>Вызов</th><th>Когда удобно?</th></tr></thead><tbody>
     <tr><td><code>import math</code></td><td><code>math</code></td><td><code>math.sqrt(16)</code></td><td>Самый безопасный и понятный; видно, из какого модуля имя</td></tr>
     <tr><td><code>from math import sqrt, pi</code></td><td><code>sqrt</code>, <code>pi</code></td><td><code>sqrt(16)</code></td><td>Если из модуля часто используются 1–3 объекта</td></tr>
     <tr><td><code>import math as m</code></td><td><code>m</code></td><td><code>m.sqrt(16)</code></td><td>Если имя модуля длинное: <code>import numpy as np</code>, <code>import pandas as pd</code></td></tr>
@@ -921,7 +921,7 @@ print(talaba_utils.baho(77), talaba_utils.baho(93))
 
   <div class="grid c3">
     <div class="feature"><div class="ic">1</div><h4>PyPI — репозиторий</h4><p><b>pypi.org</b> — более 600 тысяч проектов. «Play Market» для Python: вы ищете, видите описание, версию, число скачиваний.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>pip — установщик</h4><p>Поставляется вместе с Python. В терминале вы пишете <code>pip install имя</code> — и он скачивает и устанавливает библиотеку и другие нужные ей пакеты.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>pip — установщик</h4><p>Поставляется вместе с Python. В терминале вы пишете <code>pip install nom</code> — и он скачивает и устанавливает библиотеку и другие нужные ей пакеты.</p></div>
     <div class="feature"><div class="ic">3</div><h4>import — использование</h4><p>Установленная библиотека подключается так же, как стандартный модуль: <code>import requests</code>.</p></div>
   </div>
 
@@ -953,7 +953,7 @@ Requires: certifi, charset-normalizer, idna, urllib3</pre></div>
     <tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Сохранить список пакетов проекта в файл</td></tr>
     <tr><td><code>pip install -r requirements.txt</code></td><td>Установить сразу все пакеты из списка (на компьютере вашего напарника по команде)</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Если в Windows появилось «pip is not recognized»</span><p>Это значит, что при установке Python не была отмечена галочка «Add python.exe to PATH». Самый надёжный путь: <code>py -m pip install имя</code> (Windows) или <code>python3 -m pip install имя</code> (macOS/Linux). <code>-m pip</code> запускает pip именно этого Python. И никогда не пишите <code>pip install</code> внутри Python (после <code>&gt;&gt;&gt;</code>) — это вызовет <code>SyntaxError</code>.</p></div>
+  <div class="callout warn"><span class="ct">Если в Windows появилось «pip is not recognized»</span><p>Это значит, что при установке Python не была отмечена галочка «Add python.exe to PATH». Самый надёжный путь: <code>py -m pip install nom</code> (Windows) или <code>python3 -m pip install nom</code> (macOS/Linux). <code>-m pip</code> запускает pip именно этого Python. И никогда не пишите <code>pip install</code> внутри Python (после <code>&gt;&gt;&gt;</code>) — это вызовет <code>SyntaxError</code>.</p></div>
 
   <h3>Виртуальное окружение (venv): для каждого проекта — отдельная «комната»</h3>
   <p>Представьте: один ваш проект работает с <code>Django 4</code>, другой — с <code>Django 5</code>. Если всё установить в один общий Python, версии будут конфликтовать. Решение — <b>виртуальное окружение</b>: отдельная копия Python со своими библиотеками внутри папки проекта.</p>
@@ -1050,7 +1050,7 @@ print("√a =", round(sqrt(a), 2))
     <li>Стандартная библиотека поставляется с Python: math, random, datetime, statistics, os, sys, json…</li>
     <li>4 способа: <code>import m</code> → <code>m.f()</code>; <code>from m import f</code> → <code>f()</code>; <code>import m as x</code>; <code>from m import *</code> (не рекомендуется).</li>
     <li>Незнакомый модуль: <code>dir()</code>, <code>help()</code>, docs.python.org.</li>
-    <li>Внешняя библиотека: <code>pip install имя</code> из PyPI (в терминале!), для проекта — <code>venv</code>.</li>
+    <li>Внешняя библиотека: <code>pip install nom</code> из PyPI (в терминале!), для проекта — <code>venv</code>.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">🤖</span><b>Telegram-бот</b><code>pip install aiogram</code> — и за несколько десятков строк готов работающий бот.</div>
@@ -1131,7 +1131,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
    {"q":"Какой вариант даст ошибку после <code>from math import sqrt</code>?","o":["<code>math.sqrt(4)</code>","<code>sqrt(4)</code>","<code>print(sqrt(9))</code>","<code>x = sqrt(2)</code>"],"a":0,"e":"Имя math не импортировано — NameError."},
    {"q":"Как записывается бросок кубика после <code>import random as r</code>?","o":["<code>r.randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>randint(1, 6)</code>","<code>r(1, 6)</code>"],"a":0,"e":"Модуль используется через псевдоним r."},
    {"q":"Что такое PyPI?","o":["Официальный онлайн-репозиторий пакетов Python","Версия Python","Редактор кода","Стандартный модуль"],"a":0,"e":"Python Package Index — pypi.org."},
-   {"q":"Где устанавливается внешняя библиотека?","o":["В терминале: <code>pip install имя</code>","В коде Python: <code>install имя</code>","<code>import pip имя</code>","В браузере"],"a":0,"e":"pip — программа терминала."},
+   {"q":"Где устанавливается внешняя библиотека?","o":["В терминале: <code>pip install nom</code>","В коде Python: <code>install nom</code>","<code>import pip nom</code>","В браузере"],"a":0,"e":"pip — программа терминала."},
    {"q":"О чём говорит <code>ModuleNotFoundError: No module named 'pandas'</code>?","o":["Библиотека не установлена (или установлена в другое окружение)","В коде синтаксическая ошибка","В pandas нет функции","Нет интернета"],"a":0,"e":"Сначала <code>pip install pandas</code>."},
    {"q":"Зачем нужно виртуальное окружение (venv)?","o":["Чтобы хранить библиотеки каждого проекта отдельно","Чтобы ускорить код","Чтобы подключиться к интернету","Чтобы зашифровать файл"],"a":0,"e":"Версии библиотек разных проектов не конфликтуют."},
    {"q":"Какая функция возвращает список имён внутри модуля?","o":["<code>dir()</code>","<code>list()</code>","<code>help()</code>","<code>type()</code>"],"a":0,"e":"А help() показывает документацию."},
@@ -1183,7 +1183,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <div><b>Пространство имён</b>Каждый способ добавляет в программу разные имена — отсюда NameError.</div>
     <div><b>Исследование</b><code>dir()</code>, <code>help()</code>, docs.python.org.</div>
     <div><b>Свой модуль</b>Имя файла = имя модуля; <code>__name__ == "__main__"</code>.</div>
-    <div><b>pip и PyPI</b>В терминале <code>pip install имя</code>; в Windows — <code>py -m pip</code>.</div>
+    <div><b>pip и PyPI</b>В терминале <code>pip install nom</code>; в Windows — <code>py -m pip</code>.</div>
     <div><b>venv</b>Отдельное окружение для каждого проекта; передаётся через <code>requirements.txt</code>.</div>
   </div>
 </section>
@@ -1196,8 +1196,8 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>← Предыдущее занятие</small><b>Лекция 8. Создание и использование функций в Python</b></a><a class="next" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>Следующее занятие →</small><b>Лекция 10. Работа с символами (characters) и текстами (string) в Python. Чтение и запись данных из файлов в Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>← Предыдущее занятие</small><b>Лекция 8. Создание и использование функций в Python</b></a><a class="next" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>Следующее занятие →</small><b>Лекция 10. Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

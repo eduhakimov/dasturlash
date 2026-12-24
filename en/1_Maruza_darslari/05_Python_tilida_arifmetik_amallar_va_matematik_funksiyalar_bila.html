@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 5. Working with Arithmetic Operations and Mathematical Functions in Python. Use of Comparison and Logical Operators in the Python Programming Language — Programming Fundamentals</title>
+<title>Lecture 5. Working with arithmetic operations and mathematical functions in Python. Using comparison and logical operators in the Python programming language — Programming Fundamentals</title>
 <meta name="description" content="A discount in an Uzum cart, a commission in Payme, the monthly payment on a bank loan, the answer to “will you get a stipend?” — all of these consist of two kinds of calculation: numeric calculation (how much?) and logical calculation (yes or no?). In this lesson you will learn Python’s arithmetic operations, the math module, comparison and logical operators, and apply them to real-life problems.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "py", "title": "Working with Arithmetic Operations and Mathematical Functions in Python. Use of Comparison and Logical Operators in the Python Programming Language", "lead": "A discount in an Uzum cart, a commission in Payme, the monthly payment on a bank loan, the answer to “will you get a stipend?” — all of these consist of two kinds of calculation: <b>numeric calculation</b> (how much?) and <b>logical calculation</b> (yes or no?). In this lesson you will learn Python’s arithmetic operations, the <code>math</code> module, comparison and logical operators, and apply them to real-life problems.", "duration": "4 academic hours (160 minutes)", "goals": ["state exactly what the operations +, -, *, /, //, %, ** do and the type of their result (int or float)", "know operator precedence and evaluate a complex expression step by step", "correctly use abs(), round(), pow(), divmod() and the main functions of the math module (sqrt, pi, ceil, floor, factorial, gcd, sin, cos)", "program real-life calculations such as a loan payment, body mass index, a discount and time measures", "explain the rules of the comparison operators (==, !=, <, >, <=, >=), chained comparison and string comparison", "use the truth table and the precedence of the and, or, not operators and their short-circuit feature", "turn a real-life condition (a leap year, granting a loan, a login) into a logical expression"], "plan": ["Working with arithmetic operations in Python", "Working with mathematical functions in Python", "Applying arithmetic operations and mathematical functions through examples", "Comparison operators and how they work", "Logical operators in Python", "Analysis based on practical examples"], "file": "05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "py", "title": "Working with arithmetic operations and mathematical functions in Python. Using comparison and logical operators in the Python programming language", "lead": "A discount in an Uzum cart, a commission in Payme, the monthly payment on a bank loan, the answer to “will you get a stipend?” — all of these consist of two kinds of calculation: <b>numeric calculation</b> (how much?) and <b>logical calculation</b> (yes or no?). In this lesson you will learn Python’s arithmetic operations, the <code>math</code> module, comparison and logical operators, and apply them to real-life problems.", "duration": "4 academic hours (160 minutes)", "goals": ["state exactly what the operations +, -, *, /, //, %, ** do and the type of their result (int or float)", "know operator precedence and evaluate a complex expression step by step", "correctly use abs(), round(), pow(), divmod() and the main functions of the math module (sqrt, pi, ceil, floor, factorial, gcd, sin, cos)", "program real-life calculations such as a loan payment, body mass index, a discount and time measures", "explain the rules of the comparison operators (==, !=, <, >, <=, >=), chained comparison and string comparison", "use the truth table and the precedence of the and, or, not operators and their short-circuit feature", "turn a real-life condition (a leap year, granting a loan, a login) into a logical expression"], "plan": ["Working with arithmetic operations in Python", "Working with mathematical functions in Python", "Applying arithmetic operations and mathematical functions through examples", "Comparison operators and how they work", "Logical operators in Python", "Analysis based on practical examples"], "file": "05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1 class="uzun">Working with Arithmetic Operations and Mathematical Functions in Python. Use of Comparison and Logical Operators in the Python Programming Language</h1>
+  <h1 class="uzun">Working with arithmetic operations and mathematical functions in Python. Using comparison and logical operators in the Python programming language</h1>
   <p class="lead">A discount in an Uzum cart, a commission in Payme, the monthly payment on a bank loan, the answer to “will you get a stipend?” — all of these consist of two kinds of calculation: <b>numeric calculation</b> (how much?) and <b>logical calculation</b> (yes or no?). In this lesson you will learn Python’s arithmetic operations, the <code>math</code> module, comparison and logical operators, and apply them to real-life problems.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 5</b></span>
@@ -656,7 +656,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">First explain the term yourself, then click the card. How many of the 12 terms do you know?</p>
   <div class="w-flip" data-title="12 key terms"><script type="application/json">
   [
-   {"t":"Operator","d":"A symbol or word that denotes an operation: <code>+</code>, <code>//</code>, <code>==</code>, <code>and</code>."},
+   {"t":"Statement","d":"A symbol or word that denotes an operation: <code>+</code>, <code>//</code>, <code>==</code>, <code>and</code>."},
    {"t":"Operand","d":"The value an operator acts on. In <code>7 + 3</code>, 7 and 3 are operands."},
    {"t":"Expression","d":"A piece of code that produces a value: <code>2 + 3 * 4</code>, <code>yosh >= 18</code>. Every expression comes down to a single result."},
    {"t":"Integer division (//)","d":"The whole part of the quotient, rounded down (toward −∞): <code>17 // 5</code> → 3, <code>-7 // 2</code> → -4."},
@@ -679,14 +679,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="callout def"><span class="ct">Definition</span><p><strong>An arithmetic expression</strong> is a notation made of numbers (operands), variables and arithmetic operation signs (operators) that, when evaluated, gives a single numeric value. For example, <code>narx * soni - chegirma</code>.</p></div>
 
   <div class="table-wrap"><div class="cap">Table 5.1. Python’s 7 arithmetic operators</div>
-  <table><thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th><th>Result type</th><th>In real life</th></tr></thead><tbody>
+  <table><thead><tr><th>Statement</th><th>Name</th><th>Example</th><th>Result</th><th>Result type</th><th>In real life</th></tr></thead><tbody>
     <tr><td><code>+</code></td><td>addition</td><td><code>12500 + 7000</code></td><td><code>19500</code></td><td>int + int → int</td><td>the total of prices in the cart</td></tr>
     <tr><td><code>-</code></td><td>subtraction</td><td><code>150000 - 42000</code></td><td><code>108000</code></td><td>int</td><td>wallet balance</td></tr>
     <tr><td><code>*</code></td><td>multiplication</td><td><code>2000 * 44</code></td><td><code>88000</code></td><td>int</td><td>monthly metro spending</td></tr>
-    <tr><td><code>/</code></td><td>division</td><td><code>7 / 2</code>, <code>6 / 2</code></td><td><code>3.5</code>, <code>3.0</code></td><td><b>always float</b></td><td>splitting a bill equally</td></tr>
+    <tr><td><code>/</code></td><td>splitting</td><td><code>7 / 2</code>, <code>6 / 2</code></td><td><code>3.5</code>, <code>3.0</code></td><td><b>always float</b></td><td>splitting a bill equally</td></tr>
     <tr><td><code>//</code></td><td>floor division</td><td><code>17 // 5</code></td><td><code>3</code></td><td>int (float if an operand is float)</td><td>how many full boxes you get</td></tr>
     <tr><td><code>%</code></td><td>remainder</td><td><code>17 % 5</code></td><td><code>2</code></td><td>int (float if an operand is float)</td><td>what doesn’t fit in a box</td></tr>
-    <tr><td><code>**</code></td><td>power</td><td><code>2 ** 10</code></td><td><code>1024</code></td><td>int (negative power → float)</td><td>compound interest, area</td></tr>
+    <tr><td><code>**</code></td><td>degree</td><td><code>2 ** 10</code></td><td><code>1024</code></td><td>int (negative power → float)</td><td>compound interest, area</td></tr>
   </tbody></table></div>
 
   <div class="callout info"><span class="ct">Type rule</span><p>If <b>at least one of the operands is a float</b>, the result is also a float: <code>5 + 2.0</code> → <code>7.0</code>. And <code>/</code> always returns a float. So <code>10 / 2</code> → <code>5.0</code>, but <code>10 // 2</code> → <code>5</code>.</p></div>
@@ -746,7 +746,7 @@ print("-7 // 2 =", -7 // 2, "  -7 % 3 =", -7 % 3)
   <h3>Operator precedence</h3>
   <p>When an expression has several operations, Python performs them in the same order as in school mathematics. Operations of the same precedence are performed <b>from left to right</b>. The only exception is <code>**</code>: it is performed <b>from right to left</b>.</p>
   <div class="table-wrap"><div class="cap">Table 5.3. Precedence of arithmetic operations (decreasing from top to bottom)</div>
-  <table><thead><tr><th>Level</th><th>Operations</th><th>Direction</th><th>Example</th></tr></thead><tbody>
+  <table><thead><tr><th>Degree</th><th>Operations</th><th>Field of study</th><th>Example</th></tr></thead><tbody>
     <tr><td>1</td><td><code>( )</code> parentheses</td><td>from the inside out</td><td><code>(2 + 3) * 4</code> → 20</td></tr>
     <tr><td>2</td><td><code>**</code> power</td><td>from right to left</td><td><code>2 ** 3 ** 2</code> → <code>2 ** 9</code> → 512</td></tr>
     <tr><td>3</td><td><code>-x</code>, <code>+x</code> unary minus/plus</td><td>—</td><td><code>-2 ** 2</code> → <code>-(2 ** 2)</code> → -4</td></tr>
@@ -923,7 +923,7 @@ print("Qoldiq:", balans)
 print("Qoldiq (yaxlitlangan):", round(balans))
   </script></div>
 
-  <div class="w-tf" data-title="Quick check: Topic 5.1"><script type="application/json">
+  <div class="w-tf" data-title="Quick check: topic 5.1"><script type="application/json">
   [{"s":"The result of <code>8 / 2</code> is <code>4</code> (int).","a":false,"e":"<code>/</code> always returns a float: <code>4.0</code>."},
    {"s":"<code>2026 % 10</code> gives the last digit of the number.","a":true,"e":"The remainder when dividing by 10 is the last digit: 6."},
    {"s":"<code>2 ** 3 ** 2</code> = <code>64</code>.","a":false,"e":"** goes from right to left: <code>3 ** 2 = 9</code>, then <code>2 ** 9 = 512</code>."},
@@ -1077,7 +1077,7 @@ print("Me’yordami?", 18.5 <= bmi < 25)
       <div class="controls">
         <div class="ctrl"><label>Loan amount <output class="m05-o1"></output></label><input type="range" class="m05-s" min="1" max="100" step="1" value="10"></div>
         <div class="ctrl"><label>Annual interest <output class="m05-o2"></output></label><input type="range" class="m05-p" min="0" max="50" step="0.5" value="24"></div>
-        <div class="ctrl"><label>Term <output class="m05-o3"></output></label><input type="range" class="m05-n" min="3" max="60" step="1" value="12"></div>
+        <div class="ctrl"><label>Deadline <output class="m05-o3"></output></label><input type="range" class="m05-n" min="3" max="60" step="1" value="12"></div>
         <div class="ctrl"><label>Monthly income <output class="m05-o4"></output></label><input type="range" class="m05-d" min="1" max="30" step="0.5" value="4"></div>
       </div>
       <div class="stage" style="place-items:stretch;padding:16px">
@@ -1129,7 +1129,7 @@ print("Oxirgi avtobusda bo‘sh o‘rin:", (orin - talaba % orin) % orin)
 
   <h3>Example 6. Distance between two points</h3>
   <p>Yandex Go or maps calculate the straight-line distance between two points with the Pythagorean theorem: <code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code>. In Python: <code>math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)</code> or, shorter, <code>math.hypot(x2 - x1, y2 - y1)</code>.</p>
-  <pre class="code"><span class="code-cap">masofa</span><span class="tk">import</span> math
+  <pre class="code"><span class="code-cap">distance</span><span class="tk">import</span> math
 x1, y1 = <span class="tn">1</span>, <span class="tn">2</span>
 x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
 <span class="tb">print</span>(math.sqrt((x2 - x1) ** <span class="tn">2</span> + (y2 - y1) ** <span class="tn">2</span>))   <span class="tc"># 5.0</span>
@@ -1145,11 +1145,11 @@ x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
   <p class="lead-p">Calculation answers the question “how much?”. But programs often ask a different question: “is the balance enough?”, “is the password correct?”, “is the age over 18?”. The answer to such questions is <b>True</b> (true) or <b>False</b> (false). They are given by the <b>comparison operators</b>.</p>
   <div class="callout def"><span class="ct">Definition</span><p><strong>A comparison operator</strong> is an operator that compares two values and returns a value of the <code>bool</code> type (<code>True</code> or <code>False</code>) as the result. A comparison expression is the simplest <b>logical statement</b>.</p></div>
   <div class="table-wrap"><div class="cap">Table 5.7. Comparison operators</div>
-  <table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th><th>In real life</th></tr></thead><tbody>
+  <table><thead><tr><th>Statement</th><th>Meaning</th><th>Example</th><th>Result</th><th>In real life</th></tr></thead><tbody>
     <tr><td><code>==</code></td><td>equal</td><td><code>parol == "qwerty"</code></td><td>True / False</td><td>password check</td></tr>
     <tr><td><code>!=</code></td><td>not equal</td><td><code>holat != "bloklangan"</code></td><td>True</td><td>is the card active</td></tr>
-    <tr><td><code>&lt;</code></td><td>less than</td><td><code>harorat &lt; 0</code></td><td>False</td><td>freezing warning</td></tr>
-    <tr><td><code>&gt;</code></td><td>greater than</td><td><code>ball &gt; 85</code></td><td>True</td><td>an excellent grade</td></tr>
+    <tr><td><code>&lt;</code></td><td>small</td><td><code>harorat &lt; 0</code></td><td>False</td><td>freezing warning</td></tr>
+    <tr><td><code>&gt;</code></td><td>large</td><td><code>ball &gt; 85</code></td><td>True</td><td>an excellent grade</td></tr>
     <tr><td><code>&lt;=</code></td><td>less than or equal</td><td><code>summa &lt;= balans</code></td><td>True</td><td>is the payment affordable</td></tr>
     <tr><td><code>&gt;=</code></td><td>greater than or equal</td><td><code>yosh &gt;= 18</code></td><td>True</td><td>is the person an adult</td></tr>
   </tbody></table></div>
@@ -1189,7 +1189,7 @@ yosh == <span class="tn">18</span>    <span class="tc"># question: is yosh equal
    {"t":"Upper and lower case","task":"<p>Write: <code>print(\"Andijon\" &lt; \"andijon\", \"B\" &lt; \"a\")</code></p>","predict":{"q":"The result?","o":["True True","False False","True False","False True"],"a":0},"result":"<code>True True</code>","why":"In Unicode, uppercase Latin letters (65–90) come before lowercase ones (97–122)."},
    {"t":"Float equality","task":"<p>Write: <code>print(0.1 * 3 == 0.3)</code></p>","predict":{"q":"The result?","o":["True","False","0.3","Error"],"a":1},"result":"<code>False</code>","why":"<code>0.1 * 3</code> = 0.30000000000000004. Don’t compare floats with ==: use <code>abs(a - b) &lt; 1e-9</code> or <code>math.isclose(a, b)</code>."}]
   </script></div>
-  <div class="w-py" id="py-10" data-title="Laboratory" data-desc="Do the experiments here." data-rows="5">
+  <div class="w-py" id="py-10" data-title="Lab" data-desc="Do the experiments here." data-rows="5">
   <script type="text/plain" class="kod">
 print(3 > 2 > 1, 3 > 2 == True)
 print(ord("A"), ord("a"))
@@ -1381,7 +1381,7 @@ print("Kredit tasdiqlandi:", tasdiq)
 
   <h3>Analysis 3. Does the triangle exist?</h3>
   <p>A triangle can be built from three segments if <b>the sum of any two sides is greater than the third</b>: <code>a + b &gt; c and a + c &gt; b and b + c &gt; a</code>. Additionally: equilateral — <code>a == b == c</code>; isosceles — <code>a == b or b == c or a == c</code>; right-angled — <code>math.isclose(a**2 + b**2, c**2)</code> (c is the longest side).</p>
-  <pre class="code"><span class="code-cap">uchburchak</span>a, b, c = <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>
+  <pre class="code"><span class="code-cap">triangle</span>a, b, c = <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>
 <span class="tb">print</span>(a + b &gt; c <span class="tk">and</span> a + c &gt; b <span class="tk">and</span> b + c &gt; a)   <span class="tc"># True</span>
 <span class="tb">print</span>(a == b == c)                                <span class="tc"># False</span>
 <span class="tb">print</span>(a ** <span class="tn">2</span> + b ** <span class="tn">2</span> == c ** <span class="tn">2</span>)                    <span class="tc"># True — == is fine with integers</span></pre>
@@ -1508,9 +1508,9 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
-  <div class="w-quiz" data-title="Final test for Lecture 5"><script type="application/json">
+  <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
   [{"q":"What is the result of <code>17 // 5 + 17 % 5</code>?","o":["5","3","2","3.4"],"a":0,"e":"17 // 5 = 3, 17 % 5 = 2, the sum is 5."},
    {"q":"What is the result of <code>2 + 3 * 2 ** 2</code>?","o":["14","20","100","26"],"a":0,"e":"2 ** 2 = 4, 3 * 4 = 12, 2 + 12 = 14."},
    {"q":"What type is <code>type(9 / 3)</code>?","o":["float","int","str","bool"],"a":0,"e":"/ is always float: 3.0."},
@@ -1531,7 +1531,7 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
     <details class="qa"><summary>What is the difference between / and //? Give an example.</summary><p><code>/</code> is exact division, the result is always a float: 7 / 2 = 3.5. <code>//</code> is floor division, rounded down: 7 // 2 = 3, −7 // 2 = −4.</p></details>
     <details class="qa"><summary>In what practical problems is the % operator used?</summary><p>Checking even/odd and divisibility, getting the last digit, time/clock calculations, periodic processes.</p></details>
     <details class="qa"><summary>State the precedence of arithmetic operations. What is special about **?</summary><p>() → ** → unary minus → * / // % → + −. ** is performed from right to left: 2 ** 3 ** 2 = 2 ** 9; −2 ** 2 = −4.</p></details>
-    <details class="qa"><summary>How is the math module used? Name 5 of its functions.</summary><p><code>import math</code>, then <code>math.function()</code>. sqrt, ceil, floor, factorial, gcd, sin, cos, radians, pi, log10.</p></details>
+    <details class="qa"><summary>How is the math module used? Name 5 of its functions.</summary><p><code>import math</code>, then <code>math.funksiya()</code>. sqrt, ceil, floor, factorial, gcd, sin, cos, radians, pi, log10.</p></details>
     <details class="qa"><summary>What is the difference between math.floor, math.ceil, int and round?</summary><p>floor — down, ceil — up, int (trunc) — cutting toward zero, round — to the nearest integer (to even when equally distant).</p></details>
     <details class="qa"><summary>List the comparison operators. What type of value do they return?</summary><p>==, !=, &lt;, &gt;, &lt;=, &gt;=; the result is a bool (True or False).</p></details>
     <details class="qa"><summary>How are strings compared? Why is "10" &lt; "9"?</summary><p>Lexicographically, by the Unicode codes of the characters, from left to right. The first characters are "1" (49) and "9" (57) — 49 &lt; 57.</p></details>
@@ -1583,8 +1583,8 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><small>← Previous lesson</small><b>Lecture 4. Input and Output Operators in Python. Writing First Programs. The Concept of Variables, Naming Rules, Data Types and Operations on Them</b></a><a class="next" href="06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><small>Next lesson →</small><b>Lecture 6. Building Branching Algorithms in Python Programs Using Conditional and Iterative Operators (if, if...else, and if...elif...else)</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><small>← Previous lesson</small><b>Lecture 4. Input and output operators in Python. Writing the first programs. The concept of variables, naming rules, data types and operations on them</b></a><a class="next" href="06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><small>Next lesson →</small><b>Lecture 6. Building branching algorithms in Python programs with conditional and repetitive operators (if, if...else and if...elif...else)</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

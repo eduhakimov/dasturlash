@@ -664,8 +664,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>Сумма</td><td><code>s = 0</code></td><td><code>s += x</code></td><td>сумма месячных расходов</td></tr>
     <tr><td>Произведение</td><td><code>p = 1</code></td><td><code>p *= x</code></td><td>факториал, степень</td></tr>
     <tr><td>Счётчик</td><td><code>k = 0</code></td><td><code>if shart: k += 1</code></td><td>число сдавших экзамен</td></tr>
-    <tr><td>Максимум</td><td><code>eng = первое значение</code></td><td><code>if x &gt; eng: eng = x</code></td><td>наивысший балл</td></tr>
-    <tr><td>Минимум</td><td><code>eng = первое значение</code></td><td><code>if x &lt; eng: eng = x</code></td><td>самая низкая цена</td></tr>
+    <tr><td>Максимум</td><td><code>eng = birinchi qiymat</code></td><td><code>if x &gt; eng: eng = x</code></td><td>наивысший балл</td></tr>
+    <tr><td>Минимум</td><td><code>eng = birinchi qiymat</code></td><td><code>if x &lt; eng: eng = x</code></td><td>самая низкая цена</td></tr>
     <tr><td>Флаг</td><td><code>bor = False</code></td><td><code>if shart: bor = True</code></td><td>есть ли студент с задолженностью?</td></tr>
     <tr><td>Сборка строки</td><td><code>t = ""</code></td><td><code>t += belgi</code></td><td>запись текста наоборот</td></tr>
   </tbody></table></div>
@@ -903,7 +903,7 @@ for _ in range(n):
 print()
   </script></div>
 
-  <div class="w-py" id="py-10" data-title="7. Простое ли число?" data-desc="Вводится натуральное число n. Если оно простое — выведите «Tub» («Простое»), иначе «Tub emas» («Не простое»). (1 — не простое.) Считайте делители с помощью for или используйте «флаг»." data-stdin="97">
+  <div class="w-py" id="py-10" data-title="7. Простое ли число?" data-desc="Вводится натуральное число n. Если оно простое, выведите «Tub», иначе «Tub emas». (1 — не простое.) Подсчитайте делители с помощью for или используйте «флаг»." data-stdin="97">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -920,7 +920,7 @@ else:
     print("Tub emas")
   </script></div>
 
-  <div class="w-py" id="py-11" data-title="8. Запись строки наоборот" data-desc="Вводится одно слово. Выведите его в обратном порядке, а на следующей строке напишите «Palindrom» («Палиндром»), если это палиндром, иначе «Palindrom emas» («Не палиндром») (регистр букв не учитывается). Срезы ([::-1]) не используйте — только for и сборку строки." data-stdin="Kiyik">
+  <div class="w-py" id="py-11" data-title="8. Запись строки наоборот" data-desc="Вводится одно слово. Выведите его в обратном порядке, а в следующей строке напишите «Palindrom», если это палиндром, иначе «Palindrom emas» (регистр букв не учитывается). Не используйте срезы ([::-1]) — только for и сборку строки." data-stdin="Kiyik">
   <script type="text/plain" class="kod">
 soz = input()
   </script>
@@ -1082,7 +1082,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><small>← Предыдущее занятие</small><b>Практическое занятие 7. Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else</b></a><a class="next" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>Следующее занятие →</small><b>Практическое занятие 9. Программирование циклических задач с помощью оператора while. Работа с бесконечными и условными циклами</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

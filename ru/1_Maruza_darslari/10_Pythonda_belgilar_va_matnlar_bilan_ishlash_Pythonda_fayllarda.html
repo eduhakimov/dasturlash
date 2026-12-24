@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лекция 10. Работа с символами (characters) и текстами (string) в Python. Чтение и запись данных из файлов в Python — Основы программирования</title>
+<title>Лекция 10. Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python — Основы программирования</title>
 <meta name="description" content="Каждое сообщение в Telegram, каждый комментарий в Instagram, даже эмодзи 😂 — для компьютера это последовательность символов. Даже если закрыть приложение, чаты, контакты и настройки не пропадают — потому что они хранятся в файлах. На этом занятии вы заглянете внутрь символов и строк «рентгеном», а затем научитесь работать с файлами, которые дают вашей программе память.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Работа с символами (characters) и текстами (string) в Python. Чтение и запись данных из файлов в Python", "lead": "Каждое сообщение в Telegram, каждый комментарий в Instagram, даже эмодзи 😂 — для компьютера это <b>последовательность символов</b>. Даже если закрыть приложение, чаты, контакты и настройки не пропадают — потому что они хранятся <b>в файлах</b>. На этом занятии вы заглянете внутрь символов и строк «рентгеном», а затем научитесь работать с файлами, которые дают вашей программе память: создание, запись, чтение и дозапись.", "duration": "2 академических часа (80 минут)", "goals": ["сможете с помощью ord() и chr() переходить между символом и его кодом Unicode и объяснять, что эмодзи — тоже символ", "сможете делить символы на виды с помощью методов isalpha(), isdigit(), isupper(), isspace()", "сможете применять к строкам len(), срезы (slicing), методы, split()/join() и форматирование f-строками", "сможете объяснить понятия файла, расширения, пути (path) и кодировки (UTF-8), а также разницу между текстовым и бинарным файлом", "сможете различать режимы r, w, a, x функции open() и писать программы записи в файл и чтения из него с помощью оператора with", "сможете выбирать подходящий способ чтения: read(), readline(), readlines() или цикл", "сможете безопасно работать с файлами с помощью os.path.exists(), os.listdir() и модуля csv"], "plan": ["Функции для работы с символами в Python", "Функции для работы с текстами в Python", "Понятие файла", "Работа с файлами в Python", "Использование функций для работы с файлами в языке Python"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python", "lead": "Каждое сообщение в Telegram, каждый комментарий в Instagram, даже эмодзи 😂 — для компьютера это <b>последовательность символов</b>. Даже если закрыть приложение, чаты, контакты и настройки не пропадают — потому что они хранятся <b>в файлах</b>. На этом занятии вы заглянете внутрь символов и строк «рентгеном», а затем научитесь работать с файлами, которые дают вашей программе память: создание, запись, чтение и дозапись.", "duration": "2 академических часа (80 минут)", "goals": ["сможете с помощью ord() и chr() переходить между символом и его кодом Unicode и объяснять, что эмодзи — тоже символ", "сможете делить символы на виды с помощью методов isalpha(), isdigit(), isupper(), isspace()", "сможете применять к строкам len(), срезы (slicing), методы, split()/join() и форматирование f-строками", "сможете объяснить понятия файла, расширения, пути (path) и кодировки (UTF-8), а также разницу между текстовым и бинарным файлом", "сможете различать режимы r, w, a, x функции open() и писать программы записи в файл и чтения из него с помощью оператора with", "сможете выбирать подходящий способ чтения: read(), readline(), readlines() или цикл", "сможете безопасно работать с файлами с помощью os.path.exists(), os.listdir() и модуля csv"], "plan": ["Функции для работы с символами в Python", "Функции для работы с текстами в Python", "Понятие файла", "Работа с файлами в Python", "Использование функций для работы с файлами в языке Python"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -624,8 +624,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционное занятие · Python</span>
-  <h1 class="uzun">Работа с символами (characters) и текстами (string) в Python. Чтение и запись данных из файлов в Python</h1>
+  <span class="kicker">Лекция · Python</span>
+  <h1 class="uzun">Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python</h1>
   <p class="lead">Каждое сообщение в Telegram, каждый комментарий в Instagram, даже эмодзи 😂 — для компьютера это <b>последовательность символов</b>. Даже если закрыть приложение, чаты, контакты и настройки не пропадают — потому что они хранятся <b>в файлах</b>. На этом занятии вы заглянете внутрь символов и строк «рентгеном», а затем научитесь работать с файлами, которые дают вашей программе память: создание, запись, чтение и дозапись.</p>
   <div class="meta">
     <span class="chip">📘 <b>Лекция 10</b></span>
@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Кодовая точка (code point)","d":"Порядковый номер символа в Unicode: <code>A</code> → 65, <code>Ж</code> → 1046, <code>😀</code> → 128512."},
    {"t":"ord() / chr()","d":"<code>ord(\"A\")</code> → 65 (из символа в число), <code>chr(65)</code> → <code>\"A\"</code> (из числа в символ)."},
    {"t":"Строка (string, str)","d":"Упорядоченная, <b>неизменяемая</b> (immutable) последовательность символов: <code>\"Andijon\"</code>."},
-   {"t":"Срез (slicing)","d":"Получение части строки: <code>s[начало:конец:шаг]</code>. Конец не включается: <code>\"Andijon\"[0:3]</code> → <code>\"And\"</code>."},
+   {"t":"Срез (slicing)","d":"Получение части строки: <code>s[boshi:oxiri:qadam]</code>. Конец не включается: <code>\"Andijon\"[0:3]</code> → <code>\"And\"</code>."},
    {"t":"Файл (file)","d":"Набор данных, сохранённый на диске под именем. Остаётся и после закрытия программы."},
    {"t":"Расширение (extension)","d":"Часть имени файла после точки: <code>.txt</code>, <code>.py</code>, <code>.csv</code>, <code>.jpg</code>. Указывает тип файла."},
    {"t":"Путь (path)","d":"Адрес файла на диске: <code>C:\\Users\\Aziz\\baho.txt</code> (полный) или <code>baho.txt</code> (относительный — относительно текущей папки)."},
@@ -736,7 +736,7 @@ print()
       <button type="button" data-v="👍🏽">👍🏽</button>
       <button type="button" data-v="A1 b2!">A1 b2!</button>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>#</th><th>Символ</th><th>ord()</th><th>U+hex</th><th>Байты UTF-8</th><th>Вид</th></tr></thead><tbody id="m10uniBody"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Символ</th><th>ord()</th><th>U+hex</th><th>Байты UTF-8</th><th>Тип</th></tr></thead><tbody id="m10uniBody"></tbody></table></div>
     <p id="m10uniSum" style="margin:10px 0 0;font:600 .95rem var(--f-mono);color:var(--accent)"></p>
   </div>
   <script>
@@ -874,7 +874,7 @@ qismlar = qator.split(<span class="ts">";"</span>)   <span class="tc"># ['Aziz',
   </div>
 
   <h3>Форматирование с помощью f-строк</h3>
-  <p>При выводе чека, таблицы или отчёта столбцы должны быть ровными. В f-строке можно давать «указание» в виде <code>{значение:формат}</code>:</p>
+  <p>При выводе чека, таблицы или отчёта столбцы должны быть ровными. В f-строке можно давать «указание» в виде <code>{qiymat:format}</code>:</p>
   <div class="table-wrap"><div class="cap">Таблица 10.3. Указания формата в f-строках</div>
   <table><thead><tr><th>Запись</th><th>Результат</th><th>Значение</th></tr></thead><tbody>
     <tr><td><code>f"{3.14159:.2f}"</code></td><td><code>3.14</code></td><td>2 знака после запятой</td></tr>
@@ -932,7 +932,7 @@ print(s)
         <text x="357" y="60" fill="#FDBA74">.txt</text>
         <path d="M20 72 H276" stroke="#A78BFA" stroke-width="2"/><path d="M282 72 H351" stroke="#39FF88" stroke-width="2"/><path d="M357 72 H396" stroke="#FDBA74" stroke-width="2"/>
         <text x="148" y="95" fill="#A78BFA" font-size="12" text-anchor="middle">путь к папкам (каталогам)</text>
-        <text x="316" y="95" fill="#39FF88" font-size="12" text-anchor="middle">имя</text>
+        <text x="316" y="95" fill="#39FF88" font-size="12" text-anchor="middle">название</text>
         <text x="377" y="95" fill="#FDBA74" font-size="12" text-anchor="middle">расширение</text>
         <text x="20" y="145" fill="#E5E7EB" font-size="14">Полный (абсолютный) путь: начинается от корня диска</text>
         <text x="20" y="172" fill="#E5E7EB" font-size="14">Относительный путь: "baholar.txt" — в папке, где находится программа (текущей)</text>
@@ -1066,7 +1066,7 @@ print("Belgilar soni:", len(matn))
 
   <h3>Способы чтения</h3>
   <div class="table-wrap"><div class="cap">Таблица 10.6. Методы чтения из файла</div>
-  <table><thead><tr><th>Способ</th><th>Что возвращает</th><th>Когда удобен</th></tr></thead><tbody>
+  <table><thead><tr><th>Метод</th><th>Что возвращает</th><th>Когда удобен</th></tr></thead><tbody>
     <tr><td><code>f.read()</code></td><td>весь файл в виде <b>одной строки</b></td><td>небольшой файл, нужен весь текст</td></tr>
     <tr><td><code>f.readline()</code></td><td>следующую <b>одну строку</b> (с <code>\n</code> в конце); если файл закончился — <code>""</code></td><td>отдельное чтение строки заголовка</td></tr>
     <tr><td><code>f.readlines()</code></td><td><b>список</b> всех строк</td><td>число строк, обращение по индексу</td></tr>
@@ -1380,8 +1380,8 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>← Предыдущее занятие</small><b>Лекция 9. Импорт и использование дополнительных библиотек в Python</b></a><a class="next" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>Следующее занятие →</small><b>Лекция 11. Создание и использование графических объектов в Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>← Предыдущее занятие</small><b>Лекция 9. Импорт и использование дополнительных библиотек в Python</b></a><a class="next" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>Следующее занятие →</small><b>Лекция 11. Создание графических объектов и работа с ними в Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

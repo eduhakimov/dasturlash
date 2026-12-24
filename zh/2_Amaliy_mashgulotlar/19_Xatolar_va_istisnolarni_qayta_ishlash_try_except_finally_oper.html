@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 19。错误与异常处理。用 try、except、finally 语句管理程序中的错误 — 程序设计基础</title>
+<title>实践课 19. 错误与异常处理。用 try、except、finally 语句管理程序中的错误 — 程序设计基础</title>
 <meta name="description" content="在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是异常处理。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">程序中的错误有两种。<b>语法错误</b>由 Python 在运行代码之前发现。而<b>异常</b>则是：即使代码写得正确，处理某些特定数据时也会出现——它们无法事先预见，只能<b>加以处理</b>。</p>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>python3 main.py</span></div><pre>Traceback (most recent call last):
   File "main.py", line 2, in &lt;module&gt;
@@ -791,7 +791,7 @@ print("Dastur ishlashda davom etmoqda ✅")
    {"t":"没有被捕获的类型","task":"<pre>try:\n    print(\"5\" + 5)\nexcept ValueError:\n    print(\"Ushlandi\")</pre>","predict":{"q":"会发生什么？","o":["Ushlandi","程序因 TypeError 而中断","什么都不输出","55"],"a":1},"result":"<b>TypeError</b>: can only concatenate str (not \"int\") to str","why":"except 只会捕获所指明的类型。这里是 TypeError，不是 ValueError——它会“从陷阱旁溜过去”。"},
    {"t":"负索引","task":"<pre>jamoa = [\"Aziz\", \"Jasur\", \"Bobur\"]\nn = 0\ntry:\n    print(jamoa[n - 1])\nexcept IndexError:\n    print(\"Bunday o‘yinchi yo‘q\")</pre>","predict":{"q":"会输出什么？","o":["Bunday o‘yinchi yo‘q","Bobur","Aziz","IndexError"],"a":1},"result":"<code>Bobur</code>","why":"<code>jamoa[-1]</code> ——是最后一个元素，不是错误！所以边界要自己用 <code>if</code> 来检查，必要时再 <code>raise IndexError</code>。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验环境" data-rows="7" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-2" data-title="实验室" data-rows="7" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 try:
     x = int("7")
@@ -802,7 +802,7 @@ except IndexError:
     print("B")
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p>测试会故意给出“糟糕”的值（<code>abc</code>、<code>0</code>、<code>4.5</code>）。你的程序绝不能因 traceback 而中断。<code>input()</code> 中不要写提示文字。</p>
   <div class="w-py" id="py-3" data-title="1. 安全的平方（简单）" data-desc="输入一个整数。输出“N ning kvadrati K”（N 的平方是 K）。如果不是整数——输出“Xato: butun son kiriting”（错误：请输入整数）。" data-stdin="7">
   <script type="text/plain" class="kod">
@@ -818,7 +818,7 @@ except ValueError:
     print("Xato: butun son kiriting")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="2. 四则运算计算器" data-desc="三行：数、运算符（+ - * /）、数。输出“Natija: X”（X = round(natija, 2)，即结果保留 2 位小数）。如果不是数——“Xato: son kiriting”（错误：请输入数字）；除以零时——“Xato: nolga bo‘lish mumkin emas”（错误：不能除以零）；其他运算符——“Xato: noma’lum amal”（错误：未知运算）。" data-stdin="6\n/\n4">
+  <div class="w-py" id="py-4" data-title="2. 四则运算计算器" data-desc="三行输入：数字、运算符（+ - * /）、数字。输出 «Natija: X»（X = round(natija, 2)）。如果不是数字 —— «Xato: son kiriting»；除数为零 —— «Xato: nolga bo‘lish mumkin emas»；其他运算符 —— «Xato: noma’lum amal»。" data-stdin="6\n/\n4">
   <script type="text/plain" class="kod">
 a = input()
 amal = input()
@@ -921,7 +921,7 @@ else:
   </figure>
 
   <h3>示例题：商店收银台（else + finally）</h3>
-  <p><b>题目。</b>输入商品名称和数量。价格存放在字典中。商品不存在——KeyError，数量不合法——ValueError。成功时输出小票，最后无论如何都要输出“Xaridingiz uchun rahmat!”（感谢您的购买！）。</p>
+  <p><b>题目。</b>输入商品名称和数量。价格保存在字典中。没有该商品时为 KeyError，数量无效时为 ValueError。成功时打印小票，最后总是输出 «Xaridingiz uchun rahmat!»。</p>
   <div class="w-py" id="py-7" data-title="示例：收银台" data-stdin="sut\n2" data-trace>
   <script type="text/plain" class="kod">
 narxlar = {"non": 4000, "sut": 12500, "tuxum": 1500}
@@ -986,8 +986,8 @@ print("Qabul qilindi:", yosh)
    {"t":"raise xabari","task":"<pre>try:\n    raise ValueError(\"PIN 4 xonali bo‘lishi kerak\")\nexcept ValueError as e:\n    print(\"Xato:\", e)</pre>","predict":{"q":"会输出什么？","o":["Xato: PIN 4 xonali bo‘lishi kerak","Xato: ValueError","ValueError traceback","Xato: e"],"a":0},"result":"<code>Xato: PIN 4 xonali bo‘lishi kerak</code>","why":"打印异常对象时，会输出 raise 中的提示信息。"}]
   </script></div>
 
-  <h3>自主练习题</h3>
-  <div class="w-py" id="py-9" data-title="5. 价格字典：else 与 finally" data-desc="narxlar = {&quot;olma&quot;: 15000, &quot;anor&quot;: 20000, &quot;uzum&quot;: 18000}。输入商品名称和公斤数（整数）。成功时输出“Jami: X so‘m”（合计 X 苏姆）；商品不存在时输出“Bunday mahsulot yo‘q: NOM”（没有这种商品：名称）；如果 kg 不是整数则输出“Xato: kg butun son bo‘lishi kerak”（错误：kg 必须是整数）。无论哪种情况，最后都要输出“Rahmat!”（谢谢！）（finally）。" data-stdin="anor\n3">
+  <h3>自主任务</h3>
+  <div class="w-py" id="py-9" data-title="5. 价格字典：else 与 finally" data-desc="narxlar = {&quot;olma&quot;: 15000, &quot;anor&quot;: 20000, &quot;uzum&quot;: 18000}。输入商品名称和公斤数（整数）。成功时输出 «Jami: X so‘m»；没有该商品时输出 «Bunday mahsulot yo‘q: NOM»；公斤数不是整数时输出 «Xato: kg butun son bo‘lishi kerak»。任何情况下最后都输出 «Rahmat!»（finally）。" data-stdin="anor\n3">
   <script type="text/plain" class="kod">
 narxlar = {"olma": 15000, "anor": 20000, "uzum": 18000}
   </script>
@@ -1029,7 +1029,7 @@ while True:
 print(f"Kurs: {kurs}. Urinishlar: {urinish}")
   </script></div>
 
-  <div class="w-py" id="py-11" data-title="7. Payme 钱包：raise 与自定义异常" data-desc="编写 MablagYetarliEmas(Exception) 类和 tolov(balans, summa) 函数：如果 summa ≤ 0，则 raise ValueError(&quot;summa musbat bo‘lishi kerak&quot;)；如果大于余额，则 raise MablagYetarliEmas(&quot;yetishmaydi X so‘m&quot;)。输入：初始余额、n，然后是 n 个金额。对每一个：不是数——“Xato: summa son emas”（错误：金额不是数）；ValueError——“Xato: XABAR”（XABAR 为异常信息）；MablagYetarliEmas——“Rad etildi: XABAR”（已拒绝）；成功——“To‘landi: S. Balans: B”（已支付：S。余额：B）。最后输出“Yakuniy balans: B”（最终余额）。" data-stdin="100000\n4\n30000\nabc\n-5\n90000">
+  <div class="w-py" id="py-11" data-title="7. Payme 钱包：raise 与自定义异常" data-desc="编写类 MablagYetarliEmas(Exception) 和函数 tolov(balans, summa)：如果 summa ≤ 0，raise ValueError(&quot;summa musbat bo‘lishi kerak&quot;)；如果大于余额，raise MablagYetarliEmas(&quot;yetishmaydi X so‘m&quot;)。输入：初始余额、n，然后是 n 个金额。对每个金额：不是数字 —— «Xato: summa son emas»；ValueError —— «Xato: XABAR»；MablagYetarliEmas —— «Rad etildi: XABAR»；成功 —— «To‘landi: S. Balans: B»。最后输出 «Yakuniy balans: B»。" data-stdin="100000\n4\n30000\nabc\n-5\n90000">
   <script type="text/plain" class="kod">
 class MablagYetarliEmas(Exception):
     pass
@@ -1103,7 +1103,7 @@ finally:
     <tr><td><code>finaly</code>, <code>exept</code></td><td>SyntaxError</td><td><code>finally</code>, <code>except</code></td></tr>
     <tr><td><code>raise "Xato"</code></td><td>TypeError — 字符串不是异常</td><td><code>raise ValueError("Xato")</code></td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞：收银台" data-desc="代码中有 3 处错误。正确的程序应当是：“non, 3” → “Jami: 12000”和“Rahmat”（合计 12000，谢谢）；商品不存在 → “Bunday mahsulot yo‘q”（没有这种商品）和“Rahmat”；输入文本而不是数字 → “Soni son bo‘lishi kerak”（数量必须是数字）和“Rahmat”。" data-stdin="non\n3">
+  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞：收银台" data-desc="代码中有 3 处错误。正确的程序：«non, 3» → «Jami: 12000» 和 «Rahmat»；不存在的商品 → «Bunday mahsulot yo‘q» 和 «Rahmat»；用文本代替数字 → «Soni son bo‘lishi kerak» 和 «Rahmat»。" data-stdin="non\n3">
   <script type="text/plain" class="kod">
 narxlar = {"non": 4000, "sut": 12500}
 try:
@@ -1145,9 +1145,9 @@ finally:
     <h3>Boss level：“Bankomat”（ATM）——PIN 与取现</h3>
     <p>正确的 PIN 是 <code>"2026"</code>，卡内余额是 <code>500000</code> 苏姆。创建两个自定义异常类：<code>KartaBloklandi</code> 和 <code>MablagYetarliEmas</code>。<span class="xp">+70 XP</span></p>
     <ol class="num-list">
-      <li><b>PIN</b>——最多尝试 3 次。每次输入时：如果不是纯数字——“Xato: PIN faqat raqamlardan iborat”（错误：PIN 只能由数字组成）；如果不是 4 位——“Xato: PIN 4 xonali bo‘lishi kerak”（错误：PIN 必须是 4 位）；如果不匹配——“Noto‘g‘ri PIN”（PIN 不正确）。出错后如果还有机会——“Qolgan urinish: N”（剩余尝试次数：N）。正确时——“PIN to‘g‘ri ✅”（PIN 正确）。</li>
+      <li><b>PIN</b> —— 最多尝试 3 次。每次输入时：如果不全是数字 —— «Xato: PIN faqat raqamlardan iborat»；如果不是 4 位 —— «Xato: PIN 4 xonali bo‘lishi kerak»；如果不匹配 —— «Noto‘g‘ri PIN»。出错后如果还有机会 —— «Qolgan urinish: N»。如果正确 —— «PIN to‘g‘ri ✅»。</li>
       <li>3 次错误尝试之后，<code>raise KartaBloklandi</code>，并输出“Karta bloklandi 🔒”（银行卡已被锁定）。</li>
-      <li><b>金额</b>——输入一行：如果不是整数——“Xato: summa butun son bo‘lishi kerak”（错误：金额必须是整数）；如果不是 10 000 的正整数倍——“Xato: summa 10 000 ga karrali musbat son bo‘lishi kerak”（错误：金额必须是 10 000 的正整数倍）（raise ValueError）；如果超过余额——“Mablag‘ yetarli emas. Balans: 500000 so‘m”（余额不足。余额：500000 苏姆）；否则——“Berildi: S so‘m. Qoldiq: Q so‘m”（已发放：S 苏姆。剩余：Q 苏姆）。</li>
+      <li><b>金额</b> —— 一行输入：如果不是整数 —— «Xato: summa butun son bo‘lishi kerak»；如果不是正数且不是 10 000 的倍数 —— «Xato: summa 10 000 ga karrali musbat son bo‘lishi kerak»（raise ValueError）；如果超过余额 —— «Mablag‘ yetarli emas. Balans: 500000 so‘m»；否则 —— «Berildi: S so‘m. Qoldiq: Q so‘m»。</li>
       <li>无论发生什么，最后都要有 <code>finally</code>：“Kartangizni olishni unutmang 💳”（别忘了取走您的卡）。</li>
     </ol>
     <div class="w-py" id="py-14" data-title="ATM" data-stdin="abc\n1234\n2026\n150000" data-rows="18">
@@ -1224,7 +1224,7 @@ finally:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"<code>int(\"12a\")</code> 会抛出哪种异常？","o":["ValueError","TypeError","KeyError","SyntaxError"],"a":0,"e":"类型正确（str），但值无法转换成数字。"},
    {"q":"哪个块只有在 try 没有出错时才会执行？","o":["else","finally","except","都不是"],"a":0,"e":"finally——总是执行，except——出错时执行，else——没出错时执行。"},
    {"q":"要用一个 except 同时捕获 <code>{\"a\": 1}[\"b\"]</code> 和 <code>[1, 2][9]</code>，用哪种类型就够了？","o":["LookupError","ValueError","ArithmeticError","NameError"],"a":0,"e":"KeyError 和 IndexError 都是 LookupError 的“子类”。"},
@@ -1285,8 +1285,8 @@ finally:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>← 上一课</small><b>实践课 18。从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件</b></a><a class="next" href="20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><small>下一课 →</small><b>实践课 20。用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>← 上一课</small><b>实践课 18. 从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件</b></a><a class="next" href="20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><small>下一课 →</small><b>实践课 20. 用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

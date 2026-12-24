@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 12。借助 Array 与多维数组处理数据。二维数组的使用 — 程序设计基础</title>
+<title>实践课 12. 用 Array 和多维数组处理数据。处理二维数组 — 程序设计基础</title>
 <meta name="description" content="电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是二维数组：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，并用 NumPy">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "借助 Array 与多维数组处理数据。二维数组的使用", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2 个学时（80 分钟）", "goals": ["你能够使用 array 模块和嵌套列表来存储和处理数据", "你能够从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "你能够用嵌套循环求出行和、列和、对角线、最大元素及其位置", "你能够手动转置矩阵，并能把两个矩阵相加", "你能够解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "你能够在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "用 Array 和多维数组处理数据。处理二维数组", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2 个学时（80 分钟）", "goals": ["你能够使用 array 模块和嵌套列表来存储和处理数据", "你能够从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "你能够用嵌套循环求出行和、列和、对角线、最大元素及其位置", "你能够手动转置矩阵，并能把两个矩阵相加", "你能够解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "你能够在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">借助 Array 与多维数组处理数据。二维数组的使用</h1>
+  <h1 class="uzun">用 Array 和多维数组处理数据。处理二维数组</h1>
   <p class="lead">电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 12</b></span>
@@ -647,15 +647,15 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"a[i][j]","d":"第 i 行、第 j 列的元素。先行后列！<code>a[i]</code> 是整行（一个列表）。"},
    {"t":"主对角线","d":"在方阵中 i = j 的元素：<code>a[0][0], a[1][1], …</code>。"},
    {"t":"Transponirlash","d":"交换行与列的位置：新[j][i] = a[i][j]。在 NumPy 中用 <code>a.T</code>。"},
-   {"t":"shape","d":"NumPy 数组的尺寸：<code>(行数, 列数)</code>。例如 <code>(3, 4)</code>。"},
+   {"t":"shape","d":"NumPy 数组的尺寸：<code>(qatorlar, ustunlar)</code>。例如 <code>(3, 4)</code>。"},
    {"t":"reshape","d":"在不改变元素的前提下改变数组的形状：12 个元素 → (3, 4) 或 (2, 6)。"},
    {"t":"np.dot / @","d":"按数学规则（行 × 列）对矩阵做乘法。而 <code>*</code> 则是逐元素相乘。"}
   ]
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">二维数组就是<b>每个元素本身也是列表的列表</b>。外层列表的每个元素就是一行。</p>
   <figure class="fig">
     <svg viewBox="0 0 660 230" role="img" aria-label="二维列表示意图">
@@ -806,7 +806,7 @@ print(a[1])
 print(len(a), len(a[0]))
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p style="color:var(--text-2)">所有题目的输入格式：第 1 行是 <code>n m</code>（行数和列数），接下来的 <code>n</code> 行，每行 <code>m</code> 个数。题目要求用纯 Python（不使用 NumPy）完成。</p>
   <div class="w-py" id="py-6" data-title="1. 行和" data-desc="把每一行元素的和分别输出在单独的一行。" data-stdin="2 3\n1 2 3\n4 5 6">
   <script type="text/plain" class="kod">
@@ -1012,7 +1012,7 @@ for i in range(3):
 print(k)
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-10" data-title="4. 对角线" data-desc="第 1 行是 n，接下来的 n 行是 n×n 的矩阵。输出两行：“Bosh: …”和“Yordamchi: …”（即主对角线之和与副对角线之和）。" data-stdin="3\n1 2 3\n4 5 6\n7 8 9">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -1280,8 +1280,8 @@ print("Bo‘sh joylar:", bosh)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>← 上一课</small><b>实践课 11。借助 List 存储和处理数据。元素的添加、删除、查找与排序</b></a><a class="next" href="13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><small>下一课 →</small><b>实践课 13。使用 Tuple、Set 和 Dictionary 数据结构。数据的高效存储与处理</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>← 上一课</small><b>实践课 11. 用 List 存储和处理数据。添加、删除、查找和排序元素</b></a><a class="next" href="13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><small>下一课 →</small><b>实践课 13. 使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

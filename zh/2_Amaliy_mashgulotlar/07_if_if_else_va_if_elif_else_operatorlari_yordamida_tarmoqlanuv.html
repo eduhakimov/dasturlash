@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 7。使用 if、if...else 和 if...elif...else 语句编写分支程序 — 程序设计基础</title>
+<title>实践课 7. 借助 if、if...else 和 if...elif...else 语句编写分支程序 — 程序设计基础</title>
 <meta name="description" content="在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及石头剪刀布裁判。你将学会把每个程序的所有分支都测一遍——尤其是在边界值上。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "使用 if、if...else 和 if...elif...else 语句编写分支程序", "lead": "在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。", "duration": "2 个学时（80 分钟）", "goals": ["你能根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）", "你能按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序", "你能用 and、or、not 以及嵌套的 if 来表达复杂条件", "你能用测试集（test）按每个分支检查程序", "你能独立编写至少 7 个分支程序"], "plan": ["使用 if、if...else 和 if...elif...else 语句编写分支程序"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "借助 if、if...else 和 if...elif...else 语句编写分支程序", "lead": "在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。", "duration": "2 个学时（80 分钟）", "goals": ["你能根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）", "你能按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序", "你能用 and、or、not 以及嵌套的 if 来表达复杂条件", "你能用测试集（test）按每个分支检查程序", "你能独立编写至少 7 个分支程序"], "plan": ["借助 if、if...else 和 if...elif...else 语句编写分支程序"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1>使用 if、if...else 和 if...elif...else 语句编写分支程序</h1>
+  <h1>借助 if、if...else 和 if...elif...else 语句编写分支程序</h1>
   <p class="lead">在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 7</b></span>
@@ -635,12 +635,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）</li><li>你能按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序</li><li>你能用 and、or、not 以及嵌套的 if 来表达复杂条件</li><li>你能用测试集（test）按每个分支检查程序</li><li>你能独立编写至少 7 个分支程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用 if、if...else 和 if...elif...else 语句编写分支程序</li></ol></div></div><div class="pyto"><p>练习规则：写代码之前，先数一数<b>可能有几种结果</b>。如果是 2 种——用 if…else；3 种及以上——用 if…elif…else。然后为每种结果设计一个测试。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）</li><li>你能按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序</li><li>你能用 and、or、not 以及嵌套的 if 来表达复杂条件</li><li>你能用测试集（test）按每个分支检查程序</li><li>你能独立编写至少 7 个分支程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>借助 if、if...else 和 if...elif...else 语句编写分支程序</li></ol></div></div><div class="pyto"><p>练习规则：写代码之前，先数一数<b>可能有几种结果</b>。如果是 2 种——用 if…else；3 种及以上——用 if…elif…else。然后为每种结果设计一个测试。</p></div></section>
 <div class="hook"><b class="q">为什么得了 85 分的学生拿到了“5”？</b><p>想象一下：编写评分程序的程序员写成了 <code>ball &gt; 85</code>，而不是 <code>ball &gt;= 86</code>，后来又有人让程序可以输入带小数的分数（85.5）……结果，恰好在边界上的学生成绩就乱套了。分支程序中的大多数错误，恰恰就藏在<b>边界上</b>。今天我们不仅要写程序，还要试着“搞坏”它们。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"分支（branch）","d":"根据条件执行的几条路径之一。if…else 有 2 个分支，if…elif…else 有“条件数 + 1”个分支。"},
    {"t":"边界值","d":"条件发生变化的点：对于 <code>ball &gt;= 55</code> 是 54 和 55。错误往往就出在这里。"},
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <div class="table-wrap"><div class="cap">表 7.1　什么时候选哪种语句？</div>
   <table><thead><tr><th>情形</th><th>语句</th><th>示例</th></tr></thead><tbody>
     <tr><td>只在一种情况下需要额外处理</td><td><code>if</code></td><td>金额超过 100 000——打折</td></tr>
@@ -673,7 +673,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="tb">print</span>(<span class="ts">"Issiq"</span>)
     <span class="tk">if</span> t &gt; <span class="tn">40</span>:                     <span class="tc"># 嵌套 if</span>
         <span class="tb">print</span>(<span class="ts">"⚠ Uskunani o‘chiring!"</span>)</pre>
-  <div class="w-tf" data-title="热身：4 个判断"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"<code>if 0 &lt;= t &lt;= 25:</code> 在 Python 中是正确的写法。","a":true,"e":"Python 支持链式比较。"},
    {"s":"不能在 <code>else</code> 块里再写 <code>if</code>。","a":false,"e":"可以在任何块里写 if——这就是嵌套条件。"},
    {"s":"对于有 4 种结果的题目，至少需要 3 个条件。","a":true,"e":"if + 2 个 elif + else = 4 个分支。最后一种情况交给 else。"},
@@ -682,7 +682,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </section>
 
 <section class="sec" data-toc="分支程序" data-sub="实践课 7">
-  <h2>使用 if、if...else 和 if...elif...else 语句编写分支程序</h2>
+  <h2>借助 if、if...else 和 if...elif...else 语句编写分支程序</h2>
   <p class="lead-p">我们将一步一步解三道示例题：每道题先写算法，再写代码，最后测试。请逐个点击“Bajardim”（我做完了）按钮。</p>
 
   <h3>示例题 1（if）。Uzum 上的折扣</h3>
@@ -720,7 +720,7 @@ else:
   </script></div>
 
   <h3>示例题 3（if…elif…else）。交通：测速监控</h3>
-  <p><b>条件：</b>市区内的限速为 70 公里/小时。摄像头测量汽车的速度。不超过 70（含 70）——“Qoidaga muvofiq”（符合规定）；71–90——“Ogohlantirish”（警告）；91–110——“Jarima”（罚款）；高于 110——“Jarima va guvohnomadan mahrum qilish xavfi”（罚款并有被吊销驾照的风险）。负的速度——“Datchik xatosi”（传感器错误）。</p>
+  <p><b>题目：</b>市区限速 70 公里/小时。摄像头测量汽车速度。70 及以下（含 70）—— «Qoidaga muvofiq»，71–90 —— «Ogohlantirish»，91–110 —— «Jarima»，高于 110 —— «Jarima va guvohnomadan mahrum qilish xavfi»。速度为负数 —— «Datchik xatosi»。</p>
   <ol class="steps">
     <li><div class="st-title">数一数分支</div><p>5 种结果 → <code>if</code> + 3 个 <code>elif</code> + <code>else</code>。</p></li>
     <li><div class="st-title">先做数据验证</div><p><b>先</b>检查不合理的数据（负数）。否则 −5 会变成“Qoidaga muvofiq”（符合规定）。</p></li>
@@ -800,8 +800,8 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="自主练习题" data-sub="练习">
-  <h2>自主练习题</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">7 道题，由易到难。<code>input()</code> 不要写提示语。每道题都有 🧪 检查按钮——会测试所有分支和边界。</p>
 
   <div class="w-py" id="py-3" data-title="1. 两个数中较大的" data-desc="输入两个整数。以“Katta: X”（Katta = 较大）的格式输出较大的那个；如果相等——输出“Teng”（相等）。不要使用 max()。" data-stdin="12\n27">
@@ -882,7 +882,7 @@ else:
     print("IV chorak")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="5. 三角形的类型" data-desc="输入三条边（整数）。如果某一条边不小于另外两条边之和——输出“Mavjud emas”（不存在）。否则输出：“Teng tomonli”（等边）、“Teng yonli”（等腰）或“Turli tomonli”（不等边）。" data-stdin="5\n5\n8">
+  <div class="w-py" id="py-7" data-title="5. 三角形的类型" data-desc="输入三条边（整数）。如果任一边不小于另外两边之和，输出 «Mavjud emas»。否则输出：«Teng tomonli»、«Teng yonli» 或 «Turli tomonli»。" data-stdin="5\n5\n8">
   <script type="text/plain" class="kod">
 a = int(input())
 b = int(input())
@@ -1003,7 +1003,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"对于有 5 种结果的题目，if…elif…else 链应该怎么搭建？","o":["if + 3 个 elif + else","if + 5 个 elif","5 个独立的 if","if + 4 个 elif + else"],"a":0,"e":"分支数 = if（1）+ elif（3）+ else（1）= 5。"},
    {"q":"对于条件 <code>ball &gt;= 55</code>，最重要的测试值是哪些？","o":["54 和 55","0 和 100","50 和 60","55 和 56"],"a":0,"e":"边界的两侧：条件为 False 的最后一个值和条件为 True 的第一个值。"},
    {"q":"<code>x = 0</code>；<code>if x &gt; 0: print(\"A\")</code> / <code>elif x == 0: print(\"B\")</code> / <code>if x &lt; 1: print(\"C\")</code> 的结果是？","o":["B 和 C","B","C","A, B, C"],"a":0,"e":"第一条链输出 B；最后一个 if 是新的、独立的条件，它也是 True。"},
@@ -1073,8 +1073,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>← 上一课</small><b>实践课 6。运用比较运算符和逻辑运算符解决问题。复杂逻辑条件的编程</b></a><a class="next" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>下一课 →</small><b>实践课 8。使用 for 语句编写循环和计算类程序</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>← 上一课</small><b>实践课 6. 使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序</b></a><a class="next" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>下一课 →</small><b>实践课 8. 用 for 语句编写重复和计算类题目的程序</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

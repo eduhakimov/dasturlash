@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第8讲。在Python中创建并使用函数 — 程序设计基础</title>
+<title>讲座 8. 在 Python 中创建并使用函数 — 程序设计基础</title>
 <meta name="description" content="Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠一段代码。这是怎么做到的？答案就是函数。在本讲中，你将学会创建自己的函数、给函数传递数据（参数）、获得结果（return），并像拼乐高积木一样组装大型程序。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
@@ -604,11 +604,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在Python中创建并使用函数", "lead": "Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠<b>一段</b>代码。这是怎么做到的？答案就是<b>函数</b>。在本讲中，你将学会创建自己的函数、给函数传递数据（形参）、获得结果（<code>return</code>），并像拼乐高「积木」一样组装大型程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "你能用 def 关键字声明函数，并用不同的实参调用它", "你能区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "你能理解 return 与 print 的区别，并让函数返回一个或多个值", "你能编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "你能把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在 Python 中创建并使用函数", "lead": "Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠<b>一段</b>代码。这是怎么做到的？答案就是<b>函数</b>。在本讲中，你将学会创建自己的函数、给函数传递数据（形参）、获得结果（<code>return</code>），并像拼乐高「积木」一样组装大型程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "你能用 def 关键字声明函数，并用不同的实参调用它", "你能区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "你能理解 return 与 print 的区别，并让函数返回一个或多个值", "你能编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "你能把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
-  <span class="crumb">/ 讲座课 / 第8讲</span>
+  <span class="crumb">/ 讲座 / 讲座 8</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -624,8 +624,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">讲座课 · Python</span>
-  <h1>在Python中创建并使用函数</h1>
+  <span class="kicker">讲座 · Python</span>
+  <h1>在 Python 中创建并使用函数</h1>
   <p class="lead">Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠<b>一段</b>代码。这是怎么做到的？答案就是<b>函数</b>。在本讲中，你将学会创建自己的函数、给函数传递数据（形参）、获得结果（<code>return</code>），并像拼乐高「积木」一样组装大型程序。</p>
   <div class="meta">
     <span class="chip">📘 <b>第8讲</b></span>
@@ -671,7 +671,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
       <rect x="0" y="0" width="660" height="200" rx="14" fill="#0B1020"/>
       <g font-family="JetBrains Mono, monospace" font-size="14">
         <rect x="24" y="72" width="130" height="56" rx="28" fill="#39FF88" fill-opacity=".14" stroke="#39FF88"/>
-        <text x="89" y="96" fill="#39FF88" text-anchor="middle">实参</text>
+        <text x="89" y="96" fill="#39FF88" text-anchor="middle">参数</text>
         <text x="89" y="116" fill="#FDE68A" text-anchor="middle">5</text>
         <path d="M160 100 H222" stroke="#7A84A8" stroke-width="2.5" marker-end="url(#m08ar)"/>
         <rect x="230" y="38" width="200" height="124" rx="18" fill="#151B33" stroke="#A78BFA" stroke-width="2.5"/>
@@ -696,7 +696,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <table><thead><tr><th>类型</th><th>示例</th><th>由谁编写？</th></tr></thead><tbody>
     <tr><td>内置（built-in）函数</td><td><code>print()</code>、<code>len()</code>、<code>max()</code>、<code>round()</code>、<code>sorted()</code></td><td>Python 的开发者；随时可用（70多个）</td></tr>
     <tr><td>模块函数</td><td><code>math.sqrt()</code>、<code>random.randint()</code></td><td>库的作者；通过 <code>import</code> 引入（第9讲）</td></tr>
-    <tr><td>用户自定义函数</td><td><code>chegirma()</code>、<code>baho_hisobla()</code>、<code>salomlash()</code></td><td><b>你</b>——借助 <code>def</code></td></tr>
+    <tr><td>自定义函数</td><td><code>chegirma()</code>、<code>baho_hisobla()</code>、<code>salomlash()</code></td><td><b>你</b>——借助 <code>def</code></td></tr>
   </tbody></table></div>
 
   <h3>DRY：「不要重复自己」</h3>
@@ -826,12 +826,12 @@ print("Zaryadlovchi:", chegirma(49000))
   <h2>在Python中声明和调用函数</h2>
   <p class="lead-p">使用函数分两步：先<b>声明</b>（写好食谱），再<b>调用</b>（按食谱做菜）。声明时使用 <code>def</code> 关键字。</p>
 
-  <pre class="code"><span class="code-cap">函数的结构</span><span class="tk">def</span> <span class="tb">tanishtir</span>(ism, yosh):            <span class="tc"># 1) def  2) 函数名  3) 形参  4) 冒号</span>
-    <span class="ts">"""返回一行介绍学生的文字。"""</span>   <span class="tc"># 5) docstring（可选）</span>
-    matn = <span class="ts">f"{ism}, {yosh} yosh"</span>     <span class="tc"># 6) 函数体——缩进4个空格</span>
-    <span class="tk">return</span> matn                      <span class="tc"># 7) return——返回结果</span>
+  <pre class="code"><span class="code-cap">函数的结构解析</span><span class="tk">def</span> <span class="tb">tanishtir</span>(ism, yosh):            <span class="tc"># 1) def  2) nom  3) parametrlar  4) ikki nuqta</span>
+    <span class="ts">"""Talaba haqida bir qatorli matn qaytaradi."""</span>   <span class="tc"># 5) docstring (ixtiyoriy)</span>
+    matn = <span class="ts">f"{ism}, {yosh} yosh"</span>     <span class="tc"># 6) tana — 4 ta bo‘sh joy chekinish bilan</span>
+    <span class="tk">return</span> matn                      <span class="tc"># 7) return — natijani qaytarish</span>
 
-natija = tanishtir(<span class="ts">"Aziz"</span>, <span class="tn">18</span>)     <span class="tc"># 调用：实参为 "Aziz" 和 18</span>
+natija = tanishtir(<span class="ts">"Aziz"</span>, <span class="tn">18</span>)     <span class="tc"># chaqirish: argumentlar "Aziz" va 18</span>
 <span class="tb">print</span>(natija)                         <span class="tc"># Aziz, 18 yosh</span></pre>
   <div class="table-wrap"><div class="cap">表8.2。函数声明的组成部分</div>
   <table><thead><tr><th>部分</th><th>作用</th><th>规则</th></tr></thead><tbody>
@@ -950,7 +950,7 @@ print(statistika([50, 100]))   # kortej ko‘rinishida
   </script></div>
 
   <h3>Docstring——函数的「说明书」</h3>
-  <p>如果在函数体第一行写一段三引号文本，它就成为<b>docstring</b>（文档字符串）。与普通注释不同，它会「附着」在函数上：可以通过 <code>help(函数名)</code> 或 <code>函数名.__doc__</code> 读取。在大型项目中，你的队友正是靠它了解你的函数是做什么的。</p>
+  <p>如果在函数体第一行写一段三引号文本，它就成为<b>docstring</b>（文档字符串）。与普通注释不同，它会「附着」在函数上：可以通过 <code>help(funksiya)</code> 或 <code>funksiya.__doc__</code> 读取。在大型项目中，你的队友正是靠它了解你的函数是做什么的。</p>
   <div class="w-py" id="py-7" data-title="Docstring 与 help()">
   <script type="text/plain" class="kod">
 def doira_yuzi(r):
@@ -1047,7 +1047,7 @@ chek_chiqar(xizmat_bilan(taomlar_narxi(buyurtma, menyu)), odam)
   </script></div>
 
   <h3>lambda——单行的「迷你函数」</h3>
-  <p>对于非常简短、只用一次的函数，Python 提供了 <code>lambda</code> 表达式：<code>lambda 形参: 表达式</code>。它创建一个没有名字的函数，并自动返回表达式的结果。它常用于 <code>sorted()</code>、<code>max()</code> 等函数的 <code>key</code> 参数——例如按分数给学生排序。</p>
+  <p>对于非常简短、只用一次的函数，Python 提供了 <code>lambda</code> 表达式：<code>lambda parametrlar: ifoda</code>。它创建一个没有名字的函数，并自动返回表达式的结果。它常用于 <code>sorted()</code>、<code>max()</code> 等函数的 <code>key</code> 参数——例如按分数给学生排序。</p>
   <div class="w-py" id="py-11" data-title="用 lambda 排序">
   <script type="text/plain" class="kod">
 kvadrat = lambda x: x * x
@@ -1137,9 +1137,9 @@ print("O‘rtacha:", round(natija, 1))
   <h2>巩固</h2>
   <div class="minut"><h4>// 1分钟记住要点</h4><ol>
     <li>函数——有名字、可重复使用的代码块。DRY：把重复的代码提取成函数。</li>
-    <li>声明：<code>def 函数名(形参):</code> + 缩进4个空格的函数体。调用：<code>函数名(实参)</code>。</li>
+    <li>声明：<code>def nom(parametrlar):</code> + 缩进4个空格的函数体。调用：<code>nom(argumentlar)</code>。</li>
     <li><code>return</code> 返回结果并结束函数；没有它——返回 <code>None</code>。</li>
-    <li>实参：位置参数（按顺序）和关键字参数（<code>名称=值</code>）；带默认值的放在最后。</li>
+    <li>实参：位置参数（按顺序）和关键字参数（<code>nom=qiymat</code>）；带默认值的放在最后。</li>
     <li><code>return a, b</code> → 元组；用 <code>x, y = f()</code> 拆开。Docstring——<code>"""…"""</code>。</li>
   </ol></div>
   <div class="hayot">
@@ -1159,7 +1159,7 @@ print("O‘rtacha:", round(natija, 1))
   </script></div>
 </section>
 
-<section class="sec" data-toc="代码任务" data-sub="练习">
+<section class="sec" data-toc="代码任务" data-sub="实践">
   <h2>代码任务</h2>
   <p class="lead-p">在每道题中补全函数模板，然后点击 <b>🧪 检查</b>。主程序（input 和 print）已经写好——你只需写函数体。<code>input()</code> 不带提示语使用。</p>
   <div class="w-py" id="py-14" data-title="1. 立方" data-desc="函数 kub(n) 返回 n 的立方。程序读取 n，并输出结果。" data-stdin="3">
@@ -1234,8 +1234,8 @@ print(f"min={kichik} max={katta} orta={orta}")
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="第8讲结业测试"><script type="application/json">
   [{"q":"在Python中，函数用哪个关键字声明？","o":["def","function","func","define"],"a":0,"e":"<code>def</code>——是「define」一词的缩写。"},
    {"q":"<code>def f(x): return x + 1</code>；<code>print(f(f(2)))</code> 的结果是？","o":["4","3","5","错误"],"a":0,"e":"先算内层调用：f(2) = 3，然后 f(3) = 4。"},
@@ -1291,10 +1291,10 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="takeaways">
     <div><b>函数</b>有名字、可重复使用的代码块——「食谱」或「搅拌机」。</div>
     <div><b>DRY</b>把重复的代码提取成函数：简短、易懂、只需在一处修复。</div>
-    <div><b>def</b><code>def 函数名(形参):</code> + 带缩进的函数体。声明 ≠ 执行。</div>
+    <div><b>def</b><code>def nom(parametrlar):</code> + 带缩进的函数体。声明 ≠ 执行。</div>
     <div><b>形参 / 实参</b>声明中的名字 / 调用时的值。</div>
     <div><b>return</b>返回结果并结束函数；没有它——返回 None。</div>
-    <div><b>实参</b>位置参数、关键字参数（<code>名称=值</code>）和带默认值的参数。</div>
+    <div><b>实参</b>位置参数、关键字参数（<code>nom=qiymat</code>）和带默认值的参数。</div>
     <div><b>多个值</b><code>return a, b</code> → 元组；<code>x, y = f()</code>。</div>
     <div><b>栈与 lambda</b>调用栈记住函数的调用顺序；lambda——只有一个表达式的迷你函数。</div>
   </div>
@@ -1308,8 +1308,8 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>← 上一课</small><b>第7讲。在Python中使用数组（list、array）</b></a><a class="next" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>下一课 →</small><b>第9讲。在Python中导入并使用扩展库</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>← 上一课</small><b>讲座 7. 在 Python 中使用数组（list、array）</b></a><a class="next" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>下一课 →</small><b>讲座 9. 在 Python 中导入和使用附加库</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

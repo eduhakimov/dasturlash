@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 8. Creating and Using Functions in Python — Programming Fundamentals</title>
+<title>Lecture 8. Creating and using functions in Python — Programming Fundamentals</title>
 <meta name="description" content="Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with a single piece of code. How is that possible? The answer is functions. In this lecture you will learn to create your own functions, pass data to them, get results back">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Creating and Using Functions in Python", "lead": "Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain what a function is and what its advantages are (the DRY principle) using real-life examples", "you can declare a function with the def keyword and call it with different arguments", "you can tell apart a parameter and an argument, positional and keyword arguments, and default values", "you understand the difference between return and print, and can return one or several values from a function", "you can document a function by writing a docstring and trace the call stack in the visualizer", "you can solve real tasks (grades, commission, password, statistics) by splitting them into small functions"], "plan": ["The concept and advantages of functions", "Declaring and calling functions in Python", "Using functions in practice"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Creating and using functions in Python", "lead": "Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain what a function is and what its advantages are (the DRY principle) using real-life examples", "you can declare a function with the def keyword and call it with different arguments", "you can tell apart a parameter and an argument, positional and keyword arguments, and default values", "you understand the difference between return and print, and can return one or several values from a function", "you can document a function by writing a docstring and trace the call stack in the visualizer", "you can solve real tasks (grades, commission, password, statistics) by splitting them into small functions"], "plan": ["The concept and advantages of functions", "Declaring and calling functions in Python", "Using functions in practice"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1>Creating and Using Functions in Python</h1>
+  <h1>Creating and using functions in Python</h1>
   <p class="lead">Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 8</b></span>
@@ -693,7 +693,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h3>You are already using functions</h3>
   <p><code>print()</code>, <code>input()</code>, <code>len()</code>, <code>int()</code>, <code>max()</code>, <code>sum()</code> that you used in earlier lessons are all functions. They are «built into» Python (built-in). Now you will add your own functions to them.</p>
   <div class="table-wrap"><div class="cap">Table 8.1. Three kinds of functions</div>
-  <table><thead><tr><th>Kind</th><th>Examples</th><th>Who wrote it?</th></tr></thead><tbody>
+  <table><thead><tr><th>Type</th><th>Examples</th><th>Who wrote it?</th></tr></thead><tbody>
     <tr><td>Built-in functions</td><td><code>print()</code>, <code>len()</code>, <code>max()</code>, <code>round()</code>, <code>sorted()</code></td><td>Python’s creators; always available (over 70)</td></tr>
     <tr><td>Module functions</td><td><code>math.sqrt()</code>, <code>random.randint()</code></td><td>Library authors; connected with <code>import</code> (Lecture 9)</td></tr>
     <tr><td>User-defined functions</td><td><code>chegirma()</code>, <code>baho_hisobla()</code>, <code>salomlash()</code></td><td><b>You</b> — using <code>def</code></td></tr>
@@ -1047,7 +1047,7 @@ chek_chiqar(xizmat_bilan(taomlar_narxi(buyurtma, menyu)), odam)
   </script></div>
 
   <h3>lambda — a one-line «mini function»</h3>
-  <p>For a very short, one-off function, Python has the <code>lambda</code> expression: <code>lambda parameters: expression</code>. It creates a nameless function and automatically returns the result of the expression. It is often used in the <code>key</code> parameter of functions such as <code>sorted()</code> and <code>max()</code> — for example, when sorting students by score.</p>
+  <p>For a very short, one-off function, Python has the <code>lambda</code> expression: <code>lambda parametrlar: ifoda</code>. It creates a nameless function and automatically returns the result of the expression. It is often used in the <code>key</code> parameter of functions such as <code>sorted()</code> and <code>max()</code> — for example, when sorting students by score.</p>
   <div class="w-py" id="py-11" data-title="Sorting with lambda">
   <script type="text/plain" class="kod">
 kvadrat = lambda x: x * x
@@ -1104,7 +1104,7 @@ print(f"Yetkazish: {yetkazish(km)} so‘m")
     <tr><td>Function called before it is declared</td><td>NameError: name '…' is not defined</td><td>First <code>def</code>, then the call</td></tr>
     <tr><td><code>salom</code> (without parentheses)</td><td>Not an error, but the function does not run</td><td><code>salom()</code></td></tr>
     <tr><td><code>def f(a, b)</code> → <code>f(1)</code></td><td>TypeError: f() missing 1 required positional argument: 'b'</td><td>Pass all arguments or set a default value</td></tr>
-    <tr><td><code>print</code> instead of <code>return</code></td><td>The result becomes <code>None</code> → then TypeError</td><td><code>return natija</code></td></tr>
+    <tr><td><code>return</code> instead of <code>print</code></td><td>The result becomes <code>None</code> → then TypeError</td><td><code>return natija</code></td></tr>
     <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError (default parameter placed first)</td><td><code>def f(b, a=1):</code></td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: find 3 mistakes" data-desc="Three scores are entered, and the program should print the average with 1 decimal place: «O‘rtacha: 90.0» [Average: 90.0]. The code has 3 errors — run it, read the message and fix them." data-stdin="80\n90\n100">
@@ -1137,9 +1137,9 @@ print("O‘rtacha:", round(natija, 1))
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
     <li>A function is a named, reusable block of code. DRY: move repeated code into a function.</li>
-    <li>Declaration: <code>def name(parameters):</code> + a body indented with 4 spaces. Call: <code>name(arguments)</code>.</li>
+    <li>Declaration: <code>def nom(parametrlar):</code> + a body indented with 4 spaces. Call: <code>nom(argumentlar)</code>.</li>
     <li><code>return</code> returns the result and ends the function; if it is absent — <code>None</code>.</li>
-    <li>Arguments: positional (by order) and keyword (<code>name=value</code>); those with default values go last.</li>
+    <li>Arguments: positional (by order) and keyword (<code>nom=qiymat</code>); those with default values go last.</li>
     <li><code>return a, b</code> → a tuple; unpack it with <code>x, y = f()</code>. A docstring is <code>"""…"""</code>.</li>
   </ol></div>
   <div class="hayot">
@@ -1234,7 +1234,7 @@ print(f"min={kichik} max={katta} orta={orta}")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
   [{"q":"Which keyword is used to declare a function in Python?","o":["def","function","func","define"],"a":0,"e":"<code>def</code> is short for the word «define»."},
@@ -1291,10 +1291,10 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="takeaways">
     <div><b>Function</b>A named, reusable block of code — a «recipe» or a «blender».</div>
     <div><b>DRY</b>Repeated code is moved into a function: short, clear, fixed in one place.</div>
-    <div><b>def</b><code>def name(parameters):</code> + an indented body. Declaring ≠ executing.</div>
+    <div><b>def</b><code>def nom(parametrlar):</code> + an indented body. Declaring ≠ executing.</div>
     <div><b>Parameter / argument</b>The name in the declaration / the value in the call.</div>
     <div><b>return</b>Returns the result and ends the function; if absent — None.</div>
-    <div><b>Arguments</b>Positional, keyword (<code>name=value</code>) and with default values.</div>
+    <div><b>Arguments</b>Positional, keyword (<code>nom=qiymat</code>) and with default values.</div>
     <div><b>Many values</b><code>return a, b</code> → tuple; <code>x, y = f()</code>.</div>
     <div><b>Stack and lambda</b>The call stack remembers the sequence of functions; lambda is a mini function with one expression.</div>
   </div>
@@ -1309,7 +1309,7 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>← Previous lesson</small><b>Lecture 7. Working with arrays (list, array) in Python</b></a><a class="next" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>Next lesson →</small><b>Lecture 9. Importing and using additional libraries in Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

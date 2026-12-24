@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第6讲。在Python程序中借助条件语句和循环语句（if、if...else和if...elif...else）构建分支算法 — 程序设计基础</title>
+<title>讲座 6. 借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法 — 程序设计基础</title>
 <meta name="description" content="红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“如果……”这个问题开始。本节课我们教程序做决定（if、if…else、if…elif…else），以及把一件事重复很多次（for）。学完之后，你的程序就会开始变得“聪明”。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html">
@@ -604,11 +604,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "在Python程序中借助条件语句和循环语句（if、if...else和if...elif...else）构建分支算法", "lead": "红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。", "duration": "2 个学时（80 分钟）", "goals": ["你能用if语句检查条件，并编写只在条件成立时才运行的代码", "你能借助if…else构建双分支（是/否）算法", "你能用if…elif…else按正确的顺序组织多条件分支", "你能运用嵌套（nested）条件以及复合条件（and、or、not）", "你能借助for和range()编写重复计算（求和、计数）的程序", "你能把分支算法的流程图与代码联系起来加以讲解"], "plan": ["用if语句检查简单条件", "通过if...else语句构建双分支算法", "借助if...elif...else语句组织多条件分支", "在解决重复性问题时使用for语句", "实际示例与算法的设计"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法", "lead": "红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。", "duration": "2 个学时（80 分钟）", "goals": ["你能用if语句检查条件，并编写只在条件成立时才运行的代码", "你能借助if…else构建双分支（是/否）算法", "你能用if…elif…else按正确的顺序组织多条件分支", "你能运用嵌套（nested）条件以及复合条件（and、or、not）", "你能借助for和range()编写重复计算（求和、计数）的程序", "你能把分支算法的流程图与代码联系起来加以讲解"], "plan": ["用if语句检查简单条件", "通过if...else语句构建双分支算法", "借助if...elif...else语句组织多条件分支", "在解决重复性问题时使用for语句", "实际示例与算法的设计"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
-  <span class="crumb">/ 讲座课 / 第6讲</span>
+  <span class="crumb">/ 讲座 / 讲座 6</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -624,8 +624,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">讲座课 · Python</span>
-  <h1 class="uzun">在Python程序中借助条件语句和循环语句（if、if...else和if...elif...else）构建分支算法</h1>
+  <span class="kicker">讲座 · Python</span>
+  <h1 class="uzun">借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法</h1>
   <p class="lead">红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。</p>
   <div class="meta">
     <span class="chip">📘 <b>第6讲</b></span>
@@ -641,7 +641,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">点击卡片之前，先自己回想一下术语的含义。</p>
-  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"条件（condition）","d":"结果为<code>True</code>或<code>False</code>的表达式：<code>yosh >= 18</code>、<code>parol == \"1234\"</code>。"},
    {"t":"分支算法","d":"根据条件执行几条路径之一的算法。在流程图中用菱形（◇）表示。"},
@@ -752,11 +752,11 @@ print("To‘lov:", summa + yetkazish, "so‘m")
       <svg viewBox="0 0 320 210" role="img" aria-label="if else的流程图">
         <defs><marker id="m06ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A84A8"/></marker></defs>
         <g font-family="JetBrains Mono, monospace" font-size="13">
-          <polygon points="160,10 250,50 160,90 70,50" fill="rgba(250,204,21,.12)" stroke="#FACC15" stroke-width="2"/><text x="160" y="55" fill="#FDE68A" text-anchor="middle">shart ?</text>
+          <polygon points="160,10 250,50 160,90 70,50" fill="rgba(250,204,21,.12)" stroke="#FACC15" stroke-width="2"/><text x="160" y="55" fill="#FDE68A" text-anchor="middle">条件？</text>
           <path d="M250,50 L285,50 L285,110" fill="none" stroke="#39FF88" stroke-width="2" marker-end="url(#m06ar2)"/><text x="262" y="42" fill="#39FF88" font-size="11">True</text>
           <path d="M70,50 L35,50 L35,110" fill="none" stroke="#F87171" stroke-width="2" marker-end="url(#m06ar2)"/><text x="30" y="42" fill="#F87171" font-size="11">False</text>
-          <rect x="225" y="114" width="90" height="36" rx="6" fill="rgba(57,255,136,.12)" stroke="#39FF88" stroke-width="2"/><text x="270" y="137" fill="#BBF7D0" text-anchor="middle">amal_A</text>
-          <rect x="5" y="114" width="90" height="36" rx="6" fill="rgba(248,113,113,.12)" stroke="#F87171" stroke-width="2"/><text x="50" y="137" fill="#FECACA" text-anchor="middle">amal_B</text>
+          <rect x="225" y="114" width="90" height="36" rx="6" fill="rgba(57,255,136,.12)" stroke="#39FF88" stroke-width="2"/><text x="270" y="137" fill="#BBF7D0" text-anchor="middle">操作_A</text>
+          <rect x="5" y="114" width="90" height="36" rx="6" fill="rgba(248,113,113,.12)" stroke="#F87171" stroke-width="2"/><text x="50" y="137" fill="#FECACA" text-anchor="middle">操作_B</text>
           <path d="M270,150 L270,180 L168,180" fill="none" stroke="#7A84A8" stroke-width="2" marker-end="url(#m06ar2)"/>
           <path d="M50,150 L50,180 L152,180" fill="none" stroke="#7A84A8" stroke-width="2" marker-end="url(#m06ar2)"/>
           <circle cx="160" cy="180" r="6" fill="#7A84A8"/><line x1="160" y1="186" x2="160" y2="205" stroke="#7A84A8" stroke-width="2"/>
@@ -843,10 +843,10 @@ else:
       <pre class="code"><span data-l="0">rang = "<b class="m06-rang">?</b>"</span><span data-l="1">if rang == "qizil":</span><span data-l="2">    print("To‘xtang! ✋")</span><span data-l="3">elif rang == "sariq":</span><span data-l="4">    print("Tayyorlaning… ⏳")</span><span data-l="5">elif rang == "yashil":</span><span data-l="6">    print("Yuring! 🚶")</span><span data-l="7">else:</span><span data-l="8">    print("Svetofor nosoz ⚠")</span></pre>
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn sm" type="button" data-r="qizil">🔴 qizil</button>
-      <button class="btn sm" type="button" data-r="sariq">🟡 sariq</button>
-      <button class="btn sm" type="button" data-r="yashil">🟢 yashil</button>
-      <button class="btn sm" type="button" data-r="ko‘k">🔵 ko‘k</button>
+      <button class="btn sm" type="button" data-r="qizil">🔴 红色</button>
+      <button class="btn sm" type="button" data-r="sariq">🟡 黄色</button>
+      <button class="btn sm" type="button" data-r="yashil">🟢 绿色</button>
+      <button class="btn sm" type="button" data-r="ko‘k">🔵 蓝色</button>
     </div>
     <div class="m06-out">请选择颜色…</div>
   </div>
@@ -1252,8 +1252,8 @@ print("Yig‘indi:", s)
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="第6讲结业测试"><script type="application/json">
   [{"q":"分支算法在流程图中用哪种图形表示？","o":["Romb","矩形","Parallelogramm","椭圆"],"a":0,"e":"菱形——条件（判断）框：从它引出True和False两条路径。"},
    {"q":"对于<code>if x &gt; 3: print(\"A\")</code>，如果<code>x = 3</code>会怎样？","o":["什么也不会输出","A","错误","3"],"a":0,"e":"3 &gt; 3——False，代码块被跳过。"},
@@ -1337,8 +1337,8 @@ print("Yig‘indi:", s)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><small>← 上一课</small><b>第5讲。Python中的算术运算与数学函数。Python编程语言中比较运算符和逻辑运算符的应用</b></a><a class="next" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>下一课 →</small><b>第7讲。在Python中使用数组（list、array）</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><small>← 上一课</small><b>讲座 5. Python 中的算术运算与数学函数。Python 编程语言中比较运算符和逻辑运算符的应用</b></a><a class="next" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>下一课 →</small><b>讲座 7. 在 Python 中使用数组（list、array）</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

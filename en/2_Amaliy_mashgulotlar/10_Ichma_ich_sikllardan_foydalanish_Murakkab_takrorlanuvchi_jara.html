@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 10. Using Nested Loops. Complex Repetitive Processes and Forming Results in Tabular Form — Programming Fundamentals</title>
+<title>Practical class 10. Using nested loops. Complex repetitive processes and producing results in table form — Programming Fundamentals</title>
 <meta name="description" content="When the minute hand of a clock makes a full turn, the hour hand moves one step. In a cinema, the seats are counted within each row. A chessboard is 8 rows × 8 columns. All of these are a loop inside a loop. Today you will draw patterns (a pyramid, a chessboard, a frame) with nested loops, print the Pythagorean table in neat columns, and build your own cinema booking system.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "Using Nested Loops. Complex Repetitive Processes and Forming Results in Tabular Form", "lead": "When the minute hand of a clock makes a full turn, the hour hand moves one step. In a cinema, the <b>seats</b> are counted within each <b>row</b>. A chessboard is 8 rows × 8 columns. All of these are a <b>loop inside a loop</b>. Today you will draw patterns (a pyramid, a chessboard, a frame) with nested loops, print the Pythagorean table in neat columns, and build your own <b>cinema booking system</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the execution order of nested loops (one step of the outer loop — a full run of the inner one) and calculate the total number of iterations", "you can draw patterns (a triangle, a pyramid) in which the bound of the inner loop depends on the outer loop variable", "you can form tabular results with f-string width and alignment parameters ({x:4}, {x:&lt;8}, {x:^6}, {x:02d})", "you can solve problems by checking all combinations (brute force)", "you can tell which loop break and continue affect in nested loops, and leave both loops with a flag"], "plan": ["Using Nested Loops", "Complex Repetitive Processes and Forming Results in Tabular Form"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "Using nested loops. Complex repetitive processes and producing results in table form", "lead": "When the minute hand of a clock makes a full turn, the hour hand moves one step. In a cinema, the <b>seats</b> are counted within each <b>row</b>. A chessboard is 8 rows × 8 columns. All of these are a <b>loop inside a loop</b>. Today you will draw patterns (a pyramid, a chessboard, a frame) with nested loops, print the Pythagorean table in neat columns, and build your own <b>cinema booking system</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the execution order of nested loops (one step of the outer loop — a full run of the inner one) and calculate the total number of iterations", "you can draw patterns (a triangle, a pyramid) in which the bound of the inner loop depends on the outer loop variable", "you can form tabular results with f-string width and alignment parameters ({x:4}, {x:&lt;8}, {x:^6}, {x:02d})", "you can solve problems by checking all combinations (brute force)", "you can tell which loop break and continue affect in nested loops, and leave both loops with a flag"], "plan": ["Using Nested Loops", "Complex Repetitive Processes and Forming Results in Tabular Form"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Python</span>
-  <h1 class="uzun">Using Nested Loops. Complex Repetitive Processes and Forming Results in Tabular Form</h1>
+  <h1 class="uzun">Using nested loops. Complex repetitive processes and producing results in table form</h1>
   <p class="lead">When the minute hand of a clock makes a full turn, the hour hand moves one step. In a cinema, the <b>seats</b> are counted within each <b>row</b>. A chessboard is 8 rows × 8 columns. All of these are a <b>loop inside a loop</b>. Today you will draw patterns (a pyramid, a chessboard, a frame) with nested loops, print the Pythagorean table in neat columns, and build your own <b>cinema booking system</b>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Practical class 10</b></span>
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="grid c2">
     <pre class="code"><span class="code-cap">nested loop</span><span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(<span class="tn">1</span>, <span class="tn">4</span>):        <span class="tc"># outer: 3 times</span>
     <span class="tk">for</span> j <span class="tk">in</span> <span class="tb">range</span>(<span class="tn">1</span>, <span class="tn">5</span>):    <span class="tc"># inner: 4 times each time</span>
@@ -881,7 +881,7 @@ print("Jami palindrom vaqtlar:", soni)
   <h3>Worked task 6. A table of group grades (nested input)</h3>
   <p><b>Condition:</b> for each of n students, scores in m subjects are entered. For each student print on one line: the sequence number, all their scores, the total and the average score. At the end, determine the best student of the group (the one with the highest average).</p>
   <ol class="steps">
-    <li><div class="st-title">Header</div><p>The column names have the same width as the values: <code>f"{'Jami':&gt;6}"</code>.</p></li>
+    <li><div class="st-title">Title</div><p>The column names have the same width as the values: <code>f"{'Jami':&gt;6}"</code>.</p></li>
     <li><div class="st-title">Outer loop — students</div><p>For each student the accumulator <code>jami = 0</code> is reset to zero <b>inside the outer loop, before the inner loop</b>!</p></li>
     <li><div class="st-title">Inner loop — subjects</div><p>Reading a score, printing it (<code>end=""</code>) and adding it to the total.</p></li>
     <li><div class="st-title">End of the row</div><p>After the inner loop: update the total, the average and the best result.</p></li>
@@ -1234,8 +1234,8 @@ print("Bo‘sh:", r * s - soni)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>← Previous class</small><b>Practical class 9. Programming Cyclic Problems Using the while Statement. Working with Infinite and Conditional Loops</b></a><a class="next" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>Next class →</small><b>Practical class 11. Storing and Processing Data Using Lists. Adding, Deleting, Searching and Sorting Elements</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>← Previous lesson</small><b>Practical class 9. Programming loop problems with the while operator. Working with infinite and conditional loops</b></a><a class="next" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>Next lesson →</small><b>Practical class 11. Storing and processing data with a list. Adding, deleting, searching and sorting elements</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

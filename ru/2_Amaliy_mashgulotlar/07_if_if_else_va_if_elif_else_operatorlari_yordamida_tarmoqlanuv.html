@@ -673,7 +673,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="tb">print</span>(<span class="ts">"Issiq"</span>)
     <span class="tk">if</span> t &gt; <span class="tn">40</span>:                     <span class="tc"># вложенный if</span>
         <span class="tb">print</span>(<span class="ts">"⚠ Uskunani o‘chiring!"</span>)</pre>
-  <div class="w-tf" data-title="Разминка: 4 суждения"><script type="application/json">
+  <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"<code>if 0 &lt;= t &lt;= 25:</code> — правильная запись в Python.","a":true,"e":"Python поддерживает цепочечное сравнение."},
    {"s":"Внутри блока <code>else</code> нельзя написать ещё один <code>if</code>.","a":false,"e":"Внутри любого блока можно писать if — это вложенное условие."},
    {"s":"Для задачи с 4 результатами нужно как минимум 3 условия.","a":true,"e":"if + 2 elif + else = 4 ветви. Последний случай достаётся else."},
@@ -720,7 +720,7 @@ else:
   </script></div>
 
   <h3>Образцовое задание 3 (if…elif…else). Дорожное движение: контроль скорости</h3>
-  <p><b>Условие:</b> допустимая скорость в городе — 70 км/ч. Камера измеряет скорость автомобиля. До 70 (включая 70) — «Qoidaga muvofiq» («Соответствует правилам»), 71–90 — «Ogohlantirish» («Предупреждение»), 91–110 — «Jarima» («Штраф»), выше 110 — «Jarima va guvohnomadan mahrum qilish xavfi» («Штраф и риск лишения прав»). Отрицательная скорость — «Datchik xatosi» («Ошибка датчика»).</p>
+  <p><b>Условие:</b> разрешённая скорость в городе — 70 км/ч. Камера измеряет скорость автомобиля. До 70 (включая 70) — «Qoidaga muvofiq», 71–90 — «Ogohlantirish», 91–110 — «Jarima», выше 110 — «Jarima va guvohnomadan mahrum qilish xavfi». Отрицательная скорость — «Datchik xatosi».</p>
   <ol class="steps">
     <li><div class="st-title">Посчитайте ветви</div><p>5 результатов → <code>if</code> + 3 <code>elif</code> + <code>else</code>.</p></li>
     <li><div class="st-title">Сначала валидация</div><p>Некорректные данные (отрицательное число) проверяйте <b>первыми</b>. Иначе −5 окажется «Qoidaga muvofiq».</p></li>
@@ -882,7 +882,7 @@ else:
     print("IV chorak")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="5. Тип треугольника" data-desc="Вводятся три стороны (целые числа). Если какая-либо сторона не меньше суммы двух остальных — «Mavjud emas» («Не существует»). Иначе: «Teng tomonli» (равносторонний), «Teng yonli» (равнобедренный) или «Turli tomonli» (разносторонний)." data-stdin="5\n5\n8">
+  <div class="w-py" id="py-7" data-title="5. Тип треугольника" data-desc="Вводятся три стороны (целые числа). Если какая-то сторона не меньше суммы двух других — «Mavjud emas». Иначе: «Teng tomonli», «Teng yonli» или «Turli tomonli»." data-stdin="5\n5\n8">
   <script type="text/plain" class="kod">
 a = int(input())
 b = int(input())
@@ -947,7 +947,7 @@ print(f"{h}:{daqiqa:02d} {qism}")
     <tr><td><code>if 0 &lt; x &lt; 10 or 20:</code></td><td>всегда True (<code>20</code> — истинное значение)</td><td><code>if 0 &lt; x &lt; 10 or x == 20:</code></td></tr>
     <tr><td>валидация в конце</td><td>неверное значение «проваливается» в другую ветвь</td><td>сначала проверяйте неверный ввод</td></tr>
     <tr><td><code>if javob == "Ha":</code> (введено «ha»)</td><td>False — из-за регистра букв</td><td><code>javob.lower() == "ha"</code></td></tr>
-    <tr><td>подряд идущие <code>if</code> + <code>else</code> вместо <code>elif</code></td><td>else относится только к последнему if, и выводится лишнее сообщение</td><td>одна цепочка: if / elif / else</td></tr>
+    <tr><td>подряд идущие <code>elif</code> + <code>if</code> вместо <code>else</code></td><td>else относится только к последнему if, и выводится лишнее сообщение</td><td>одна цепочка: if / elif / else</td></tr>
     <tr><td><code>if</code> и <code>else</code> с разными отступами</td><td>SyntaxError или привязка к другому if</td><td>else — в одном столбце со своим if</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-10" data-bug data-title="Bug hunt 🐞: термостат теплицы" data-desc="Вводится температура. Ниже 15 — «Isitish yoqildi» («Отопление включено»), 15–28 (обе границы включены) — «Me’yor» («Норма»), выше 28 — «Shamollatish yoqildi» («Вентиляция включена»). В программе 4 ошибки." data-stdin="30">
@@ -1074,7 +1074,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>← Предыдущее занятие</small><b>Практическое занятие 6. Решение задач с помощью операторов сравнения и логических операторов. Программирование сложных логических условий</b></a><a class="next" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>Следующее занятие →</small><b>Практическое занятие 8. Программирование повторяющихся и вычислительных задач с помощью оператора for</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

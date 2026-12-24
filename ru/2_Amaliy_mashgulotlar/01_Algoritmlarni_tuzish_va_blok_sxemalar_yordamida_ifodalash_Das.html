@@ -709,12 +709,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">На Лекции 1 мы изучили виды алгоритмов и фигуры блок-схем. Сегодня мы «переведём» псевдокод на Python. Таблица ниже — ваш словарь. Синтаксис Python мы подробно изучим начиная с Лекции 4; сегодня вы используете только образцы из этой таблицы.</p>
   <div class="table-wrap"><div class="cap">Таблица 1. Блок-схема → псевдокод → Python</div>
   <table><thead><tr><th>Фигура блок-схемы</th><th>Псевдокод</th><th>Python</th></tr></thead><tbody>
-    <tr><td>Овал (начало/конец)</td><td><code>НАЧАЛО</code> / <code>КОНЕЦ</code></td><td>начало и конец программы (отдельно не пишутся)</td></tr>
-    <tr><td>Параллелограмм (ввод)</td><td><code>ВВЕДИ a</code></td><td><code>a = int(input())</code> — ввод целого числа</td></tr>
+    <tr><td>Овал (начало/конец)</td><td><code>BOSHLASH</code> / <code>TUGASH</code></td><td>начало и конец программы (отдельно не пишутся)</td></tr>
+    <tr><td>Параллелограмм (ввод)</td><td><code>KIRIT a</code></td><td><code>a = int(input())</code> — ввод целого числа</td></tr>
     <tr><td>Прямоугольник (процесс)</td><td><code>S ← a · b</code></td><td><code>S = a * b</code></td></tr>
-    <tr><td>Параллелограмм (вывод)</td><td><code>ВЫВЕДИ S</code></td><td><code>print(S)</code> или <code>print("S =", S)</code></td></tr>
-    <tr><td>Ромб (условие)</td><td><code>ЕСЛИ a &gt; b ТО … ИНАЧЕ …</code></td><td><code>if a &gt; b:</code> … <code>else:</code> …</td></tr>
-    <tr><td>Шестиугольник (цикл)</td><td><code>ДЛЯ i ОТ 1 ДО N ПОВТОРЯЙ</code></td><td><code>for i in range(1, n + 1):</code></td></tr>
+    <tr><td>Параллелограмм (вывод)</td><td><code>CHIQAR S</code></td><td><code>print(S)</code> или <code>print("S =", S)</code></td></tr>
+    <tr><td>Ромб (условие)</td><td><code>AGAR a &gt; b BO‘LSA … AKS HOLDA …</code></td><td><code>if a &gt; b:</code> … <code>else:</code> …</td></tr>
+    <tr><td>Шестиугольник (цикл)</td><td><code>i ← 1 DAN N GACHA TAKRORLA</code></td><td><code>for i in range(1, n + 1):</code></td></tr>
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">Таблица 2. Знаки вычислений в Python</div>
   <table><thead><tr><th>Операция</th><th>Знак</th><th>Пример</th><th>Результат</th></tr></thead><tbody>
@@ -738,7 +738,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <li><div class="st-title">Шаг 1. Проанализируйте задачу</div><p><b>Ввод:</b> a, b, c — три целых числа. <b>Вывод:</b> наибольшее число. <b>Тестовые примеры:</b> (3, 9, 5) → 9; (8, 2, 1) → 8; (4, 4, 7) → 7.</p></li>
     <li><div class="st-title">Шаг 2. Найдите идею</div><p>Возьмём переменную «наибольшее на данный момент» — <code>max</code>. Сначала положим <code>max = a</code>. Затем сравним b с <code>max</code>: если b больше, то <code>max = b</code>. Потом так же поступим с c. Этот способ работает и для 100 чисел (масштабируемость!).</p></li>
     <li><div class="st-title">Шаг 3. Нарисуйте блок-схему</div><p>Посмотрите на рисунок 1 ниже: два ромба идут подряд, и «Нет»-ветвь каждого из них обходит блок.</p></li>
-    <li><div class="st-title">Шаг 4. Напишите псевдокод</div><p><code>ВВЕДИ a, b, c</code> → <code>max ← a</code> → <code>ЕСЛИ b &gt; max ТО max ← b</code> → <code>ЕСЛИ c &gt; max ТО max ← c</code> → <code>ВЫВЕДИ max</code>.</p></li>
+    <li><div class="st-title">Шаг 4. Напишите псевдокод</div><p><code>KIRIT a, b, c</code> → <code>max ← a</code> → <code>AGAR b &gt; max BO‘LSA max ← b</code> → <code>AGAR c &gt; max BO‘LSA max ← c</code> → <code>CHIQAR max</code>.</p></li>
     <li><div class="st-title">Шаг 5. Переведите в Python и протестируйте</div><p>В визуализаторе ниже пошагово проследите, как программа выполняется на входе (3, 9, 5). Когда меняется значение <code>max_son</code>?</p></li>
   </ol>
   <figure class="fig">
@@ -850,11 +850,11 @@ print(max_son)
   <h3>Пробные работы: что выдаст алгоритм?</h3>
   <p>Сначала предскажите результат <b>вручную</b> (с помощью трассировки), затем проверьте в лаборатории ниже. Это важнейший навык программиста — «видеть» код, не запуская его.</p>
   <div class="w-trials" data-title="Предскажите, затем проверьте"><script type="application/json">
-  [{"t":"Tarmoqlanish","task":"<p>Алгоритм: <code>ВВЕДИ x</code>; <code>ЕСЛИ x % 3 == 0 ТО ВЫВЕДИ \"ha\" ИНАЧЕ ВЫВЕДИ \"yo‘q\"</code>. Ввод: <b>x = 12</b>. («ha» — «да», «yo‘q» — «нет».)</p>","predict":{"q":"Каков результат?","o":["ha","yo‘q","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0 (число 12 делится на 3 без остатка), условие истинно — выполняется ветвь «ha» («да»)."},
-   {"t":"Цикл суммы","task":"<p>Алгоритм: <code>S ← 0</code>; <code>i ← 1 ДО 4: S ← S + i</code>; <code>ВЫВЕДИ S</code>.</p>","predict":{"q":"Чему равно S?","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"Проверьте в лаборатории: <code>print(sum(range(1, 5)))</code>"},
-   {"t":"Цикл произведения","task":"<p>Алгоритм: <code>P ← 1</code>; <code>i ← 1 ДО 4: P ← P · i</code>; <code>ВЫВЕДИ P</code>.</p>","predict":{"q":"Чему равно P?","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24. Это 4! (факториал)."},
+  [{"t":"Tarmoqlanish","task":"<p>Алгоритм: <code>KIRIT x</code>; <code>AGAR x % 3 == 0 BO‘LSA CHIQAR \"ha\" AKS HOLDA CHIQAR \"yo‘q\"</code>. Ввод: <b>x = 12</b>. («ha» — «да», «yo‘q» — «нет».)</p>","predict":{"q":"Каков результат?","o":["ha","yo‘q","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0 (число 12 делится на 3 без остатка), условие истинно — выполняется ветвь «ha» («да»)."},
+   {"t":"Цикл суммы","task":"<p>Алгоритм: <code>S ← 0</code>; <code>i ← 1 DAN 4 GACHA: S ← S + i</code>; <code>CHIQAR S</code>.</p>","predict":{"q":"Чему равно S?","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"Проверьте в лаборатории: <code>print(sum(range(1, 5)))</code>"},
+   {"t":"Цикл произведения","task":"<p>Алгоритм: <code>P ← 1</code>; <code>i ← 1 DAN 4 GACHA: P ← P · i</code>; <code>CHIQAR P</code>.</p>","predict":{"q":"Чему равно P?","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24. Это 4! (факториал)."},
    {"t":"Ошибка начального значения","task":"<p>То же самое произведение, но начатое с <code>P ← 0</code>.</p>","predict":{"q":"Каков результат?","o":["24","0","1","Ошибка"],"a":1},"result":"<code>0</code>","why":"Сколько ни умножай на 0, будет 0. Для произведения накапливающая переменная начинается с 1, для суммы — с 0."},
-   {"t":"Остаток и целочисленное деление","task":"<p>Ввод: <b>t = 135</b> секунд. <code>m ← t // 60</code>; <code>s ← t % 60</code>; <code>ВЫВЕДИ m, s</code>.</p>","predict":{"q":"Каков результат?","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2 (полные минуты), 135 % 60 = 15 (оставшиеся секунды)."}]
+   {"t":"Остаток и целочисленное деление","task":"<p>Ввод: <b>t = 135</b> секунд. <code>m ← t // 60</code>; <code>s ← t % 60</code>; <code>CHIQAR m, s</code>.</p>","predict":{"q":"Каков результат?","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2 (полные минуты), 135 % 60 = 15 (оставшиеся секунды)."}]
   </script></div>
   <div class="w-py" id="py-1" data-title="Лаборатория" data-desc="Проверьте здесь вычисления из пробных работ." data-rows="6">
   <script type="text/plain" class="kod">
@@ -978,13 +978,13 @@ print(f)
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">Таблица 4. Краткое сравнение популярных языков</div>
   <table><thead><tr><th>Язык</th><th>Выполнение</th><th>Скорость</th><th>Изучение</th><th>Сильная сторона</th></tr></thead><tbody>
-    <tr><td>Python</td><td>интерпретация</td><td>средняя</td><td>очень легко</td><td>ИИ, данные, автоматизация, скрипты</td></tr>
+    <tr><td>Python</td><td>интерпретация</td><td>средне</td><td>очень легко</td><td>ИИ, данные, автоматизация, скрипты</td></tr>
     <tr><td>C</td><td>компиляция</td><td>очень высокая</td><td>сложно</td><td>микроконтроллеры, ядра ОС</td></tr>
     <tr><td>C++</td><td>компиляция</td><td>очень высокая</td><td>сложно</td><td>игры, робототехника, высокопроизводительные системы</td></tr>
-    <tr><td>Java</td><td>байт-код (JVM)</td><td>высокая</td><td>средняя</td><td>корпоративные системы, Android (старые проекты)</td></tr>
-    <tr><td>JavaScript</td><td>интерпретация (JIT)</td><td>высокая</td><td>легко</td><td>веб-сайты, веб-приложения</td></tr>
-    <tr><td>Kotlin / Swift</td><td>компиляция</td><td>высокая</td><td>средняя</td><td>приложения для Android / iOS</td></tr>
-    <tr><td>C#</td><td>байт-код (.NET)</td><td>высокая</td><td>средняя</td><td>игры на Unity, программы для Windows</td></tr>
+    <tr><td>Java</td><td>байт-код (JVM)</td><td>высокий</td><td>средне</td><td>корпоративные системы, Android (старые проекты)</td></tr>
+    <tr><td>JavaScript</td><td>интерпретация (JIT)</td><td>высокий</td><td>легко</td><td>веб-сайты, веб-приложения</td></tr>
+    <tr><td>Kotlin / Swift</td><td>компиляция</td><td>высокий</td><td>средне</td><td>приложения для Android / iOS</td></tr>
+    <tr><td>C#</td><td>байт-код (.NET)</td><td>высокий</td><td>средне</td><td>игры на Unity, программы для Windows</td></tr>
   </tbody></table></div>
 
   <h3>Образец задания: система мониторинга теплицы</h3>
@@ -1125,7 +1125,7 @@ print(S)
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: решатель квадратных уравнений</h3>
-    <p>Даны коэффициенты a, b, c уравнения <b>ax² + bx + c = 0</b> (целые числа, a ≠ 0). Алгоритм: <code>D ← b² − 4ac</code>; <code>ВЫВЕДИ D</code>; <code>ЕСЛИ D &lt; 0</code> → «Haqiqiy ildiz yo‘q» («Действительных корней нет»; текст вывода оставьте как есть); <code>ИНАЧЕ ЕСЛИ D = 0</code> → один корень <code>x = −b / (2a)</code>; <code>ИНАЧЕ</code> → два корня <code>x1 = (−b + √D) / (2a)</code>, <code>x2 = (−b − √D) / (2a)</code>. В Python √D — это <code>D ** 0.5</code>. Сначала нарисуйте в тетради <b>блок-схему</b> (два ромба!), затем напишите программу. <span class="xp">+50 XP</span></p>
+    <p>Даны коэффициенты a, b, c уравнения <b>ax² + bx + c = 0</b> (целые числа, a ≠ 0). Алгоритм: <code>D ← b² − 4ac</code>; <code>CHIQAR D</code>; <code>AGAR D &lt; 0</code> → «Haqiqiy ildiz yo‘q» («Действительных корней нет»; текст вывода оставьте как есть); <code>AKS HOLDA AGAR D = 0</code> → один корень <code>x = −b / (2a)</code>; <code>AKS HOLDA</code> → два корня <code>x1 = (−b + √D) / (2a)</code>, <code>x2 = (−b − √D) / (2a)</code>. В Python √D — это <code>D ** 0.5</code>. Сначала нарисуйте в тетради <b>блок-схему</b> (два ромба!), затем напишите программу. <span class="xp">+50 XP</span></p>
     <p>Формат вывода (для a=1, b=−5, c=6): <code>D = 1</code>, <code>x1 = 3.0</code>, <code>x2 = 2.0</code> — каждое в отдельной строке. При одном корне: <code>x = -1.0</code>.</p>
     <div class="w-py" id="py-11" data-title="Квадратное уравнение" data-stdin="1\n-5\n6">
     <script type="text/plain" class="kod">
@@ -1161,7 +1161,7 @@ else:
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"В какую фигуру блок-схемы записывается <code>S = S + i</code>?","o":["Прямоугольник","Parallelogramm","Romb","Овал"],"a":0,"e":"Это вычисление (процесс) — прямоугольник."},
-   {"q":"Как в Python записывается <code>ВВЕДИ N</code> из псевдокода (для целого числа)?","o":["<code>n = int(input())</code>","<code>print(n)</code>","<code>input = n</code>","<code>n == input()</code>"],"a":0,"e":"input() возвращает текст, а int() преобразует его в целое число."},
+   {"q":"Как в Python записывается <code>KIRIT N</code> из псевдокода (для целого числа)?","o":["<code>n = int(input())</code>","<code>print(n)</code>","<code>input = n</code>","<code>n == input()</code>"],"a":0,"e":"input() возвращает текст, а int() преобразует его в целое число."},
    {"q":"С какого значения начинаются накапливающие переменные для суммы и для произведения?","o":["Сумма — 0, произведение — 1","Обе — 0","Обе — 1","Сумма — 1, произведение — 0"],"a":0,"e":"Прибавление 0 и умножение на 1 не меняют результат."},
    {"q":"Какие значения принимает i в цикле <code>for i in range(1, 4):</code>?","o":["1, 2, 3","1, 2, 3, 4","0, 1, 2, 3","4"],"a":0,"e":"Правая граница range не включается."},
    {"q":"Какой язык лучше всего подходит для микроконтроллера с 32 КБ памяти?","o":["C / C++","JavaScript","Java","SQL"],"a":0,"e":"Нужен компактный, быстрый, компилируемый код и прямой доступ к оборудованию."}]
@@ -1222,7 +1222,7 @@ else:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><span class="ph"></span><a class="next" href="02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><small>Следующее занятие →</small><b>Практическое занятие 2. Практическое знакомство с возможностями языка программирования Python. Установка среды программирования Python и создание первой программы</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

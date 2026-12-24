@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 6. Building Branching Algorithms in Python Programs Using Conditional and Iterative Operators (if, if...else, and if...elif...else) — Programming Fundamentals</title>
+<title>Lecture 6. Building branching algorithms in Python programs with conditional and repetitive operators (if, if...else and if...elif...else) — Programming Fundamentals</title>
 <meta name="description" content="If the traffic light is red, you stop; if it is green, you go. If there isn’t enough money in your Payme account, the payment doesn’t go through. Every decision in life starts with the question “if … then”. In this lesson we teach the program to make decisions (if, if…else, if…elif…else) and to repeat a task many times (for). After that your programs start to become “smart”.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "Building Branching Algorithms in Python Programs Using Conditional and Iterative Operators (if, if...else, and if...elif...else)", "lead": "If the traffic light is red, you stop; if it is green, you go. If there isn’t enough money in your Payme account, the payment doesn’t go through. Every decision in life starts with the question “<b>if … then</b>”. In this lesson we teach the program to make decisions (<b>if</b>, <b>if…else</b>, <b>if…elif…else</b>) and to repeat a task many times (<b>for</b>). After that your programs start to become “smart”.", "duration": "2 academic hours (80 minutes)", "goals": ["use the if statement to check a condition and write code that runs only when the condition is met", "build a two-way (yes/no) algorithm with if…else", "organize multi-condition branching in the correct order with if…elif…else", "apply nested conditions and complex conditions (and, or, not)", "program repeated calculations (sums, counting) with for and range()", "explain the flowchart of a branching algorithm by linking it to code"], "plan": ["Checking simple conditions with the if statement", "Building a two-way algorithm with the if...else statement", "Organizing multi-condition branching with the if...elif...else statement", "Using the for statement to solve repetitive problems", "Practical examples and developing algorithms"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "Building branching algorithms in Python programs with conditional and repetitive operators (if, if...else and if...elif...else)", "lead": "If the traffic light is red, you stop; if it is green, you go. If there isn’t enough money in your Payme account, the payment doesn’t go through. Every decision in life starts with the question “<b>if … then</b>”. In this lesson we teach the program to make decisions (<b>if</b>, <b>if…else</b>, <b>if…elif…else</b>) and to repeat a task many times (<b>for</b>). After that your programs start to become “smart”.", "duration": "2 academic hours (80 minutes)", "goals": ["use the if statement to check a condition and write code that runs only when the condition is met", "build a two-way (yes/no) algorithm with if…else", "organize multi-condition branching in the correct order with if…elif…else", "apply nested conditions and complex conditions (and, or, not)", "program repeated calculations (sums, counting) with for and range()", "explain the flowchart of a branching algorithm by linking it to code"], "plan": ["Checking simple conditions with the if statement", "Building a two-way algorithm with the if...else statement", "Organizing multi-condition branching with the if...elif...else statement", "Using the for statement to solve repetitive problems", "Practical examples and developing algorithms"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1 class="uzun">Building Branching Algorithms in Python Programs Using Conditional and Iterative Operators (if, if...else, and if...elif...else)</h1>
+  <h1 class="uzun">Building branching algorithms in Python programs with conditional and repetitive operators (if, if...else and if...elif...else)</h1>
   <p class="lead">If the traffic light is red, you stop; if it is green, you go. If there isn’t enough money in your Payme account, the payment doesn’t go through. Every decision in life starts with the question “<b>if … then</b>”. In this lesson we teach the program to make decisions (<b>if</b>, <b>if…else</b>, <b>if…elif…else</b>) and to repeat a task many times (<b>for</b>). After that your programs start to become “smart”.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 6</b></span>
@@ -700,7 +700,7 @@ print("Dastur tugadi.")
   <h3>What can be used as a condition?</h3>
   <p>The comparison and logical operators you learned in Lecture 5 “come to work” right here. A reminder table:</p>
   <div class="table-wrap"><div class="cap">Table 6.1. Operators used in conditions</div>
-  <table><thead><tr><th>Operator</th><th>Meaning</th><th>Example condition</th><th>From real life</th></tr></thead><tbody>
+  <table><thead><tr><th>Statement</th><th>Meaning</th><th>Example condition</th><th>From real life</th></tr></thead><tbody>
     <tr><td><code>==</code></td><td>equal</td><td><code>parol == "qwerty"</code></td><td>does the password match?</td></tr>
     <tr><td><code>!=</code></td><td>not equal</td><td><code>holat != "bloklangan"</code></td><td>is the account active?</td></tr>
     <tr><td><code>&gt;</code>, <code>&lt;</code></td><td>greater, less</td><td><code>balans &lt; narx</code></td><td>isn’t there enough money?</td></tr>
@@ -752,11 +752,11 @@ print("To‘lov:", summa + yetkazish, "so‘m")
       <svg viewBox="0 0 320 210" role="img" aria-label="The flowchart of if else">
         <defs><marker id="m06ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A84A8"/></marker></defs>
         <g font-family="JetBrains Mono, monospace" font-size="13">
-          <polygon points="160,10 250,50 160,90 70,50" fill="rgba(250,204,21,.12)" stroke="#FACC15" stroke-width="2"/><text x="160" y="55" fill="#FDE68A" text-anchor="middle">shart ?</text>
+          <polygon points="160,10 250,50 160,90 70,50" fill="rgba(250,204,21,.12)" stroke="#FACC15" stroke-width="2"/><text x="160" y="55" fill="#FDE68A" text-anchor="middle">condition ?</text>
           <path d="M250,50 L285,50 L285,110" fill="none" stroke="#39FF88" stroke-width="2" marker-end="url(#m06ar2)"/><text x="262" y="42" fill="#39FF88" font-size="11">True</text>
           <path d="M70,50 L35,50 L35,110" fill="none" stroke="#F87171" stroke-width="2" marker-end="url(#m06ar2)"/><text x="30" y="42" fill="#F87171" font-size="11">False</text>
-          <rect x="225" y="114" width="90" height="36" rx="6" fill="rgba(57,255,136,.12)" stroke="#39FF88" stroke-width="2"/><text x="270" y="137" fill="#BBF7D0" text-anchor="middle">amal_A</text>
-          <rect x="5" y="114" width="90" height="36" rx="6" fill="rgba(248,113,113,.12)" stroke="#F87171" stroke-width="2"/><text x="50" y="137" fill="#FECACA" text-anchor="middle">amal_B</text>
+          <rect x="225" y="114" width="90" height="36" rx="6" fill="rgba(57,255,136,.12)" stroke="#39FF88" stroke-width="2"/><text x="270" y="137" fill="#BBF7D0" text-anchor="middle">action_A</text>
+          <rect x="5" y="114" width="90" height="36" rx="6" fill="rgba(248,113,113,.12)" stroke="#F87171" stroke-width="2"/><text x="50" y="137" fill="#FECACA" text-anchor="middle">action_B</text>
           <path d="M270,150 L270,180 L168,180" fill="none" stroke="#7A84A8" stroke-width="2" marker-end="url(#m06ar2)"/>
           <path d="M50,150 L50,180 L152,180" fill="none" stroke="#7A84A8" stroke-width="2" marker-end="url(#m06ar2)"/>
           <circle cx="160" cy="180" r="6" fill="#7A84A8"/><line x1="160" y1="186" x2="160" y2="205" stroke="#7A84A8" stroke-width="2"/>
@@ -765,7 +765,7 @@ print("To‘lov:", summa + yetkazish, "so‘m")
       <figcaption><b>Figure 6.2.</b> if…else: the diamond splits into two branches, and both join again below.</figcaption>
     </figure>
   </div>
-  <div class="callout note"><span class="ct">Important</span><p><code>else</code> is <b>not followed by a condition</b> and it stands at <code>the same indentation as</code> the <b>if</b>. <code>else x &lt; 5:</code> is an error.</p></div>
+  <div class="callout note"><span class="ct">Important</span><p><code>else</code> is <b>not followed by a condition</b> and it stands at <code>if</code> the <b>if</b>. <code>else x &lt; 5:</code> is an error.</p></div>
 
   <h3>A classic example: even or odd?</h3>
   <p>If a number is divisible by 2 with no remainder (<code>n % 2 == 0</code>) — it is even, otherwise odd. A player’s number in football, a car number in the metro — no difference, the algorithm is the same.</p>
@@ -843,10 +843,10 @@ else:
       <pre class="code"><span data-l="0">rang = "<b class="m06-rang">?</b>"</span><span data-l="1">if rang == "qizil":</span><span data-l="2">    print("To‘xtang! ✋")</span><span data-l="3">elif rang == "sariq":</span><span data-l="4">    print("Tayyorlaning… ⏳")</span><span data-l="5">elif rang == "yashil":</span><span data-l="6">    print("Yuring! 🚶")</span><span data-l="7">else:</span><span data-l="8">    print("Svetofor nosoz ⚠")</span></pre>
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn sm" type="button" data-r="qizil">🔴 qizil</button>
-      <button class="btn sm" type="button" data-r="sariq">🟡 sariq</button>
-      <button class="btn sm" type="button" data-r="yashil">🟢 yashil</button>
-      <button class="btn sm" type="button" data-r="ko‘k">🔵 ko‘k</button>
+      <button class="btn sm" type="button" data-r="qizil">🔴 red</button>
+      <button class="btn sm" type="button" data-r="sariq">🟡 yellow</button>
+      <button class="btn sm" type="button" data-r="yashil">🟢 green</button>
+      <button class="btn sm" type="button" data-r="ko‘k">🔵 blue</button>
     </div>
     <div class="m06-out">Choose a color…</div>
   </div>
@@ -1252,7 +1252,7 @@ print("Yig‘indi:", s)
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
   [{"q":"Which shape represents a branching algorithm in a flowchart?","o":["Romb","Rectangle","Parallelogramm","Oval"],"a":0,"e":"The diamond is the condition (decision) block: the True and False paths come out of it."},
@@ -1337,8 +1337,8 @@ print("Yig‘indi:", s)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><small>← Previous lesson</small><b>Lecture 5. Working with Arithmetic Operations and Mathematical Functions in Python. Use of Comparison and Logical Operators in the Python Programming Language</b></a><a class="next" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>Next lesson →</small><b>Lecture 7. Working with Arrays (list, array) in Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><small>← Previous lesson</small><b>Lecture 5. Working with arithmetic operations and mathematical functions in Python. Using comparison and logical operators in the Python programming language</b></a><a class="next" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>Next lesson →</small><b>Lecture 7. Working with arrays (list, array) in Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

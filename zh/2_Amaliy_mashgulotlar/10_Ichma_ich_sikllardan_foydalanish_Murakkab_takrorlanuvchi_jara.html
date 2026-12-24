@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 10。使用嵌套循环。复杂的重复过程与表格形式结果的生成 — 程序设计基础</title>
+<title>实践课 10. 使用嵌套循环。复杂的重复过程以及生成表格形式的结果 — 程序设计基础</title>
 <meta name="description" content="钟表的分针走完一整圈，时针才前进一格。电影院里，要在每一排里数座位。国际象棋棋盘是 8 行 × 8 列。这一切都是循环里面套循环。今天你将用嵌套循环画出图案（金字塔、棋盘、边框），把毕达哥拉斯乘法表整齐地排成列输出，并做出你自己的">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "使用嵌套循环。复杂的重复过程与表格形式结果的生成", "lead": "钟表的分针走完一整圈，时针才前进一格。电影院里，要在每一<b>排</b>里数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这一切都是<b>循环里面套循环</b>。今天你将用嵌套循环画出图案（金字塔、棋盘、边框），把毕达哥拉斯乘法表整齐地排成列输出，并做出你自己的<b>电影院订座系统</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能讲清楚嵌套循环的执行顺序（外层走一步——内层完整转一圈），并计算总迭代次数", "你能画出内层循环边界依赖于外层循环变量的图案（三角形、金字塔）", "你能用 f-字符串的宽度和对齐参数（{x:4}、{x:&lt;8}、{x:^6}、{x:02d}）生成表格形式的结果", "你能用检查所有组合（穷举）的方法解题", "你能弄清嵌套循环中 break 和 continue 作用于哪一层循环，并借助标志同时跳出两层循环"], "plan": ["使用嵌套循环", "复杂的重复过程与表格形式结果的生成"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "使用嵌套循环。复杂的重复过程以及生成表格形式的结果", "lead": "钟表的分针走完一整圈，时针才前进一格。电影院里，要在每一<b>排</b>里数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这一切都是<b>循环里面套循环</b>。今天你将用嵌套循环画出图案（金字塔、棋盘、边框），把毕达哥拉斯乘法表整齐地排成列输出，并做出你自己的<b>电影院订座系统</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能讲清楚嵌套循环的执行顺序（外层走一步——内层完整转一圈），并计算总迭代次数", "你能画出内层循环边界依赖于外层循环变量的图案（三角形、金字塔）", "你能用 f-字符串的宽度和对齐参数（{x:4}、{x:&lt;8}、{x:^6}、{x:02d}）生成表格形式的结果", "你能用检查所有组合（穷举）的方法解题", "你能弄清嵌套循环中 break 和 continue 作用于哪一层循环，并借助标志同时跳出两层循环"], "plan": ["使用嵌套循环", "复杂的重复过程与表格形式结果的生成"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">使用嵌套循环。复杂的重复过程与表格形式结果的生成</h1>
+  <h1 class="uzun">使用嵌套循环。复杂的重复过程以及生成表格形式的结果</h1>
   <p class="lead">钟表的分针走完一整圈，时针才前进一格。电影院里，要在每一<b>排</b>里数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这一切都是<b>循环里面套循环</b>。今天你将用嵌套循环画出图案（金字塔、棋盘、边框），把毕达哥拉斯乘法表整齐地排成列输出，并做出你自己的<b>电影院订座系统</b>。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 10</b></span>
@@ -640,7 +640,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"嵌套循环（nested loop）","d":"位于另一个循环的循环体内部的循环。外层循环的每一次迭代中，内层循环都会完整地执行一遍。"},
    {"t":"外层 / 内层循环","d":"外层是“大”循环（行、小时），内层是它里面的循环（列、分钟）。"},
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <div class="grid c2">
     <pre class="code"><span class="code-cap">嵌套循环</span><span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(<span class="tn">1</span>, <span class="tn">4</span>):        <span class="tc"># 外层：3 次</span>
     <span class="tk">for</span> j <span class="tk">in</span> <span class="tb">range</span>(<span class="tn">1</span>, <span class="tn">5</span>):    <span class="tc"># 内层：每次 4 次</span>
@@ -881,7 +881,7 @@ print("Jami palindrom vaqtlar:", soni)
   <h3>示例题 6。小组成绩表（嵌套的 input）</h3>
   <p><b>条件：</b>对 n 名学生中的每一位，输入 m 门课程的分数。每名学生输出一行：序号、所有分数、总分和平均分。最后找出小组里最好的学生（平均分最高）。</p>
   <ol class="steps">
-    <li><div class="st-title">表头</div><p>列名的宽度和数值一样：<code>f"{'Jami':&gt;6}"</code>。</p></li>
+    <li><div class="st-title">标题</div><p>列名的宽度和数值一样：<code>f"{'Jami':&gt;6}"</code>。</p></li>
     <li><div class="st-title">外层循环——学生</div><p>对每名学生，<code>jami = 0</code>——累加器要<b>在外层循环内部、内层循环之前</b>清零！</p></li>
     <li><div class="st-title">内层循环——课程</div><p>读入分数、输出（<code>end=""</code>）并加到总分里。</p></li>
     <li><div class="st-title">行末</div><p>内层循环之后：更新总分、平均分和最佳成绩。</p></li>
@@ -935,8 +935,8 @@ print("Jami:", soni, "ta tub son")
   <div class="callout note"><span class="ct">关于复杂度</span><p>嵌套循环很快就会变得“沉重”：100 × 100 = 10 000 次迭代，1000 × 1000 = 1 000 000 次。三层嵌套循环则会达到十亿次。所以尽可能缩小内层循环的边界（例如 <code>d * d &lt;= n</code>）很重要——这是算法效率这门学科的第一批课程之一。</p></div>
 </section>
 
-<section class="sec" data-toc="自主练习题" data-sub="练习">
-  <h2>自主练习题</h2>
+<section class="sec" data-toc="自主任务" data-sub="实践">
+  <h2>自主任务</h2>
   <p class="lead-p">8 道题。图案中<b>行首</b>的空格很重要（行尾的不计）。<code>input()</code> 不带提示语。</p>
 
   <div class="w-py" id="py-9" data-title="1. 矩形" data-desc="输入 n（行数）和 m（列数）。用“*”画出 n × m 大小的矩形，中间没有空格。使用嵌套循环。" data-stdin="3\n5">
@@ -1163,7 +1163,7 @@ print("Bo‘sh:", r * s - soni)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"<code>for i in range(3): for j in range(4): print(\"*\")</code> 会输出多少个星号？","o":["12","7","3","4"],"a":0,"e":"3 × 4 = 12."},
    {"q":"<code>for i in range(1, 4): for j in range(i): ...</code> 中内层循环体会执行多少次？","o":["6","9","3","4"],"a":0,"e":"1 + 2 + 3 = 6."},
    {"q":"内层循环中的 <code>break</code> 会终止什么？","o":["只终止内层循环","终止两层循环","终止整个程序","只终止外层循环"],"a":0,"e":"break——跳出最近的（内层）循环。"},
@@ -1179,7 +1179,7 @@ print("Bo‘sh:", r * s - soni)
     <details class="qa"><summary>如何计算总迭代次数？</summary><p>如果边界固定：外层 × 内层（n × m）。如果内层边界取决于外层变量——就要把每一步的次数加起来（例如 1 + 2 + … + n）。</p></details>
     <details class="qa"><summary>为什么内层和外层循环变量要使用不同的名字？</summary><p>如果名字相同，内层循环会改变外层变量的值，计算就会出错。</p></details>
     <details class="qa"><summary>画图案时，<code>print(end="")</code> 和 <code>print()</code> 的作用是什么？</summary><p>前者把字符并排输出在同一行，后者结束这一行并换到新的一行。</p></details>
-    <details class="qa"><summary>在 f-字符串中如何指定宽度和对齐？</summary><p><code>{x:5}</code>——宽度；<code>&lt;</code>、<code>&gt;</code>、<code>^</code>——靠左、靠右、居中；<code>{x:02d}</code>——补零；<code>{x:8.2f}</code>——宽度和精度。</p></details>
+    <details class="qa"><summary>在 f-字符串中如何指定宽度和对齐？</summary><p><code>{x:5}</code>——宽度；<code>&lt;</code>, <code>&gt;</code>、<code>^</code>——靠左、靠右、居中；<code>{x:02d}</code>——补零；<code>{x:8.2f}</code>——宽度和精度。</p></details>
     <details class="qa"><summary>在嵌套循环中 break 和 continue 是怎样工作的？</summary><p>只影响它所在的最内层循环。要跳出两层循环，需要使用标志变量，并在外层循环中也写 break。</p></details>
     <details class="qa"><summary>什么是“穷举”方法？它有什么缺点？</summary><p>用嵌套循环检查所有的组合。简单可靠，但当组合数量增多时运行得非常慢。</p></details>
     <details class="qa"><summary>给每一行单独计算和时，累加器应该在哪里清零？</summary><p>在外层循环内部、内层循环之前。</p></details>
@@ -1234,8 +1234,8 @@ print("Bo‘sh:", r * s - soni)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>← 上一课</small><b>实践课 9。使用 while 语句编写循环程序。处理无限循环和条件循环</b></a><a class="next" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>下一课 →</small><b>实践课 11。用 List 存储和处理数据。元素的添加、删除、查找和排序</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><small>← 上一课</small><b>实践课 9. 用 while 语句编写循环类题目的程序。使用无限循环和条件循环</b></a><a class="next" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>下一课 →</small><b>实践课 11. 用 List 存储和处理数据。添加、删除、查找和排序元素</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

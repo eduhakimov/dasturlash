@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 17。引入并使用 Python 库。使用 math、random、datetime 等标准模块 — 程序设计基础</title>
+<title>实践课 17. 引入并使用 Python 库。使用 math、random、datetime 等标准模块 — 程序设计基础</title>
 <meta name="description" content="离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——math、random、datetime 和 statistics——几行代码就能回答这些问题。今天我们要把它们用到实际中 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">在第 9 讲中我们见过导入模块的四种方式。今天的四位“主角”模块最有用的功能见下表。</p>
   <div class="tabs">
     <div class="tab" data-label="math">
@@ -735,8 +735,8 @@ natija = random.shuffle(r)
 print(natija, r)
   </script></div>
 
-  <h3>自主练习题</h3>
-  <div class="w-py" id="py-3" data-title="1. 海伦公式" data-desc="在不同的行输入三角形的三条边 a、b、c（小数）。如果三角形存在（任意两边之和严格大于第三边），用 math.sqrt 按海伦公式求面积，保留 2 位小数输出：“Yuza: 6.0”（即“面积：6.0”）。否则输出“Uchburchak mavjud emas”（即“三角形不存在”）。" data-stdin="3\n4\n5">
+  <h3>自主任务</h3>
+  <div class="w-py" id="py-3" data-title="1. 海伦公式" data-desc="三角形的三条边 a、b、c（小数）分行输入。如果三角形存在（任意两边之和严格大于第三边），用 math.sqrt 按海伦公式计算面积并保留 2 位小数输出：«Yuza: 6.0»。否则输出 «Uchburchak mavjud emas»。" data-stdin="3\n4\n5">
   <script type="text/plain" class="kod">
 a = float(input())
 b = float(input())
@@ -838,7 +838,7 @@ print(date(2028, 2, 29))
 print(date(2026, 2, 29))
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-9" data-title="4. 骰子游戏（带 seed）" data-desc="第一行是 seed，第二行是投掷次数 n。在 random.seed(seed) 之后，调用 n 次 randint(1, 6)，把结果在一行中用空格隔开输出，下一行输出“Jami: …”（即“总计：…”）。" data-stdin="42\n5">
   <script type="text/plain" class="kod">
 import random
@@ -1079,8 +1079,8 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><small>← 上一课</small><b>实践课 16。在函数中使用局部变量和全局变量。基于递归函数解决简单问题</b></a><a class="next" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>下一课 →</small><b>实践课 18。从文件中读取数据并写入文件。创建、读取、编辑和保存文本文件</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><small>← 上一课</small><b>实践课 16. 在函数中使用局部变量和全局变量。基于递归函数解决简单问题</b></a><a class="next" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>下一课 →</small><b>实践课 18. 从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -663,7 +663,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>Пустой вариант</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
     <tr><td>Порядок</td><td>есть (индекс)</td><td>есть (индекс)</td><td>нет</td><td>порядок добавления сохраняется</td></tr>
     <tr><td>Изменение</td><td>можно</td><td><b>нельзя</b></td><td>можно добавлять и удалять</td><td>можно</td></tr>
-    <tr><td>Повторы</td><td>разрешены</td><td>разрешены</td><td><b>нет</b></td><td>ключи уникальны</td></tr>
+    <tr><td>Повторы</td><td>разрешение</td><td>разрешение</td><td><b>нет</b></td><td>ключи уникальны</td></tr>
     <tr><td>Обращение</td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>только <code>in</code></td><td><code>d["kalit"]</code></td></tr>
     <tr><td>Пример из жизни</td><td>плейлист</td><td>GPS-координата, дата</td><td>уникальные подписчики</td><td>контакты, словарь</td></tr>
   </tbody></table></div>
@@ -1122,7 +1122,7 @@ print("Birinchi so‘z:", chastota[sozlar[0]])
     <p>Склад небольшого интернет-магазина ведётся в словаре (ключ — товар, значение — количество). В 1-й строке число команд <code>n</code>, затем <code>n</code> команд:</p>
     <ul class="checklist">
       <li data-pts="1"><code>+ nom son</code> — поступление товара (если новый — добавляется, если есть — количество увеличивается);</li>
-      <li data-pts="1"><code>- nom son</code> — продажа: если товара нет — <code>Mahsulot yo‘q: nom</code> (товара нет); если не хватает — <code>Yetarli emas: nom</code> (недостаточно); иначе количество уменьшается (если стало 0 — удаляется из словаря);</li>
+      <li data-pts="1"><code>- nom son</code> — продажа: если товара нет — <code>Mahsulot yo‘q: nom</code>; если недостаточно — <code>Yetarli emas: nom</code>; иначе количество уменьшается (если стало 0 — товар удаляется из словаря);</li>
       <li data-pts="1"><code>? nom</code> — <code>nom: son</code> (если товара нет — <code>nom: 0</code>).</li>
     </ul>
     <p>После команд выведите строку <code>Ombor:</code> (склад:) и оставшиеся товары в алфавитном порядке в виде <code>nom: son</code> (если склад пуст — <code>bo‘sh</code> (пусто)).</p>
@@ -1209,7 +1209,7 @@ else:
   <h2>Итоги</h2>
   <div class="takeaways">
     <div><b>tuple</b>( ), неизменяем, с индексами; один элемент — (5,). Координата, дата, ключ.</div>
-    <div><b>Unpacking</b>x, y = nuqta; a, b = b, a; for ism, ball in juftliklar.</div>
+    <div><b>Распаковка</b>x, y = nuqta; a, b = b, a; for ism, ball in juftliklar.</div>
     <div><b>set</b>Без повторов, без порядка; пустой — set(); add, discard, in.</div>
     <div><b>Операции над множествами</b>| объединение, &amp; пересечение, - разность, ^ симметрическая разность.</div>
     <div><b>dict</b>{kalit: qiymat}; d[k] = v — добавление/обновление; del, pop — удаление.</div>
@@ -1227,8 +1227,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>← Предыдущее занятие</small><b>Практическое занятие 12. Обработка данных с помощью array и многомерных массивов. Работа с двумерными массивами</b></a><a class="next" href="14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><small>Следующее занятие →</small><b>Практическое занятие 14. Операции над строками и обработка текстов. Методы строк, поиск и замена символов и слов</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>← Предыдущее занятие</small><b>Практическое занятие 12. Обработка данных с помощью array и многомерных массивов. Работа с двумерными массивами</b></a><a class="next" href="14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><small>Следующее занятие →</small><b>Практическое занятие 14. Выполнение операций над строками и обработка текстов. Методы строк, поиск и замена символов и слов</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

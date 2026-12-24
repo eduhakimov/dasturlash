@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第10讲。在Python中处理字符（characters）和文本（string）。在Python中读写文件数据 — 程序设计基础</title>
+<title>讲座 10. Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据 — 程序设计基础</title>
 <meta name="description" content="Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是字符序列。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在文件里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
@@ -604,11 +604,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "在Python中处理字符（characters）和文本（string）。在Python中读写文件数据", "lead": "Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是<b>字符序列</b>。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在<b>文件</b>里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。", "duration": "2 个学时（80 分钟）", "goals": ["你能借助 ord() 和 chr() 在字符与其Unicode编码之间转换，并能解释表情符号也是字符", "你能用 isalpha()、isdigit()、isupper()、isspace() 等方法把字符分类", "你能对字符串使用 len()、切片（slicing）、各种方法、split()/join() 以及f-字符串格式化", "你能解释文件、扩展名、路径（path）、编码（UTF-8）的概念，以及文本文件与二进制文件的区别", "你能区分 open() 的 r、w、a、x 模式，并用 with 语句编写向文件写入和从文件读取的程序", "你能在 read()、readline()、readlines() 和循环读取这几种方式中选出合适的一种", "你能借助 os.path.exists()、os.listdir() 和 csv 模块安全地处理文件"], "plan": ["Python中处理字符的函数", "Python中处理文本的函数", "文件的概念", "在Python中处理文件", "使用Python中处理文件的函数"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据", "lead": "Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是<b>字符序列</b>。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在<b>文件</b>里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。", "duration": "2 个学时（80 分钟）", "goals": ["你能借助 ord() 和 chr() 在字符与其Unicode编码之间转换，并能解释表情符号也是字符", "你能用 isalpha()、isdigit()、isupper()、isspace() 等方法把字符分类", "你能对字符串使用 len()、切片（slicing）、各种方法、split()/join() 以及f-字符串格式化", "你能解释文件、扩展名、路径（path）、编码（UTF-8）的概念，以及文本文件与二进制文件的区别", "你能区分 open() 的 r、w、a、x 模式，并用 with 语句编写向文件写入和从文件读取的程序", "你能在 read()、readline()、readlines() 和循环读取这几种方式中选出合适的一种", "你能借助 os.path.exists()、os.listdir() 和 csv 模块安全地处理文件"], "plan": ["Python中处理字符的函数", "Python中处理文本的函数", "文件的概念", "在Python中处理文件", "使用Python中处理文件的函数"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
-  <span class="crumb">/ 讲座课 / 第10讲</span>
+  <span class="crumb">/ 讲座 / 讲座 10</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -624,8 +624,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">讲座课 · Python</span>
-  <h1 class="uzun">在Python中处理字符（characters）和文本（string）。在Python中读写文件数据</h1>
+  <span class="kicker">讲座 · Python</span>
+  <h1 class="uzun">Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据</h1>
   <p class="lead">Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是<b>字符序列</b>。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在<b>文件</b>里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。</p>
   <div class="meta">
     <span class="chip">📘 <b>第10讲</b></span>
@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"码点（code point）","d":"字符在Unicode中的序号：<code>A</code> → 65，<code>Ж</code> → 1046，<code>😀</code> → 128512。"},
    {"t":"ord() / chr()","d":"<code>ord(\"A\")</code> → 65（字符转数字），<code>chr(65)</code> → <code>\"A\"</code>（数字转字符）。"},
    {"t":"字符串（string，str）","d":"由字符按顺序组成的、<b>不可变</b>（immutable）的序列：<code>\"Andijon\"</code>。"},
-   {"t":"切片（slicing）","d":"从字符串中取出一部分：<code>s[开始:结束:步长]</code>。不包含结束位置：<code>\"Andijon\"[0:3]</code> → <code>\"And\"</code>。"},
+   {"t":"切片（slicing）","d":"从字符串中取出一部分：<code>s[boshi:oxiri:qadam]</code>。不包含结束位置：<code>\"Andijon\"[0:3]</code> → <code>\"And\"</code>。"},
    {"t":"文件（file）","d":"以名称保存在磁盘上的数据集合。程序关闭后仍然保留。"},
    {"t":"扩展名（extension）","d":"文件名中点号后面的部分：<code>.txt</code>、<code>.py</code>、<code>.csv</code>、<code>.jpg</code>。表示文件的类型。"},
    {"t":"路径（path）","d":"文件在磁盘上的位置：<code>C:\\Users\\Aziz\\baho.txt</code>（完整路径）或 <code>baho.txt</code>（相对路径——相对于当前文件夹）。"},
@@ -724,7 +724,7 @@ print()
   <p>在下面的输入框中写入任意文本：你的名字、西里尔文单词或表情符号。你会看到每个字符在Python中的 <code>ord()</code> 值、十六进制写法，以及它在UTF-8中占几个字节。试试「👍🏽」——你会大吃一惊！</p>
   <div class="widget" id="m10uni">
     <div class="w-head"><span class="w-badge">实验课</span><span class="w-title">Unicode X光机</span></div>
-    <p class="w-desc">输入文本，或选择一个现成的示例。表格显示的是Python中 <code>[ord(b) for b in 文本]</code> 的结果。</p>
+    <p class="w-desc">输入文本，或选择一个现成的示例。表格显示的是Python中 <code>[ord(b) for b in matn]</code> 的结果。</p>
     <div class="row" style="margin-bottom:12px">
       <input id="m10uniIn" type="text" value="Salom 👋" aria-label="文本" style="flex:1;min-width:200px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:500 1rem var(--f-mono)">
     </div>
@@ -874,7 +874,7 @@ qismlar = qator.split(<span class="ts">";"</span>)   <span class="tc"># ['Aziz',
   </div>
 
   <h3>用f-字符串格式化</h3>
-  <p>输出小票、表格或报表时，各列必须对齐。在f-字符串中可以用 <code>{值:格式}</code> 的形式给出「格式指令」：</p>
+  <p>输出小票、表格或报表时，各列必须对齐。在f-字符串中可以用 <code>{qiymat:format}</code> 的形式给出「格式指令」：</p>
   <div class="table-wrap"><div class="cap">表10.3。f-字符串的格式指令</div>
   <table><thead><tr><th>写法</th><th>结果</th><th>含义</th></tr></thead><tbody>
     <tr><td><code>f"{3.14159:.2f}"</code></td><td><code>3.14</code></td><td>小数点后保留2位</td></tr>
@@ -947,7 +947,7 @@ print(s)
   <h3>编码：为什么用UTF-8？</h3>
   <p>写入文件的不是字符，而是<b>字节</b>。把字符转换成字节的规则叫<b>编码</b>（encoding）。如今全世界98%以上的网页都使用<b>UTF-8</b>。它用1个字节存储拉丁字母，2个字节存储西里尔字母，4个字节存储表情符号。</p>
   <div class="table-wrap"><div class="cap">表10.4。同样的文本——不同的字节大小（UTF-8）</div>
-  <table><thead><tr><th>文本</th><th><code>len(文本)</code></th><th><code>len(文本.encode("utf-8"))</code></th></tr></thead><tbody>
+  <table><thead><tr><th>文本</th><th><code>len(matn)</code></th><th><code>len(matn.encode("utf-8"))</code></th></tr></thead><tbody>
     <tr><td><code>"Salom"</code></td><td>5</td><td>5</td></tr>
     <tr><td><code>"Салом"</code></td><td>5</td><td>10</td></tr>
     <tr><td><code>"€"</code></td><td>1</td><td>3</td></tr>
@@ -972,7 +972,7 @@ print("Noto‘g‘ri o‘qish:", baytlar.decode("cp1251"))
 <section class="sec" data-toc="处理文件" data-sub="主题10.4">
   <h2>在Python中处理文件</h2>
   <p class="lead-p">处理文件就像从图书馆借书：<b>打开</b>（open），<b>读取或写入</b>（read/write），然后<b>关闭</b>（close）。如果忘记关闭——你写入的内容可能没有真正保存到磁盘上。</p>
-  <div class="callout def"><span class="ct">定义</span><p><code>open(文件名, 模式, encoding="utf-8")</code>——打开文件，并返回<strong>文件对象</strong>。通过这个对象调用 <code>read()</code>、<code>write()</code> 等方法；工作结束后用 <code>close()</code> 关闭。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><code>open(fayl_nomi, rejim, encoding="utf-8")</code>——打开文件，并返回<strong>文件对象</strong>。通过这个对象调用 <code>read()</code>、<code>write()</code> 等方法；工作结束后用 <code>close()</code> 关闭。</p></div>
 
   <div class="table-wrap"><div class="cap">表10.5。open() 的模式</div>
   <table><thead><tr><th>模式</th><th>含义</th><th>文件不存在时</th><th>文件存在时</th></tr></thead><tbody>
@@ -997,7 +997,7 @@ print("Noto‘g‘ri o‘qish:", baytlar.decode("cp1251"))
       </div>
       <div class="controls">
         <div class="ctrl"><label>模式</label><div class="seg" id="m10rejMode"><button type="button" data-m="r" class="on">r</button><button type="button" data-m="w">w</button><button type="button" data-m="a">a</button><button type="button" data-m="x">x</button></div></div>
-        <div class="ctrl"><label>文件事先存在吗？</label><div class="seg" id="m10rejBor"><button type="button" data-b="1" class="on">是，存在</button><button type="button" data-b="0">不存在</button></div></div>
+        <div class="ctrl"><label>文件事先存在吗？</label><div class="seg" id="m10rejBor"><button type="button" data-b="1" class="on">是，存在</button><button type="button" data-b="0">否</button></div></div>
         <div class="ctrl"><label>要写入的文本</label><input id="m10rejTxt" type="text" value="3-kun: Python 🐍" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:500 .9rem var(--f-mono)"></div>
         <pre id="m10rejKod" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--code-bg);border:1px solid var(--line);font:500 .82rem var(--f-mono);white-space:pre-wrap;color:var(--accent)"></pre>
         <div class="row"><button type="button" class="btn primary sm" id="m10rejRun">▶ 执行</button><button type="button" class="btn sm" id="m10rejReset">↺ 恢复文件</button></div>
@@ -1066,7 +1066,7 @@ print("Belgilar soni:", len(matn))
 
   <h3>读取的方式</h3>
   <div class="table-wrap"><div class="cap">表10.6。从文件读取的方法</div>
-  <table><thead><tr><th>方式</th><th>返回什么</th><th>何时方便</th></tr></thead><tbody>
+  <table><thead><tr><th>方法</th><th>返回什么</th><th>何时方便</th></tr></thead><tbody>
     <tr><td><code>f.read()</code></td><td>把整个文件作为<b>一个字符串</b></td><td>文件较小，需要整段文本</td></tr>
     <tr><td><code>f.readline()</code></td><td>下一<b>行</b>（末尾带 <code>\n</code>）；文件读完时返回 <code>""</code></td><td>单独读取标题行</td></tr>
     <tr><td><code>f.readlines()</code></td><td>所有行的<b>列表</b></td><td>需要行数、按索引访问</td></tr>
@@ -1103,16 +1103,16 @@ with open("meva.txt", encoding="utf-8") as f:
   <p class="lead-p">真正的程序在打开文件之前会先问「它存在吗？」，查看文件夹中的文件列表，删除不需要的文件。完成这些工作有标准的 <b>os</b> 模块（与操作系统交互）和用于表格文件的 <b>csv</b> 模块。</p>
   <div class="table-wrap"><div class="cap">表10.7。os 和 os.path 模块最常用的函数</div>
   <table><thead><tr><th>函数</th><th>用途</th><th>示例结果</th></tr></thead><tbody>
-    <tr><td><code>os.path.exists(路径)</code></td><td>文件或文件夹存在吗？</td><td><code>True</code> / <code>False</code></td></tr>
-    <tr><td><code>os.path.isfile(路径)</code></td><td>是文件吗（不是文件夹）？</td><td><code>True</code></td></tr>
-    <tr><td><code>os.path.getsize(路径)</code></td><td>文件大小（字节）</td><td><code>42</code></td></tr>
+    <tr><td><code>os.path.exists(yo‘l)</code></td><td>文件或文件夹存在吗？</td><td><code>True</code> / <code>False</code></td></tr>
+    <tr><td><code>os.path.isfile(yo‘l)</code></td><td>是文件吗（不是文件夹）？</td><td><code>True</code></td></tr>
+    <tr><td><code>os.path.getsize(yo‘l)</code></td><td>文件大小（字节）</td><td><code>42</code></td></tr>
     <tr><td><code>os.path.join(a, b)</code></td><td>按操作系统的规则拼接路径</td><td><code>"data/baho.txt"</code></td></tr>
-    <tr><td><code>os.path.splitext(名称)</code></td><td>分离文件名和扩展名</td><td><code>("baho", ".txt")</code></td></tr>
-    <tr><td><code>os.listdir(文件夹)</code></td><td>文件夹中的名称列表</td><td><code>['baho.txt', 'main.py']</code></td></tr>
+    <tr><td><code>os.path.splitext(nom)</code></td><td>分离文件名和扩展名</td><td><code>("baho", ".txt")</code></td></tr>
+    <tr><td><code>os.listdir(papka)</code></td><td>文件夹中的名称列表</td><td><code>['baho.txt', 'main.py']</code></td></tr>
     <tr><td><code>os.getcwd()</code></td><td>当前（工作）文件夹</td><td><code>"/home/pyodide"</code></td></tr>
-    <tr><td><code>os.mkdir(名称)</code></td><td>创建新文件夹</td><td>—</td></tr>
-    <tr><td><code>os.rename(旧名, 新名)</code></td><td>重命名</td><td>—</td></tr>
-    <tr><td><code>os.remove(路径)</code></td><td>删除文件（不会进回收站！）</td><td>—</td></tr>
+    <tr><td><code>os.mkdir(nom)</code></td><td>创建新文件夹</td><td>—</td></tr>
+    <tr><td><code>os.rename(eski, yangi)</code></td><td>重命名</td><td>—</td></tr>
+    <tr><td><code>os.remove(yo‘l)</code></td><td>删除文件（不会进回收站！）</td><td>—</td></tr>
   </tbody></table></div>
 
   <div class="w-py" id="py-8" data-title="文件检查器" data-desc="创建文件，检查其大小和扩展名，然后重命名并删除。每一步之后都请查看 exists() 的结果。">
@@ -1227,7 +1227,7 @@ with open("xarid.txt", encoding="utf-8") as f:
     <li><code>isalpha / isdigit / isupper / isspace</code>——用于检查；<code>upper / lower / strip / replace</code>——返回新字符串。</li>
     <li>切片 <code>s[a:b:q]</code>：不含 b；<code>s[::-1]</code>——反转。<code>split()</code> 拆分，<code>join()</code> 拼接。</li>
     <li>文件 = 名称 + 扩展名 + 路径；文本文件要用 <code>encoding="utf-8"</code>。</li>
-    <li><code>with open(名称, 模式, encoding="utf-8") as f:</code>——r 读取，w 重写，a 追加，x 仅新建。</li>
+    <li><code>with open(nom, rejim, encoding="utf-8") as f:</code>——r 读取，w 重写，a 追加，x 仅新建。</li>
     <li><code>os.path.exists()</code>——检查，<code>os.listdir()</code>——列表，<code>csv</code>——表格文件。</li>
   </ol></div>
   <div class="hayot">
@@ -1245,7 +1245,7 @@ with open("xarid.txt", encoding="utf-8") as f:
   </script></div>
 </section>
 
-<section class="sec" data-toc="代码任务" data-sub="练习">
+<section class="sec" data-toc="代码任务" data-sub="实践">
   <h2>代码任务</h2>
   <p class="lead-p">写出每道题的程序，然后点击 <b>🧪 检查</b> 按钮。<code>input()</code> 不要带提示文字。在涉及文件的题目中，程序要先<b>自己创建</b>文件，再读取。</p>
   <div class="w-py" id="py-11" data-title="1. 字符护照" data-desc="输入一个字符。输出它的编码和字母表中的下一个字符，格式如「A kodi 65, keyingisi B」（即「A的编码是65，下一个是B」，输出文字保持原样）。" data-stdin="A">
@@ -1306,8 +1306,8 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="第10讲结业测试"><script type="application/json">
   [{"q":"<code>chr(ord(\"C\") + 2)</code> 的结果是？","o":["\"E\"","\"D\"","69","\"C2\""],"a":0,"e":"ord(\"C\") = 67，69 → \"E\"。"},
    {"q":"<code>len(\"Salom 👋\")</code> 等于多少？","o":["7","6","10","11"],"a":0,"e":"5个字母 + 空格 + 1个表情符号 = 7个字符。"},
@@ -1329,7 +1329,7 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
     <details class="qa"><summary>ord() 和 chr() 函数的作用和示例？</summary><p><code>ord("a")</code> → 97（字符转编码），<code>chr(97)</code> → "a"（编码转字符）。二者互为逆运算。</p></details>
     <details class="qa"><summary>isalpha()、isdigit()、isalnum()、isspace() 这几个方法有什么区别？</summary><p>依次为：只有字母、只有数字、字母或数字、只有空白字符时返回 True。</p></details>
     <details class="qa"><summary>为什么说字符串是「不可变的」？这在实际中意味着什么？</summary><p>字符串创建之后，不能通过索引替换其中的字符（<code>s[0] = "A"</code>——TypeError）。方法会返回新字符串，需要把结果重新赋给变量。</p></details>
-    <details class="qa"><summary>split() 和 join() 如何工作？</summary><p><code>split(分隔符)</code> 把字符串拆分成列表；<code>分隔符.join(列表)</code> 把列表的元素拼接成一个字符串。</p></details>
+    <details class="qa"><summary>split() 和 join() 如何工作？</summary><p><code>split(ajratuvchi)</code> 把字符串拆分成列表；<code>ajratuvchi.join(ro‘yxat)</code> 把列表的元素拼接成一个字符串。</p></details>
     <details class="qa"><summary>什么是文件？文本文件和二进制文件有什么区别？</summary><p>以名称保存在磁盘上的数据。文本文件由字符和行组成（txt、csv、py）；二进制文件由任意字节组成，需要专门的程序才能打开（jpg、mp3、pdf）。</p></details>
     <details class="qa"><summary>什么是绝对路径和相对路径？</summary><p>绝对路径从磁盘的根目录开始（<code>C:\Users\Aziz\a.txt</code>）；相对路径是相对于当前文件夹给出的（<code>a.txt</code>）。</p></details>
     <details class="qa"><summary>什么是编码？为什么要写 encoding="utf-8"？</summary><p>把字符转换成字节的规则。如果写入和读取使用的编码不同，文本就会出现乱码；UTF-8支持所有语言。</p></details>
@@ -1380,8 +1380,8 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>← 上一课</small><b>第9讲。在Python中导入并使用扩展库</b></a><a class="next" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>下一课 →</small><b>第11讲。在Python中创建并使用图形对象</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>← 上一课</small><b>讲座 9. 在 Python 中导入和使用附加库</b></a><a class="next" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>下一课 →</small><b>讲座 11. 在 Python 中创建并使用图形对象</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -624,7 +624,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционное занятие · Python</span>
+  <span class="kicker">Лекция · Python</span>
   <h1>Создание и использование функций в Python</h1>
   <p class="lead">Uzum Market считает стоимость доставки в каждом заказе, Payme — комиссию в каждом платеже, Telegram — время отправки в каждом сообщении — миллионы раз в день, но с помощью <b>одного</b> кода. Как это возможно? Ответ — <b>функции</b>. В этой лекции вы научитесь создавать собственные функции, передавать им данные (параметры), получать результат (<code>return</code>) и собирать большую программу, как из кубиков «лего».</p>
   <div class="meta">
@@ -645,8 +645,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   [
    {"t":"Функция (function)","d":"Именованный блок кода, который можно использовать повторно. Выполняет определённую задачу: <code>len()</code>, <code>print()</code> или написанная вами <code>chegirma()</code>."},
    {"t":"def","d":"«define» — определять. Ключевое слово, объявляющее новую функцию: <code>def salom():</code>"},
-   {"t":"Параметр (parameter)","d":"Имя переменной в скобках при объявлении функции: <code>x</code> в <code>def kvadrat(x):</code>. Это «пустая ячейка»."},
-   {"t":"Аргумент (argument)","d":"Конкретное значение, передаваемое параметру при вызове: <code>5</code> в <code>kvadrat(5)</code>. Это значение, помещённое в ячейку."},
+   {"t":"Параметр (parameter)","d":"Имя переменной в скобках при объявлении функции: <code>def kvadrat(x):</code> в <code>x</code>. Это «пустая ячейка»."},
+   {"t":"Аргумент (argument)","d":"Конкретное значение, передаваемое параметру при вызове: <code>kvadrat(5)</code> в <code>5</code>. Это значение, помещённое в ячейку."},
    {"t":"Вызов (call)","d":"Запуск функции: имя и скобки — <code>salom()</code>. Если записать без скобок, функция не выполнится."},
    {"t":"return","d":"Оператор, который возвращает результат функции в то место, откуда она была вызвана, и тут же завершает функцию."},
    {"t":"None","d":"Особое значение, означающее «ничего». Функция, в которой нет <code>return</code>, автоматически возвращает <code>None</code>."},
@@ -693,7 +693,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h3>Вы уже пользуетесь функциями</h3>
   <p><code>print()</code>, <code>input()</code>, <code>len()</code>, <code>int()</code>, <code>max()</code>, <code>sum()</code>, которые вы использовали на прошлых занятиях, — всё это функции. Они «встроены» (built-in) в Python. Теперь вы добавите к ним собственные функции.</p>
   <div class="table-wrap"><div class="cap">Таблица 8.1. Три вида функций</div>
-  <table><thead><tr><th>Вид</th><th>Примеры</th><th>Кто написал?</th></tr></thead><tbody>
+  <table><thead><tr><th>Тип</th><th>Примеры</th><th>Кто написал?</th></tr></thead><tbody>
     <tr><td>Встроенные (built-in) функции</td><td><code>print()</code>, <code>len()</code>, <code>max()</code>, <code>round()</code>, <code>sorted()</code></td><td>Создатели Python; всегда готовы к использованию (более 70)</td></tr>
     <tr><td>Функции модулей</td><td><code>math.sqrt()</code>, <code>random.randint()</code></td><td>Авторы библиотек; подключаются с помощью <code>import</code> (лекция 9)</td></tr>
     <tr><td>Пользовательские функции</td><td><code>chegirma()</code>, <code>baho_hisobla()</code>, <code>salomlash()</code></td><td><b>Вы</b> — с помощью <code>def</code></td></tr>
@@ -920,7 +920,7 @@ print(tanishtir("Dilnoza", yosh=18))      # aralash: avval pozitsion
   </script></div>
 
   <h3>Параметры со стандартным (default) значением</h3>
-  <p>Некоторые параметры чаще всего принимают одно и то же значение. Им можно задать <b>значение по умолчанию</b> — если аргумент не передан, используется оно. Вы это уже знаете: <code>sep=" "</code> и <code>end="\n"</code> в <code>print()</code> — это как раз именованные параметры со значениями по умолчанию!</p>
+  <p>Некоторые параметры чаще всего принимают одно и то же значение. Им можно задать <b>значение по умолчанию</b> — если аргумент не передан, используется оно. Вы это уже знаете: <code>print()</code> и <code>sep=" "</code> в <code>end="\n"</code> — это как раз именованные параметры со значениями по умолчанию!</p>
   <div class="w-py" id="py-5" data-title="Значение по умолчанию: комиссия Payme" data-desc="По умолчанию комиссия 1%. В третьем вызове передано foiz=0.5. Добавьте ещё один вызов самостоятельно.">
   <script type="text/plain" class="kod">
 def komissiya(summa, foiz=1):
@@ -971,7 +971,7 @@ help(len)
   <div class="w-quiz" data-title="Быстрая проверка: тема 8.2"><script type="application/json">
   [{"q":"Если <code>def f(a, b=3): return a * b</code>, чему равно <code>f(2)</code>?","o":["6","5","2","TypeError"],"a":0,"e":"b не передан — используется значение по умолчанию 3: 2 * 3 = 6."},
    {"q":"Что возвращает функция, в которой не написано <code>return</code>?","o":["None","0","Пустую строку","Выдаёт ошибку"],"a":0,"e":"Python автоматически возвращает <code>None</code>."},
-   {"q":"Как называется <code>ism</code> в <code>def salom(ism):</code>?","o":["parametr","argument","docstring","ключевое слово"],"a":0,"e":"Имя в объявлении — параметр; значение в вызове — аргумент."},
+   {"q":"Как называется <code>def salom(ism):</code> в <code>ism</code>?","o":["parametr","argument","docstring","ключевое слово"],"a":0,"e":"Имя в объявлении — параметр; значение в вызове — аргумент."},
    {"q":"<code>def f(): return 1, 2</code>; <code>x = f()</code>. Какого типа x?","o":["tuple","list","int","str"],"a":0,"e":"Значения, возвращённые через запятую, образуют кортеж (tuple): (1, 2)."}]
   </script></div>
 </section>
@@ -1047,7 +1047,7 @@ chek_chiqar(xizmat_bilan(taomlar_narxi(buyurtma, menyu)), odam)
   </script></div>
 
   <h3>lambda — однострочная «мини-функция»</h3>
-  <p>Для очень короткой одноразовой функции в Python есть выражение <code>lambda</code>: <code>lambda параметры: выражение</code>. Оно создаёт безымянную функцию и автоматически возвращает результат выражения. Часто используется в параметре <code>key</code> функций <code>sorted()</code>, <code>max()</code> — например, при сортировке студентов по баллам.</p>
+  <p>Для очень короткой одноразовой функции в Python есть выражение <code>lambda</code>: <code>lambda parametrlar: ifoda</code>. Оно создаёт безымянную функцию и автоматически возвращает результат выражения. Часто используется в параметре <code>key</code> функций <code>sorted()</code>, <code>max()</code> — например, при сортировке студентов по баллам.</p>
   <div class="w-py" id="py-11" data-title="Сортировка с lambda">
   <script type="text/plain" class="kod">
 kvadrat = lambda x: x * x
@@ -1068,7 +1068,7 @@ for orin, (ism, ball) in enumerate(reyting, 1):
     <tr><td>Делайте результат через <code>return</code></td><td><code>return jami</code></td><td>Только <code>print(jami)</code> — нельзя использовать повторно</td></tr>
     <tr><td>Должна быть короткой</td><td>5–20 строк</td><td>«Монстр» на 100 строк</td></tr>
     <tr><td>Получайте данные через параметры</td><td><code>def chegirma(narx, foiz):</code></td><td>Привязка к внешним переменным</td></tr>
-    <tr><td>Пишите docstring</td><td><code>"""Возвращает цену со скидкой."""</code></td><td>Никаких комментариев</td></tr>
+    <tr><td>Пишите docstring</td><td><code>"""Narxni chegirma bilan qaytaradi."""</code></td><td>Никаких комментариев</td></tr>
   </tbody></table></div>
 
   <div class="boss">
@@ -1104,7 +1104,7 @@ print(f"Yetkazish: {yetkazish(km)} so‘m")
     <tr><td>Функция вызвана до объявления</td><td>NameError: name '…' is not defined</td><td>Сначала <code>def</code>, потом вызов</td></tr>
     <tr><td><code>salom</code> (без скобок)</td><td>Не ошибка, но функция не работает</td><td><code>salom()</code></td></tr>
     <tr><td><code>def f(a, b)</code> → <code>f(1)</code></td><td>TypeError: f() missing 1 required positional argument: 'b'</td><td>Передайте все аргументы или задайте значение по умолчанию</td></tr>
-    <tr><td><code>print</code> вместо <code>return</code></td><td>Результат будет <code>None</code> → затем TypeError</td><td><code>return natija</code></td></tr>
+    <tr><td><code>return</code> вместо <code>print</code></td><td>Результат будет <code>None</code> → затем TypeError</td><td><code>return natija</code></td></tr>
     <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError (параметр со значением по умолчанию стоит раньше)</td><td><code>def f(b, a=1):</code></td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: найдите 3 ошибки" data-desc="Вводятся три балла, программа должна вывести среднее с точностью до 1 знака: «O‘rtacha: 90.0» (то есть «Среднее: 90.0»). В коде 3 ошибки — запустите, прочитайте сообщение и исправьте." data-stdin="80\n90\n100">
@@ -1137,9 +1137,9 @@ print("O‘rtacha:", round(natija, 1))
   <h2>Закрепление</h2>
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
     <li>Функция — именованный блок кода, который можно использовать повторно. DRY: выносите повторяющийся код в функцию.</li>
-    <li>Объявление: <code>def имя(параметры):</code> + тело с отступом в 4 пробела. Вызов: <code>имя(аргументы)</code>.</li>
+    <li>Объявление: <code>def nom(parametrlar):</code> + тело с отступом в 4 пробела. Вызов: <code>nom(argumentlar)</code>.</li>
     <li><code>return</code> возвращает результат и завершает функцию; если его нет — <code>None</code>.</li>
-    <li>Аргументы: позиционные (по порядку) и именованные (<code>имя=значение</code>); параметры со значениями по умолчанию — в конце.</li>
+    <li>Аргументы: позиционные (по порядку) и именованные (<code>nom=qiymat</code>); параметры со значениями по умолчанию — в конце.</li>
     <li><code>return a, b</code> → кортеж; распаковывается через <code>x, y = f()</code>. Docstring — <code>"""…"""</code>.</li>
   </ol></div>
   <div class="hayot">
@@ -1291,10 +1291,10 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="takeaways">
     <div><b>Функция</b>Именованный, пригодный для повторного использования блок кода — «рецепт» или «блендер».</div>
     <div><b>DRY</b>Повторяющийся код выносится в функцию: коротко, понятно, исправляется в одном месте.</div>
-    <div><b>def</b><code>def имя(параметры):</code> + тело с отступом. Объявить ≠ выполнить.</div>
+    <div><b>def</b><code>def nom(parametrlar):</code> + тело с отступом. Объявить ≠ выполнить.</div>
     <div><b>Параметр / аргумент</b>Имя в объявлении / значение в вызове.</div>
     <div><b>return</b>Возвращает результат и завершает функцию; если его нет — None.</div>
-    <div><b>Аргументы</b>Позиционные, именованные (<code>имя=значение</code>) и со значением по умолчанию.</div>
+    <div><b>Аргументы</b>Позиционные, именованные (<code>nom=qiymat</code>) и со значением по умолчанию.</div>
     <div><b>Несколько значений</b><code>return a, b</code> → кортеж; <code>x, y = f()</code>.</div>
     <div><b>Стек и lambda</b>Стек вызовов помнит последовательность функций; lambda — мини-функция из одного выражения.</div>
   </div>
@@ -1309,7 +1309,7 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>← Предыдущее занятие</small><b>Лекция 7. Работа с массивами (list, array) в Python</b></a><a class="next" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>Следующее занятие →</small><b>Лекция 9. Импорт и использование дополнительных библиотек в Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

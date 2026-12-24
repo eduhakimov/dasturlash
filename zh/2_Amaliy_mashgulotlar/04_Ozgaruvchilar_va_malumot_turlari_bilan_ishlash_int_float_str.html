@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 4。变量与数据类型的使用。int、float、str、bool 数据类型及其转换——程序设计基础</title>
+<title>实践课 4. 使用变量和数据类型。int、float、str、bool 数据类型及其转换 — 程序设计基础</title>
 <meta name="description" content="你的 Payme 钱包里的余额是 int，你的 GPA 是 float，你的名字是 str，“银行卡被冻结了吗？”这个问题的答案是 bool。每个应用里都有成千上万个变量，就这样与各种类型共处。这次实践课中你要亲手操作变量：交换数值、累加、检查类型，以及——最重要的——毫无差错地把一种类型转换成另一种。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "变量与数据类型的使用。int、float、str、bool 数据类型及其转换", "lead": "你的 Payme 钱包里的余额是 <code>int</code>，你的 GPA 是 <code>float</code>，你的名字是 <code>str</code>，“银行卡被冻结了吗？”这个问题的答案是 <code>bool</code>。每个应用里都有成千上万个变量，就这样与各种类型共处。这次实践课中你要“亲手”操作变量：交换数值、累加、检查类型，以及——最重要的——<b>毫无差错地</b>把一种类型转换成另一种。", "duration": "2 个学时（80 分钟）", "goals": ["你能创建变量、更新它的值（+=、-=、*=），并交换两个值", "你能用 type() 和 type(x).__name__ 判断任何值的类型", "你能事先判断 int()、float()、str()、bool() 函数接受哪些值，以及何时会抛出 ValueError", "你能说明 int()（截断）与 round()（四舍五入）的区别，以及 float 精度问题", "你能把用户输入的“4,5”之类的值正确转换成数", "你能完成至少 8 道带测试的题目"], "plan": ["变量与数据类型的使用", "int、float、str、bool 数据类型及其转换"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "使用变量和数据类型。int、float、str、bool 数据类型及其转换", "lead": "你的 Payme 钱包里的余额是 <code>int</code>，你的 GPA 是 <code>float</code>，你的名字是 <code>str</code>，“银行卡被冻结了吗？”这个问题的答案是 <code>bool</code>。每个应用里都有成千上万个变量，就这样与各种类型共处。这次实践课中你要“亲手”操作变量：交换数值、累加、检查类型，以及——最重要的——<b>毫无差错地</b>把一种类型转换成另一种。", "duration": "2 个学时（80 分钟）", "goals": ["你能创建变量、更新它的值（+=、-=、*=），并交换两个值", "你能用 type() 和 type(x).__name__ 判断任何值的类型", "你能事先判断 int()、float()、str()、bool() 函数接受哪些值，以及何时会抛出 ValueError", "你能说明 int()（截断）与 round()（四舍五入）的区别，以及 float 精度问题", "你能把用户输入的“4,5”之类的值正确转换成数", "你能完成至少 8 道带测试的题目"], "plan": ["变量与数据类型的使用", "int、float、str、bool 数据类型及其转换"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">变量与数据类型的使用。int、float、str、bool 数据类型及其转换</h1>
+  <h1 class="uzun">使用变量和数据类型。int、float、str、bool 数据类型及其转换</h1>
   <p class="lead">你的 Payme 钱包里的余额是 <code>int</code>，你的 GPA 是 <code>float</code>，你的名字是 <code>str</code>，“银行卡被冻结了吗？”这个问题的答案是 <code>bool</code>。每个应用里都有成千上万个变量，就这样与各种类型共处。这次实践课中你要“亲手”操作变量：交换数值、累加、检查类型，以及——最重要的——<b>毫无差错地</b>把一种类型转换成另一种。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 4</b></span>
@@ -655,8 +655,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">变量是贴了标签的盒子，类型是盒子里东西的“种类”。我们用一张表回顾讲座 4 中的基本类型。</p>
   <div class="table-wrap"><div class="cap">表 4.1。四种基本类型及转换它们的函数</div>
   <table><thead><tr><th>类型</th><th>示例</th><th>生活中</th><th>转换</th><th>为 False 的值</th></tr></thead><tbody>
@@ -716,7 +716,7 @@ ism, yosh = <span class="ts">"Aziz"</span>, <span class="tn">18</span>   <span c
    {"t":"动态类型","task":"<p>输入：<code>x = 5</code>，<code>x = \"besh\"</code>，<code>print(x, type(x))</code></p>","predict":{"q":"Python 会怎么做？","o":["会抛出 TypeError","besh &lt;class 'str'&gt;","5 &lt;class 'int'&gt;","5besh"],"a":1},"result":"<code>besh &lt;class 'str'&gt;</code>","why":"在 Python 中，变量只是一个标签。可以把它“贴”到任意类型的新值上。但实际中不要这样做——代码会变得混乱。"},
    {"t":"追加到字符串","task":"<p>输入：<code>xabar = \"Salom\"</code>，<code>xabar += \"!\" * 3</code>，<code>print(xabar)</code></p>","predict":{"q":"结果？","o":["Salom!!!","Salom!","Salom 3","错误"],"a":0},"result":"<code>Salom!!!</code>","why":"先计算右边：<code>\"!\" * 3</code> → <code>\"!!!\"</code>，然后再接到 xabar 的末尾。"}]
   </script></div>
-  <div class="w-py" id="py-1" data-title="实验区" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-1" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 x = 10
 x /= 2
@@ -873,7 +873,7 @@ print(f"{0.1 + 0.2:.2f}")
    {"t":"bool 的算术运算","task":"<p>输入：<code>print(True + True + False, type(True + 1))</code></p>","predict":{"q":"结果？","o":["2 &lt;class 'int'&gt;","TrueTrueFalse","错误","1 &lt;class 'bool'&gt;"],"a":0},"result":"<code>2 &lt;class 'int'&gt;</code>","why":"True = 1，False = 0。bool 参与算术运算的结果是 int。这个特性在统计“有几个条件成立？”时很有用。"},
    {"t":"银行家舍入","task":"<p>输入：<code>print(round(0.5), round(1.5), round(2.5))</code></p>","predict":{"q":"结果？","o":["1 2 3","0 2 2","0 1 2","1 2 2"],"a":1},"result":"<code>0 2 2</code>","why":"Python 把“一半”舍入到偶数（banker’s rounding）：0.5 → 0，1.5 → 2，2.5 → 2。这样做是为了在大量舍入时不让误差累积。"}]
   </script></div>
-  <div class="w-py" id="py-6" data-title="实验区" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-6" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 print(int(float("7.8")))
   </script></div>
@@ -1049,7 +1049,7 @@ print(f"GPA x 25: {ball} ball ({type(ball).__name__})")
     <div><span class="e">🎓</span><b>HEMIS</b>GPA——float，学分数——int，学生 ID——str。</div>
     <div><span class="e">🛒</span><b>Uzum Market</b>价格——int，评分 4.8——float，“可使用 Uzum Nasiya 分期”——bool。</div>
   </div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"<code>x = 7</code>；<code>x *= 2</code>；<code>x -= 4</code>。x = ?","o":["10","14","3","18"],"a":0,"e":"7 × 2 = 14, 14 − 4 = 10."},
    {"q":"<code>int(\"3.0\")</code> 会得到什么？","o":["ValueError","3","3.0","\"3\""],"a":0,"e":"int() 只接受形如整数的文本。"},
    {"q":"哪个表达式返回 <code>False</code>？","o":["<code>bool(\"\")</code>","<code>bool(\" \")</code>","<code>bool(\"0\")</code>","<code>bool(-1)</code>"],"a":0,"e":"只有空字符串是 False。带空格的字符串也是 True。"},
@@ -1115,8 +1115,8 @@ print(f"GPA x 25: {ball} ball ({type(ball).__name__})")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><small>← 上一课</small><b>实践课 3。Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据</b></a><a class="next" href="05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><small>下一课 →</small><b>实践课 5。基于算术计算和数学函数的程序设计。数学运算符与 math 模块的使用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><small>← 上一课</small><b>实践课 3. Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据</b></a><a class="next" href="05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><small>下一课 →</small><b>实践课 5. 基于算术计算和数学函数编写程序。使用数学运算符和 math 模块</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

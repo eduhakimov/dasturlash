@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 11. Creating and Working with Graphic Objects in Python — Programming Fundamentals</title>
+<title>Lecture 11. Creating and working with graphical objects in Python — Programming Fundamentals</title>
 <meta name="description" content="Every picture on Instagram, every Telegram sticker, every frame in PUBG is a graphic object built from millions of colored dots. In this lesson you will learn how the screen is &quot;drawn&quot;: what a pixel, a coordinate and an RGB color are, you will draw shapes, stars, flowers and the flag of Uzbekistan with the turtle, and then meet the &quot;game loop&quot; of the pygame library, which real games are written with. The turtle code runs right on this page.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "Creating and Working with Graphic Objects in Python", "lead": "Every picture on Instagram, every Telegram sticker, every frame in PUBG is a <b>graphic object</b> built from millions of colored dots. In this lesson you will learn how the screen is \"drawn\": what a pixel, a coordinate and an RGB color are, you will draw shapes, stars, flowers and the flag of Uzbekistan with the <b>turtle</b>, and then meet the \"game loop\" of the <b>pygame</b> library, which real games are written with. The turtle code runs right on this page.", "duration": "4 academic hours (160 minutes)", "goals": ["explain the concepts of graphic object, pixel, screen size (resolution), RGB color and HEX code with examples", "tell the turtle coordinate system (center is (0, 0), y points up) from the screen coordinate system (top-left corner is (0, 0), y points down) and convert a point from one to the other", "describe the difference between vector and raster graphics, and their advantages and disadvantages", "draw polygons, stars, spirals, flowers and flags using turtle commands (forward, left, goto, circle, color, begin_fill, write) and the for loop", "draw a complex picture in parts using several Turtle() objects and functions", "explain the structure of a pygame program (init, set_mode, game loop: events → update → draw → flip, FPS) and run it on your own computer"], "plan": ["The concept of a graphic object", "Drawing graphic objects with the turtle library", "Creating graphic objects with Pygame"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "Creating and working with graphical objects in Python", "lead": "Every picture on Instagram, every Telegram sticker, every frame in PUBG is a <b>graphic object</b> built from millions of colored dots. In this lesson you will learn how the screen is \"drawn\": what a pixel, a coordinate and an RGB color are, you will draw shapes, stars, flowers and the flag of Uzbekistan with the <b>turtle</b>, and then meet the \"game loop\" of the <b>pygame</b> library, which real games are written with. The turtle code runs right on this page.", "duration": "4 academic hours (160 minutes)", "goals": ["explain the concepts of graphic object, pixel, screen size (resolution), RGB color and HEX code with examples", "tell the turtle coordinate system (center is (0, 0), y points up) from the screen coordinate system (top-left corner is (0, 0), y points down) and convert a point from one to the other", "describe the difference between vector and raster graphics, and their advantages and disadvantages", "draw polygons, stars, spirals, flowers and flags using turtle commands (forward, left, goto, circle, color, begin_fill, write) and the for loop", "draw a complex picture in parts using several Turtle() objects and functions", "explain the structure of a pygame program (init, set_mode, game loop: events → update → draw → flip, FPS) and run it on your own computer"], "plan": ["The concept of a graphic object", "Drawing graphic objects with the turtle library", "Creating graphic objects with Pygame"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1>Creating and Working with Graphic Objects in Python</h1>
+  <h1>Creating and working with graphical objects in Python</h1>
   <p class="lead">Every picture on Instagram, every Telegram sticker, every frame in PUBG is a <b>graphic object</b> built from millions of colored dots. In this lesson you will learn how the screen is "drawn": what a pixel, a coordinate and an RGB color are, you will draw shapes, stars, flowers and the flag of Uzbekistan with the <b>turtle</b>, and then meet the "game loop" of the <b>pygame</b> library, which real games are written with. The turtle code runs right on this page.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 11</b></span>
@@ -721,7 +721,7 @@ print("60 FPS da 1 sekundda:", round(bayt * 60 / 1024 / 1024), "MB")
     <tr><td>y axis</td><td>grows upward</td><td>grows downward</td></tr>
     <tr><td>Negative coordinate</td><td>normal case (left and lower half)</td><td>outside the screen (not visible)</td></tr>
     <tr><td>Limits in our 480 × 360 area</td><td>x: −240…240, y: −180…180</td><td>x: 0…480, y: 0…360</td></tr>
-    <tr><td>Conversion formula</td><td colspan="2"><code>screen_x = x + 240</code>, <code>screen_y = 180 − y</code> (when the area is 480 wide and 360 high)</td></tr>
+    <tr><td>Conversion formula</td><td colspan="2"><code>ekran_x = x + 240</code>, <code>ekran_y = 180 − y</code> (when the area is 480 wide and 360 high)</td></tr>
   </tbody></table></div>
 
   <div class="widget" id="m11koord">
@@ -792,7 +792,7 @@ print("60 FPS da 1 sekundda:", round(bayt * 60 / 1024 / 1024), "MB")
 
   <h3>Color: the RGB model</h3>
   <p>Every pixel on the screen actually consists of three tiny lamps: <b style="color:#ef4444">red (R)</b>, <b style="color:#22c55e">green (G)</b> and <b style="color:#3b82f6">blue (B)</b>. Each of them glows from 0 (off) to 255 (brightest). The three lights mix and appear to our eyes as a single color. This is an <b>additive</b> model: if all are 255, you get white; if all are 0, you get black.</p>
-  <div class="callout info"><span class="ct">Let's calculate</span><p>Each channel takes 256 values, so the number of colors is <code>256 × 256 × 256 = 16,777,216</code>, about 16.7 million. Because each channel is 1 byte (8 bits), this is called "24-bit color".</p></div>
+  <div class="callout info"><span class="ct">Let's calculate</span><p>Each channel takes 256 values, so the number of colors is <code>256 × 256 × 256 = 16 777 216</code>, about 16.7 million. Because each channel is 1 byte (8 bits), this is called "24-bit color".</p></div>
   <div class="table-wrap"><div class="cap">Table 11.3. Three ways to write a color</div>
   <table><thead><tr><th>Color</th><th>Name (turtle, tkinter)</th><th>RGB (0–255)</th><th>HEX</th></tr></thead><tbody>
     <tr><td><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#FF0000;vertical-align:middle"></span></td><td><code>"red"</code></td><td><code>(255, 0, 0)</code></td><td><code>#FF0000</code></td></tr>
@@ -840,7 +840,7 @@ print("60 FPS da 1 sekundda:", round(bayt * 60 / 1024 / 1024), "MB")
     upd();
   })();
   </script>
-  <p>Each pair of characters in a HEX notation is a number in the hexadecimal system. In Python you can convert it to decimal with <code>int(string, 16)</code>. You will need this knowledge in the coding task below:</p>
+  <p>Each pair of characters in a HEX notation is a number in the hexadecimal system. In Python you can convert it to decimal with <code>int(satr, 16)</code>. You will need this knowledge in the coding task below:</p>
   <div class="w-py" id="py-2" data-title="Converting HEX to RGB" data-desc="Using string slicing and int(…, 16), we split a HEX color into three numbers. Try writing another color code.">
   <script type="text/plain" class="kod">
 rang = "#0099B5"            # O‘zbekiston bayrog‘idagi ko‘k
@@ -960,7 +960,7 @@ turtle.done()           # oynani ochiq qoldirish
     <tr><td><code>pencolor(c)</code> / <code>fillcolor(c)</code></td><td>—</td><td>line color only / fill color only</td></tr>
     <tr><td><code>pensize(w)</code></td><td><code>width</code></td><td>line thickness</td></tr>
     <tr><td><code>begin_fill()</code> … <code>end_fill()</code></td><td>—</td><td>fill the closed shape drawn between them with the fill color</td></tr>
-    <tr><td><code>write(text, align=…, font=…)</code></td><td>—</td><td>write text at the current point</td></tr>
+    <tr><td><code>write(matn, align=…, font=…)</code></td><td>—</td><td>write text at the current point</td></tr>
     <tr><td><code>speed(s)</code></td><td>—</td><td>speed: 1 (slow) … 10 (fast), 0 — fastest (no animation)</td></tr>
     <tr><td><code>hideturtle()</code> / <code>showturtle()</code></td><td><code>ht</code> / <code>st</code></td><td>hide / show the turtle</td></tr>
     <tr><td><code>position()</code>, <code>xcor()</code>, <code>ycor()</code>, <code>heading()</code></td><td><code>pos</code></td><td>find the current position and heading</td></tr>
@@ -1002,7 +1002,7 @@ turtle.done()
   </script></div>
 
   <h3>Colors and filling</h3>
-  <p>To color a closed shape, draw it between <code>begin_fill()</code> and <code>end_fill()</code>. The fill color is set with <code>fillcolor()</code> or <code>color(line, fill)</code>.</p>
+  <p>To color a closed shape, draw it between <code>begin_fill()</code> and <code>end_fill()</code>. The fill color is set with <code>fillcolor()</code> or <code>color(chiziq, ichki)</code>.</p>
   <div class="w-py" id="py-5" data-title="Filled shapes" data-desc="Three filled shapes. Change the colors; named colors: red, orange, gold, green, teal, blue, navy, purple, pink, brown, gray…">
   <script type="text/plain" class="kod">
 import turtle
@@ -1295,7 +1295,7 @@ ekran.mainloop()</pre>
   <h3>Installation</h3>
   <ol class="steps">
     <li><div class="st-title">Open the terminal</div><p>On Windows: <b>Win + R</b> → <code>cmd</code> → Enter. In VS Code or PyCharm you can use the "Terminal" window at the bottom.</p></li>
-    <li><div class="st-title">Install with pip</div><p>Type the command below (internet required). On some computers <code>py -m pip</code> or <code>python -m pip</code> works instead of <code>pip</code>.</p>
+    <li><div class="st-title">Install with pip</div><p>Type the command below (internet required). On some computers <code>pip</code> or <code>py -m pip</code> works instead of <code>python -m pip</code>.</p>
       <div class="term"><div class="tbar"><i></i><i></i><i></i><span>cmd</span></div><pre>C:\Users\Talaba&gt; pip install pygame
 Collecting pygame
   Downloading pygame-2.6.1-cp312-cp312-win_amd64.whl (10.6 MB)
@@ -1328,7 +1328,7 @@ ishlayapti = <span class="tk">True</span>
 
 pygame.quit()                                  <span class="tc"># 4. Finish</span></pre>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Surface</h4><p style="margin:0">The <code>screen</code> returned by <code>set_mode()</code> is a <b>Surface</b> object, that is, a grid of pixels (a raster "canvas"). Every drawing function asks, as its first argument, which Surface to draw on. Images (<code>pygame.image.load</code>) and text are also Surfaces.</p></div>
+    <div class="card"><h4 style="margin-top:0">Surface</h4><p style="margin:0">The <code>set_mode()</code> returned by <code>ekran</code> is a <b>Surface</b> object, that is, a grid of pixels (a raster "canvas"). Every drawing function asks, as its first argument, which Surface to draw on. Images (<code>pygame.image.load</code>) and text are also Surfaces.</p></div>
     <div class="card"><h4 style="margin-top:0">Double-buffered drawing</h4><p style="margin:0">Everything is first drawn to a "hidden" buffer, and <code>pygame.display.flip()</code> then puts the finished frame on the screen instantly. This is why the image does not flicker. If you forget <code>flip()</code>, the window stays black!</p></div>
   </div>
 
@@ -1552,7 +1552,7 @@ pygame.quit()</pre>
   <table><thead><tr><th>Criterion</th><th>turtle</th><th>pygame</th><th>tkinter Canvas</th></tr></thead><tbody>
     <tr><td>Installation</td><td>standard (no installation needed)</td><td><code>pip install pygame</code></td><td>standard</td></tr>
     <tr><td>Coordinates</td><td>(0, 0) at the center, y ↑</td><td>(0, 0) at the top-left, y ↓</td><td>(0, 0) at the top-left, y ↓</td></tr>
-    <tr><td>Speed</td><td>slow</td><td>fast (60+ frames per second)</td><td>medium</td></tr>
+    <tr><td>Speed</td><td>slow</td><td>fast (60+ frames per second)</td><td>average</td></tr>
     <tr><td>For whom / for what</td><td>learning, geometric patterns, fractals</td><td>2D games, simulations, multimedia</td><td>a chart or drawing inside an application (within a GUI)</td></tr>
     <tr><td>Main idea</td><td>the turtle's heading and movement</td><td>the game loop, Surface, events</td><td>objects inside a widget</td></tr>
   </tbody></table></div>
@@ -1738,7 +1738,7 @@ turtle.done()
     <details class="qa"><summary>The differences between raster and vector graphics, and where they are used.</summary><p>Raster stores pixels (photos, PNG/JPG) and gets blurry when enlarged. Vector stores formulas (logos, fonts, SVG/PDF) and stays sharp at any size.</p></details>
     <details class="qa"><summary>How is a regular n-gon drawn in turtle? Why is the turn 360 / n?</summary><p><code>for i in range(n): t.forward(a); t.left(360 / n)</code>. When walking around the shape, the turtle turns 360° in total, divided equally among the n vertices (the exterior angle).</p></details>
     <details class="qa"><summary>How are penup(), pendown() and goto() used together?</summary><p>To move to another place without leaving a trail: <code>penup()</code> → <code>goto(x, y)</code> → <code>pendown()</code>. Otherwise goto also draws a line.</p></details>
-    <details class="qa"><summary>How is a shape filled? How are colors specified?</summary><p><code>color(line, fill)</code> or <code>fillcolor()</code>, then <code>begin_fill()</code> … closed shape … <code>end_fill()</code>. A color is given by a name, HEX or an (r, g, b) tuple (<code>colormode(255)</code> for 0–255).</p></details>
+    <details class="qa"><summary>How is a shape filled? How are colors specified?</summary><p><code>color(chiziq, ichki)</code> or <code>fillcolor()</code>, then <code>begin_fill()</code> … closed shape … <code>end_fill()</code>. A color is given by a name, HEX or an (r, g, b) tuple (<code>colormode(255)</code> for 0–255).</p></details>
     <details class="qa"><summary>Describe the basic structure (skeleton) of a Pygame program.</summary><p><code>pygame.init()</code> → <code>set_mode()</code> → game loop: read events (<code>event.get()</code>, QUIT), update the state, <code>fill()</code> and draw, <code>display.flip()</code>, <code>clock.tick(FPS)</code> → <code>pygame.quit()</code>.</p></details>
     <details class="qa"><summary>What is FPS and how is it controlled in pygame?</summary><p>The number of frames per second. <code>soat = pygame.time.Clock()</code> and <code>soat.tick(60)</code> in the loop: it does not exceed 60 FPS; the game speed does not depend on the computer.</p></details>
   </div>
@@ -1786,8 +1786,8 @@ turtle.done()
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>← Previous lesson</small><b>Lecture 10. Working with Characters and Strings in Python. Reading and Writing File Data in Python</b></a><a class="next" href="12_Pythonda_GUI_grafik_interfeys_yaratish.html"><small>Next lesson →</small><b>Lecture 12. Creating a GUI (Graphical Interface) in Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>← Previous lesson</small><b>Lecture 10. Working with characters and text (strings) in Python. Reading and writing data from files in Python</b></a><a class="next" href="12_Pythonda_GUI_grafik_interfeys_yaratish.html"><small>Next lesson →</small><b>Lecture 12. Creating a GUI (graphical interface) in Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

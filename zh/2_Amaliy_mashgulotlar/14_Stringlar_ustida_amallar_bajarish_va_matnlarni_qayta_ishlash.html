@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 14。对字符串进行操作并处理文本。字符串方法、字符，以及单词的查找与替换 — 程序设计基础</title>
+<title>实践课 14. 对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词 — 程序设计基础</title>
 <meta name="description" content="你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是处理字符串的小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "对字符串进行操作并处理文本。字符串方法、字符，以及单词的查找与替换", "lead": "你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能够通过索引和切片访问字符串的字符，并牢记字符串是不可变的", "你能够用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类", "你能够正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法", "你能够解决在文本中查找和替换单词与字符的问题", "你能够编写回文、密码强度、用户名检查之类的实用检查程序", "你能够借助 ord() 和 chr() 实现凯撒密码，并把它“破解”"], "plan": ["对字符串进行操作并处理文本", "字符串方法、字符，以及单词的查找与替换"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词", "lead": "你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能够通过索引和切片访问字符串的字符，并牢记字符串是不可变的", "你能够用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类", "你能够正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法", "你能够解决在文本中查找和替换单词与字符的问题", "你能够编写回文、密码强度、用户名检查之类的实用检查程序", "你能够借助 ord() 和 chr() 实现凯撒密码，并把它“破解”"], "plan": ["对字符串进行操作并处理文本", "字符串方法、字符，以及单词的查找与替换"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">对字符串进行操作并处理文本。字符串方法、字符，以及单词的查找与替换</h1>
+  <h1 class="uzun">对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词</h1>
   <p class="lead">你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 14</b></span>
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">字符串就是字符的“列表”，只不过是不可变的。所以你对 list 熟悉的很多东西在字符串上也适用：下标、负下标、切片、<code>len()</code>、<code>in</code>、<code>for</code> 循环。</p>
   <figure class="fig">
     <svg viewBox="0 0 660 150" role="img" aria-label="字符串的字符与下标">
@@ -771,7 +771,7 @@ print("Python"[1:4])
 print("a" > "Z")
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-5" data-title="1. 回文检测器" data-desc="在一行中输入一个单词或句子。忽略空格和大小写。如果是回文，输出「Ha」（是），否则输出「Yo‘q」（否）。提示：lower() 和 replace(&quot; &quot;, &quot;&quot;)。" data-stdin="Nur un">
   <script type="text/plain" class="kod">
 s = input()
@@ -833,7 +833,7 @@ else:
   <p class="lead-p">Python 字符串有 40 多种方法。日常工作的 90% 只用下表中的这十种就能完成。</p>
   <div class="table-wrap"><div class="cap">表 14.3。最常用的字符串方法（<code>s = "  Salom, Andijon!  "</code>）</div>
   <table><thead><tr><th>类别</th><th>方法</th><th>示例</th><th>结果</th></tr></thead><tbody>
-    <tr><td rowspan="4">大小写</td><td><code>upper()</code> / <code>lower()</code></td><td><code>"Aziz".upper()</code></td><td><code>'AZIZ'</code></td></tr>
+    <tr><td rowspan="4">寄存器</td><td><code>upper()</code> / <code>lower()</code></td><td><code>"Aziz".upper()</code></td><td><code>'AZIZ'</code></td></tr>
     <tr><td><code>title()</code></td><td><code>"aziz karimov".title()</code></td><td><code>'Aziz Karimov'</code></td></tr>
     <tr><td><code>capitalize()</code></td><td><code>"sALOM".capitalize()</code></td><td><code>'Salom'</code></td></tr>
     <tr><td><code>swapcase()</code></td><td><code>"Salom".swapcase()</code></td><td><code>'sALOM'</code></td></tr>
@@ -1030,7 +1030,7 @@ print(s)
 print("-".join(map(str, [1, 2, 3])))
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-12" data-title="5. 姓名格式" data-desc="在一行中输入名和姓（字母大小写混乱，还有多余的空格）。以“Familiya I.”（即“姓 名字首字母.”）的格式输出：姓的首字母大写，其余小写；名只取首字母并加句点。" data-stdin="  aZIz   kARimov ">
   <script type="text/plain" class="kod">
 ism, familiya = input().split()
@@ -1260,8 +1260,8 @@ if not topildi:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><small>← 上一课</small><b>实践课 13。使用 Tuple、Set 和 Dictionary 数据结构。数据的高效存储与处理</b></a><a class="next" href="15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><small>下一课 →</small><b>实践课 15。创建函数并使用参数。使用函数的实参与返回值</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><small>← 上一课</small><b>实践课 13. 使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据</b></a><a class="next" href="15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><small>下一课 →</small><b>实践课 15. 创建函数并使用参数。使用函数参数和返回值</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

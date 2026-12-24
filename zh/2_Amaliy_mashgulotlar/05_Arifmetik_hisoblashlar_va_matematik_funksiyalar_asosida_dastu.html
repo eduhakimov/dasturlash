@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 5。基于算术计算和数学函数的程序设计。数学运算符与 math 模块的使用——程序设计基础</title>
+<title>实践课 5. 基于算术计算和数学函数编写程序。使用数学运算符和 math 模块 — 程序设计基础</title>
 <meta name="description" content="ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按“公式 → 代码 → 检验”的方法编写 10 个计算程序，并“亲手”掌握 math 模块。 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数的程序设计。数学运算符与 math 模块的使用", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2 个学时（80 分钟）", "goals": ["你能从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "// , % va divmod() yordamida raqamlar, vaqt va pul birliklari bilan ishlay olasiz", "你能恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "你能把复利、海伦公式、一元二次方程之类的公式编成程序", "你能用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "你能完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数编写程序。使用数学运算符和 math 模块", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2 个学时（80 分钟）", "goals": ["你能从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "// , % va divmod() yordamida raqamlar, vaqt va pul birliklari bilan ishlay olasiz", "你能恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "你能把复利、海伦公式、一元二次方程之类的公式编成程序", "你能用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "你能完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">基于算术计算和数学函数的程序设计。数学运算符与 math 模块的使用</h1>
+  <h1 class="uzun">基于算术计算和数学函数编写程序。使用数学运算符和 math 模块</h1>
   <p class="lead">ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 5</b></span>
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">讲座 5 中最需要的内容。做题时你会经常查看这两张表。</p>
   <div class="grid c2">
     <div class="table-wrap"><div class="cap">表 5.1。运算符与优先级</div>
@@ -718,13 +718,13 @@ print("Qoldiq:", summa, "so‘m")
    {"t":"round 与 :.2f","task":"<p>输入：<code>x = 7.0</code>，<code>print(round(x, 2), f\"{x:.2f}\")</code></p>","predict":{"q":"结果？","o":["7.0 7.00","7.00 7.00","7 7.00","7.0 7.0"],"a":0},"result":"<code>7.0 7.00</code>","why":"round() 返回的是数，输出时不带多余的零。而 :.2f 是格式化成文本——恰好 2 位小数。"},
    {"t":"乘方与开方","task":"<p>输入：<code>print(27 ** 1/3)</code></p>","predict":{"q":"能得到立方根吗？","o":["是，3.0","否，9.0","否，27.0","错误"],"a":1},"result":"<code>9.0</code>","why":"<code>**</code> 优先：<code>(27 ** 1) / 3</code> = 9.0。求立方根应写：<code>27 ** (1/3)</code> → 3.0。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验区" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-2" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 a, b, c = 4, 5, 6
 print(a + b + c / 3)
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p class="lead-p">所有题目中的 <code>input()</code> 都不带提示文字。输出必须与样例一致。</p>
 
   <div class="w-py" id="py-3" data-title="1. 视频时长" data-desc="输入秒数。按“1 soat 2 daqiqa 5 soniya”的形式输出（即“1 小时 2 分 5 秒”，文字格式保持不变；请使用 divmod）。" data-stdin="3725">
@@ -867,14 +867,14 @@ print("x2 =", round(x2, 2))
         <path d="M185 160 A55 55 0 0 0 182 143" fill="none" stroke="#39FF88" stroke-width="2"/>
         <text x="200" y="150" fill="#39FF88">α</text>
         <text x="530" y="105" fill="#60A5FA">h</text>
-        <text x="300" y="182" fill="#A78BFA" text-anchor="middle">soya = h / tan(α)</text>
+        <text x="300" y="182" fill="#A78BFA" text-anchor="middle">影长 = h / tan(α)</text>
         <circle cx="70" cy="40" r="18" fill="#FDE68A"/>
       </g>
     </svg>
     <figcaption><b>图 5.1。</b> 直角三角形：tan(α) = h / soya（soya——影长）</figcaption>
   </figure>
   <ol class="steps">
-    <li><div class="st-title">公式</div><p>在直角三角形中 <code>tan(α) = 对边 / 邻边 = h / soya</code>，所以 <code>soya = h / tan(α)</code>。</p></li>
+    <li><div class="st-title">公式</div><p>在直角三角形中 <code>tan(α) = qarama-qarshi katet / yopishgan katet = h / soya</code>，所以 <code>soya = h / tan(α)</code>。</p></li>
     <li><div class="st-title">把度换算成弧度</div><p><code>math.tan</code> 需要弧度：<code>math.tan(math.radians(alfa))</code>。</p></li>
     <li><div class="st-title">在纸上检验</div><p>α = 45° 时 tan = 1，所以影长 = h。10 米的楼房 → 10.00 米的影子。</p></li>
   </ol>
@@ -1038,7 +1038,7 @@ print(f"Narxi: {banka * narx} so‘m")
     <li>三角函数——要通过 <code>math.radians()</code>。</li>
     <li>小数结果：<code>round(x, 2)</code> 或 <code>f"{x:.2f}"</code>。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"<code>divmod(100, 7)</code> 的结果是？","o":["(14, 2)","(14.28, 2)","(2, 14)","14"],"a":0,"e":"100 // 7 = 14, 100 % 7 = 2."},
    {"q":"7 名学生，每辆出租车 3 个座位。需要几辆出租车？","o":["<code>math.ceil(7 / 3)</code> → 3","<code>7 // 3</code> → 2","<code>round(7 / 3)</code> → 2","<code>int(7 / 3)</code> → 2"],"a":0,"e":"只有 ceil 能让所有学生都坐得下。"},
    {"q":"<code>math.sqrt(2) ** 2 == 2</code> 的结果是？","o":["False","True","错误","2"],"a":0,"e":"2.0000000000000004——float 精度问题。请使用 math.isclose。"},
@@ -1103,8 +1103,8 @@ print(f"Narxi: {banka * narx} so‘m")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><small>← 上一课</small><b>实践课 4。变量与数据类型的使用。int、float、str、bool 数据类型及其转换</b></a><a class="next" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>下一课 →</small><b>实践课 6。运用比较运算符和逻辑运算符解题。复杂逻辑条件的编程</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><small>← 上一课</small><b>实践课 4. 使用变量和数据类型。int、float、str、bool 数据类型及其转换</b></a><a class="next" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>下一课 →</small><b>实践课 6. 使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

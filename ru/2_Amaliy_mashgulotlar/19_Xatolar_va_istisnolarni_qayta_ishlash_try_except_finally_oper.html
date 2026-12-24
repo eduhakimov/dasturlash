@@ -818,7 +818,7 @@ except ValueError:
     print("Xato: butun son kiriting")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="2. Калькулятор с четырьмя действиями" data-desc="Три строки: число, действие (+ - * /), число. Выведите «Natija: X» [Результат: X] (X = round(результат, 2)). Если введено не число — «Xato: son kiriting» [Ошибка: введите число]; при делении на ноль — «Xato: nolga bo‘lish mumkin emas» [Ошибка: делить на ноль нельзя]; другой знак действия — «Xato: noma’lum amal» [Ошибка: неизвестное действие]." data-stdin="6\n/\n4">
+  <div class="w-py" id="py-4" data-title="2. Калькулятор с четырьмя действиями" data-desc="Три строки: число, операция (+ - * /), число. Выведите «Natija: X» (X = round(natija, 2)). Если это не число — «Xato: son kiriting»; при делении на ноль — «Xato: nolga bo‘lish mumkin emas»; другой знак операции — «Xato: noma’lum amal»." data-stdin="6\n/\n4">
   <script type="text/plain" class="kod">
 a = input()
 amal = input()
@@ -921,7 +921,7 @@ else:
   </figure>
 
   <h3>Образцовое задание: касса магазина (else + finally)</h3>
-  <p><b>Задача.</b> Вводятся название товара и количество. Цены хранятся в словаре. Если товара нет — KeyError, если количество неверно — ValueError. При успехе выводится чек, а в конце всегда пишется «Xaridingiz uchun rahmat!» [Спасибо за покупку!].</p>
+  <p><b>Задача.</b> Вводятся название товара и количество. Цены — в словаре. Если товара нет — KeyError, если количество неверное — ValueError. При успехе выводится чек, а в конце всегда пишется «Xaridingiz uchun rahmat!».</p>
   <div class="w-py" id="py-7" data-title="Пример: касса" data-stdin="sut\n2" data-trace>
   <script type="text/plain" class="kod">
 narxlar = {"non": 4000, "sut": 12500, "tuxum": 1500}
@@ -987,7 +987,7 @@ print("Qabul qilindi:", yosh)
   </script></div>
 
   <h3>Самостоятельные задания</h3>
-  <div class="w-py" id="py-9" data-title="5. Словарь цен: else и finally" data-desc="narxlar = {&quot;olma&quot;: 15000, &quot;anor&quot;: 20000, &quot;uzum&quot;: 18000}. Вводятся название товара и килограммы (целое число). При успехе — «Jami: X so‘m» [Итого: X сум]; если товара нет — «Bunday mahsulot yo‘q: NOM» [Такого товара нет: НАЗВАНИЕ]; если кг не целое число — «Xato: kg butun son bo‘lishi kerak» [Ошибка: кг должно быть целым числом]. В любом случае в конце — «Rahmat!» [Спасибо!] (finally)." data-stdin="anor\n3">
+  <div class="w-py" id="py-9" data-title="5. Словарь цен: else и finally" data-desc="narxlar = {&quot;olma&quot;: 15000, &quot;anor&quot;: 20000, &quot;uzum&quot;: 18000}. Вводятся название товара и количество килограммов (целое число). При успехе «Jami: X so‘m»; если товара нет — «Bunday mahsulot yo‘q: NOM»; если кг — не целое число — «Xato: kg butun son bo‘lishi kerak». В любом случае в конце «Rahmat!» (finally)." data-stdin="anor\n3">
   <script type="text/plain" class="kod">
 narxlar = {"olma": 15000, "anor": 20000, "uzum": 18000}
   </script>
@@ -1029,7 +1029,7 @@ while True:
 print(f"Kurs: {kurs}. Urinishlar: {urinish}")
   </script></div>
 
-  <div class="w-py" id="py-11" data-title="7. Кошелёк Payme: raise и собственное исключение" data-desc="Напишите класс MablagYetarliEmas(Exception) и функцию tolov(balans, summa): если summa ≤ 0 — raise ValueError(&quot;summa musbat bo‘lishi kerak&quot;), если больше баланса — raise MablagYetarliEmas(&quot;yetishmaydi X so‘m&quot;). Ввод: начальный баланс, n, затем n сумм. Для каждой: не число — «Xato: summa son emas» [Ошибка: сумма не число]; ValueError — «Xato: XABAR» [Ошибка: СООБЩЕНИЕ]; MablagYetarliEmas — «Rad etildi: XABAR» [Отклонено: СООБЩЕНИЕ]; успех — «To‘landi: S. Balans: B» [Оплачено: S. Баланс: B]. В конце «Yakuniy balans: B» [Итоговый баланс: B]." data-stdin="100000\n4\n30000\nabc\n-5\n90000">
+  <div class="w-py" id="py-11" data-title="7. Кошелёк Payme: raise и собственное исключение" data-desc="Напишите класс MablagYetarliEmas(Exception) и функцию tolov(balans, summa): если summa ≤ 0 — raise ValueError(&quot;summa musbat bo‘lishi kerak&quot;), если больше баланса — raise MablagYetarliEmas(&quot;yetishmaydi X so‘m&quot;). Ввод: начальный баланс, n, затем n сумм. Для каждой: не число — «Xato: summa son emas»; ValueError — «Xato: XABAR»; MablagYetarliEmas — «Rad etildi: XABAR»; успех — «To‘landi: S. Balans: B». В конце «Yakuniy balans: B»." data-stdin="100000\n4\n30000\nabc\n-5\n90000">
   <script type="text/plain" class="kod">
 class MablagYetarliEmas(Exception):
     pass
@@ -1103,7 +1103,7 @@ finally:
     <tr><td><code>finaly</code>, <code>exept</code></td><td>SyntaxError</td><td><code>finally</code>, <code>except</code></td></tr>
     <tr><td><code>raise "Xato"</code></td><td>TypeError — строка не является исключением</td><td><code>raise ValueError("Xato")</code></td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: касса" data-desc="В коде 3 ошибки. Правильная программа: «non, 3» → «Jami: 12000» [Итого: 12000] и «Rahmat» [Спасибо]; несуществующий товар → «Bunday mahsulot yo‘q» [Такого товара нет] и «Rahmat»; вместо числа текст → «Soni son bo‘lishi kerak» [Количество должно быть числом] и «Rahmat»." data-stdin="non\n3">
+  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: касса" data-desc="В коде 3 ошибки. Правильная программа: «non, 3» → «Jami: 12000» и «Rahmat»; отсутствующий товар → «Bunday mahsulot yo‘q» и «Rahmat»; текст вместо числа → «Soni son bo‘lishi kerak» и «Rahmat»." data-stdin="non\n3">
   <script type="text/plain" class="kod">
 narxlar = {"non": 4000, "sut": 12500}
 try:
@@ -1145,9 +1145,9 @@ finally:
     <h3>Boss level: «Банкомат» — PIN и наличные</h3>
     <p>Правильный PIN — <code>"2026"</code>, баланс на карте — <code>500000</code> сум. Создайте два собственных класса исключений: <code>KartaBloklandi</code> и <code>MablagYetarliEmas</code>. <span class="xp">+70 XP</span></p>
     <ol class="num-list">
-      <li><b>PIN</b> — не более 3 попыток. При каждом вводе: если состоит не только из цифр — «Xato: PIN faqat raqamlardan iborat» [Ошибка: PIN состоит только из цифр]; если не 4-значный — «Xato: PIN 4 xonali bo‘lishi kerak» [Ошибка: PIN должен быть 4-значным]; если не совпадает — «Noto‘g‘ri PIN» [Неверный PIN]. Если после ошибки остались попытки — «Qolgan urinish: N» [Осталось попыток: N]. Если верный — «PIN to‘g‘ri ✅» [PIN верный ✅].</li>
+      <li><b>PIN</b> — не более 3 попыток. При каждом вводе: если состоит не из цифр — «Xato: PIN faqat raqamlardan iborat»; если не 4 цифры — «Xato: PIN 4 xonali bo‘lishi kerak»; если не совпадает — «Noto‘g‘ri PIN». Если после ошибки остались попытки — «Qolgan urinish: N». Если верно — «PIN to‘g‘ri ✅».</li>
       <li>После 3 неудачных попыток выполняется <code>raise KartaBloklandi</code> и выводится «Karta bloklandi 🔒» [Карта заблокирована 🔒].</li>
-      <li><b>Сумма</b> — одна строка: если не целое число — «Xato: summa butun son bo‘lishi kerak» [Ошибка: сумма должна быть целым числом]; если не положительное и не кратное 10 000 — «Xato: summa 10 000 ga karrali musbat son bo‘lishi kerak» [Ошибка: сумма должна быть положительным числом, кратным 10 000] (raise ValueError); если больше баланса — «Mablag‘ yetarli emas. Balans: 500000 so‘m» [Недостаточно средств. Баланс: 500000 сум]; иначе — «Berildi: S so‘m. Qoldiq: Q so‘m» [Выдано: S сум. Остаток: Q сум].</li>
+      <li><b>Сумма</b> — одна строка: если не целое число — «Xato: summa butun son bo‘lishi kerak»; если не положительная и не кратна 10 000 — «Xato: summa 10 000 ga karrali musbat son bo‘lishi kerak» (raise ValueError); если больше баланса — «Mablag‘ yetarli emas. Balans: 500000 so‘m»; иначе — «Berildi: S so‘m. Qoldiq: Q so‘m».</li>
       <li>Что бы ни произошло, в конце — <code>finally</code>: «Kartangizni olishni unutmang 💳» [Не забудьте забрать карту 💳].</li>
     </ol>
     <div class="w-py" id="py-14" data-title="Банкомат" data-stdin="abc\n1234\n2026\n150000" data-rows="18">
@@ -1286,7 +1286,7 @@ finally:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
 <nav class="pager"><a class="prev" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>← Предыдущее занятие</small><b>Практическое занятие 18. Чтение данных из файлов и запись в файлы. Создание, чтение, редактирование и сохранение текстовых файлов</b></a><a class="next" href="20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><small>Следующее занятие →</small><b>Практическое занятие 20. Создание графических объектов и управление ими с помощью Python. Создание геометрических фигур с помощью turtle или других графических библиотек</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · на основе программы дисциплины «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная страница · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Основы программирования» (DA11106) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

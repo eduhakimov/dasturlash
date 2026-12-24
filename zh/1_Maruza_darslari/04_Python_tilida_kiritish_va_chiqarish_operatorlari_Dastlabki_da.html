@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第4讲。Python中的输入与输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算 — 程序设计基础</title>
+<title>讲座 4. Python 中的输入和输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算 — 程序设计基础</title>
 <meta name="description" content="Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：输入、在内存中存储和输出。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html">
@@ -604,11 +604,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "py", "title": "Python中的输入与输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算", "lead": "Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：<b>输入</b>、<b>在内存中存储</b>和<b>输出</b>。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。所有代码都能在本页面内直接运行。", "duration": "4学时（160分钟）", "goals": ["你能用print()函数按需要的格式输出文本、数字和多个值（sep、end、f字符串）", "你能用input()函数从用户处获取数据，并把它转换为所需的类型", "你能按“输入 → 处理 → 输出”的顺序独立编写最初的程序", "你能创建变量、修改其值，并运用命名规则", "你能区分int、float、str、bool类型，并用type()进行检查", "你能避免类型运算以及用int()、float()、str()转换类型时出现的错误"], "plan": ["Python中的输入语句", "Python中的输出语句", "编写最初的程序", "变量的概念及其在Python中的使用", "数据类型概述", "对数据类型执行的运算"], "file": "04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "py", "title": "Python 中的输入和输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算", "lead": "Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：<b>输入</b>、<b>在内存中存储</b>和<b>输出</b>。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。所有代码都能在本页面内直接运行。", "duration": "4学时（160分钟）", "goals": ["你能用print()函数按需要的格式输出文本、数字和多个值（sep、end、f字符串）", "你能用input()函数从用户处获取数据，并把它转换为所需的类型", "你能按“输入 → 处理 → 输出”的顺序独立编写最初的程序", "你能创建变量、修改其值，并运用命名规则", "你能区分int、float、str、bool类型，并用type()进行检查", "你能避免类型运算以及用int()、float()、str()转换类型时出现的错误"], "plan": ["Python中的输入语句", "Python中的输出语句", "编写最初的程序", "变量的概念及其在Python中的使用", "数据类型概述", "对数据类型执行的运算"], "file": "04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
-  <span class="crumb">/ 讲座课 / 第4讲</span>
+  <span class="crumb">/ 讲座 / 讲座 4</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -624,8 +624,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">讲座课 · Python</span>
-  <h1 class="uzun">Python中的输入与输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算</h1>
+  <span class="kicker">讲座 · Python</span>
+  <h1 class="uzun">Python 中的输入和输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算</h1>
   <p class="lead">Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：<b>输入</b>、<b>在内存中存储</b>和<b>输出</b>。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。所有代码都能在本页面内直接运行。</p>
   <div class="meta">
     <span class="chip">📘 <b>第4讲</b></span>
@@ -641,7 +641,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，然后点击卡片核对。</p>
-  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"函数（function）","d":"执行某项特定工作的现成命令。名称后面要加括号：<code>print()</code>、<code>input()</code>、<code>type()</code>。"},
    {"t":"参数（Argument）","d":"在括号内传给函数的值：<code>print(\"Salom\")</code>中的<code>\"Salom\"</code>。"},
@@ -784,7 +784,7 @@ print(f"Siz 2026-yilda {yosh} yoshga to‘lasiz")
 <section class="sec" data-toc="变量" data-sub="主题4.4">
   <h2>变量的概念及其在Python中的使用</h2>
   <p class="lead-p">把变量想象成<b>贴有标签的盒子</b>：标签上写着名字，盒子里放着值。程序通过名字来访问这个值。</p>
-  <div class="callout def"><span class="ct">定义</span><p><strong>变量</strong>——给计算机内存中的值起的名字。在Python中，变量在<b>第一次赋值时</b>创建：<code>名称 = 值</code>。不需要单独声明类型——Python会根据值自行确定。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>变量</strong>——给计算机内存中的值起的名字。在Python中，变量在<b>第一次赋值时</b>创建：<code>nom = qiymat</code>。不需要单独声明类型——Python会根据值自行确定。</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 640 170" role="img" aria-label="变量就像盒子">
@@ -797,7 +797,7 @@ print(f"Siz 2026-yilda {yosh} yoshga to‘lasiz")
         <rect x="260" y="22" width="120" height="30" rx="8" fill="#0B1020" stroke="#A78BFA"/><text x="320" y="42" fill="#A78BFA" text-anchor="middle">yosh</text>
         <text x="320" y="100" fill="#FDBA74" text-anchor="middle">18</text><text x="320" y="128" fill="#7A84A8" font-size="12" text-anchor="middle">int</text>
         <rect x="450" y="40" width="170" height="100" rx="14" fill="url(#m04q)" stroke="#60A5FA" stroke-width="2"/>
-        <rect x="475" y="22" width="120" height="30" rx="8" fill="#0B1020" stroke="#60A5FA"/><text x="535" y="42" fill="#60A5FA" text-anchor="middle">talaba</text>
+        <rect x="475" y="22" width="120" height="30" rx="8" fill="#0B1020" stroke="#60A5FA"/><text x="535" y="42" fill="#60A5FA" text-anchor="middle">学生</text>
         <text x="535" y="100" fill="#5EEAD4" text-anchor="middle">True</text><text x="535" y="128" fill="#7A84A8" font-size="12" text-anchor="middle">bool</text>
       </g>
     </svg>
@@ -986,8 +986,8 @@ print(dollar, "dollar =", som, "so‘m")
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="测验">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="第4讲结业测试"><script type="application/json">
   [{"q":"<code>print(\"A\", \"B\", \"C\", sep=\"\")</code>的结果是什么？","o":["ABC","A B C","A,B,C","\"A\"\"B\"\"C\""],"a":0,"e":"sep是空字符串——值之间什么都不放。"},
    {"q":"<code>input()</code>返回的值是什么类型？","o":["str","int","float","用户输入什么就是什么类型"],"a":0,"e":"始终是文本（str）。"},
@@ -1009,7 +1009,7 @@ print(dollar, "dollar =", som, "so‘m")
     <details class="qa"><summary>print()中的sep和end参数有什么区别？</summary><p><code>sep</code>——值之间的分隔符（默认是空格），<code>end</code>——输出之后加上的字符（默认是换行<code>\n</code>）。</p></details>
     <details class="qa"><summary>input()是怎样工作的？它返回什么？</summary><p>它让程序暂停，等待用户输入文本并按下Enter；对输入的值，始终以<code>str</code>类型返回。</p></details>
     <details class="qa"><summary>为什么要写<code>int(input())</code>？</summary><p>为了把输入的文本转换成整数——否则无法对它进行算术运算。</p></details>
-    <details class="qa"><summary>什么是变量？它在什么时候创建？</summary><p>给内存中的值起的名字。在Python中，它在第一次赋值时（<code>名称 = 值</code>）创建，类型由值决定。</p></details>
+    <details class="qa"><summary>什么是变量？它在什么时候创建？</summary><p>给内存中的值起的名字。在Python中，它在第一次赋值时（<code>nom = qiymat</code>）创建，类型由值决定。</p></details>
     <details class="qa"><summary>说出变量命名的4条规则。</summary><p>以字母或<code>_</code>开头；只能含字母、数字和<code>_</code>；区分大小写；不能使用关键字。</p></details>
     <details class="qa"><summary>请举例说出Python的四种简单数据类型。</summary><p><code>int</code>（18）、<code>float</code>（3.14）、<code>str</code>（"Andijon"）、<code>bool</code>（True/False）。</p></details>
     <details class="qa"><summary>"5" + "5"与5 + 5的结果为什么不同？</summary><p>前者连接文本 → "55"，后者对数字求和 → 10。运算的结果取决于类型。</p></details>
@@ -1060,8 +1060,8 @@ print(dollar, "dollar =", som, "so‘m")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"><small>← 上一课</small><b>第3讲。Python编程语言的历史、特点和应用领域。安装Python并了解编程环境</b></a><a class="next" href="05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><small>下一课 →</small><b>第5讲。Python中的算术运算与数学函数。Python编程语言中比较运算符和逻辑运算符的应用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"><small>← 上一课</small><b>讲座 3. Python 编程语言的历史、特点与应用领域。安装 Python 并了解开发环境</b></a><a class="next" href="05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><small>下一课 →</small><b>讲座 5. Python 中的算术运算与数学函数。Python 编程语言中比较运算符和逻辑运算符的应用</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

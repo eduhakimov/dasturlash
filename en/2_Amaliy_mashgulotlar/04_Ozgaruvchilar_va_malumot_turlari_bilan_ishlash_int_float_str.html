@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 4. Working with variables and data types. The int, float, str, bool data types and converting between them — Programming Fundamentals</title>
+<title>Practical class 4. Working with variables and data types. The int, float, str and bool data types and converting between them — Programming Fundamentals</title>
 <meta name="description" content="The balance in your Payme wallet is an int, your GPA is a float, your name is a str, and the answer to &quot;is the card blocked?&quot; is a bool. Thousands of variables with such types live inside every app. In this practical class you will work with variables &quot;by hand&quot;: swapping values, accumulating, checking types and — most importantly — converting from one type to another without errors.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "Working with variables and data types. The int, float, str, bool data types and converting between them", "lead": "The balance in your Payme wallet is an <code>int</code>, your GPA is a <code>float</code>, your name is a <code>str</code>, and the answer to \"is the card blocked?\" is a <code>bool</code>. Thousands of variables with such types live inside every app. In this practical class you will work with variables \"by hand\": swapping values, accumulating, checking types and — most importantly — converting from one type to another <b>without errors</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can create a variable, update its value (+=, -=, *=) and swap two values", "you can determine the type of any value with type() and type(x).__name__", "you can predict in advance which values the int(), float(), str() and bool() functions accept and when they give a ValueError", "you can explain the difference between int() (truncation) and round() (rounding) and the float precision problem", "you can correctly convert values entered by the user, such as \"4,5\", into a number", "you can complete at least 8 tasks with tests"], "plan": ["Working with variables and data types", "The int, float, str, bool data types and converting between them"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "Working with variables and data types. The int, float, str and bool data types and converting between them", "lead": "The balance in your Payme wallet is an <code>int</code>, your GPA is a <code>float</code>, your name is a <code>str</code>, and the answer to \"is the card blocked?\" is a <code>bool</code>. Thousands of variables with such types live inside every app. In this practical class you will work with variables \"by hand\": swapping values, accumulating, checking types and — most importantly — converting from one type to another <b>without errors</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can create a variable, update its value (+=, -=, *=) and swap two values", "you can determine the type of any value with type() and type(x).__name__", "you can predict in advance which values the int(), float(), str() and bool() functions accept and when they give a ValueError", "you can explain the difference between int() (truncation) and round() (rounding) and the float precision problem", "you can correctly convert values entered by the user, such as \"4,5\", into a number", "you can complete at least 8 tasks with tests"], "plan": ["Working with variables and data types", "The int, float, str, bool data types and converting between them"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Python</span>
-  <h1 class="uzun">Working with variables and data types. The int, float, str, bool data types and converting between them</h1>
+  <h1 class="uzun">Working with variables and data types. The int, float, str and bool data types and converting between them</h1>
   <p class="lead">The balance in your Payme wallet is an <code>int</code>, your GPA is a <code>float</code>, your name is a <code>str</code>, and the answer to "is the card blocked?" is a <code>bool</code>. Thousands of variables with such types live inside every app. In this practical class you will work with variables "by hand": swapping values, accumulating, checking types and — most importantly — converting from one type to another <b>without errors</b>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Practical class 4</b></span>
@@ -655,8 +655,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">A variable is a labeled box, a type is the "kind" of thing in the box. Let's recall the main types from Lecture 4 in one table.</p>
   <div class="table-wrap"><div class="cap">Table 4.1. The four basic types and the functions that convert them</div>
   <table><thead><tr><th>Type</th><th>Example</th><th>In life</th><th>Conversion</th><th>The value that is False</th></tr></thead><tbody>
@@ -1115,8 +1115,8 @@ print(f"GPA x 25: {ball} ball ({type(ball).__name__})")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><small>← Previous lesson</small><b>Practical class 3. The syntax and basic constructs of a Python program. Input and output of data with the print() and input() functions</b></a><a class="next" href="05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><small>Next lesson →</small><b>Practical class 5. Writing programs based on arithmetic calculations and mathematical functions. Using mathematical operators and the math module</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><small>← Previous lesson</small><b>Practical class 3. The syntax and basic constructs of a Python program. Inputting and outputting data with the print() and input() functions</b></a><a class="next" href="05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><small>Next lesson →</small><b>Practical class 5. Writing programs based on arithmetic calculations and mathematical functions. Using mathematical operators and the math module</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

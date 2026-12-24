@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">Before the practice, we gather the most useful information from Lecture 11 in one place.</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">The turtle area (in this textbook)</h4><p style="margin:0">480 × 360. The centre is (0, 0); x: −240…240, y: −180…180. The initial heading is 0° (to the right). <code>left</code> turns counter-clockwise.</p></div>
@@ -1265,7 +1265,7 @@ oyna.mainloop()
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Symptom</th><th>Fix</th></tr></thead><tbody>
     <tr><td>No <code>setheading(0)</code> inside the function</td><td>the second shape is drawn crooked</td><td>restore the heading at the start of every shape</td></tr>
-    <tr><td>No <code>penup()</code> before <code>goto</code></td><td>extra lines between shapes</td><td><code>penup() → goto() → pendown()</code></td></tr>
+    <tr><td>No <code>goto</code> before <code>penup()</code></td><td>extra lines between shapes</td><td><code>penup() → goto() → pendown()</code></td></tr>
     <tr><td>Drawing a circle from <code>goto(x, y)</code></td><td>the circle is r above the centre</td><td><code>goto(x, y - r)</code></td></tr>
     <tr><td>Measuring the distance after <code>goto</code></td><td>the distance comes out 0</td><td>first <code>distance()</code>, then <code>goto()</code></td></tr>
     <tr><td><code>range(1, n)</code> — n − 1 instead of n</td><td>the shape does not close / one is missing</td><td><code>range(n)</code> or <code>range(1, n + 1)</code></td></tr>
@@ -1414,7 +1414,7 @@ turtle.done()
     <details class="qa"><summary>What do you understand by “controlling” a graphical object? Give an example.</summary><p>Changing and reading the object’s state: we change it with <code>t.goto()</code>, <code>t.setheading()</code>, <code>t.color()</code>; we read it with <code>t.position()</code>, <code>t.heading()</code>, <code>t.distance()</code>.</p></details>
     <details class="qa"><summary>What is the difference between left/right and setheading?</summary><p>left/right turn relative to the current heading; setheading sets the heading to an exact angle regardless of the previous state.</p></details>
     <details class="qa"><summary>Why does heading() return 270 and not −90?</summary><p>The angle is kept modulo 360 and is always in the range 0…360: (0 − 90) % 360 = 270.</p></details>
-    <details class="qa"><summary>How do you convert a clock angle to a turtle heading?</summary><p>The clock angle is measured clockwise from 12 (from the top), the turtle’s is measured counter-clockwise from the right: <code>heading = 90 − clock_angle</code>.</p></details>
+    <details class="qa"><summary>How do you convert a clock angle to a turtle heading?</summary><p>The clock angle is measured clockwise from 12 (from the top), the turtle’s is measured counter-clockwise from the right: <code>yo‘nalish = 90 − soat_burchagi</code>.</p></details>
     <details class="qa"><summary>How are the interior angle, perimeter and area of a regular n-gon calculated?</summary><p>Interior: 180 − 360 / n; perimeter: n · a; area: n · a² / (4 · tan(π / n)).</p></details>
     <details class="qa"><summary>What should you pay attention to when writing a function that draws a shape?</summary><p>Parameters (position, size, colour); at the start penup → goto → setheading(0) → pendown; the fill pair; and, if needed, return the calculation result.</p></details>
     <details class="qa"><summary>How do you determine the colour of a cell on a chessboard?</summary><p>By the parity of the sum of the row i and column j indices: <code>(i + j) % 2</code>.</p></details>
@@ -1459,7 +1459,7 @@ turtle.done()
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>← Previous lesson</small><b>Practical class 19. Error and exception handling. Managing errors in a program with the try, except and finally statements</b></a><a class="next" href="21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><small>Next lesson →</small><b>Practical class 21. Creating a graphical interface with GUI elements. Developing simple graphical-interface programs with the Tkinter library</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

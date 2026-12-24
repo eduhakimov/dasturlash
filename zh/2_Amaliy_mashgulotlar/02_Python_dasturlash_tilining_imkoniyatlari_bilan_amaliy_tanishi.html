@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 2。Python 编程语言功能的实践入门。安装 Python 开发环境并创建第一个程序——程序设计基础</title>
+<title>实践课 2. Python 编程语言功能的实践入门。安装 Python 开发环境并创建第一个程序 — 程序设计基础</title>
 <meta name="description" content="今天你将与 Python“亲密接触”：把它当作超大计算器、文字处理高手、画家，甚至带窗口的应用程序制作者来试用。第二部分里你要检查 Python 是否已安装到电脑上，在 IDLE 和 VS Code 中工作，并用 input() 和 print() 写出第一批能与用户“对话”的程序。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html">
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">讲座 3 和讲座 4 中最需要的内容——浓缩在一页里。</p>
   <div class="table-wrap"><div class="cap">表 1。今天要用到的命令</div>
   <table><thead><tr><th>写法</th><th>结果</th><th>说明</th></tr></thead><tbody>
@@ -746,13 +746,13 @@ print("Jami:", jami, "so‘m")
    {"t":"乘方","task":"<p>输入：<code>print(2 ** 10)</code></p>","predict":{"q":"会输出什么？","o":["20","1024","100","210"],"a":1},"result":"<code>1024</code>","why":"<code>**</code>——乘方：2¹⁰ = 1024（1 千字节中的字节数）。"},
    {"t":"长度","task":"<p>输入：<code>print(len(\"O‘zbekiston\"))</code></p>","predict":{"q":"有几个字符？","o":["10","11","12","9"],"a":1},"result":"<code>11</code>","why":"O, ‘, z, b, e, k, i, s, t, o, n——撇号 (‘) 也算作一个单独的字符。"}]
   </script></div>
-  <div class="w-py" id="py-6" data-title="实验区" data-desc="请在这里完成测试。" data-rows="6">
+  <div class="w-py" id="py-6" data-title="实验室" data-desc="请在这里完成测试。" data-rows="6">
   <script type="text/plain" class="kod">
 print(10 / 2)
 print(0.1 + 0.2)
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p class="lead-p">由易到难。每道题都要写出代码，用 ▶ 试运行，再点击<b>🧪 检查</b>。</p>
 
   <div class="w-py" id="py-7" data-title="1. 大数" data-desc="分两行输出 2⁶⁴ 和 3⁴⁰ 的值（乘方用 **）。手机计算器可无法精确显示这个！">
@@ -842,7 +842,7 @@ C:\Users\Talaba&gt; python -c "print(2 ** 100)"
     <tr><td><code>pip --version</code>，<code>pip list</code></td><td>pip 的版本和已安装库的列表</td></tr>
     <tr><td><code>python</code></td><td>打开交互模式（<code>&gt;&gt;&gt;</code>）；退出——<code>exit()</code></td></tr>
     <tr><td><code>python salom.py</code></td><td>运行当前文件夹中的 salom.py 脚本</td></tr>
-    <tr><td><code>cd 文件夹名</code></td><td>切换到其他文件夹（脚本所在的文件夹）</td></tr>
+    <tr><td><code>cd papka_nomi</code></td><td>切换到其他文件夹（脚本所在的文件夹）</td></tr>
   </tbody></table></div>
   <div class="callout warn"><span class="ct">注意 where python 的结果</span><p>如果列表中排第一的是 <code>…\WindowsApps\python.exe</code>，那么 <code>python</code> 命令可能会打开 Microsoft Store。这时请检查 PATH 设置，或在“App execution aliases”中关闭 python.exe 的别名。</p></div>
 
@@ -875,7 +875,7 @@ Python’ga xush kelibsiz 🐍
    {"t":"在 Shell 中输入终端命令","task":"<p>在 IDLE Shell 中输入了：<code>&gt;&gt;&gt; python --version</code></p>","predict":{"q":"结果？","o":["Python 3.x.x","NameError: name 'python' is not defined","什么都没有","IDLE 已关闭"],"a":1},"result":"<code>NameError</code>","why":"<code>&gt;&gt;&gt;</code> ——这是 Python 内部；那里没有名为“python”的变量。要查看版本，请在 Shell 中输入：<code>import sys; print(sys.version)</code>。"}]
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p class="lead-p">现在来写能与用户“对话”的程序。<code>input()</code> 不带提示文字（括号留空）。</p>
 
   <div class="w-py" id="py-11" data-title="5. 问候程序" data-desc="输入姓名。输出：“Salom, Aziz! Python’ga xush kelibsiz.”（程序输出的文字保持不变）。提示：f-字符串——print(f&quot;Salom, {ism}! …&quot;)。" data-stdin="Aziz">
@@ -1003,7 +1003,7 @@ print("=" * 30)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 道题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"哪条命令可以在终端中检查 Python 是否已安装？","o":["<code>python --version</code>","<code>print(version)</code>","<code>install python</code>","<code>python.exe /help</code>"],"a":0,"e":"如果显示出版本号——说明 Python 已在 PATH 中并且能正常运行。"},
    {"q":"运行在 IDLE 中编写的程序的按键是？","o":["F5","F1","Ctrl + Z","Esc"],"a":0,"e":"Run → Run Module (F5)。文件会先被保存。"},
    {"q":"<code>print(\"=\" * 5)</code> 的结果是？","o":["=====","= 5","5","错误"],"a":0,"e":"文本乘以整数——重复。"},
@@ -1021,7 +1021,7 @@ print("=" * 30)
     <details class="qa"><summary>怎样检查 Python 是否安装正确？</summary><p>在 cmd 中运行 <code>python --version</code> 和 <code>pip --version</code>；打开 IDLE，运行一个简单程序。</p></details>
     <details class="qa"><summary><code>where python</code> 命令显示什么？</summary><p>显示找到 python.exe 的文件夹；列表中的第一个会被运行。如果 WindowsApps 路径排在第一位，Microsoft Store 的别名可能会造成干扰。</p></details>
     <details class="qa"><summary>请说出在 IDLE 中创建并运行程序的步骤。</summary><p>File → New File → 编写代码 → Ctrl + S (.py) → F5 → 结果显示在 Shell 中。</p></details>
-    <details class="qa"><summary>在终端中运行脚本需要做什么？</summary><p>用 <code>cd</code> 切换到文件所在的文件夹，然后输入 <code>python 文件名.py</code>。</p></details>
+    <details class="qa"><summary>在终端中运行脚本需要做什么？</summary><p>用 <code>cd</code> 切换到文件所在的文件夹，然后输入 <code>python fayl_nomi.py</code>。</p></details>
     <details class="qa"><summary>为什么在带测试的题目中 <code>input()</code> 不写提示文字？</summary><p>提示文字也会被写进输出，导致与预期结果不一致。</p></details>
     <details class="qa"><summary>SyntaxError、NameError 和 IndentationError 有什么区别？</summary><p>SyntaxError——书写规则被破坏（括号、引号）；NameError——未知的名称；IndentationError——缩进不正确。</p></details>
   </div>
@@ -1068,8 +1068,8 @@ print("=" * 30)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><small>← 上一课</small><b>实践课 1。算法的设计与用流程图表示。比较编程语言并为具体问题选择编程语言</b></a><a class="next" href="03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><small>下一课 →</small><b>实践课 3。Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><small>← 上一课</small><b>实践课 1. 编制算法并用流程图表示。比较编程语言，并为解决具体问题选择编程语言</b></a><a class="next" href="03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><small>下一课 →</small><b>实践课 3. Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 13。使用 Tuple、Set 和 Dictionary 数据结构。数据的高效存储与处理 — 程序设计基础</title>
+<title>实践课 13. 使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据 — 程序设计基础</title>
 <meta name="description" content="手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：tuple、set 和 dictionary。在本次实践课中，你将学习何时以及如何使用它们中的每一种">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "使用 Tuple、Set 和 Dictionary 数据结构。数据的高效存储与处理", "lead": "手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。", "duration": "2 个学时（80 分钟）", "goals": ["你能够创建 tuple、从中解包取值（unpacking），并解释其不可变的特性", "你能够用 set 去除重复项，并进行并集、交集、差集运算", "你能够创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取", "你能够用 keys()、values()、items() 遍历字典", "你能够用字典解决词频统计、电话簿、翻译器之类的问题", "你能够根据任务，在 list、tuple、set 或 dict 中选出最合适的一种"], "plan": ["使用 Tuple、Set 和 Dictionary 数据结构", "数据的高效存储与处理"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据", "lead": "手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。", "duration": "2 个学时（80 分钟）", "goals": ["你能够创建 tuple、从中解包取值（unpacking），并解释其不可变的特性", "你能够用 set 去除重复项，并进行并集、交集、差集运算", "你能够创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取", "你能够用 keys()、values()、items() 遍历字典", "你能够用字典解决词频统计、电话簿、翻译器之类的问题", "你能够根据任务，在 list、tuple、set 或 dict 中选出最合适的一种"], "plan": ["使用 Tuple、Set 和 Dictionary 数据结构", "数据的高效存储与处理"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
-  <h1 class="uzun">使用 Tuple、Set 和 Dictionary 数据结构。数据的高效存储与处理</h1>
+  <h1 class="uzun">使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据</h1>
   <p class="lead">手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 13</b></span>
@@ -654,16 +654,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">list 你已经很熟悉了。下面的表格把四种基本结构并排放在一起——这就是今天这节课的“地图”。</p>
   <div class="table-wrap"><div class="cap">表 13.1。Python 的四种基本数据结构</div>
   <table><thead><tr><th>特性</th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr></thead><tbody>
     <tr><td>写法</td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{"a": 1}</code></td></tr>
     <tr><td>空的写法</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
-    <tr><td>顺序</td><td>有（下标）</td><td>有（下标）</td><td>无</td><td>保留添加的顺序</td></tr>
+    <tr><td>顺序</td><td>有（下标）</td><td>有（下标）</td><td>否</td><td>保留添加的顺序</td></tr>
     <tr><td>修改</td><td>可以</td><td><b>不可以</b></td><td>可以添加/删除</td><td>可以</td></tr>
-    <tr><td>重复项</td><td>允许</td><td>允许</td><td><b>不允许</b></td><td>键唯一</td></tr>
+    <tr><td>重复项</td><td>分辨率</td><td>分辨率</td><td><b>不允许</b></td><td>键唯一</td></tr>
     <tr><td>访问</td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>只能用 <code>in</code></td><td><code>d["kalit"]</code></td></tr>
     <tr><td>生活中的例子</td><td>播放列表</td><td>GPS 坐标、日期</td><td>不重复的关注者</td><td>联系人、字典</td></tr>
   </tbody></table></div>
@@ -857,7 +857,7 @@ d = {"a": 1, "a": 2}
 print(d)
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p style="color:var(--text-2)">提示：集合是无序的，所以输出集合元素时请始终使用 <code>sorted()</code>——否则测试可能因为顺序不同而失败。</p>
   <div class="w-py" id="py-5" data-title="1. 不重复的单词" data-desc="在一行中输入若干单词。输出“Noyob so‘zlar: k”（即“不重复的单词：k”），并在下一行按字母顺序、用空格隔开输出这些不重复的单词。" data-stdin="olma nok olma uzum nok olma">
   <script type="text/plain" class="kod">
@@ -1004,7 +1004,7 @@ print(guruhlar)
   [["按学生的 ID 号快速找到他的信息","dict"],["报名参加会议的人员的不重复名单","set"],["电影院的座位位置（排，座）","tuple"],["排队等候的顾客顺序","list"],["统计每个字母出现的次数","dict（字母 → 数量）"]]
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-11" data-title="5. 词频统计" data-desc="在一行中输入文本（单词用空格隔开）。按字母顺序，以“so‘z: son”（即“单词: 次数”）的格式输出每个单词。" data-stdin="men kod yozaman men kod sevaman">
   <script type="text/plain" class="kod">
 sozlar = input().split()
@@ -1122,7 +1122,7 @@ print("Birinchi so‘z:", chastota[sozlar[0]])
     <p>一个小型网店的仓库用字典来管理（键是商品，值是数量）。第 1 行是命令数 <code>n</code>，然后是 <code>n</code> 条命令：</p>
     <ul class="checklist">
       <li data-pts="1"><code>+ nom son</code>——商品入库（如果是新商品则添加，如果已有则数量增加）；</li>
-      <li data-pts="1"><code>- nom son</code>——销售：如果没有该商品，输出 <code>Mahsulot yo‘q: nom</code>；如果数量不足，输出 <code>Yetarli emas: nom</code>；否则数量减少（如果变为 0——就从字典中删除）；</li>
+      <li data-pts="1"><code>- nom son</code> —— 销售：如果没有该商品 <code>Mahsulot yo‘q: nom</code>；数量不足 <code>Yetarli emas: nom</code>；否则减少数量（变为 0 时从字典中删除）；</li>
       <li data-pts="1"><code>? nom</code>——输出 <code>nom: son</code>（如果没有则输出 <code>nom: 0</code>）。</li>
     </ul>
     <p>执行完所有命令后，输出 <code>Ombor:</code> 这一行，并按字母顺序以 <code>nom: son</code> 的格式输出剩余的商品（如果仓库为空——输出 <code>bo‘sh</code>）。</p>
@@ -1227,8 +1227,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>← 上一课</small><b>实践课 12。借助 Array 与多维数组处理数据。二维数组的使用</b></a><a class="next" href="14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><small>下一课 →</small><b>实践课 14。对字符串进行操作并处理文本。字符串方法、字符，以及单词的查找与替换</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><small>← 上一课</small><b>实践课 12. 用 Array 和多维数组处理数据。处理二维数组</b></a><a class="next" href="14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><small>下一课 →</small><b>实践课 14. 对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

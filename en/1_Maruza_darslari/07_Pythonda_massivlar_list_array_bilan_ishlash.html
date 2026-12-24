@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lecture 7. Working with Arrays (list, array) in Python — Programming Fundamentals</title>
+<title>Lecture 7. Working with arrays (list, array) in Python — Programming Fundamentals</title>
 <meta name="description" content="A playlist on Spotify, the list of chats in Telegram, the grades of 30 students in a group — all of these are lists. If we created a separate variable for every value, the program would stretch to hundreds of lines. In this lesson you will get to know arrays, which store any number of values under a single name.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Working with Arrays (list, array) in Python", "lead": "A playlist on Spotify, the list of chats in Telegram, the grades of 30 students in a group — all of these are <b>list</b>s. If we created a separate variable for every value, the program would stretch to hundreds of lines. In this lesson you will get to know <b>arrays</b>, which store any number of values under a single name: Python’s <code>list</code> type, the <code>array</code> module and the star of scientific computing — <b>NumPy</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of an array and the properties of Python’s list type (ordered, mutable)", "create a list, access an element with a positive and a negative index, and take a slice", "modify a list with operations such as append, insert, remove, pop, sort, len and in", "process list elements with a for loop and find the sum, the largest and the smallest value", "create an array of numbers of one type with the array module and state how it differs from a list", "create NumPy arrays and apply vector operations, shape and the basics of a two-dimensional array"], "plan": ["The concept of an array and the list data type in Python", "Creating a list, accessing elements and performing operations on a list", "Working with arrays using the array library and NumPy"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Working with arrays (list, array) in Python", "lead": "A playlist on Spotify, the list of chats in Telegram, the grades of 30 students in a group — all of these are <b>list</b>s. If we created a separate variable for every value, the program would stretch to hundreds of lines. In this lesson you will get to know <b>arrays</b>, which store any number of values under a single name: Python’s <code>list</code> type, the <code>array</code> module and the star of scientific computing — <b>NumPy</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of an array and the properties of Python’s list type (ordered, mutable)", "create a list, access an element with a positive and a negative index, and take a slice", "modify a list with operations such as append, insert, remove, pop, sort, len and in", "process list elements with a for loop and find the sum, the largest and the smallest value", "create an array of numbers of one type with the array module and state how it differs from a list", "create NumPy arrays and apply vector operations, shape and the basics of a two-dimensional array"], "plan": ["The concept of an array and the list data type in Python", "Creating a list, accessing elements and performing operations on a list", "Working with arrays using the array library and NumPy"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
-  <h1>Working with Arrays (list, array) in Python</h1>
+  <h1>Working with arrays (list, array) in Python</h1>
   <p class="lead">A playlist on Spotify, the list of chats in Telegram, the grades of 30 students in a group — all of these are <b>list</b>s. If we created a separate variable for every value, the program would stretch to hundreds of lines. In this lesson you will get to know <b>arrays</b>, which store any number of values under a single name: Python’s <code>list</code> type, the <code>array</code> module and the star of scientific computing — <b>NumPy</b>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 7</b></span>
@@ -752,7 +752,7 @@ print("Bo‘sh ro‘yxat uzunligi:", len(bosh))
     <tr><td>An empty list</td><td><code>a = []</code> or <code>a = list()</code></td><td><code>[]</code></td></tr>
     <tr><td>From range()</td><td><code>list(range(1, 6))</code></td><td><code>[1, 2, 3, 4, 5]</code></td></tr>
     <tr><td>From a string (each letter is an element)</td><td><code>list("salom")</code></td><td><code>['s', 'a', 'l', 'o', 'm']</code></td></tr>
-    <tr><td>Repetition</td><td><code>[0] * 4</code></td><td><code>[0, 0, 0, 0]</code></td></tr>
+    <tr><td>Review</td><td><code>[0] * 4</code></td><td><code>[0, 0, 0, 0]</code></td></tr>
     <tr><td>From an entered line</td><td><code>input().split()</code></td><td><code>"5 3 9"</code> → <code>['5', '3', '9']</code></td></tr>
   </tbody></table></div>
   <p>The last method is needed most often in practice: the user enters several numbers on one line, and <code>split()</code> cuts them into pieces at the spaces and gives a <b>list of strings</b>. To calculate, they must be converted to numbers — there are two ways:</p>
@@ -774,7 +774,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
   </script></div>
 
   <h3>2. Accessing an element: index and negative index</h3>
-  <p>An element is taken in the form <code>list[index]</code>. A negative index counts the list <b>from the end</b> — this is very handy: to get the last element you don’t need to know the length, you simply write <code>a[-1]</code>. If you access an index that does not exist, an <b>IndexError</b> appears.</p>
+  <p>An element is taken in the form <code>ro‘yxat[indeks]</code>. A negative index counts the list <b>from the end</b> — this is very handy: to get the last element you don’t need to know the length, you simply write <code>a[-1]</code>. If you access an index that does not exist, an <b>IndexError</b> appears.</p>
   <pre class="code"><span class="code-cap">indexing</span>meva = [<span class="ts">"olma"</span>, <span class="ts">"anor"</span>, <span class="ts">"uzum"</span>, <span class="ts">"nok"</span>, <span class="ts">"behi"</span>]
 <span class="tb">print</span>(meva[<span class="tn">0</span>])     <span class="tc"># olma  — the first</span>
 <span class="tb">print</span>(meva[<span class="tn">2</span>])     <span class="tc"># uzum</span>
@@ -1084,7 +1084,7 @@ print("shape:", narxlar.shape, "| ndim:", narxlar.ndim, "| size:", narxlar.size)
 
   <div class="table-wrap"><div class="cap">Table 7.7. Useful functions for creating NumPy arrays</div>
   <table><thead><tr><th>Function</th><th>Example</th><th>Result</th></tr></thead><tbody>
-    <tr><td><code>np.array(list)</code></td><td><code>np.array([1, 2, 3])</code></td><td><code>[1 2 3]</code></td></tr>
+    <tr><td><code>np.array(ro‘yxat)</code></td><td><code>np.array([1, 2, 3])</code></td><td><code>[1 2 3]</code></td></tr>
     <tr><td><code>np.zeros(n)</code></td><td><code>np.zeros(3)</code></td><td><code>[0. 0. 0.]</code></td></tr>
     <tr><td><code>np.ones(n)</code></td><td><code>np.ones(2)</code></td><td><code>[1. 1.]</code></td></tr>
     <tr><td><code>np.arange(a, b, q)</code></td><td><code>np.arange(0, 10, 2)</code></td><td><code>[0 2 4 6 8]</code></td></tr>
@@ -1093,7 +1093,7 @@ print("shape:", narxlar.shape, "| ndim:", narxlar.ndim, "| size:", narxlar.size)
   <p>Note: when a NumPy array is printed there are <b>no commas</b> between the elements — <code>[1 2 3]</code>. This is an easy way to tell it from a list.</p>
 
   <h3>A two-dimensional array: shape and accessing an element</h3>
-  <p>A table (matrix) is an array made of rows and columns. In NumPy it is created from a list of lists. <code>shape</code> is the size of the array: <code>(rows, columns)</code>. An element is taken in the form <code>m[row, column]</code>, and <code>m.T</code> is the transposed array (its rows and columns swapped).</p>
+  <p>A table (matrix) is an array made of rows and columns. In NumPy it is created from a list of lists. <code>shape</code> is the size of the array: <code>(qatorlar, ustunlar)</code>. An element is taken in the form <code>m[qator, ustun]</code>, and <code>m.T</code> is the transposed array (its rows and columns swapped).</p>
   <div class="w-py" id="py-7" data-title="NumPy: 2D array basics" data-desc="A gradebook: 3 students (rows) × 4 subjects (columns). axis=0 — along the columns, axis=1 — along the rows.">
   <script type="text/plain" class="kod">
 import numpy as np
@@ -1128,7 +1128,7 @@ print(jurnal.reshape(2, 6))
    {"t":"Adding with NumPy","task":"<p>Write: <code>import numpy as np</code>, then <code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"What will be printed?","o":["[11 22]","[1 2 10 20]","Error","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"NumPy arrays are added element by element; there is no comma when printed."},
    {"t":"shape","task":"<p>Write: <code>print(np.array([[1, 2, 3], [4, 5, 6]]).shape)</code></p>","predict":{"q":"The result?","o":["(3, 2)","(2, 3)","6","(2,)"],"a":1},"result":"<code>(2, 3)</code>","why":"2 rows, each with 3 columns: (rows, columns)."}]
   </script></div>
-  <div class="w-py" id="py-8" data-title="Laboratory" data-desc="Run the tests above here." data-rows="6">
+  <div class="w-py" id="py-8" data-title="Lab" data-desc="Run the tests above here." data-rows="6">
   <script type="text/plain" class="kod">
 import numpy as np
 print([1, 2] + [10, 20])
@@ -1248,7 +1248,7 @@ print(playlist)
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
   [{"q":"What is the main (built-in) array type in Python?","o":["list","tuple","dict","str"],"a":0,"e":"list — an ordered and mutable list; it serves as an array."},
@@ -1322,8 +1322,8 @@ print(playlist)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><small>← Previous lesson</small><b>Lecture 6. Building Branching Algorithms in Python Programs Using Conditional and Iterative Operators (if, if...else, and if...elif...else)</b></a><a class="next" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>Next lesson →</small><b>Lecture 8. Creating and Using Functions in Python</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><small>← Previous lesson</small><b>Lecture 6. Building branching algorithms in Python programs with conditional and repetitive operators (if, if...else and if...elif...else)</b></a><a class="next" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>Next lesson →</small><b>Lecture 8. Creating and using functions in Python</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

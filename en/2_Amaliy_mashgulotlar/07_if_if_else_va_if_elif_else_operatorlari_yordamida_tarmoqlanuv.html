@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 7. Building Branching Programs Using the if, if...else and if...elif...else Statements — Programming Fundamentals</title>
+<title>Practical class 7. Writing branching programs with the if, if...else and if...elif...else operators — Programming Fundamentals</title>
 <meta name="description" content="In the lecture you saw how a program “makes decisions”. Today is a hands-on day: a discount calculator, exam admission, a coordinate quadrant, a 12-hour clock and a rock-paper-scissors judge. You will learn to test every program on all of its branches — especially on boundary values.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "Building Branching Programs Using the if, if...else and if...elif...else Statements", "lead": "In the lecture you saw how a program “makes decisions”. Today is a hands-on day: a discount calculator, exam admission, a coordinate quadrant, a 12-hour clock and a <b>rock-paper-scissors judge</b>. You will learn to test every program on all of its branches — especially on <b>boundary values</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)", "you can write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)", "you can express complex conditions with and, or, not and with nested if", "you can check a program with a set of tests for every branch", "you can independently write at least 7 branching programs"], "plan": ["Building Branching Programs Using the if, if...else and if...elif...else Statements"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "Writing branching programs with the if, if...else and if...elif...else operators", "lead": "In the lecture you saw how a program “makes decisions”. Today is a hands-on day: a discount calculator, exam admission, a coordinate quadrant, a 12-hour clock and a <b>rock-paper-scissors judge</b>. You will learn to test every program on all of its branches — especially on <b>boundary values</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)", "you can write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)", "you can express complex conditions with and, or, not and with nested if", "you can check a program with a set of tests for every branch", "you can independently write at least 7 branching programs"], "plan": ["Writing branching programs with the if, if...else and if...elif...else operators"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Python</span>
-  <h1>Building Branching Programs Using the if, if...else and if...elif...else Statements</h1>
+  <h1>Writing branching programs with the if, if...else and if...elif...else operators</h1>
   <p class="lead">In the lecture you saw how a program “makes decisions”. Today is a hands-on day: a discount calculator, exam admission, a coordinate quadrant, a 12-hour clock and a <b>rock-paper-scissors judge</b>. You will learn to test every program on all of its branches — especially on <b>boundary values</b>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Practical class 7</b></span>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)</li><li>you can write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)</li><li>you can express complex conditions with and, or, not and with nested if</li><li>you can check a program with a set of tests for every branch</li><li>you can independently write at least 7 branching programs</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Building Branching Programs Using the if, if...else and if...elif...else Statements</li></ol></div></div><div class="pyto"><p>Rule of practice: before writing code, count <b>how many results are possible</b>. If there are 2 — if…else; if there are 3 or more — if…elif…else. Then think up one test for each result.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)</li><li>you can write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)</li><li>you can express complex conditions with and, or, not and with nested if</li><li>you can check a program with a set of tests for every branch</li><li>you can independently write at least 7 branching programs</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Writing branching programs with the if, if...else and if...elif...else operators</li></ol></div></div><div class="pyto"><p>Rule of practice: before writing code, count <b>how many results are possible</b>. If there are 2 — if…else; if there are 3 or more — if…elif…else. Then think up one test for each result.</p></div></section>
 <div class="hook"><b class="q">Why did a student with 85 points get a “5”?</b><p>Imagine: the programmer who wrote the grading program wrote <code>ball &gt;= 86</code> instead of <code>ball &gt; 85</code>, and later someone made it accept fractional scores (85.5)… As a result, the grades of exactly the students on the boundary get mixed up. Most errors in branching programs live right on the <b>boundary</b>. Today we will not just write programs — we will also try to “break” them.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="table-wrap"><div class="cap">Table 7.1. Which statement to choose, and when?</div>
   <table><thead><tr><th>Situation</th><th>Statement</th><th>Example</th></tr></thead><tbody>
     <tr><td>Extra work is needed in only one case</td><td><code>if</code></td><td>Total over 100 000 — discount</td></tr>
@@ -675,14 +675,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
         <span class="tb">print</span>(<span class="ts">"⚠ Uskunani o‘chiring!"</span>)</pre>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>if 0 &lt;= t &lt;= 25:</code> is valid syntax in Python.","a":true,"e":"Python supports chained comparison."},
-   {"s":"You cannot write another <code>if</code> inside an <code>else</code> block.","a":false,"e":"You can write an if inside any block — this is a nested condition."},
+   {"s":"You cannot write another <code>else</code> inside an <code>if</code> block.","a":false,"e":"You can write an if inside any block — this is a nested condition."},
    {"s":"A problem with 4 results needs at least 3 conditions.","a":true,"e":"if + 2 elif + else = 4 branches. The last case is left to else."},
    {"s":"It is enough to test a branching program with a single input.","a":false,"e":"Every branch must be tested at least once, and boundary values must be checked separately."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Branching programs" data-sub="Practical class 7">
-  <h2>Building Branching Programs Using the if, if...else and if...elif...else Statements</h2>
+  <h2>Writing branching programs with the if, if...else and if...elif...else operators</h2>
   <p class="lead-p">We will solve three worked tasks step by step: in each, first the algorithm, then the code, and finally the tests. Keep pressing the “Done” buttons as you go.</p>
 
   <h3>Worked task 1 (if). A discount at Uzum</h3>
@@ -720,7 +720,7 @@ else:
   </script></div>
 
   <h3>Worked task 3 (if…elif…else). Road traffic: speed control</h3>
-  <p><b>Condition:</b> the permitted speed in the city is 70 km/h. A camera measures a car’s speed. Up to 70 (70 included) — “Qoidaga muvofiq” [Compliant], 71–90 — “Ogohlantirish” [Warning], 91–110 — “Jarima” [Fine], above 110 — “Jarima va guvohnomadan mahrum qilish xavfi” [Fine and risk of losing the licence]. A negative speed — “Datchik xatosi” [Sensor error].</p>
+  <p><b>Condition:</b> the speed limit in the city is 70 km/h. A camera measures a car’s speed. Up to 70 (70 included) — «Qoidaga muvofiq», 71–90 — «Ogohlantirish», 91–110 — «Jarima», above 110 — «Jarima va guvohnomadan mahrum qilish xavfi». A negative speed — «Datchik xatosi».</p>
   <ol class="steps">
     <li><div class="st-title">Count the branches</div><p>5 results → <code>if</code> + 3 <code>elif</code> + <code>else</code>.</p></li>
     <li><div class="st-title">Validation first</div><p>Check the invalid data (a negative number) <b>first</b>. Otherwise −5 would end up as “Qoidaga muvofiq” [Compliant].</p></li>
@@ -882,7 +882,7 @@ else:
     print("IV chorak")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="5. Type of triangle" data-desc="Three sides (integers) are entered. If any side is not smaller than the sum of the other two — “Mavjud emas” [Does not exist]. Otherwise: “Teng tomonli” [Equilateral], “Teng yonli” [Isosceles] or “Turli tomonli” [Scalene]." data-stdin="5\n5\n8">
+  <div class="w-py" id="py-7" data-title="5. Type of triangle" data-desc="Three sides (integers) are entered. If any side is not less than the sum of the other two, print «Mavjud emas». Otherwise: «Teng tomonli», «Teng yonli» or «Turli tomonli»." data-stdin="5\n5\n8">
   <script type="text/plain" class="kod">
 a = int(input())
 b = int(input())
@@ -1073,8 +1073,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>← Previous class</small><b>Practical class 6. Solving Problems Using Comparison and Logical Operators. Programming Complex Logical Conditions</b></a><a class="next" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>Next class →</small><b>Practical class 8. Programming Repetitive and Computational Problems Using the for Statement</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>← Previous lesson</small><b>Practical class 6. Solving problems using comparison and logical operators. Programming complex logical conditions</b></a><a class="next" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>Next lesson →</small><b>Practical class 8. Programming repetitive and computational problems with the for operator</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

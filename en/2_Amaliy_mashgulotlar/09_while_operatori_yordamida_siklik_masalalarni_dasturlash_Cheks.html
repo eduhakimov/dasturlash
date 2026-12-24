@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practical class 9. Programming Cyclic Problems Using the while Statement. Working with Infinite and Conditional Loops — Programming Fundamentals</title>
+<title>Practical class 9. Programming loop problems with the while operator. Working with infinite and conditional loops — Programming Fundamentals</title>
 <meta name="description" content="A phone keeps charging until it reaches 100%. An ATM keeps asking until you enter the PIN correctly (but no more than 3 times!). The while loop exists for such processes where “you do not know in advance when it will end”. Today you will learn to work with while, to avoid infinite loops (or to use them on purpose), and to use the loop controls break and continue. At the end, you will write your own ATM.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html">
@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "py", "title": "Programming Cyclic Problems Using the while Statement. Working with Infinite and Conditional Loops", "lead": "A phone keeps charging until it reaches 100%. An ATM keeps asking until you enter the PIN correctly (but no more than 3 times!). The while loop exists for such processes where “<b>you do not know in advance when it will end</b>”. Today you will learn to work with <code>while</code>, to avoid <b>infinite loops</b> (or to use them on purpose), and to use the loop controls <code>break</code> and <code>continue</code>. At the end, you will write your own ATM.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the syntax of the while loop and its order of execution (condition → body → condition …)", "you can apply the three rules of a while loop (initial value, condition, update) and write a loop that ends correctly", "you can solve problems with an unknown number of iterations, such as the digits of a number, the Euclidean algorithm and the Collatz sequence", "you can build loops with a “stop value” (sentinel) and input-validation loops", "you can identify the causes of an infinite loop and use the while True + break construction deliberately", "you can tell the difference between break and continue and apply them in for and while loops"], "plan": ["Programming Cyclic Problems Using the while Statement", "Working with Infinite and Conditional Loops"], "file": "09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "py", "title": "Programming loop problems with the while operator. Working with infinite and conditional loops", "lead": "A phone keeps charging until it reaches 100%. An ATM keeps asking until you enter the PIN correctly (but no more than 3 times!). The while loop exists for such processes where “<b>you do not know in advance when it will end</b>”. Today you will learn to work with <code>while</code>, to avoid <b>infinite loops</b> (or to use them on purpose), and to use the loop controls <code>break</code> and <code>continue</code>. At the end, you will write your own ATM.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the syntax of the while loop and its order of execution (condition → body → condition …)", "you can apply the three rules of a while loop (initial value, condition, update) and write a loop that ends correctly", "you can solve problems with an unknown number of iterations, such as the digits of a number, the Euclidean algorithm and the Collatz sequence", "you can build loops with a “stop value” (sentinel) and input-validation loops", "you can identify the causes of an infinite loop and use the while True + break construction deliberately", "you can tell the difference between break and continue and apply them in for and while loops"], "plan": ["Programming Cyclic Problems Using the while Statement", "Working with Infinite and Conditional Loops"], "file": "09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -625,7 +625,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Python</span>
-  <h1 class="uzun">Programming Cyclic Problems Using the while Statement. Working with Infinite and Conditional Loops</h1>
+  <h1 class="uzun">Programming loop problems with the while operator. Working with infinite and conditional loops</h1>
   <p class="lead">A phone keeps charging until it reaches 100%. An ATM keeps asking until you enter the PIN correctly (but no more than 3 times!). The while loop exists for such processes where “<b>you do not know in advance when it will end</b>”. Today you will learn to work with <code>while</code>, to avoid <b>infinite loops</b> (or to use them on purpose), and to use the loop controls <code>break</code> and <code>continue</code>. At the end, you will write your own ATM.</p>
   <div class="meta">
     <span class="chip">📘 <b>Practical class 9</b></span>
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <div class="grid c2">
     <pre class="code"><span class="code-cap">while syntax</span>i = <span class="tn">1</span>                <span class="tc"># 1) initial value</span>
 <span class="tk">while</span> i &lt;= <span class="tn">5</span>:        <span class="tc"># 2) condition</span>
@@ -1153,7 +1153,7 @@ print(s)
     <div class="table-wrap"><table><thead><tr><th>Command</th><th>Action and output</th></tr></thead><tbody>
       <tr><td><code>1</code></td><td><code>Balans: X</code></td></tr>
       <tr><td><code>2</code></td><td>the next line reads an amount; if the amount ≤ 0 — <code>Noto‘g‘ri summa</code> [Invalid amount], otherwise it is added to the balance and <code>To‘ldirildi</code> [Topped up]</td></tr>
-      <tr><td><code>3</code></td><td>the next line reads an amount; if the amount ≤ 0 — <code>Noto‘g‘ri summa</code> [Invalid amount]; if more than the balance — <code>Mablag‘ yetarli emas</code> [Insufficient funds]; otherwise it is subtracted and <code>Pulni oling</code> [Take your cash]</td></tr>
+      <tr><td><code>3</code></td><td>the next line contains the amount; amount ≤ 0 — <code>Noto‘g‘ri summa</code>; more than the balance — <code>Mablag‘ yetarli emas</code>; otherwise it is subtracted and <code>Pulni oling</code></td></tr>
       <tr><td><code>0</code></td><td><code>Xayr!</code> [Goodbye!] and the program ends</td></tr>
       <tr><td>anything else</td><td><code>Noma’lum buyruq</code> [Unknown command]</td></tr>
     </tbody></table></div>
@@ -1270,8 +1270,8 @@ while True:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>← Previous class</small><b>Practical class 8. Programming Repetitive and Computational Problems Using the for Statement</b></a><a class="next" href="10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><small>Next class →</small><b>Practical class 10. Using Nested Loops. Complex Repetitive Processes and Forming Results in Tabular Form</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><small>← Previous lesson</small><b>Practical class 8. Programming repetitive and computational problems with the for operator</b></a><a class="next" href="10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><small>Next lesson →</small><b>Practical class 10. Using nested loops. Complex repetitive processes and producing results in table form</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

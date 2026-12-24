@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory reminder" data-sub="Review">
-  <h2>Theory reminder</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Review">
+  <h2>Theory notes</h2>
   <p class="lead-p">Errors in a program are of two kinds. Python finds <b>syntax errors</b> before the code is run. <b>Exceptions</b> appear even when the code is written correctly, when it works with certain data — they cannot be foreseen in advance, they can only be <b>handled</b>.</p>
   <div class="term"><div class="tbar"><i></i><i></i><i></i><span>python3 main.py</span></div><pre>Traceback (most recent call last):
   File "main.py", line 2, in &lt;module&gt;
@@ -818,7 +818,7 @@ except ValueError:
     print("Xato: butun son kiriting")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="2. Four-operation calculator" data-desc="Three lines: a number, an operation (+ - * /), a number. Print «Natija: X» [“Result: X”] (X = round(result, 2)). If it is not a number — «Xato: son kiriting» [“Error: enter a number”]; when dividing by zero — «Xato: nolga bo‘lish mumkin emas» [“Error: division by zero is impossible”]; any other operation sign — «Xato: noma’lum amal» [“Error: unknown operation”]." data-stdin="6\n/\n4">
+  <div class="w-py" id="py-4" data-title="2. Four-operation calculator" data-desc="Three lines: number, operation (+ - * /), number. Print «Natija: X» (X = round(natija, 2)). If it is not a number — «Xato: son kiriting»; on division by zero — «Xato: nolga bo‘lish mumkin emas»; any other operation sign — «Xato: noma’lum amal»." data-stdin="6\n/\n4">
   <script type="text/plain" class="kod">
 a = input()
 amal = input()
@@ -921,7 +921,7 @@ else:
   </figure>
 
   <h3>Sample task: a shop cash register (else + finally)</h3>
-  <p><b>Problem.</b> A product name and a quantity are entered. The prices are in a dictionary. If the product does not exist — KeyError; if the quantity is invalid — ValueError. On success a receipt is printed, and at the end “Xaridingiz uchun rahmat!” [“Thank you for your purchase!”] is always printed.</p>
+  <p><b>Problem.</b> A product name and quantity are entered. Prices are in a dictionary. If there is no such product — KeyError, if the quantity is invalid — ValueError. On success print a receipt, and at the end always write «Xaridingiz uchun rahmat!».</p>
   <div class="w-py" id="py-7" data-title="Example: the cash register" data-stdin="sut\n2" data-trace>
   <script type="text/plain" class="kod">
 narxlar = {"non": 4000, "sut": 12500, "tuxum": 1500}
@@ -955,7 +955,7 @@ finally:
     b = tolov(<span class="tn">50000</span>, <span class="tn">80000</span>)
 <span class="tk">except</span> MablagYetarliEmas <span class="tk">as</span> e:
     <span class="tb">print</span>(<span class="ts">"Rad etildi:"</span>, e)      <span class="tc"># Rad etildi: yetishmaydi 30000 so‘m</span></pre>
-  <div class="callout tip"><span class="ct">What does as e give you?</span><p><code>except Type as e:</code> — <code>e</code> is the exception object itself. <code>print(e)</code> prints the message written in raise, and <code>type(e).__name__</code> gives the name of the error type.</p></div>
+  <div class="callout tip"><span class="ct">What does as e give you?</span><p><code>except Tur as e:</code> — <code>e</code> is the exception object itself. <code>print(e)</code> prints the message written in raise, and <code>type(e).__name__</code> gives the name of the error type.</p></div>
 
   <h3>An input-validation loop: while + try</h3>
   <p>A registration form does not accept a wrong age and asks again. In Python this is the most popular pattern:</p>
@@ -987,7 +987,7 @@ print("Qabul qilindi:", yosh)
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-9" data-title="5. Price dictionary: else and finally" data-desc="narxlar = {&quot;olma&quot;: 15000, &quot;anor&quot;: 20000, &quot;uzum&quot;: 18000}. A product name and kilograms (an integer) are entered. On success «Jami: X so‘m» [“Total: X soum”]; if the product does not exist «Bunday mahsulot yo‘q: NOM» [“No such product: NAME”]; if kg is not an integer «Xato: kg butun son bo‘lishi kerak» [“Error: kg must be an integer”]. In every case at the end «Rahmat!» [“Thank you!”] (finally)." data-stdin="anor\n3">
+  <div class="w-py" id="py-9" data-title="5. Price dictionary: else and finally" data-desc="narxlar = {&quot;olma&quot;: 15000, &quot;anor&quot;: 20000, &quot;uzum&quot;: 18000}. A product name and the number of kilograms (integer) are entered. On success «Jami: X so‘m»; if there is no such product «Bunday mahsulot yo‘q: NOM»; if kg is not an integer «Xato: kg butun son bo‘lishi kerak». In every case end with «Rahmat!» (finally)." data-stdin="anor\n3">
   <script type="text/plain" class="kod">
 narxlar = {"olma": 15000, "anor": 20000, "uzum": 18000}
   </script>
@@ -1029,7 +1029,7 @@ while True:
 print(f"Kurs: {kurs}. Urinishlar: {urinish}")
   </script></div>
 
-  <div class="w-py" id="py-11" data-title="7. Payme wallet: raise and your own exception" data-desc="Write the class MablagYetarliEmas(Exception) and the function tolov(balans, summa): if summa ≤ 0, raise ValueError(&quot;summa musbat bo‘lishi kerak&quot;); if it is larger than the balance, raise MablagYetarliEmas(&quot;yetishmaydi X so‘m&quot;). Input: the initial balance, n, then n amounts. For each one: not a number — «Xato: summa son emas» [“Error: the amount is not a number”]; ValueError — «Xato: XABAR» [“Error: MESSAGE”]; MablagYetarliEmas — «Rad etildi: XABAR» [“Rejected: MESSAGE”]; success — «To‘landi: S. Balans: B» [“Paid: S. Balance: B”]. At the end «Yakuniy balans: B» [“Final balance: B”]." data-stdin="100000\n4\n30000\nabc\n-5\n90000">
+  <div class="w-py" id="py-11" data-title="7. Payme wallet: raise and your own exception" data-desc="Write the class MablagYetarliEmas(Exception) and the function tolov(balans, summa): if summa ≤ 0, raise ValueError(&quot;summa musbat bo‘lishi kerak&quot;); if it is greater than the balance, raise MablagYetarliEmas(&quot;yetishmaydi X so‘m&quot;). Input: the starting balance, n, then n amounts. For each: not a number — «Xato: summa son emas»; ValueError — «Xato: XABAR»; MablagYetarliEmas — «Rad etildi: XABAR»; success — «To‘landi: S. Balans: B». At the end «Yakuniy balans: B»." data-stdin="100000\n4\n30000\nabc\n-5\n90000">
   <script type="text/plain" class="kod">
 class MablagYetarliEmas(Exception):
     pass
@@ -1103,7 +1103,7 @@ finally:
     <tr><td><code>finaly</code>, <code>exept</code></td><td>SyntaxError</td><td><code>finally</code>, <code>except</code></td></tr>
     <tr><td><code>raise "Xato"</code></td><td>TypeError — a string is not an exception</td><td><code>raise ValueError("Xato")</code></td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: cash register" data-desc="There are 3 errors in the code. The correct program: «non, 3» → «Jami: 12000» and «Rahmat»; a missing product → «Bunday mahsulot yo‘q» and «Rahmat»; text instead of a number → «Soni son bo‘lishi kerak» and «Rahmat». [“Total”; “Thank you”; “No such product”; “The quantity must be a number”.]" data-stdin="non\n3">
+  <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: cash register" data-desc="The code has 3 errors. A correct program: «non, 3» → «Jami: 12000» and «Rahmat»; a missing product → «Bunday mahsulot yo‘q» and «Rahmat»; text instead of a number → «Soni son bo‘lishi kerak» and «Rahmat»." data-stdin="non\n3">
   <script type="text/plain" class="kod">
 narxlar = {"non": 4000, "sut": 12500}
 try:
@@ -1145,9 +1145,9 @@ finally:
     <h3>Boss level: “ATM” — PIN and cash</h3>
     <p>The correct PIN is <code>"2026"</code>, the balance on the card is <code>500000</code> soum. Create two exception classes of your own: <code>KartaBloklandi</code> and <code>MablagYetarliEmas</code>. <span class="xp">+70 XP</span></p>
     <ol class="num-list">
-      <li><b>PIN</b> — at most 3 attempts. On each input: if it does not consist of digits — «Xato: PIN faqat raqamlardan iborat» [“Error: the PIN consists of digits only”]; if it is not 4 digits — «Xato: PIN 4 xonali bo‘lishi kerak» [“Error: the PIN must be 4 digits”]; if it does not match — «Noto‘g‘ri PIN» [“Wrong PIN”]. After an error, if attempts remain — «Qolgan urinish: N» [“Attempts left: N”]. If it is correct — «PIN to‘g‘ri ✅» [“PIN is correct”].</li>
+      <li><b>PIN</b> — at most 3 attempts. On each entry: if it does not consist of digits — «Xato: PIN faqat raqamlardan iborat»; if it is not 4 digits — «Xato: PIN 4 xonali bo‘lishi kerak»; if it does not match — «Noto‘g‘ri PIN». After an error, if attempts remain — «Qolgan urinish: N». If correct — «PIN to‘g‘ri ✅».</li>
       <li>After 3 failed attempts, <code>raise KartaBloklandi</code> and «Karta bloklandi 🔒» [“Card blocked”] is printed.</li>
-      <li><b>Amount</b> — one line: if it is not an integer — «Xato: summa butun son bo‘lishi kerak» [“Error: the amount must be an integer”]; if it is not positive and a multiple of 10 000 — «Xato: summa 10 000 ga karrali musbat son bo‘lishi kerak» [“Error: the amount must be a positive multiple of 10 000”] (raise ValueError); if it is more than the balance — «Mablag‘ yetarli emas. Balans: 500000 so‘m» [“Insufficient funds. Balance: 500000 soum”]; otherwise — «Berildi: S so‘m. Qoldiq: Q so‘m» [“Dispensed: S soum. Remaining: Q soum”].</li>
+      <li><b>Amount</b> — one line: if it is not an integer — «Xato: summa butun son bo‘lishi kerak»; if it is not positive and a multiple of 10 000 — «Xato: summa 10 000 ga karrali musbat son bo‘lishi kerak» (raise ValueError); if it exceeds the balance — «Mablag‘ yetarli emas. Balans: 500000 so‘m»; otherwise — «Berildi: S so‘m. Qoldiq: Q so‘m».</li>
       <li>Whatever happens, at the end <code>finally</code>: «Kartangizni olishni unutmang 💳» [“Don’t forget to take your card”].</li>
     </ol>
     <div class="w-py" id="py-14" data-title="ATM" data-stdin="abc\n1234\n2026\n150000" data-rows="18">
@@ -1286,7 +1286,7 @@ finally:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
 <nav class="pager"><a class="prev" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>← Previous lesson</small><b>Practical class 18. Reading data from files and writing data to files. Creating, reading, editing and saving text files</b></a><a class="next" href="20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><small>Next lesson →</small><b>Practical class 20. Creating and controlling graphical objects with Python. Creating geometric shapes with turtle or other graphics libraries</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home page · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Programming Fundamentals” course syllabus (DA11106) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

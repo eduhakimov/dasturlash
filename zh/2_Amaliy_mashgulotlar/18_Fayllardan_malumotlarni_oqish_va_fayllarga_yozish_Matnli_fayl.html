@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践课 18。从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件 — 程序设计基础</title>
+<title>实践课 18. 从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件 — 程序设计基础</title>
 <meta name="description" content="游戏里的“Save”、Telegram 里的聊天记录、Hemis 里的成绩表——这些都是写入文件的数据。今天你要给自己的程序加上“记忆”：把数据写入文件，再读出来，编辑后保存。每道题里，程序都会自己创建并读取文件——你可以马上检查结果。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html">
@@ -654,8 +654,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script></div>
 </section>
 
-<section class="sec" data-toc="理论回顾" data-sub="复习">
-  <h2>理论回顾</h2>
+<section class="sec" data-toc="理论提示" data-sub="复习">
+  <h2>理论提示</h2>
   <p class="lead-p">第 10 讲中最需要的内容——一张表和一个“黄金模板”。</p>
   <div class="table-wrap"><div class="cap">表 18.1。模式与读取方式</div>
   <table><thead><tr><th>要做的事</th><th>代码</th></tr></thead><tbody>
@@ -726,7 +726,7 @@ print("Jami:", jami)
    {"t":"print 与空行","task":"<p>文件内容是 <code>olma\\nanor\\n</code>。使用 <code>for q in f: print(q)</code>。</p>","predict":{"q":"屏幕上有几行（包括空行）？","o":["2","4","3","1"],"a":1},"result":"olma、空行、anor、空行","why":"每一行自带的 <code>\\n</code> + print 的 <code>\\n</code> = 两次换行。解决办法：<code>print(q.strip())</code> 或 <code>print(q, end=\"\")</code>。"},
    {"t":"写入数字","task":"<p>请这样写：<code>f.write(2026)</code>（文件以 \"w\" 模式打开）。</p>","predict":{"q":"会发生什么？","o":["文件中写入 2026","TypeError","文件保持为空，也不报错","ValueError"],"a":1},"result":"<b>TypeError</b>: write() argument must be str, not int","why":"<code>write()</code> 只接受字符串：<code>f.write(str(2026))</code> 或 <code>f.write(f\"{2026}\\n\")</code>。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验环境" data-rows="7" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-2" data-title="实验室" data-rows="7" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 with open("t.txt", "w", encoding="utf-8") as f:
     f.write("bir\n")
@@ -735,7 +735,7 @@ with open("t.txt", "w", encoding="utf-8") as f:
 print(open("t.txt", encoding="utf-8").read())
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <p><code>input()</code> 中不要写提示文字。程序必须<b>自己创建并自己读取</b>文件——评测程序会比对输出。</p>
   <div class="w-py" id="py-3" data-title="1. 问候文件（简单）" data-desc="输入一个名字。把文本“Salom, ISM! Faylga yozildi.”（其中 ISM 换成输入的名字）写入 salom.txt，然后从文件读出并输出到屏幕。" data-stdin="Aziz">
   <script type="text/plain" class="kod">
@@ -871,7 +871,7 @@ with open("jurnal.txt", encoding="utf-8") as f:
    {"t":"splitlines 与 readlines","task":"<p>文件内容是 <code>a\\nb\\n</code>。比较：<code>f.readlines()</code> 和 <code>f.read().splitlines()</code>。</p>","predict":{"q":"区别在哪里？","o":["没有区别","readlines() 保留 \\n，splitlines() 不保留","splitlines() 会报错","readlines() 返回一个字符串"],"a":1},"result":"<code>['a\\n', 'b\\n']</code> 和 <code>['a', 'b']</code>","why":"<code>splitlines()</code> 会去掉行尾符——就不需要 strip() 了。"}]
   </script></div>
 
-  <h3>自主练习题</h3>
+  <h3>自主任务</h3>
   <div class="w-py" id="py-8" data-title="5. 考试成绩（类似 CSV）" data-desc="输入 n 和 n 行“ism;ball”（姓名;分数）。把它们写入 natijalar.txt。然后从文件读取，把分数不低于 60 的人的姓名写入 otganlar.txt。最后读取 otganlar.txt 并输出：“O‘tganlar: Aziz, Jasur”（及格者；如果没有人及格则输出“O‘tganlar: yo‘q”）和“Qayta topshiradi: …”（需补考的人数）。" data-stdin="3\nAziz;87\nMalika;54\nJasur;60">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -989,7 +989,7 @@ sut;10;12500
 tuxum;30;1500</pre>
     <p>然后输入命令数 q 和 q 条命令：</p>
     <ul>
-      <li><code>sotish NOM SON</code>（出售）——库存足够时减少数量并输出“Sotildi: NOM SON ta”；不够时——输出“Yetarli emas: NOM”。</li>
+      <li><code>sotish NOM SON</code> —— 数量足够时减少数量并输出 «Sotildi: NOM SON ta»；不足时输出 «Yetarli emas: NOM»。</li>
       <li><code>keltirish NOM SON</code>（进货）——增加数量并输出“Keltirildi: NOM SON ta”。</li>
       <li>如果仓库里没有该商品（两条命令都适用）——输出“Topilmadi: NOM”。</li>
     </ul>
@@ -1049,11 +1049,11 @@ print(f"Ombor qiymati: {jami} so‘m")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"一个每次运行都向 log.txt <b>追加</b>新行的程序，应使用哪种模式？","o":["\"a\"","\"w\"","\"r\"","\"x\""],"a":0,"e":"append——旧记录会保留。"},
    {"q":"从文件读出的 <code>qator = \"Aziz;87\\n\"</code>。把分数取成数字的正确方法是？","o":["int(qator.strip().split(\";\")[1])","int(qator[1])","qator.split(\";\")[1] + 0","int(qator)"],"a":0,"e":"先去掉 \\n，再拆分，然后把第二部分转成数字。"},
    {"q":"修改文件中间某个单词的正确顺序是？","o":["用 r 读取 → 在内存中修改 → 用 w 重新写入","用 w 打开，写入该单词","用 a 打开，写入该单词","用 x 打开"],"a":0,"e":"文件不能原地编辑——要整个重写。"},
-   {"q":"如果文件内容是 <code>\"x\\ny\\n\"</code>，<code>f.read().splitlines()</code> 会返回什么？","o":["['x', 'y']","['x\\n', 'y\\n']","'x y'","['x', 'y', '']"],"a":0,"e":"splitlines() 会去掉行尾符。"},
+   {"q":"如果文件内容是 <code>f.read().splitlines()</code>，<code>\"x\\ny\\n\"</code> 会返回什么？","o":["['x', 'y']","['x\\n', 'y\\n']","'x y'","['x', 'y', '']"],"a":0,"e":"splitlines() 会去掉行尾符。"},
    {"q":"为什么要把写入和读取放在不同的 <code>with</code> 块中？","o":["第一个块结束时文件被关闭，数据被完整写入磁盘","Python 只允许把同一个文件打开一次","这样代码会更短","with 只用于读取"],"a":0,"e":"未关闭的文件中，写入的内容可能还留在缓冲区（临时内存）里。"}]
   </script></div>
 </section>
@@ -1108,8 +1108,8 @@ print(f"Ombor qiymati: {jami} so‘m")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><small>← 上一课</small><b>实践课 17。引入并使用 Python 库。使用 math、random、datetime 等标准模块</b></a><a class="next" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>下一课 →</small><b>实践课 19。错误与异常处理。用 try、except、finally 语句管理程序中的错误</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106）· 安集延国立大学 · <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><small>← 上一课</small><b>实践课 17. 引入并使用 Python 库。使用 math、random、datetime 等标准模块</b></a><a class="next" href="19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><small>下一课 →</small><b>实践课 19. 错误与异常处理。用 try、except、finally 语句管理程序中的错误</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
