@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "Creating functions and working with parameters. Using function arguments and return values", "lead": "In lecture 8 you learned what a function is. Now we reinforce it <b>hands-on</b>: you will use functions to solve real-life problems such as body mass index, prime numbers, discounts, GPA and an exam report. Every task is checked by automatic tests.", "duration": "2 academic hours (80 minutes)", "goals": ["you will be able to work out the function name, parameters and return value from a problem statement on your own", "you will be able to write functions with one or several parameters and call them with the entered data", "you will be able to use positional, keyword and default-value arguments appropriately", "you will be able to return a number, a string, a bool and several values (a tuple) from a function and use the result in the main code", "you will be able to call one function inside another and break a problem into small parts", "you will be able to find and fix typical function errors (None, TypeError, NameError)"], "plan": ["Creating functions and working with parameters", "Using function arguments and return values"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "Creating functions and working with parameters. Using function arguments and return values", "lead": "In lecture 8 you learned what a function is. Now we reinforce it <b>hands-on</b>: you will use functions to solve real-life problems such as body mass index, prime numbers, discounts, GPA and an exam report. Every task is checked by automatic tests.", "duration": "2 academic hours (80 minutes)", "goals": ["work out the function name, parameters and return value from a problem statement on your own", "write functions with one or several parameters and call them with the entered data", "use positional, keyword and default-value arguments appropriately", "return a number, a string, a bool and several values (a tuple) from a function and use the result in the main code", "call one function inside another and break a problem into small parts", "find and fix typical function errors (None, TypeError, NameError)"], "plan": ["Creating functions and working with parameters", "Using function arguments and return values"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you will be able to work out the function name, parameters and return value from a problem statement on your own</li><li>you will be able to write functions with one or several parameters and call them with the entered data</li><li>you will be able to use positional, keyword and default-value arguments appropriately</li><li>you will be able to return a number, a string, a bool and several values (a tuple) from a function and use the result in the main code</li><li>you will be able to call one function inside another and break a problem into small parts</li><li>you will be able to find and fix typical function errors (None, TypeError, NameError)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating functions and working with parameters</li><li>Using function arguments and return values</li></ol></div></div><div class="pyto"><p>In every task, first ask yourself 3 questions: <b>what does the function accept? what does it return? what is it called?</b> If you can answer these, half the work is done. Make the result <code>return</code>, not <code>print</code>!</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>work out the function name, parameters and return value from a problem statement on your own</li><li>write functions with one or several parameters and call them with the entered data</li><li>use positional, keyword and default-value arguments appropriately</li><li>return a number, a string, a bool and several values (a tuple) from a function and use the result in the main code</li><li>call one function inside another and break a problem into small parts</li><li>find and fix typical function errors (None, TypeError, NameError)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Creating functions and working with parameters</li><li>Using function arguments and return values</li></ol></div></div><div class="pyto"><p>In every task, first ask yourself 3 questions: <b>what does the function accept? what does it return? what is it called?</b> If you can answer these, half the work is done. Make the result <code>return</code>, not <code>print</code>!</p></div></section>
 <div class="hook"><b class="q">How does a fitness app assess your weight?</b><p>You enter your height and weight — the app instantly says «Normal ✅» or «Overweight ⚠». Inside the app only two small functions work: one calculates the index, the other puts it into a category. Today you will write exactly such functions yourself — then you can «plug them into» any program you like.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -657,17 +657,17 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
   <p class="lead-p">Working with a function is the chain «declare → call → use the result». Keep the «cheat sheet» below in front of your eyes.</p>
-  <pre class="code"><span class="code-cap">cheat sheet</span><span class="tk">def</span> <span class="tb">nom</span>(p1, p2, p3=<span class="tn">0</span>):        <span class="tc"># p3 has a default value, so it goes last</span>
+  <pre class="code"><span class="code-cap">cheat sheet</span><span class="tk">def</span> <span class="tb">nom</span>(p1, p2, p3=<span class="tn">0</span>):        <span class="tc"># p3 has a default value, goes last</span>
     <span class="ts">"""What the function does."""</span>
     natija = p1 + p2 + p3
     <span class="tk">return</span> natija                 <span class="tc"># returns the result and ends the function</span>
 
-x = nom(<span class="tn">1</span>, <span class="tn">2</span>)              <span class="tc"># positional:  p1=1, p2=2, p3=0  → 3</span>
-y = nom(<span class="tn">1</span>, <span class="tn">2</span>, p3=<span class="tn">10</span>)        <span class="tc"># keyword:     p3=10            → 13</span>
+x = nom(<span class="tn">1</span>, <span class="tn">2</span>)              <span class="tc"># positional: p1=1, p2=2, p3=0  → 3</span>
+y = nom(<span class="tn">1</span>, <span class="tn">2</span>, p3=<span class="tn">10</span>)        <span class="tc"># keyword:    p3=10            → 13</span>
 z = nom(p2=<span class="tn">5</span>, p1=<span class="tn">1</span>)          <span class="tc"># order does not matter         → 6</span>
 
 <span class="tk">def</span> <span class="tb">ikki_natija</span>(a, b):
-    <span class="tk">return</span> a + b, a * b             <span class="tc"># a tuple is returned: (sum, product)</span>
+    <span class="tk">return</span> a + b, a * b             <span class="tc"># returns a tuple: (sum, product)</span>
 s, k = ikki_natija(<span class="tn">3</span>, <span class="tn">4</span>)          <span class="tc"># s=7, k=12</span></pre>
   <div class="table-wrap"><div class="cap">Table 15.1. An algorithm for turning a task into a function</div>
   <table><thead><tr><th>Question</th><th>Where is the answer?</th><th>Example: «Find the area of a circle»</th></tr></thead><tbody>
@@ -676,7 +676,7 @@ s, k = ikki_natija(<span class="tn">3</span>, <span class="tn">4</span>)        
     <tr><td>What does it return?</td><td>«Find», «determine» in the statement</td><td>area → <code>return 3.14159 * r ** 2</code></td></tr>
     <tr><td>Who prints?</td><td>The main code</td><td><code>print(round(doira_yuzi(r), 2))</code></td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">The golden rule</span><p>Try not to use <code>input()</code> and <code>print()</code> inside a function: let data come in through <b>parameters</b> and the result go out through <b>return</b>. Then the function can be reused anywhere — in the console, in a Telegram bot or on a website.</p></div>
+  <div class="callout tip"><span class="ct">The golden rule</span><p>Try not to use <code>input()</code> and <code>print()</code> inside a function: let data come in through a <b>parameter</b> and the result go out through <b>return</b>. Then the function can be reused anywhere: in the console, in a Telegram bot or on a website.</p></div>
 </section>
 
 <section class="sec" data-toc="Functions and parameters" data-sub="Topic 15.1">
@@ -686,7 +686,7 @@ s, k = ikki_natija(<span class="tn">3</span>, <span class="tn">4</span>)        
   <ol class="steps">
     <li><div class="st-title">Step 1. We split the problem in two</div><p>There are two kinds of work: (1) calculating the index, (2) putting the index into a category. So, two functions: <code>tmi()</code> and <code>toifa()</code>.</p></li>
     <li><div class="st-title">Step 2. We write the signatures</div><p><code>def tmi(vazn, boy_sm):</code> — two parameters. <code>def toifa(indeks):</code> — one parameter. The names are meaningful: whoever reads the code understands immediately.</p></li>
-    <li><div class="st-title">Step 3. The body of tmi()</div><p>We convert the height to metres: <code>boy_m = boy_sm / 100</code>, then <code>return round(vazn / boy_m ** 2, 1)</code>. Remember that the power (<code>**</code>) is carried out before division.</p></li>
+    <li><div class="st-title">Step 3. The body of tmi()</div><p>We convert the height to metres: <code>boy_m = boy_sm / 100</code>, then <code>return round(vazn / boy_m ** 2, 1)</code>. Remember that the power (<code>**</code>) is evaluated before the division.</p></li>
     <li><div class="st-title">Step 4. The body of toifa()</div><p>An <code>if … elif … else</code> chain, with its own <code>return</code> in each branch. The first condition that matches ends the function.</p></li>
     <li><div class="st-title">Step 5. The main code</div><p>We read the data, call <code>tmi()</code>, pass the result to <code>toifa()</code> and print it. The result of one function can be the argument of another!</p></li>
   </ol>
@@ -826,7 +826,7 @@ else:
 <section class="sec" data-toc="Arguments and return" data-sub="Topic 15.2">
   <h2>Using function arguments and return values</h2>
   <h3>Sample task: an online shop checkout</h3>
-  <p>Statement: the function <code>yakuniy_narx(narx, chegirma=0, yetkazish=True)</code> must subtract the discount percentage and, if delivery is needed, add 15000 soum. We will try calling the function in different ways.</p>
+  <p>Task: the function <code>yakuniy_narx(narx, chegirma=0, yetkazish=True)</code> should subtract the discount percentage and, if delivery is needed, add 15000 soum. Let us try calling the function in different ways.</p>
   <div class="w-py" id="py-6" data-title="One function — four different calls" data-trace>
   <script type="text/plain" class="kod">
 def yakuniy_narx(narx, chegirma=0, yetkazish=True):
@@ -842,7 +842,7 @@ print(yakuniy_narx(200000, yetkazish=False))      # chegirmani o‘tkazib
 print(yakuniy_narx(chegirma=25, narx=80000))      # hammasi kalitli
   </script></div>
   <div class="table-wrap"><div class="cap">Table 15.2. Analysis of the calls</div>
-  <table><thead><tr><th>Call</th><th>price</th><th>chegirma</th><th>yetkazish</th><th>Result</th></tr></thead><tbody>
+  <table><thead><tr><th>Call</th><th>narx</th><th>chegirma</th><th>yetkazish</th><th>Result</th></tr></thead><tbody>
     <tr><td><code>yakuniy_narx(200000)</code></td><td>200000</td><td>0 (default)</td><td>True (default)</td><td>215000</td></tr>
     <tr><td><code>yakuniy_narx(200000, 10)</code></td><td>200000</td><td>10</td><td>True</td><td>195000</td></tr>
     <tr><td><code>yakuniy_narx(200000, yetkazish=False)</code></td><td>200000</td><td>0</td><td>False</td><td>200000</td></tr>
@@ -993,7 +993,7 @@ print(f"Marafon: {s} soat {m} daqiqa")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
-    <tr><td><code>None</code> instead of the result</td><td>The function has no <code>return</code>, or it does <code>print</code></td><td>Make the result <code>return</code></td></tr>
+    <tr><td><code>None</code> instead of the result</td><td>The function has no <code>return</code>, or it does <code>print</code></td><td><code>return</code> the result</td></tr>
     <tr><td><code>TypeError: missing … argument</code></td><td>Fewer arguments than parameters</td><td>Give all of them or set a default value</td></tr>
     <tr><td><code>TypeError: takes 2 positional arguments but 3 were given</code></td><td>An extra argument</td><td>Check the signature</td></tr>
     <tr><td><code>TypeError: can only concatenate str (not "int") to str</code></td><td>Joining a string and a number with <code>+</code></td><td>an f-string or <code>str()</code></td></tr>

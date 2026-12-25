@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "py", "title": "在函数中使用局部变量和全局变量。基于递归函数解决简单问题", "lead": "在函数内部创建的变量，为什么在外面看不到？在函数内部修改全局变量，为什么会报错？如果函数调用它自己，会发生什么？在本次实践课中，你将揭开<b>作用域（scope）</b>的秘密，并借助编程中最“神奇”的思想之一——<b>递归</b>，来解决阶乘、斐波那契、汉诺塔之类的问题。", "duration": "2 个学时（80 分钟）", "goals": ["你能够区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的", "你能够正确使用 global 关键字，并解释 UnboundLocalError 错误的原因", "你能够编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数", "你能够分辨递归函数的基准情形和递归步骤", "你能够用递归解决阶乘、数字之和、幂、斐波那契之类的问题", "你能够通过观察调用栈和递归树，解释 RecursionError 的原因"], "plan": ["在函数中使用局部变量和全局变量", "基于递归函数解决简单问题"], "file": "16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "py", "title": "在函数中使用局部变量和全局变量。基于递归函数解决简单问题", "lead": "为什么在函数内部创建的变量在外面看不到？为什么在函数内部修改全局变量会报错？函数调用自身又会怎样？本节课你将揭开<b>作用域（scope）</b>的奥秘，并用<b>递归</b>（编程中最“神奇”的思想之一）解决阶乘、斐波那契数列、汉诺塔等问题。", "duration": "2 个学时（80 分钟）", "goals": ["区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的", "正确使用 global 关键字，并解释 UnboundLocalError 错误的原因", "编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数", "分辨递归函数的基准情形和递归步骤", "用递归解决阶乘、数字之和、幂、斐波那契之类的问题", "通过观察调用栈和递归树，解释 RecursionError 的原因"], "plan": ["在函数中使用局部变量和全局变量", "基于递归函数解决简单问题"], "file": "16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -626,16 +626,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
   <h1 class="uzun">在函数中使用局部变量和全局变量。基于递归函数解决简单问题</h1>
-  <p class="lead">在函数内部创建的变量，为什么在外面看不到？在函数内部修改全局变量，为什么会报错？如果函数调用它自己，会发生什么？在本次实践课中，你将揭开<b>作用域（scope）</b>的秘密，并借助编程中最“神奇”的思想之一——<b>递归</b>，来解决阶乘、斐波那契、汉诺塔之类的问题。</p>
+  <p class="lead">为什么在函数内部创建的变量在外面看不到？为什么在函数内部修改全局变量会报错？函数调用自身又会怎样？本节课你将揭开<b>作用域（scope）</b>的奥秘，并用<b>递归</b>（编程中最“神奇”的思想之一）解决阶乘、斐波那契数列、汉诺塔等问题。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 16</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 套娃里还有套娃</span>
+    <span class="chip">⚡ 套娃里面还有套娃</span>
   </div>
   <div class="num">16</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的</li><li>你能够正确使用 global 关键字，并解释 UnboundLocalError 错误的原因</li><li>你能够编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数</li><li>你能够分辨递归函数的基准情形和递归步骤</li><li>你能够用递归解决阶乘、数字之和、幂、斐波那契之类的问题</li><li>你能够通过观察调用栈和递归树，解释 RecursionError 的原因</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在函数中使用局部变量和全局变量</li><li>基于递归函数解决简单问题</li></ol></div></div><div class="pyto"><p>理解递归最好的办法就是<b>看见</b>它。在本课的可视化工具中，一定要一步一步观察调用栈是怎样增长、然后又怎样“收拢”的。还要记住：没有基准情形的递归——就是没有刹车的汽车！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的</li><li>正确使用 global 关键字，并解释 UnboundLocalError 错误的原因</li><li>编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数</li><li>分辨递归函数的基准情形和递归步骤</li><li>用递归解决阶乘、数字之和、幂、斐波那契之类的问题</li><li>通过观察调用栈和递归树，解释 RecursionError 的原因</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在函数中使用局部变量和全局变量</li><li>基于递归函数解决简单问题</li></ol></div></div><div class="pyto"><p>理解递归的最好办法就是<b>亲眼看到</b>它。请务必在本课的可视化工具中一步步观察调用栈如何增长，又如何“层层收回”。记住：没有基本情形的递归就像没有刹车的汽车！</p></div></section>
 <div class="hook"><b class="q">你站在两面镜子中间看过吗？</b><p>镜子里有镜子，里面又有镜子……一条无尽的隧道。打开一个套娃——里面有个更小的，里面又有个更小的，最后是一个打不开的最小的娃娃。编程里也是这样：函数可以<b>调用它自己</b>，每次都把问题缩小一点，直到抵达“最小的那个娃娃”——基准情形。不过先要回答一个重要的问题：函数里的变量“住”在哪里？</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -733,7 +733,7 @@ print("Jami layk:", layklar)
    {"t":"UnboundLocalError","task":"<pre class=\"code\">hisob = 0\n\ndef bos():\n    hisob = hisob + 1\n\nbos()</pre>","predict":{"q":"会发生什么？","o":["hisob = 1","UnboundLocalError","NameError","什么也没有"],"a":1},"result":"<b>UnboundLocalError</b>: cannot access local variable 'hisob' where it is not associated with a value","why":"函数中有 <code>hisob = …</code> 这样的赋值——所以 Python 把 <code>hisob</code> 在整个函数范围内标记为<b>局部</b>变量。当你想在右侧读取它时，局部的 hisob 还没有值。","more":"解决办法：在函数开头写 <code>global hisob</code>，或者（更好的办法）写 <code>def bos(hisob): return hisob + 1</code>。"},
    {"t":"不用 global 就修改列表","task":"<pre class=\"code\">savat = []\n\ndef qosh(mahsulot):\n    savat.append(mahsulot)\n\nqosh(\"non\")\nqosh(\"sut\")\nprint(savat)</pre>","predict":{"q":"结果是？","o":["[]","['non', 'sut']","UnboundLocalError","None"],"a":1},"result":"<code>['non', 'sut']</code>","why":"这里并没有给 <code>savat</code><b>赋新值</b>——只是调用了现有列表的方法。修改可变（mutable）对象不需要 <code>global</code>。而如果写成 <code>savat = savat + [m]</code>，就会报错！"}]
   </script></div>
-  <div class="w-py" id="py-2" data-bug data-title="实验室" data-rows="7">
+  <div class="w-py" id="py-2" data-bug data-title="实验" data-rows="7">
   <script type="text/plain" class="kod">
 hisob = 0
 
@@ -883,7 +883,7 @@ print(faktorial(4))
   </figure>
 
   <h3>交互：斐波那契递归树</h3>
-  <p>斐波那契数：0, 1, 1, 2, 3, 5, 8, 13…每个数都是前两个数之和：<code>fib(n) = fib(n-1) + fib(n-2)</code>，基准情形是 <code>fib(0) = 0</code>、<code>fib(1) = 1</code>。这个函数会调用自己<b>两次</b>，所以调用会以树的形状分叉。请一步一步地走，观察哪个调用什么时候开始，什么时候返回值。</p>
+  <p>斐波那契数列：0, 1, 1, 2, 3, 5, 8, 13…… 每个数都是前两个数之和：<code>fib(n) = fib(n-1) + fib(n-2)</code>，基本情形是 <code>fib(0) = 0</code>、<code>fib(1) = 1</code>。这个函数会调用自身<b>两次</b>，因此调用呈树状分叉。逐步执行，观察每个调用何时开始、何时返回值。</p>
   <div class="widget" id="a16rd">
     <div class="w-head"><span class="w-badge">交互</span><span class="w-title">fib(n) 调用树</span></div>
     <p class="w-desc">选择 n。“单步 ▶”——一个事件（调用或 return），“⏯ 自动”——自动运行。黄色——正在运行的调用，绿色——已经返回值的调用。</p>
@@ -971,7 +971,7 @@ teskari_sanoq(3)
    {"t":"求和的递归","task":"<pre class=\"code\">def s(n):\n    if n == 0:\n        return 0\n    return n + s(n - 1)\n\nprint(s(4))</pre>","predict":{"q":"结果是？","o":["4","10","24","0"],"a":1},"result":"<code>10</code>","why":"s(4) = 4 + s(3) = 4 + 3 + s(2) = 4 + 3 + 2 + 1 + 0 = 10。"},
    {"t":"到不了基准情形","task":"<pre class=\"code\">def f(n):\n    if n == 0:\n        return 0\n    return f(n - 2)\n\nprint(f(5))</pre>","predict":{"q":"会发生什么？","o":["0","RecursionError","1","None"],"a":1},"result":"<b>RecursionError</b>","why":"5 → 3 → 1 → −1 → −3 …n 永远不会等于 0！基准条件应当写成 <code>if n &lt;= 0</code>。请检查递归步骤<b>一定</b>能到达基准情形。"}]
   </script></div>
-  <div class="w-py" id="py-7" data-title="实验室" data-rows="6">
+  <div class="w-py" id="py-7" data-title="实验" data-rows="6">
   <script type="text/plain" class="kod">
 import sys
 print("Stek chegarasi:", sys.getrecursionlimit())
@@ -1098,12 +1098,12 @@ print("palindrom ✓" if t == soz else "palindrom emas")
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>修正</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>改正方法</th></tr></thead><tbody>
     <tr><td><code>UnboundLocalError</code></td><td>函数里对全局名称有赋值，但没有 <code>global</code></td><td><code>global nom</code>，或者改用形参 + return</td></tr>
     <tr><td>函数之后出现 <code>NameError</code></td><td>在外面使用了局部变量</td><td>把值用 <code>return</code> 返回</td></tr>
     <tr><td>全局变量没有改变</td><td>函数里创建了同名的局部变量（shadowing）</td><td><code>global</code> 声明或者 return</td></tr>
     <tr><td><code>RecursionError</code></td><td>没有基准情形，或者到不了基准情形</td><td>检查基准条件：<code>&lt;=</code>，n 在减小吗？</td></tr>
-    <tr><td>递归返回了 <code>None</code></td><td>递归调用前面没有 <code>return</code></td><td><code>return n * f(n - 1)</code>，而不是只写 <code>f(n - 1)</code></td></tr>
+    <tr><td>递归返回了 <code>None</code></td><td>递归调用前面没有 <code>return</code></td><td>要写 <code>return n * f(n - 1)</code>，而不是只写 <code>f(n - 1)</code></td></tr>
     <tr><td>太慢了（fib(35)）</td><td>相同的调用被重复执行</td><td>改用循环或 <code>lru_cache</code></td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞：步数计数器" data-desc="程序要把每天的步数（在一行中）加起来，输出总步数以及递归计算出的数字位数：“Jami: 12500”（即“总计：12500”）和“Raqamlar: 5”（即“位数：5”）。代码中有 3 处错误。" data-stdin="4000 3500 5000">
@@ -1214,7 +1214,7 @@ print(f"Jami: {yurishlar} ta yurish")
   ["最大公约数：按欧几里得算法写 <code>ekub(a, b)</code>（基准：b == 0），并利用它写 <code>ekuk(a, b)</code>（最小公倍数）。","二进制：<code>ikkilik(n)</code> 把十进制数转换成二进制字符串（基准：n &lt; 2）。","列表求和：<code>yigindi(royxat)</code>——基准：空列表；否则 = 第一个元素 + 其余部分之和。","Maksimum: <code>eng_katta(royxat)</code> rekursiv; max() ishlatmang.","位数与反转数：<code>raqamlar_soni(n)</code> 和 <code>teskari_son(n)</code>（1234 → 4321）。","快速幂：<code>tez_daraja(a, n)</code>——n 为偶数时 (a^(n/2))²，为奇数时 a × a^(n−1)。","Sanoq: <code>sanoq(n)</code> n dan 1 gacha va <code>teskari_sanoq(n)</code> 1 dan n gacha chiqarsin; farqini tushuntiring.","回文：<code>palindrommi(s)</code>——如果第一个和最后一个字符相等，就检查中间部分。","组合：用杨辉三角（帕斯卡三角形）的公式 C(n, k) = C(n−1, k−1) + C(n−1, k)，输出 n ≤ 10 的三角形。","全局计数器：在 <code>fib(n)</code> 内部用全局变量统计调用次数；为 n = 5…20 制作表格。","银行：全局的 balans 和 3 个函数（<code>toldir</code>、<code>yech</code>、<code>otkazma</code>）；然后同样的内容不用 global（用 return）再写一遍。","数根：<code>raqamli_ildiz(n)</code>——递归地计算各位数字之和，直到只剩一位数（9875 → 29 → 11 → 2）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>递归解法运行正确；基准情形和递归步骤划分清楚</td><td>2</td></tr>
     <tr><td>写出了用循环的替代解法，并比较了结果</td><td>1</td></tr>
     <tr><td>变量的作用域正确：<code>global</code> 只用在必要之处</td><td>1</td></tr>
@@ -1230,8 +1230,8 @@ print(f"Jami: {yurishlar} ta yurish")
     <div><b>LEGB</b>名称查找：Local → Enclosing → Global → Built-in。</div>
     <div><b>UnboundLocalError</b>有赋值——名称就是局部的；不能先读取。</div>
     <div><b>好习惯</b>用形参 + return 代替 global；常量用大写字母。</div>
-    <div><b>递归</b>基准情形 + 递归步骤；每次调用都有自己的局部变量。</div>
-    <div><b>栈</b>调用向下，结果向上返回；上限约 1000。</div>
+    <div><b>递归</b>基本情形 + 递归步骤；每次调用都有自己的局部变量。</div>
+    <div><b>栈</b>调用层层向下，结果逐层向上返回；上限约为 1000。</div>
     <div><b>选择</b>自相似的问题——递归；简单的重复——循环。</div>
   </div>
 </section>

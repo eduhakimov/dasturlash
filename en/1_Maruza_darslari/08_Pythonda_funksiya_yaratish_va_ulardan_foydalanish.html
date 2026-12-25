@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Creating and using functions in Python", "lead": "Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain what a function is and what its advantages are (the DRY principle) using real-life examples", "you can declare a function with the def keyword and call it with different arguments", "you can tell apart a parameter and an argument, positional and keyword arguments, and default values", "you understand the difference between return and print, and can return one or several values from a function", "you can document a function by writing a docstring and trace the call stack in the visualizer", "you can solve real tasks (grades, commission, password, statistics) by splitting them into small functions"], "plan": ["The concept and advantages of functions", "Declaring and calling functions in Python", "Using functions in practice"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Creating and using functions in Python", "lead": "Uzum Market calculates the delivery price for every order, Payme the commission for every payment, Telegram the sending time for every message: millions of times a day, but with <b>one</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get a result back (<code>return</code>) and assemble a large program like Lego bricks.", "duration": "2 academic hours (80 minutes)", "goals": ["explain what a function is and what its advantages are (the DRY principle) using real-life examples", "declare a function with the def keyword and call it with different arguments", "tell apart a parameter and an argument, positional and keyword arguments, and default values", "you understand the difference between return and print, and can return one or several values from a function", "document a function by writing a docstring and trace the call stack in the visualizer", "solve real tasks (grades, commission, password, statistics) by splitting them into small functions"], "plan": ["The concept and advantages of functions", "Declaring and calling functions in Python", "Using functions in practice"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -626,7 +626,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
   <h1>Creating and using functions in Python</h1>
-  <p class="lead">Uzum Market calculates the delivery price on every order, Payme calculates the commission on every payment, Telegram calculates the sent time on every message — millions of times a day, yet with <b>a single</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get results back (<code>return</code>), and assemble a big program from small pieces like «lego» bricks.</p>
+  <p class="lead">Uzum Market calculates the delivery price for every order, Payme the commission for every payment, Telegram the sending time for every message: millions of times a day, but with <b>one</b> piece of code. How is that possible? The answer is <b>functions</b>. In this lecture you will learn to create your own functions, pass data to them (parameters), get a result back (<code>return</code>) and assemble a large program like Lego bricks.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 8</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
@@ -635,8 +635,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain what a function is and what its advantages are (the DRY principle) using real-life examples</li><li>you can declare a function with the def keyword and call it with different arguments</li><li>you can tell apart a parameter and an argument, positional and keyword arguments, and default values</li><li>you understand the difference between return and print, and can return one or several values from a function</li><li>you can document a function by writing a docstring and trace the call stack in the visualizer</li><li>you can solve real tasks (grades, commission, password, statistics) by splitting them into small functions</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept and advantages of functions</li><li>Declaring and calling functions in Python</li><li>Using functions in practice</li></ol></div></div><div class="pyto"><p>A function is a new command that you create yourself. Someone wrote <code>print()</code>, and now it is your turn! Be sure to click the <b>👣 Step by step</b> button in the visualizer and watch how the program «jumps into» a function and how it returns.</p></div></section>
-<div class="hook"><b class="q">Writing the same code 25 times?</b><p>There are 25 students in your group. If you copy and paste the 6-line code that calculates each student’s average score and works out the grade for every student, you get 150 lines. And what if the dean’s office changes the grading criteria tomorrow? You would have to fix it in 25 places, you are guaranteed to forget one, and a wrong grade will come out 😬. Programmers do not do this: they write the code <b>once</b> as a function and <b>call it</b> wherever it is needed. Today we will learn exactly this «superpower».</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain what a function is and what its advantages are (the DRY principle) using real-life examples</li><li>declare a function with the def keyword and call it with different arguments</li><li>tell apart a parameter and an argument, positional and keyword arguments, and default values</li><li>you understand the difference between return and print, and can return one or several values from a function</li><li>document a function by writing a docstring and trace the call stack in the visualizer</li><li>solve real tasks (grades, commission, password, statistics) by splitting them into small functions</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept and advantages of functions</li><li>Declaring and calling functions in Python</li><li>Using functions in practice</li></ol></div></div><div class="pyto"><p>A function is a new command that you create yourself. Someone wrote <code>print()</code>, and now it is your turn! Be sure to click the <b>👣 Step by step</b> button in the visualizer and watch how the program «jumps into» a function and how it returns.</p></div></section>
+<div class="hook"><b class="q">Writing the same code 25 times?</b><p>There are 25 students in your group. If you copy 6 lines of code that calculate each student's average score and print the grade, once for every student, you get 150 lines. And what if tomorrow the dean's office changes the grading criteria? Fixing it in 25 places, forgetting one and producing a wrong grade is guaranteed 😬. Programmers don't do that: they write the code <b>once</b> as a function and <b>call</b> it wherever needed. Today we will learn exactly this “superpower”.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -660,9 +660,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="The concept of a function" data-sub="Topic 8.1">
   <h2>The concept and advantages of functions</h2>
-  <p class="lead-p">Think of a <b>recipe</b> in the kitchen. The «Plov» recipe has ingredients (rice, meat, carrots), the order of preparation, and the result — ready plov. The recipe is written once, but you can «use» it as many times as you like: for 300 people at a wedding or for 5 people at home. In programming, the name of the recipe is a <b>function</b>.</p>
+  <p class="lead-p">Think of a <b>recipe</b> in the kitchen. A “pilaf” recipe has ingredients (rice, meat, carrots), a method and a result: the finished dish. The recipe is written once, but you can “use” it as often as you like, for 300 people at a wedding or for 5 at home. In programming the name for a recipe is a <b>function</b>.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p>A <strong>function</strong> is a named, reusable block of code that performs a specific task. It accepts input values (<b>parameters</b>), performs operations on them, and can return a result (<b>the returned value</b>) to the place where it was called.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>function</strong> is a named, reusable block of code that performs a particular task. It accepts input values (<b>parameters</b>), performs operations on them and can return the result (the <b>return value</b>) to the place it was called from.</p></div>
 
   <p>Another analogy is a <b>blender</b>. You put in a banana and milk (input), press the button (call), and get a smoothie (result). You do not need to know how the blade spins inside the blender — this is called <b>abstraction</b>. You do not know what is written inside <code>print()</code>, yet you use it freely.</p>
 
@@ -696,7 +696,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <table><thead><tr><th>Type</th><th>Examples</th><th>Who wrote it?</th></tr></thead><tbody>
     <tr><td>Built-in functions</td><td><code>print()</code>, <code>len()</code>, <code>max()</code>, <code>round()</code>, <code>sorted()</code></td><td>Python’s creators; always available (over 70)</td></tr>
     <tr><td>Module functions</td><td><code>math.sqrt()</code>, <code>random.randint()</code></td><td>Library authors; connected with <code>import</code> (Lecture 9)</td></tr>
-    <tr><td>User-defined functions</td><td><code>chegirma()</code>, <code>baho_hisobla()</code>, <code>salomlash()</code></td><td><b>You</b> — using <code>def</code></td></tr>
+    <tr><td>User-defined functions</td><td><code>chegirma()</code>, <code>baho_hisobla()</code>, <code>salomlash()</code></td><td><b>You</b>, using <code>def</code></td></tr>
   </tbody></table></div>
 
   <h3>DRY: «Don’t Repeat Yourself»</h3>
@@ -862,7 +862,7 @@ ogohlantir()
   <p>A parameter is the <b>name of an empty slot</b> in the function declaration, and an argument is the <b>value placed into it</b> at call time. During the call, Python assigns each argument to the matching parameter: when <code>kvadrat(5)</code> is called, <code>x = 5</code> inside the function.</p>
   <div class="table-wrap"><div class="cap">Table 8.3. Parameter vs. argument</div>
   <table><thead><tr><th></th><th>Parameter</th><th>Argument</th></tr></thead><tbody>
-    <tr><td>Where?</td><td>In the declaration: <code>def kvadrat(<b>x</b>):</code></td><td>In the call: <code>kvadrat(<b>5</b>)</code></td></tr>
+    <tr><td>Where is it?</td><td>In the declaration: <code>def kvadrat(<b>x</b>):</code></td><td>In the call: <code>kvadrat(<b>5</b>)</code></td></tr>
     <tr><td>What?</td><td>A variable name</td><td>A concrete value or expression: <code>5</code>, <code>a + 1</code>, <code>"Aziz"</code></td></tr>
     <tr><td>Analogy</td><td>The «Name: ______» field on a form</td><td>«Aziz» written into the field</td></tr>
   </tbody></table></div>
@@ -1065,7 +1065,7 @@ for orin, (ism, ball) in enumerate(reyting, 1):
   <table><thead><tr><th>Rule</th><th>Good ✓</th><th>Bad ✕</th></tr></thead><tbody>
     <tr><td>The name has a verb and tells the task</td><td><code>hisobla_stipendiya()</code>, <code>tekshir_parol()</code></td><td><code>f1()</code>, <code>funksiya()</code></td></tr>
     <tr><td>One function — one task</td><td><code>baho()</code> only calculates the grade</td><td>It calculates, writes to a file and sends a message all at once</td></tr>
-    <tr><td>Make the result <code>return</code></td><td><code>return jami</code></td><td>Only <code>print(jami)</code> — it cannot be reused</td></tr>
+    <tr><td><code>return</code> the result</td><td><code>return jami</code></td><td>Only <code>print(jami)</code>: the value cannot be reused</td></tr>
     <tr><td>Keep it short</td><td>5–20 lines</td><td>A 100-line «monster»</td></tr>
     <tr><td>Take data through parameters</td><td><code>def chegirma(narx, foiz):</code></td><td>Depending on variables outside the function</td></tr>
     <tr><td>Write a docstring</td><td><code>"""Narxni chegirma bilan qaytaradi."""</code></td><td>No comments at all</td></tr>
@@ -1104,7 +1104,7 @@ print(f"Yetkazish: {yetkazish(km)} so‘m")
     <tr><td>Function called before it is declared</td><td>NameError: name '…' is not defined</td><td>First <code>def</code>, then the call</td></tr>
     <tr><td><code>salom</code> (without parentheses)</td><td>Not an error, but the function does not run</td><td><code>salom()</code></td></tr>
     <tr><td><code>def f(a, b)</code> → <code>f(1)</code></td><td>TypeError: f() missing 1 required positional argument: 'b'</td><td>Pass all arguments or set a default value</td></tr>
-    <tr><td><code>return</code> instead of <code>print</code></td><td>The result becomes <code>None</code> → then TypeError</td><td><code>return natija</code></td></tr>
+    <tr><td><code>return</code> instead of <code>print</code></td><td>The result will be <code>None</code> → then a TypeError</td><td><code>return natija</code></td></tr>
     <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError (default parameter placed first)</td><td><code>def f(b, a=1):</code></td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: find 3 mistakes" data-desc="Three scores are entered, and the program should print the average with 1 decimal place: «O‘rtacha: 90.0» [Average: 90.0]. The code has 3 errors — run it, read the message and fix them." data-stdin="80\n90\n100">
@@ -1289,7 +1289,7 @@ print(f"min={kichik} max={katta} orta={orta}")
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Function</b>A named, reusable block of code — a «recipe» or a «blender».</div>
+    <div><b>Function</b>A named, reusable block of code: a “recipe” or a “blender”.</div>
     <div><b>DRY</b>Repeated code is moved into a function: short, clear, fixed in one place.</div>
     <div><b>def</b><code>def nom(parametrlar):</code> + an indented body. Declaring ≠ executing.</div>
     <div><b>Parameter / argument</b>The name in the declaration / the value in the call.</div>

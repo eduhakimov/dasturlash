@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "py", "title": "用 while 语句编写循环类题目的程序。使用无限循环和条件循环", "lead": "手机充电要一直充到 100%。ATM 机会一直让你输入 PIN 码，直到输对为止（但最多不超过 3 次！）。对于这类“<b>什么时候结束事先不知道</b>”的过程，就有了 <code>while</code> 循环。今天你将学习使用 while、避免<b>无限循环</b>（或者有意地利用它们），以及循环控制语句 <code>break</code> 和 <code>continue</code>。最后——你将编写属于自己的 ATM 机。", "duration": "2 个学时（80 分钟）", "goals": ["你能讲清楚 while 循环的语法和执行顺序（条件 → 循环体 → 条件 …）", "你能运用 while 循环的三条规则（初始值、条件、更新），写出能够正常结束的循环", "你能解决迭代次数未知的题目，例如数字的各位数、欧几里得算法、考拉兹序列", "你能编写使用“结束标志值”（sentinel）的循环和输入检查循环", "你能找出无限循环的原因，并有意识地使用 while True + break 结构", "你能分清 break 与 continue 的区别，并在 for 和 while 循环中运用它们"], "plan": ["使用 while 语句编写循环程序", "处理无限循环和条件循环"], "file": "09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "py", "title": "用 while 语句编写循环类题目的程序。使用无限循环和条件循环", "lead": "手机充电要一直充到 100%。ATM 机会一直让你输入 PIN 码，直到输对为止（但最多不超过 3 次！）。对于这类“<b>什么时候结束事先不知道</b>”的过程，就有了 <code>while</code> 循环。今天你将学习使用 while、避免<b>无限循环</b>（或者有意地利用它们），以及循环控制语句 <code>break</code> 和 <code>continue</code>。最后——你将编写属于自己的 ATM 机。", "duration": "2 个学时（80 分钟）", "goals": ["讲清楚 while 循环的语法和执行顺序（条件 → 循环体 → 条件 …）", "运用 while 循环的三条规则（初始值、条件、更新），写出能够正常结束的循环", "解决迭代次数未知的题目，例如数字的各位数、欧几里得算法、考拉兹序列", "编写使用“结束标志值”（sentinel）的循环和输入检查循环", "找出无限循环的原因，并有意识地使用 while True + break 结构", "分清 break 与 continue 的区别，并在 for 和 while 循环中运用它们"], "plan": ["使用 while 语句编写循环程序", "处理无限循环和条件循环"], "file": "09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -635,12 +635,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能讲清楚 while 循环的语法和执行顺序（条件 → 循环体 → 条件 …）</li><li>你能运用 while 循环的三条规则（初始值、条件、更新），写出能够正常结束的循环</li><li>你能解决迭代次数未知的题目，例如数字的各位数、欧几里得算法、考拉兹序列</li><li>你能编写使用“结束标志值”（sentinel）的循环和输入检查循环</li><li>你能找出无限循环的原因，并有意识地使用 while True + break 结构</li><li>你能分清 break 与 continue 的区别，并在 for 和 while 循环中运用它们</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用 while 语句编写循环程序</li><li>处理无限循环和条件循环</li></ol></div></div><div class="pyto"><p>while 是一个强大、但“不可回头”的循环。每次写它的时候都问问自己：<b>“条件什么时候会变成 False？”</b> 如果回答不出来——你就写出了一个无限循环。别担心：在本教材里它不会让页面卡死——编辑器会自动将它停止。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>讲清楚 while 循环的语法和执行顺序（条件 → 循环体 → 条件 …）</li><li>运用 while 循环的三条规则（初始值、条件、更新），写出能够正常结束的循环</li><li>解决迭代次数未知的题目，例如数字的各位数、欧几里得算法、考拉兹序列</li><li>编写使用“结束标志值”（sentinel）的循环和输入检查循环</li><li>找出无限循环的原因，并有意识地使用 while True + break 结构</li><li>分清 break 与 continue 的区别，并在 for 和 while 循环中运用它们</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用 while 语句编写循环程序</li><li>处理无限循环和条件循环</li></ol></div></div><div class="pyto"><p>while 是一个强大、但“不可回头”的循环。每次写它的时候都问问自己：<b>“条件什么时候会变成 False？”</b> 如果回答不出来——你就写出了一个无限循环。别担心：在本教材里它不会让页面卡死——编辑器会自动将它停止。</p></div></section>
 <div class="hook"><b class="q">如果你不知道需要重复多少次呢？</b><p><code>for</code> 适合“10 次”“每个字母”这样<b>次数确定</b>的重复。但在生活中我们往往不知道：玩家要猜几次才能猜中这个数？用户什么时候输入“0”来停止？存款要几年才能翻一番？这时我们会说“<b>只要条件成立，就继续</b>”——在 Python 中这就是 <code>while</code>。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"while","d":"“当……时”。只要条件为 True，就反复执行循环体。条件先检查。"},
    {"t":"条件循环","d":"迭代次数事先不知道，循环由条件控制。在 Python 中就是 while。"},
@@ -751,7 +751,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script>
 
   <h3>示例题 1。各位数字之和</h3>
-  <p><b>条件：</b>输入一个自然数（例如 2026）。用<b>算术运算</b>求它各位数字之和（2 + 0 + 2 + 6 = 10）。</p>
+  <p><b>题目：</b>输入一个自然数（例如 2026）。用<b>算术运算</b>求它各位数字之和（2 + 0 + 2 + 6 = 10）。</p>
   <ol class="steps">
     <li><div class="st-title">取出最后一位数字</div><p><code>n % 10</code>——除以 10 的余数，也就是最后一位数字：2026 % 10 = 6。</p></li>
     <li><div class="st-title">“去掉”最后一位数字</div><p><code>n // 10</code>——整除：2026 // 10 = 202。</p></li>
@@ -769,7 +769,7 @@ print("Raqamlar yig‘indisi:", s)
   </script></div>
 
   <h3>示例题 2。存款几年能翻一番？</h3>
-  <p><b>条件：</b>金额以年利率 p% 增长。多少年后它至少会达到初始金额的 2 倍？这里 <code>for</code> 不适用——因为年数正是我们要求的。</p>
+  <p><b>题目：</b>一笔钱按每年 p% 增长。多少年后它至少达到初始金额的 2 倍？这里不适合用 <code>for</code>，因为年数正是我们要求的。</p>
   <div class="w-py" id="py-1" data-title="示例 2：翻一番" data-stdin="10000000\n20" data-trace data-desc="输入金额和利率。20% 要几年？10% 呢？（金融从业者用“72 法则”来估算：72 / p。）">
   <script type="text/plain" class="kod">
 boshlangich = int(input())
@@ -783,11 +783,11 @@ print(f"{yil} yildan keyin: {summa:,} so‘m")
   </script></div>
 
   <h3>示例题 3。结束标志值（sentinel）</h3>
-  <p><b>条件：</b>收银员逐个输入商品价格；如果输入 <b>0</b>——结账结束。要求输出商品件数和总金额。</p>
+  <p><b>题目：</b>收银员逐个输入商品价格；输入 <b>0</b> 时结账。输出商品件数和总金额。</p>
   <ol class="steps">
     <li><div class="st-title">在循环之前读入第一个值</div><p>为了能检查条件，<code>narx</code> 必须在循环之前就已存在（第 1 条规则）。</p></li>
     <li><div class="st-title">条件——不是结束标志值</div><p><code>while narx != 0:</code></p></li>
-    <li><div class="st-title">更新——读入下一个值</div><p>在循环体的<b>末尾</b>写 <code>narx = int(input())</code>。如果忘了这一行——就是无限循环！</p></li>
+    <li><div class="st-title">更新——读入下一个值</div><p>在循环体<b>末尾</b>写 <code>narx = int(input())</code>。漏掉这一行就会变成死循环！</p></li>
   </ol>
   <div class="w-py" id="py-2" data-title="示例 3：收银小票" data-stdin="12000\n8500\n23000\n0" data-trace data-desc="把价格分行写出，最后写 0。如果你只输入一个 0，会怎么样？">
   <script type="text/plain" class="kod">
@@ -813,15 +813,15 @@ print("EKUB:", a)
   </script></div>
 
   <div class="w-trials" data-title="测试用例：先预测"><script type="application/json">
-  [{"t":"条件从一开始就是 False","task":"<pre class=\"code\">i = 10\nwhile i &lt; 5:\n    print(i)\n    i += 1\nprint(\"Oxiri\")</pre>","predict":{"q":"会输出什么？","o":["Oxiri","10 和 Oxiri","无限循环","什么都不输出"],"a":0},"result":"<code>Oxiri</code>","why":"while <b>先</b>检查条件。10 &lt; 5 为 False，循环体一次也不会执行。","more":"这样的循环叫做“先检查条件”（pre-condition）的循环。"},
+  [{"t":"条件从一开始就是 False","task":"<pre class=\"code\">i = 10\nwhile i &lt; 5:\n    print(i)\n    i += 1\nprint(\"Oxiri\")</pre>","predict":{"q":"会输出什么？","o":["Oxiri","10 和 Oxiri","死循环","什么都不输出"],"a":0},"result":"<code>Oxiri</code>","why":"while <b>先</b>检查条件。10 &lt; 5 为 False，循环体一次也不会执行。","more":"这样的循环叫做“先检查条件”（pre-condition）的循环。"},
    {"t":"更新放在 print 之前","task":"<pre class=\"code\">i = 0\nwhile i &lt; 3:\n    i += 1\n    print(i)</pre>","predict":{"q":"会输出什么？","o":["0 1 2","1 2 3","1 2","0 1 2 3"],"a":1},"result":"<code>1</code> <code>2</code> <code>3</code>（各占一行）","why":"先增加，再输出。当 i = 2 时条件为 True，增加到 3 后输出；然后 3 &lt; 3 为 False。","more":"更新那一行的位置会改变结果。"},
-   {"t":"当步长“跳过”目标值时","task":"<pre class=\"code\">x = 1\nwhile x != 10:\n    x += 2</pre>","predict":{"q":"循环会结束吗？","o":["会，在 x = 10 时","不会——无限循环","会，在 x = 11 时","会报错"],"a":1},"result":"无限循环","why":"x = 1, 3, 5, 7, 9, 11, 13…——永远不会恰好等于 10，条件 <code>x != 10</code> 始终为 True。","more":"更安全的条件：<code>while x &lt; 10</code>。"}]
+   {"t":"当步长“跳过”目标值时","task":"<pre class=\"code\">x = 1\nwhile x != 10:\n    x += 2</pre>","predict":{"q":"循环会结束吗？","o":["会，在 x = 10 时","不会——无限循环","会，在 x = 11 时","会报错"],"a":1},"result":"死循环","why":"x = 1, 3, 5, 7, 9, 11, 13…——永远不会恰好等于 10，条件 <code>x != 10</code> 始终为 True。","more":"更安全的条件：<code>while x &lt; 10</code>。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="无限循环与条件循环" data-sub="第 9.2 节">
   <h2>处理无限循环和条件循环</h2>
-  <p class="lead-p"><b>条件循环</b>——由条件控制何时停止的循环。<b>无限循环</b>则分两种：因错误而出现的（不好的）和有意编写、在内部用 <code>break</code> 停止的（有用的）。</p>
+  <p class="lead-p"><b>条件循环</b>是由条件控制何时停止的循环。<b>无限循环</b>分两种：因错误产生的（有害），以及有意编写、在内部用 <code>break</code> 终止的（有用）。</p>
 
   <h3>1. 意外的无限循环：安全实验</h3>
   <p>下面的程序忘了写更新那一行。运行它——几秒钟后编辑器会停止程序，并提示“无限循环”（执行约 300 万行后停止）。然后修正错误，点击 🧪 检查。</p>
@@ -845,7 +845,7 @@ print(s)
   </script></div>
   <div class="table-wrap"><div class="cap">表 9.2　意外出现无限循环的典型原因</div>
   <table><thead><tr><th>原因</th><th>示例</th><th>解决办法</th></tr></thead><tbody>
-    <tr><td>忘了更新</td><td><code>while i &lt;= 10: s += i</code></td><td>加上 <code>i += 1</code></td></tr>
+    <tr><td>忘了更新</td><td><code>while i &lt;= 10: s += i</code></td><td>添加 <code>i += 1</code></td></tr>
     <tr><td>更新的方向不对</td><td><code>while i &gt; 0: i += 1</code></td><td><code>i -= 1</code></td></tr>
     <tr><td>更新写在了块外面（缩进）</td><td><code>i += 1</code> 顶格写在最左边</td><td>把它缩进到循环体里面</td></tr>
     <tr><td><code>!=</code> 条件被“跳过”</td><td><code>while x != 10: x += 3</code></td><td><code>while x &lt; 10</code></td></tr>
@@ -1117,8 +1117,8 @@ else:
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td>条件中的变量没有在循环之前创建</td><td>NameError</td><td>给它一个初始值</td></tr>
-    <tr><td>没有更新 / 缩进不对</td><td>无限循环</td><td>在循环体内加上 <code>i += 1</code></td></tr>
-    <tr><td><code>continue</code> 放在更新之前（while）</td><td>无限循环</td><td>把更新放到循环体开头</td></tr>
+    <tr><td>没有更新 / 缩进不对</td><td>死循环</td><td>在循环体内加上 <code>i += 1</code></td></tr>
+    <tr><td><code>continue</code> 放在更新之前（while）</td><td>死循环</td><td>把更新放到循环体开头</td></tr>
     <tr><td><code>break</code> 在循环外面</td><td>SyntaxError: 'break' outside loop</td><td>break 只能用在循环内部</td></tr>
     <tr><td><code>while True</code> 内部没有 break 的条件</td><td>永远不会结束</td><td>至少要有一个能够到达的 break</td></tr>
     <tr><td>结束标志值也被计入了</td><td>和/个数不对</td><td>先检查，再累加</td></tr>
@@ -1155,7 +1155,7 @@ print(s)
       <tr><td><code>2</code></td><td>下一行读入金额；如果金额 ≤ 0——<code>Noto‘g‘ri summa</code>（金额无效），否则加到余额里并输出 <code>To‘ldirildi</code>（已充值）</td></tr>
       <tr><td><code>3</code></td><td>下一行读取金额；金额 ≤ 0 —— <code>Noto‘g‘ri summa</code>；超过余额 —— <code>Mablag‘ yetarli emas</code>；否则扣款并输出 <code>Pulni oling</code></td></tr>
       <tr><td><code>0</code></td><td><code>Xayr!</code>（再见！）并结束程序</td></tr>
-      <tr><td>其他</td><td><code>Noma’lum buyruq</code>（未知命令）</td></tr>
+      <tr><td>其他</td><td><code>Noma’lum buyruq</code></td></tr>
     </tbody></table></div>
     <p><b>提示：</b>金额无效时使用 <code>continue</code>——它会让程序回到等待下一条命令。</p>
     <div class="w-py" id="py-17" data-title="ATM 机" data-stdin="1\n3\n30000\n1\n0" data-rows="18">
@@ -1199,7 +1199,7 @@ while True:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>i = 5</code>；<code>while i &gt; 0: i -= 2</code>。循环会执行多少次？","o":["3","2","5","Cheksiz"],"a":0,"e":"i：5 → 3 → 1 → −1。三次迭代之后条件变为 False。"},
    {"q":"<code>break</code> 的作用是什么？","o":["彻底终止循环","跳过当前这次迭代","终止程序","重新检查条件"],"a":0,"e":"break——跳出循环；continue——进入下一次迭代。"},
    {"q":"<code>for i in range(5): if i == 2: continue</code> / <code>print(i, end=\"\")</code> 的结果是？","o":["0134","01","234","01234"],"a":0,"e":"只有 i = 2 被跳过。"},
@@ -1240,7 +1240,7 @@ while True:
    "商店收银：输入价格和数量的配对，价格为 0 表示结账结束。用 continue 跳过数量为 0 或负数的行。输出总金额，以及超过 500 000 时打 95 折（5% 折扣）后的最终金额。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行正确，循环一定会结束</td><td>2</td></tr>
     <tr><td>break / continue 使用得当</td><td>1</td></tr>
     <tr><td>考虑了边界情况（空输入、0、负数）</td><td>1</td></tr>
@@ -1252,10 +1252,10 @@ while True:
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>while</b>先检查条件；只要为 True，循环体就重复执行。</div>
-    <div><b>三条规则</b>初始值 → 条件 → 更新。缺一个就会出问题。</div>
+    <div><b>三条规则</b>初值 → 条件 → 更新。缺少任何一项都会出问题。</div>
     <div><b>for 还是 while</b>次数已知——for；“只要……”“直到……”——while。</div>
     <div><b>结束标志值</b>第一个值在循环之前读入，后面的值在循环体末尾读入。</div>
-    <div><b>无限循环</b>如果是错误——Ctrl + C；如果是有意的——while True + break。</div>
+    <div><b>无限循环</b>如果是错误造成的，按 Ctrl + C；如果是有意为之，用 while True + break。</div>
     <div><b>break</b>立即终止循环（最内层的循环）。</div>
     <div><b>continue</b>跳过迭代剩下的部分，进入下一次。在 while 中要注意更新语句。</div>
     <div><b>数据验证</b>在输入合理的值之前一直重新询问——条件循环的经典用法。</div>

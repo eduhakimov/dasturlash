@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "py", "title": "Python 中的算术运算与数学函数。Python 编程语言中比较运算符和逻辑运算符的应用", "lead": "Uzum购物车里的折扣、Payme的手续费、银行贷款的月供、“你能拿到奖学金吗？”这个问题的答案——这一切都由两类计算构成：<b>数值计算</b>（多少？）和<b>逻辑计算</b>（是还是否？）。本节课你将学习Python的算术运算、<code>math</code>模块、比较运算符和逻辑运算符，并把它们用到生活中的问题里。", "duration": "4学时（160分钟）", "goals": ["你能准确说出+、-、*、/、//、%、**运算及其结果类型（int还是float）", "你了解运算的优先级，能一步一步计算复杂的表达式", "你能正确使用abs()、round()、pow()、divmod()以及math模块的基本函数（sqrt、pi、ceil、floor、factorial、gcd、sin、cos）", "你能把贷款还款、体重指数、折扣、时间单位换算等生活中的计算编成程序", "你能讲解比较运算符（==、!=、<, >、<=, >=）、链式比较以及字符串比较的规则", "你能运用and、or、not运算符的真值表、优先级以及短路（short-circuit）特性", "你能把生活中的条件（闰年、发放贷款、登录）转换为逻辑表达式"], "plan": ["在Python中进行算术运算", "在Python中使用数学函数", "通过示例应用算术运算与数学函数", "比较运算符及其工作原理", "Python中的逻辑运算符", "基于实际示例进行分析"], "file": "05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "py", "title": "Python 中的算术运算与数学函数。Python 编程语言中比较运算符和逻辑运算符的应用", "lead": "Uzum购物车里的折扣、Payme的手续费、银行贷款的月供、“你能拿到奖学金吗？”这个问题的答案——这一切都由两类计算构成：<b>数值计算</b>（多少？）和<b>逻辑计算</b>（是还是否？）。本节课你将学习Python的算术运算、<code>math</code>模块、比较运算符和逻辑运算符，并把它们用到生活中的问题里。", "duration": "4学时（160分钟）", "goals": ["准确说出+、-、*、/、//、%、**运算及其结果类型（int还是float）", "你了解运算的优先级，能一步一步计算复杂的表达式", "正确使用abs()、round()、pow()、divmod()以及math模块的基本函数（sqrt、pi、ceil、floor、factorial、gcd、sin、cos）", "把贷款还款、体重指数、折扣、时间单位换算等生活中的计算编成程序", "讲解比较运算符（==、!=、<, >、<=, >=）、链式比较以及字符串比较的规则", "运用and、or、not运算符的真值表、优先级以及短路（short-circuit）特性", "把生活中的条件（闰年、发放贷款、登录）转换为逻辑表达式"], "plan": ["在Python中进行算术运算", "在Python中使用数学函数", "通过示例应用算术运算与数学函数", "比较运算符及其工作原理", "Python中的逻辑运算符", "基于实际示例进行分析"], "file": "05_Python_tilida_arifmetik_amallar_va_matematik_funksiyalar_bila.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -628,14 +628,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1 class="uzun">Python 中的算术运算与数学函数。Python 编程语言中比较运算符和逻辑运算符的应用</h1>
   <p class="lead">Uzum购物车里的折扣、Payme的手续费、银行贷款的月供、“你能拿到奖学金吗？”这个问题的答案——这一切都由两类计算构成：<b>数值计算</b>（多少？）和<b>逻辑计算</b>（是还是否？）。本节课你将学习Python的算术运算、<code>math</code>模块、比较运算符和逻辑运算符，并把它们用到生活中的问题里。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第5讲</b></span>
-    <span class="chip">⏱ <b>4学时（160分钟）</b></span>
+    <span class="chip">📘 <b>讲座 5</b></span>
+    <span class="chip">⏱ <b>4 学时（160 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 多少？与是还是否？</span>
+    <span class="chip">⚡ 是多少？以及是或否？</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能准确说出+、-、*、/、//、%、**运算及其结果类型（int还是float）</li><li>你了解运算的优先级，能一步一步计算复杂的表达式</li><li>你能正确使用abs()、round()、pow()、divmod()以及math模块的基本函数（sqrt、pi、ceil、floor、factorial、gcd、sin、cos）</li><li>你能把贷款还款、体重指数、折扣、时间单位换算等生活中的计算编成程序</li><li>你能讲解比较运算符（==、!=、 <, >, <=, >=）、链式比较以及字符串比较的规则</li><li>你能运用and、or、not运算符的真值表、优先级以及短路（short-circuit）特性</li><li>你能把生活中的条件（闰年、发放贷款、登录）转换为逻辑表达式</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Python中进行算术运算</li><li>在Python中使用数学函数</li><li>通过示例应用算术运算与数学函数</li><li>比较运算符及其工作原理</li><li>Python中的逻辑运算符</li><li>基于实际示例进行分析</li></ol></div></div><div class="pyto"><p>今天的课很长——4学时。但每隔10–15分钟就有一个交互块。尤其要在<b>“逐步计算”</b>和<b>“真值表”</b>小部件里多玩一玩：自己写表达式，观察Python是怎样“思考”的 🐍</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>准确说出+、-、*、/、//、%、**运算及其结果类型（int还是float）</li><li>你了解运算的优先级，能一步一步计算复杂的表达式</li><li>正确使用abs()、round()、pow()、divmod()以及math模块的基本函数（sqrt、pi、ceil、floor、factorial、gcd、sin、cos）</li><li>把贷款还款、体重指数、折扣、时间单位换算等生活中的计算编成程序</li><li>你能讲解比较运算符（==、!=、 <, >, <=, >=）、链式比较以及字符串比较的规则</li><li>运用and、or、not运算符的真值表、优先级以及短路（short-circuit）特性</li><li>把生活中的条件（闰年、发放贷款、登录）转换为逻辑表达式</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在Python中进行算术运算</li><li>在Python中使用数学函数</li><li>通过示例应用算术运算与数学函数</li><li>比较运算符及其工作原理</li><li>Python中的逻辑运算符</li><li>基于实际示例进行分析</li></ol></div></div><div class="pyto"><p>今天的课很长——4学时。但每隔10–15分钟就有一个交互块。尤其要在<b>“逐步计算”</b>和<b>“真值表”</b>小部件里多玩一玩：自己写表达式，观察Python是怎样“思考”的 🐍</p></div></section>
 <style>
 .m05-hl{background:rgba(var(--accent-rgb),.28);border-radius:6px;padding:1px 4px;color:var(--text);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.6)}
 .m05-st{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
@@ -689,10 +689,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td><code>**</code></td><td>次数</td><td><code>2 ** 10</code></td><td><code>1024</code></td><td>int（负指数 → float）</td><td>复利、面积</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">类型规则</span><p>如果操作数中<b>至少有一个是float</b>，结果也是float：<code>5 + 2.0</code> → <code>7.0</code>。而<code>/</code>总是返回float。因此<code>10 / 2</code> → <code>5.0</code>，但<code>10 // 2</code> → <code>5</code>。</p></div>
+  <div class="callout info"><span class="ct">类型规则</span><p>如果操作数中<b>至少有一个是 float</b>，结果也是 float：<code>5 + 2.0</code> → <code>7.0</code>。而 <code>/</code> 总是返回 float。因此 <code>10 / 2</code> → <code>5.0</code>，但 <code>10 // 2</code> → <code>5</code>。</p></div>
 
   <h3>/ 与 //：两种除法</h3>
-  <p>你和朋友们订了17个萨莫萨，每个盒子装5个。能装满几个整盒，还剩下几个？普通除法<code>17 / 5 = 3.4</code>回答不了这个问题。我们需要<b>整除</b>和<b>取余</b>。</p>
+  <p>你和朋友们订了 17 个烤包子，每盒装 5 个。能装满几盒，还剩几个？普通除法 <code>17 / 5 = 3.4</code> 回答不了这个问题。我们需要<b>整除</b>和<b>余数</b>。</p>
   <figure class="fig">
     <svg viewBox="0 0 640 150" role="img" aria-label="17除以5：3个完整的组，余2个">
       <g font-family="JetBrains Mono, monospace" font-size="13">
@@ -724,7 +724,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>能整除吗？</td><td><code>a % b == 0</code></td><td><code>2028 % 4 == 0</code> → True</td></tr>
   </tbody></table></div>
 
-  <div class="callout warn"><span class="ct">处理负数要小心</span><p>在Python中，<code>//</code>总是<b>向下</b>（朝负无穷方向）取整：<code>-7 // 2</code> → <code>-4</code>（不是−3！）。而余数的符号总是与除数相同：<code>-7 % 3</code> → <code>2</code>。此时<code>(-7 // 3) * 3 + (-7 % 3)</code> = <code>-9 + 2</code> = <code>-7</code>——等式依然成立。C++和Java中的结果并不相同，请记住这一点。</p></div>
+  <div class="callout warn"><span class="ct">处理负数要小心</span><p>在 Python 中，<code>//</code> 总是<b>向下</b>取整（朝负无穷方向）：<code>-7 // 2</code> → <code>-4</code>（不是 −3！）。余数则总是与除数同号：<code>-7 % 3</code> → <code>2</code>。这时 <code>(-7 // 3) * 3 + (-7 % 3)</code> = <code>-9 + 2</code> = <code>-7</code>，等式依然成立。C++ 和 Java 的结果不同，请记住这一点。</p></div>
 
   <h3>** ——乘方与“无限大”的整数</h3>
   <p>在Python中，整数的大小没有限制：<code>2 ** 100</code> → <code>1267650600228229401496703205376</code>。在许多语言中，这会引发“溢出”（overflow）错误。小数指数可以开方：<code>16 ** 0.5</code> → <code>4.0</code>，<code>27 ** (1/3)</code> → <code>3.0</code>。负指数会得到小数：<code>2 ** -1</code> → <code>0.5</code>。</p>
@@ -744,11 +744,11 @@ print("-7 // 2 =", -7 // 2, "  -7 % 3 =", -7 % 3)
   </script></div>
 
   <h3>运算的优先级</h3>
-  <p>当表达式中有多个运算时，Python按照学校数学中的顺序执行。同一优先级的运算<b>从左到右</b>执行。唯一的例外是<code>**</code>：它<b>从右到左</b>执行。</p>
+  <p>当表达式中有多个运算时，Python 按照和中学数学相同的顺序进行计算。优先级相同的运算<b>从左到右</b>执行。唯一的例外是 <code>**</code>：它<b>从右到左</b>执行。</p>
   <div class="table-wrap"><div class="cap">表5.3。算术运算的优先级（由高到低）</div>
-  <table><thead><tr><th>度</th><th>运算</th><th>专业方向</th><th>示例</th></tr></thead><tbody>
+  <table><thead><tr><th>度</th><th>运算</th><th>方向</th><th>示例</th></tr></thead><tbody>
     <tr><td>1</td><td><code>( )</code>括号</td><td>由内向外</td><td><code>(2 + 3) * 4</code> → 20</td></tr>
-    <tr><td>2</td><td><code>**</code>乘方</td><td>从右到左</td><td><code>2 ** 3 ** 2</code> → <code>2 ** 9</code> → 512</td></tr>
+    <tr><td>2</td><td><code>**</code> 乘方</td><td>从右到左</td><td><code>2 ** 3 ** 2</code> → <code>2 ** 9</code> → 512</td></tr>
     <tr><td>3</td><td><code>-x</code>、<code>+x</code>一元负号/正号</td><td>—</td><td><code>-2 ** 2</code> → <code>-(2 ** 2)</code> → -4</td></tr>
     <tr><td>4</td><td><code>*</code> <code>/</code> <code>//</code> <code>%</code></td><td>从左到右</td><td><code>100 / 4 / 5</code> → 5.0</td></tr>
     <tr><td>5</td><td><code>+</code> <code>-</code></td><td>从左到右</td><td><code>10 - 4 - 3</code> → 3</td></tr>
@@ -1065,11 +1065,11 @@ print()
 print("BMI =", round(bmi, 1))
 print("Me’yordami?", 18.5 <= bmi < 25)
   </script></div>
-  <div class="callout warn"><span class="ct">优先级陷阱</span><p>如果你写成<code>massa / boy * boy</code>——就错了！这等于<code>(massa / boy) * boy = massa</code>。正确的写法是：<code>massa / boy ** 2</code>或<code>massa / (boy * boy)</code>。最后一行中的<code>18.5 &lt;= bmi &lt; 25</code>是比较运算，我们将在主题5.4中学习。</p></div>
+  <div class="callout warn"><span class="ct">优先级陷阱</span><p>如果写成 <code>massa / boy * boy</code>，那就错了！它等于 <code>(massa / boy) * boy = massa</code>。正确写法是 <code>massa / boy ** 2</code> 或 <code>massa / (boy * boy)</code>。最后一行的 <code>18.5 &lt;= bmi &lt; 25</code> 是比较运算，我们将在 5.4 节学习。</p></div>
 
   <h3>例4。贷款月供（等额本息）</h3>
   <p>银行经常采用<b>等额本息</b>方案——每月还同样的金额。公式：</p>
-  <div class="callout def"><span class="ct">等额本息公式</span><p><code>oylik = S × r / (1 − (1 + r)<sup>−n</sup>)</code>，其中<b>S</b>——贷款金额，<b>r</b>——月利率（年利率 / 12 / 100），<b>n</b>——月数。在Python中：<code>S * r / (1 - (1 + r) ** -n)</code>。</p></div>
+  <div class="callout def"><span class="ct">等额本息公式</span><p><code>oylik = S × r / (1 − (1 + r)<sup>−n</sup>)</code>，其中 <b>S</b> 是贷款金额，<b>r</b> 是月利率（年利率 / 12 / 100），<b>n</b> 是月数。用 Python 写作：<code>S * r / (1 - (1 + r) ** -n)</code>。</p></div>
   <div class="widget" id="m05-kr">
     <div class="w-head"><span class="w-badge">计算器</span><span class="w-title">贷款模拟器</span></div>
     <p class="w-desc">拖动滑块——月供和多付的金额会立刻重新计算。下面是银行“大脑”的逻辑决策：<code>daromad * 0.5 &gt;= oylik</code>（还款额不超过收入的一半——这是为举例而取的条件）。</p>
@@ -1128,7 +1128,7 @@ print("Oxirgi avtobusda bo‘sh o‘rin:", (orin - talaba % orin) % orin)
   </script></div>
 
   <h3>例6。两点之间的距离</h3>
-  <p>Yandex Go或地图应用用勾股定理计算两点之间的直线距离：<code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code>。在Python中：<code>math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)</code>或者更简短的<code>math.hypot(x2 - x1, y2 - y1)</code>。</p>
+  <p>Yandex Go 或地图应用用勾股定理计算两点之间的直线距离：<code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code>。用 Python 写作：<code>math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)</code>，或者更简短的 <code>math.hypot(x2 - x1, y2 - y1)</code>。</p>
   <pre class="code"><span class="code-cap">距离</span><span class="tk">import</span> math
 x1, y1 = <span class="tn">1</span>, <span class="tn">2</span>
 x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
@@ -1155,7 +1155,7 @@ x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
   </tbody></table></div>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ 混淆 = 和 ==</h4><pre class="code">yosh = <span class="tn">18</span>     <span class="tc"># 赋值：把18放进盒子</span>
-yosh == <span class="tn">18</span>    <span class="tc"># 提问：yosh等于18吗？→ True</span></pre><p style="margin:0">一个<code>=</code>——是命令，两个<code>==</code>——是提问。</p></div>
+yosh == <span class="tn">18</span>    <span class="tc"># 提问：yosh等于18吗？→ True</span></pre><p style="margin:0">一个 <code>=</code> 是命令，两个 <code>==</code> 是提问。</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ 把结果保存到变量中</h4><pre class="code">voyaga_yetgan = yosh >= <span class="tn">18</span>
 <span class="tb">print</span>(voyaga_yetgan)        <span class="tc"># True</span>
 <span class="tb">print</span>(<span class="tb">type</span>(voyaga_yetgan))  <span class="tc"># &lt;class 'bool'&gt;</span></pre><p style="margin:0">比较的结果就是普通的bool值。</p></div>
@@ -1169,7 +1169,7 @@ yosh == <span class="tn">18</span>    <span class="tc"># 提问：yosh等于18�
 <span class="tb">print</span>(<span class="tn">1</span> &lt; <span class="tn">3</span> &gt; <span class="tn">2</span>)            <span class="tc"># True: 1 &lt; 3 and 3 &gt; 2（但不要这样写！）</span></pre>
 
   <h3>比较字符串</h3>
-  <p>字符串按<b>字典顺序</b>（词典序）逐个字母比较：第一个不同的字母决定结果。每个字符都有Unicode编码（<code>ord("A")</code> → 65，<code>ord("a")</code> → 97），比较正是按这些编码进行的。</p>
+  <p>字符串按<b>字典顺序</b>逐个字母比较：第一个不同的字母决定结果。每个字符都有一个 Unicode 编码（<code>ord("A")</code> → 65，<code>ord("a")</code> → 97），比较正是按这些编码进行的。</p>
   <div class="table-wrap"><div class="cap">表5.8。字符串及不同类型的比较</div>
   <table><thead><tr><th>表达式</th><th>结果</th><th>原因</th></tr></thead><tbody>
     <tr><td><code>"anor" &lt; "olma"</code></td><td><code>True</code></td><td>"a" (97) &lt; "o" (111)</td></tr>
@@ -1189,7 +1189,7 @@ yosh == <span class="tn">18</span>    <span class="tc"># 提问：yosh等于18�
    {"t":"大小写","task":"<p>输入：<code>print(\"Andijon\" &lt; \"andijon\", \"B\" &lt; \"a\")</code></p>","predict":{"q":"结果是什么？","o":["True True","False False","True False","False True"],"a":0},"result":"<code>True True</code>","why":"在Unicode中，大写拉丁字母（65–90）排在小写字母（97–122）之前。"},
    {"t":"浮点数的相等","task":"<p>输入：<code>print(0.1 * 3 == 0.3)</code></p>","predict":{"q":"结果是什么？","o":["True","False","0.3","错误"],"a":1},"result":"<code>False</code>","why":"<code>0.1 * 3</code> = 0.30000000000000004。不要用==比较float：用<code>abs(a - b) &lt; 1e-9</code>或<code>math.isclose(a, b)</code>。"}]
   </script></div>
-  <div class="w-py" id="py-10" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-10" data-title="实验" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 print(3 > 2 > 1, 3 > 2 == True)
 print(ord("A"), ord("a"))
@@ -1297,7 +1297,7 @@ print(ord("A"), ord("a"))
     <tr><td>8</td><td><code>and</code></td><td><code>a and b</code></td></tr>
     <tr><td>9</td><td><code>or</code></td><td><code>a or b</code></td></tr>
   </tbody></table></div>
-  <p>因此，在写<code>yosh &gt;= 18 and ball + bonus &gt; 80</code>时不需要括号：先算<code>ball + bonus</code>，再做两个比较，最后才是<code>and</code>。但是<code>a or b and c</code>——就是<code>a or (b and c)</code>！如有疑问——<b>就加上括号</b>，这也会让代码更易读。</p>
+  <p>因此在 <code>yosh &gt;= 18 and ball + bonus &gt; 80</code> 中不需要加括号：先算 <code>ball + bonus</code>，再做两个比较，最后才是 <code>and</code>。但 <code>a or b and c</code> 实际上是 <code>a or (b and c)</code>！拿不准时就<b>加上括号</b>，这样代码也更易读。</p>
 
   <h3>短路（short-circuit）</h3>
   <p>Python从左到右计算逻辑表达式，一旦结果确定就<b>停止</b>：</p>
@@ -1400,11 +1400,11 @@ print("Kredit tasdiqlandi:", tasdiq)
     <tr><td><code>o‘rtacha = a + b + c / 3</code></td><td>只有c被除以3</td><td><code>(a + b + c) / 3</code></td></tr>
     <tr><td><code>if x = 5</code>、<code>print(x = 5)</code></td><td>= 是赋值，不是提问</td><td><code>x == 5</code></td></tr>
     <tr><td><code>x == 1 or 2</code></td><td>始终为“真”（返回<code>2</code>）</td><td><code>x == 1 or x == 2</code></td></tr>
-    <tr><td><code>math.sqrt(16)</code>（没有import）</td><td>NameError: name 'math' is not defined</td><td>开头加上<code>import math</code></td></tr>
+    <tr><td><code>math.sqrt(16)</code>（没有import）</td><td>NameError: name 'math' is not defined</td><td>开头写 <code>import math</code></td></tr>
     <tr><td><code>math.sin(30)</code></td><td>是30弧度，不是30°</td><td><code>math.sin(math.radians(30))</code></td></tr>
     <tr><td><code>input() &gt; "9"</code></td><td>字符串是逐个字母比较的</td><td><code>int(input()) &gt; 9</code></td></tr>
     <tr><td><code>0.1 + 0.2 == 0.3</code></td><td>False——float的精度问题</td><td><code>math.isclose(0.1 + 0.2, 0.3)</code></td></tr>
-    <tr><td><code>a or b and c</code>（以为and先算）</td><td>实际上是<code>a or (b and c)</code></td><td>明确地加上括号</td></tr>
+    <tr><td><code>a or b and c</code>（以为and先算）</td><td>实际上是 <code>a or (b and c)</code></td><td>明确地加上括号</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞：平均分与奖学金" data-desc="程序输入三个分数（整数），输出平均分（保留1位小数），并输出“Stipendiya: True/False”（即“奖学金：True/False”）（平均分大于或等于86并且没有任何一门分数低于60——这是举例用的条件）。有4处错误。" data-stdin="90\n85\n88">
   <script type="text/plain" class="kod">
@@ -1436,10 +1436,10 @@ print("Stipendiya:", ortacha >= 86 and a >= 60 and b >= 60 and c >= 60)
     <li><code>and</code>——全部，<code>or</code>——至少一个，<code>not</code>——取反；结果一旦确定，计算就停止。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">🏦</span><b>银行评分</b>等额本息公式 + <code>yosh_mos and yuk_mos and not qarz_bor</code>。</div>
+    <div><span class="e">🏦</span><b>银行信用评分</b>年金公式 + <code>yosh_mos and yuk_mos and not qarz_bor</code>。</div>
     <div><span class="e">🛒</span><b>Uzum、Click</b>折扣百分比、手续费，以及<code>balans &gt;= summa</code>的检查。</div>
-    <div><span class="e">🎮</span><b>游戏</b><code>hp &lt;= 0 or vaqt == 0</code>——游戏结束；<code>%</code>——周期性事件（每5回合一次奖励）。</div>
-    <div><span class="e">🗺</span><b>地图</b><code>math.hypot</code>、<code>math.sin/cos</code>——距离与方向。</div>
+    <div><span class="e">🎮</span><b>游戏</b><code>hp &lt;= 0 or vaqt == 0</code>：游戏结束；<code>%</code>：周期性事件（每 5 回合一次奖励）。</div>
+    <div><span class="e">🗺</span><b>地图</b><code>math.hypot</code>、<code>math.sin/cos</code>：计算距离和方向。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"<code>math.ceil(7 / 2)</code>的结果是4。","a":true,"e":"3.5向上取整 → 4。"},
@@ -1531,7 +1531,7 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
     <details class="qa"><summary>/和//有什么区别？请举例。</summary><p><code>/</code>是精确除法，结果始终是float：7 / 2 = 3.5。<code>//</code>是整除，向下取整：7 // 2 = 3，−7 // 2 = −4。</p></details>
     <details class="qa"><summary>%运算符用在哪些实际问题中？</summary><p>判断奇偶和整除性、取末位数字、时间/钟点计算、周期性过程。</p></details>
     <details class="qa"><summary>说说算术运算的优先级。**有什么特别之处？</summary><p>() → ** → 一元负号 → * / // % → + −。**从右到左执行：2 ** 3 ** 2 = 2 ** 9；−2 ** 2 = −4。</p></details>
-    <details class="qa"><summary>如何使用math模块？列举它的5个函数。</summary><p><code>import math</code>，然后是<code>math.funksiya()</code>。sqrt、ceil、floor、factorial、gcd、sin、cos、radians、pi、log10。</p></details>
+    <details class="qa"><summary>如何使用math模块？列举它的5个函数。</summary><p>先写 <code>import math</code>，再用 <code>math.funksiya()</code>。sqrt、ceil、floor、factorial、gcd、sin、cos、radians、pi、log10。</p></details>
     <details class="qa"><summary>math.floor、math.ceil、int和round有什么区别？</summary><p>floor——向下，ceil——向上，int（trunc）——朝零截断，round——取最接近的整数（距离相等时取偶数）。</p></details>
     <details class="qa"><summary>列出比较运算符。它们返回什么类型的值？</summary><p>==、!=、&lt;、&gt;、&lt;=、&gt;=；结果——bool（True或False）。</p></details>
     <details class="qa"><summary>字符串是怎样比较的？为什么"10" &lt; "9"？</summary><p>按字典序，依据字符的Unicode编码，从左到右。第一个字符是"1"（49）和"9"（57）——49 &lt; 57。</p></details>
@@ -1553,7 +1553,7 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
   ["手机套餐：输入分钟数和套餐价格，计算月费；对于“费用是否超过50 000苏姆？”这个问题，输出True/False。","出租车：输入距离（公里）和时间（分钟）；价格 = 5000 + 公里数 × 2500 + 分钟数 × 300。输出条件“价格低于30 000并且距离超过10公里”的结果。","三角形：输入3条边；输出三角形是否存在、周长，以及按海伦公式（math.sqrt）计算的面积。","时间：输入分钟数；输出成“X kun Y soat Z daqiqa”的形式（即“X天Y小时Z分钟”），并检验“是否超过一周？”这个条件。","贷款：输入金额、年利率和期限，输出等额本息还款额；检验“还款额是否不超过收入的40%？”","存款：金额、年利率和年数；按复利S × (1 + p/100)ⁿ求最终金额，并输出“是否翻了一倍？”这个条件。","Aylana: radius kiritiladi; yuzi, uzunligi (math.pi) va «yuzi 100 dan kattami va radius butun sonmi (r % 1 == 0)?» shartini chiqaring.","考试：3门课的分数；输出平均分、最高分和最低分（max、min），以及条件“所有科目都高于55，或者平均分高于90”。","BMI：输入体重和身高；输出保留1位小数的BMI，以及是否属于4个类别中每一类（True/False）。","楼层：大楼有9层，每层4户。输入住户号码后，用//和%确定楼层和单元门；输出“是否是一层？”。","Trigonometriya: burchak (gradus) kiritiladi; sin, cos, tan ni 3 xona aniqlikda va «burchak o‘tkirmi (0 < a < 90)?» shartini chiqaring.","分数：输入两个分数的分子和分母；用math.gcd约分后输出它们的和，并检验“结果是否大于1？”这个条件。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>计算公式和结果正确，程序运行无误</td><td>2</td></tr>
     <tr><td>逻辑条件构造正确，并用边界值做了检验（至少3个测试）</td><td>1</td></tr>
     <tr><td>恰当地使用了math模块和内置函数</td><td>1</td></tr>

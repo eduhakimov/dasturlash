@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "用 List 存储和处理数据。添加、删除、查找和排序元素", "lead": "今天你将对列表“亲手操作”：统计小组成绩，管理播放列表，模拟排队，并编写你的第一个<b>排序算法</b>。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["你能把输入的一行转换成数字列表，并用 sum、max、min、len 计算统计量", "你能用循环遍历列表，按条件统计元素，并把元素收集到新的列表中", "你能用 append、insert、remove、pop 无差错地添加和删除元素", "你能用 in、index、count 解决查找和确定位置的题目", "你能用 sort、sorted、reverse 进行排序，并讲清楚冒泡排序算法", "你能找出并修正使用列表时的典型错误（sort() → None、在循环中删除元素）"], "plan": ["用 List 存储和处理数据", "元素的添加、删除、查找和排序"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "用 List 存储和处理数据。添加、删除、查找和排序元素", "lead": "今天你将对列表“亲手操作”：统计小组成绩，管理播放列表，模拟排队，并编写你的第一个<b>排序算法</b>。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["把输入的一行转换成数字列表，并用 sum、max、min、len 计算统计量", "用循环遍历列表，按条件统计元素，并把元素收集到新的列表中", "用 append、insert、remove、pop 无差错地添加和删除元素", "用 in、index、count 解决查找和确定位置的题目", "用 sort、sorted、reverse 进行排序，并讲清楚冒泡排序算法", "找出并修正使用列表时的典型错误（sort() → None、在循环中删除元素）"], "plan": ["用 List 存储和处理数据", "元素的添加、删除、查找和排序"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,12 +631,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 11</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 列表——你自己的数据库</span>
+    <span class="chip">⚡ 列表就是你的数据库</span>
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能把输入的一行转换成数字列表，并用 sum、max、min、len 计算统计量</li><li>你能用循环遍历列表，按条件统计元素，并把元素收集到新的列表中</li><li>你能用 append、insert、remove、pop 无差错地添加和删除元素</li><li>你能用 in、index、count 解决查找和确定位置的题目</li><li>你能用 sort、sorted、reverse 进行排序，并讲清楚冒泡排序算法</li><li>你能找出并修正使用列表时的典型错误（sort() → None、在循环中删除元素）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 List 存储和处理数据</li><li>元素的添加、删除、查找和排序</li></ol></div></div><div class="pyto"><p>每道题都先读一读<b>输入格式</b>：数字是在同一行输入，还是每个数字各占一行？一半的错误都出在这里。</p></div></section>
-<div class="hook"><b class="q">你的 Telegram“收藏消息”里有多少条消息？</b><p>每个应用内部都藏着成千上万个列表：Uzum Market 里的购物车，Click 里的支付记录，Instagram 里的关注者。应用会对它们<b>添加</b>元素、<b>删除</b>元素、<b>查找</b>所需的元素并<b>排序</b>（例如“先看便宜的”）。今天你就要用 Python 亲手完成这四种操作。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>把输入的一行转换成数字列表，并用 sum、max、min、len 计算统计量</li><li>用循环遍历列表，按条件统计元素，并把元素收集到新的列表中</li><li>用 append、insert、remove、pop 无差错地添加和删除元素</li><li>用 in、index、count 解决查找和确定位置的题目</li><li>用 sort、sorted、reverse 进行排序，并讲清楚冒泡排序算法</li><li>找出并修正使用列表时的典型错误（sort() → None、在循环中删除元素）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 List 存储和处理数据</li><li>元素的添加、删除、查找和排序</li></ol></div></div><div class="pyto"><p>每道题都先读一读<b>输入格式</b>：数字是在同一行输入，还是每个数字各占一行？一半的错误都出在这里。</p></div></section>
+<div class="hook"><b class="q">你的 Telegram“收藏消息”里有多少条消息？</b><p>每个应用内部都有成千上万个列表：Uzum Market 的购物车、Click 的支付记录、Instagram 的粉丝。应用向列表中<b>添加</b>元素、<b>删除</b>元素、<b>查找</b>需要的元素并进行<b>排序</b>（例如“价格从低到高”）。今天你将亲手在 Python 中完成这四种操作。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -699,7 +699,7 @@ print(f"O‘rtachadan yuqori: {yuqori} ta")
   </script></div>
 
   <h3>不用现成函数：自己找最大值</h3>
-  <p>理解 <code>max()</code> 内部发生了什么很重要——面试中经常会要求“不用 max() 来求”。思路是：先把第一个元素当作“目前最大的”，再把其余的和它比较。如果再记住下标，我们也就知道最大的元素<b>在哪里</b>了。</p>
+  <p>理解 <code>max()</code> 内部做了什么很重要：面试中常要求“不用 max() 求最大值”。思路是：先把第一个元素当作“目前最大值”，再让其余元素和它比较。如果同时记住下标，还能知道最大元素<b>在哪里</b>。</p>
   <div class="w-trace" data-title="最大的元素及其位置" data-stdin="14 9 27 3 27">
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
@@ -711,7 +711,7 @@ for i in range(1, len(a)):
         orni = i
 print("Eng katta:", eng, "| o‘rni:", orni + 1)
   </script></div>
-  <div class="callout info"><span class="ct">请注意</span><p>因为条件是 <code>&gt;</code>（严格大于），所以即使 27 出现了两次，保存的也是<b>第一个</b>的位置（3）。如果写成 <code>&gt;=</code>——保存的就会是最后一个（5）。<code>a.index(max(a))</code> 给出的也是第一个。</p></div>
+  <div class="callout info"><span class="ct">请注意</span><p>由于条件是 <code>&gt;</code>（严格大于），即使 27 出现两次，保留的也是<b>第一个</b>的位置（3）。如果写成 <code>&gt;=</code>，得到的就是最后一个（5）。<code>a.index(max(a))</code> 返回的同样是第一个。</p></div>
 
   <div class="w-trials" data-title="测试用例：先预测"><script type="application/json">
   [{"t":"平均值与除法","task":"<p>请写：<code>a = [4, 5, 5]</code>，<code>print(sum(a) / len(a))</code></p>","predict":{"q":"会输出什么？","o":["4","4.666666666666667","4.7","14"],"a":1},"result":"<code>4.666666666666667</code>","why":"<code>/</code> 总是返回 float，而且不会四舍五入。想要美观的显示，可以用 <code>f\"{x:.1f}\"</code> 或 <code>round(x, 1)</code>。"},
@@ -719,7 +719,7 @@ print("Eng katta:", eng, "| o‘rni:", orni + 1)
    {"t":"空列表","task":"<p>请写：<code>print(max([]))</code></p>","predict":{"q":"会发生什么？","o":["0","None","ValueError","[]"],"a":2},"result":"<b>ValueError</b>: max() iterable argument is empty","why":"空列表中没有最大的元素。所以在真实的程序中，要先用 <code>if a:</code> 检查。"},
    {"t":"count()","task":"<p>请写：<code>print([5, 4, 5, 3, 5].count(5))</code></p>","predict":{"q":"结果是？","o":["3","1","0","[0, 2, 4]"],"a":0},"result":"<code>3</code>","why":"count(x)——返回 x 在列表中出现了多少次。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-rows="5" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-2" data-title="实验" data-rows="5" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 a = [4, 5, 5]
 print(sum(a) / len(a))
@@ -804,7 +804,7 @@ print("Jami:", jami)
   #a11-sim .a11-maq{padding:10px 14px;border-radius:12px;border:1px dashed var(--line);margin-bottom:12px;font-size:.93rem}
   </style>
   <div class="widget" id="a11-sim">
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">List 方法实验室</span><span class="w-score" id="a11-ball"></span></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">列表方法实验室</span><span class="w-score" id="a11-ball"></span></div>
     <p class="w-desc">输入值（需要时再输入下标），点击方法按钮。下方会像 Python 控制台一样显示命令和结果。在“🎯 目标”模式下，用最少的操作把列表变成给定的样子。</p>
     <div class="a11-maq" id="a11-maqsad">🎯 目标模式已关闭。你可以自由尝试，或者点击“目标”按钮。</div>
     <div class="a11-q" id="a11-qator"></div>
@@ -918,7 +918,7 @@ print("Jami:", jami)
   <h3>示例题：用命令控制的播放列表管理器</h3>
   <p><b>题目。</b>程序要依次对播放列表执行命令：<code>+ Nom</code>——添加到末尾，<code>- Nom</code>——删除（如果没有——输出“… topilmadi”，即“……未找到”），<code>?</code>——按排序后的状态显示。这是 Telegram 机器人所用的“响应命令”模型的小型版本。</p>
   <ol class="steps">
-    <li><div class="st-title">读入命令的条数</div><p><code>n = int(input())</code>，然后用 <code>for _ in range(n)</code> 读入每一行命令。</p></li>
+    <li><div class="st-title">读入命令的条数</div><p>先写 <code>n = int(input())</code>，再用 <code>for _ in range(n)</code> 逐行读取命令。</p></li>
     <li><div class="st-title">把命令拆成几段</div><p><code>q = input().split()</code>：<code>q[0]</code>——符号（<code>+</code>、<code>-</code>、<code>?</code>），<code>q[1]</code>——歌曲名。</p></li>
     <li><div class="st-title">每个符号对应各自的操作</div><p><code>if / elif</code>：添加——<code>append</code>；删除——先用 <code>in</code> 检查，再 <code>remove</code>；显示——<code>sorted()</code>（不要破坏原来的顺序）。</p></li>
   </ol>
@@ -963,7 +963,7 @@ print(a)
    {"t":"insert() 超出范围","task":"<p>请写：<code>a = [1, 2]</code>，<code>a.insert(10, 9)</code>，<code>print(a)</code></p>","predict":{"q":"会发生什么？","o":["IndexError","[1, 2, 9]","[9, 1, 2]","[1, 2, None, …, 9]"],"a":1},"result":"<code>[1, 2, 9]</code>","why":"如果 insert() 的下标大于列表长度，元素就会直接放到末尾——不会报错。"},
    {"t":"pop(0)——队列","task":"<p>请写：<code>q = [\"Aziz\", \"Malika\"]</code>，<code>print(q.pop(0), q)</code></p>","predict":{"q":"结果是？","o":["Aziz ['Malika']","Malika ['Aziz']","0 ['Aziz', 'Malika']","错误"],"a":0},"result":"<code>Aziz ['Malika']</code>","why":"pop(0) 删除并返回第一个元素——队伍中的第一个人得到了服务。"}]
   </script></div>
-  <div class="w-py" id="py-8" data-title="实验室" data-rows="5" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-8" data-title="实验" data-rows="5" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 a = [3, 1, 2]
 print(a.sort())
@@ -1057,7 +1057,7 @@ print("Navbatda:", navbat)
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
     <tr><td><code>a = a.sort()</code></td><td>a = None，下一行出现 TypeError</td><td><code>a.sort()</code></td></tr>
-    <tr><td>在循环中使用 <code>a.remove(x)</code>（for x in a）</td><td>有些元素会被“跳过”</td><td>把需要的元素收集到新的列表中</td></tr>
+    <tr><td>在循环内调用 <code>a.remove(x)</code>（for x in a）</td><td>有些元素会被“跳过”</td><td>把需要的元素收集到新的列表中</td></tr>
     <tr><td><code>a.index(x)</code>——x 不存在</td><td>ValueError</td><td>先用 <code>if x in a:</code> 检查</td></tr>
     <tr><td><code>a.pop(0)</code>——空列表</td><td>IndexError: pop from empty list</td><td>用 <code>if a:</code> 检查</td></tr>
     <tr><td>用 <code>input().split()</code> 得到的数进行计算</td><td>TypeError 或排序不正确</td><td><code>map(int, …)</code></td></tr>
@@ -1098,7 +1098,7 @@ print(musbat)
   <div class="boss">
     <h3>Boss level：“奥林匹克竞赛排名” <span class="xp">+60 XP</span></h3>
     <p>输入大学竞赛的成绩：第 1 行是参赛人数 <code>n</code>，接下来 <code>n</code> 行是“Ism ball”（姓名 分数）。程序要按分数降序输出排行榜：<code>1. Ism — ball</code>。如果分数相同，<b>先输入的</b>参赛者排在前面。最后输出 <code>O‘rtacha: X.X</code> 这一行（平均分）。</p>
-    <p><b>条件：</b>把姓名和分数保存在两个平行的列表中。提示：每一步找出最高分的下标（<code>index(max(…))</code>），输出它，并对两个列表都执行 <code>pop()</code>——这就是“选择排序”（selection sort）的思想。</p>
+    <p><b>题目：</b>用两个平行列表保存姓名和分数。提示：每一步找出最高分的下标（<code>index(max(…))</code>），输出后用 <code>pop()</code> 从两个列表中同时删除。这就是“选择排序”（selection sort）的思想。</p>
     <div class="w-py" id="py-15" data-title="奥林匹克竞赛排名" data-stdin="4\nAziz 85\nMalika 97\nJasur 85\nDilnoza 91" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1159,7 +1159,7 @@ print(f"O‘rtacha: {ortacha:.1f}")
   ["购物清单：用命令（“+ non”、“- sut”、“?”）管理列表（non = 面包，sut = 牛奶）；最后按字母顺序输出商品及其数量。","奖学金：10 名学生的 GPA（小数）。输出最高的 3 个、平均值，以及高于 3.5 的人数。","足球联赛：各队积分列表。对积分排序，输出冠军和最后一名球队的积分，以及是否有积分相同的球队。","Telegram 频道：帖子的浏览量。删除浏览量低于平均值的帖子（得到新列表），并把其余的按降序输出。","图书馆排队：用“+ Ism”（Ism = 姓名）和“-”命令管理队伍；每个人借书时输出“Ism kitob oldi”（某某借到了书）；最后输出队伍里剩下的人。","气温记录：14 天的气温。求最长的连续温暖（>0）的天数，以及最大的单日温差（相邻两天之间）。","Uzum Market 购物车：商品价格。用冒泡排序自己排序（不使用 sort），然后输出最便宜的 3 个。","考试：分数列表。用 count() 统计每个成绩（5、4、3、2）的学生人数（86+ → 5，71–85 → 4，56–70 → 3，其余 → 2）。","播放列表：歌曲列表和命令“boshiga Nom”（加到开头）、“oxiriga Nom”（加到末尾）、“ochir Nom”（删除）、“teskari”（反转）。每条命令之后输出列表。","出租车：每日订单金额列表。不用 max/min，找出最大和最小的订单金额及其序号。","体育：100 米跑的成绩（秒，小数）。把成绩按升序排序，输出金牌、银牌、铜牌的成绩。","班级点名册：姓名列表和缺席名单。输出上课学生的名单（用 remove 去掉缺席者）和出勤百分比。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误，对不同的输入都给出正确的结果</td><td>2</td></tr>
     <tr><td>添加、删除、查找或排序操作使用正确且安全（带有 in / if a: 检查）</td><td>1</td></tr>
     <tr><td>循环和累加器组织得当</td><td>1</td></tr>
@@ -1175,9 +1175,9 @@ print(f"O‘rtacha: {ortacha:.1f}")
     <div><b>手写 max</b>“目前最大的” + 比较；保存下标，就知道它的位置。</div>
     <div><b>添加</b>append——添加到末尾，insert——放到指定位置（超出范围则放到末尾）。</div>
     <div><b>删除</b>remove——按值，pop——按下标并返回；先检查。</div>
-    <div><b>查找</b>in——有没有？index——在哪里？count——出现几次？</div>
+    <div><b>查找</b>in：有没有？index：在哪里？count：出现几次？</div>
     <div><b>排序</b>sort()——就地（返回 None），sorted()——副本，reverse=True——降序。</div>
-    <div><b>算法</b>冒泡排序：交换相邻的元素对，最大的移到末尾。</div>
+    <div><b>算法</b>冒泡排序：交换相邻元素对，最大值被移到末尾。</div>
   </div>
 </section>
 <section class="final" id="natija">

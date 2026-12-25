@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "Работа с переменными и типами данных. Типы данных int, float, str, bool и их преобразование", "lead": "Баланс в кошельке Payme — <code>int</code>, ваш GPA — <code>float</code>, ваше имя — <code>str</code>, ответ на вопрос «карта заблокирована?» — <code>bool</code>. Внутри каждого приложения живут тысячи переменных таких типов. В этом занятии вы «вручную» поработаете с переменными: поменяете значения, будете накапливать, проверять тип и — самое главное — переводить из одного типа в другой <b>без ошибок</b>.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете создавать переменную, обновлять её значение (+=, -=, *=) и менять местами два значения", "вы сможете определять тип любого значения с помощью type() и type(x).__name__", "вы сможете заранее сказать, какие значения принимают функции int(), float(), str(), bool() и когда они вызывают ValueError", "вы сможете объяснить разницу между int() (отбрасывание) и round() (округление) и проблему точности float", "вы сможете правильно преобразовывать в число значения, введённые пользователем, например «4,5»", "вы сможете выполнить не менее 8 заданий с тестами"], "plan": ["Работа с переменными и типами данных", "Типы данных int, float, str, bool и их преобразование"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "Работа с переменными и типами данных. Типы данных int, float, str, bool и их преобразование", "lead": "Баланс в кошельке Payme — <code>int</code>, ваш GPA — <code>float</code>, ваше имя — <code>str</code>, ответ на вопрос «карта заблокирована?» — <code>bool</code>. Внутри каждого приложения живут тысячи переменных таких типов. В этом занятии вы «вручную» поработаете с переменными: поменяете значения, будете накапливать, проверять тип и — самое главное — переводить из одного типа в другой <b>без ошибок</b>.", "duration": "2 академических часа (80 минут)", "goals": ["создавать переменную, обновлять её значение (+=, -=, *=) и менять местами два значения", "определять тип любого значения с помощью type() и type(x).__name__", "заранее сказать, какие значения принимают функции int(), float(), str(), bool() и когда они вызывают ValueError", "объяснить разницу между int() (отбрасывание) и round() (округление) и проблему точности float", "правильно преобразовывать в число значения, введённые пользователем, например «4,5»", "выполнить не менее 8 заданий с тестами"], "plan": ["Работа с переменными и типами данных", "Типы данных int, float, str, bool и их преобразование"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -628,14 +628,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1 class="uzun">Работа с переменными и типами данных. Типы данных int, float, str, bool и их преобразование</h1>
   <p class="lead">Баланс в кошельке Payme — <code>int</code>, ваш GPA — <code>float</code>, ваше имя — <code>str</code>, ответ на вопрос «карта заблокирована?» — <code>bool</code>. Внутри каждого приложения живут тысячи переменных таких типов. В этом занятии вы «вручную» поработаете с переменными: поменяете значения, будете накапливать, проверять тип и — самое главное — переводить из одного типа в другой <b>без ошибок</b>.</p>
   <div class="meta">
-    <span class="chip"><b>📘 Практическое занятие 4</b></span>
-    <span class="chip"><b>2 академических часа (80 минут)</b></span>
-    <span class="chip"><b>Python 3</b> · работает в браузере</span>
-    <span class="chip"></span>У каждого значения свой тип
+    <span class="chip">📘 <b>Практическое занятие 4</b></span>
+    <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
+    <span class="chip">🐍 <b>Python 3</b> · работает в браузере</span>
+    <span class="chip">⚡ У каждого значения свой тип</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете создавать переменную, обновлять её значение (+=, -=, *=) и менять местами два значения</li><li>вы сможете определять тип любого значения с помощью type() и type(x).__name__</li><li>вы сможете заранее сказать, какие значения принимают функции int(), float(), str(), bool() и когда они вызывают ValueError</li><li>вы сможете объяснить разницу между int() (отбрасывание) и round() (округление) и проблему точности float</li><li>вы сможете правильно преобразовывать в число значения, введённые пользователем, например «4,5»</li><li>вы сможете выполнить не менее 8 заданий с тестами</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Работа с переменными и типами данных</li><li>Типы данных int, float, str, bool и их преобразование</li></ol></div></div><div class="pyto"><p>Сегодняшняя «волшебная палочка» — <code>type()</code>. Если результат оказался неожиданным, первым делом напишите <code>print(type(x))</code>. В 80% случаев проблема здесь — тип оказывается не тем.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>создавать переменную, обновлять её значение (+=, -=, *=) и менять местами два значения</li><li>определять тип любого значения с помощью type() и type(x).__name__</li><li>заранее сказать, какие значения принимают функции int(), float(), str(), bool() и когда они вызывают ValueError</li><li>объяснить разницу между int() (отбрасывание) и round() (округление) и проблему точности float</li><li>правильно преобразовывать в число значения, введённые пользователем, например «4,5»</li><li>выполнить не менее 8 заданий с тестами</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Работа с переменными и типами данных</li><li>Типы данных int, float, str, bool и их преобразование</li></ol></div></div><div class="pyto"><p>Сегодняшняя «волшебная палочка» — <code>type()</code>. Если результат оказался неожиданным, первым делом напишите <code>print(type(x))</code>. В 80% случаев проблема здесь — тип оказывается не тем.</p></div></section>
 <div class="hook"><b class="q">Почему банковское приложение превратило 9.95 доллара в 994 цента?</b><p>Программист написал <code>int(9.95 * 100)</code>. Ожидаемый результат — 995 центов. Фактический — <b>994</b>! Один цент — пустяк, но на миллионе транзакций это большие деньги. Причина — во внутреннем устройстве типа <code>float</code> и в том, как работает <code>int()</code>. Сегодня мы изучим типы так глубоко, что вы никогда не допустите такой ошибки.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -663,7 +663,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td><code>int</code></td><td><code>2026</code>, <code>-15</code></td><td>возраст, баланс (в сумах), число поездок</td><td><code>int("42")</code> → 42</td><td><code>0</code></td></tr>
     <tr><td><code>float</code></td><td><code>3.75</code>, <code>-0.5</code></td><td>GPA, температура, курс валюты</td><td><code>float("3.5")</code> → 3.5</td><td><code>0.0</code></td></tr>
     <tr><td><code>str</code></td><td><code>"Aziz"</code>, <code>"42"</code></td><td>имя, телефон, номер карты</td><td><code>str(42)</code> → "42"</td><td><code>""</code> (пустая строка)</td></tr>
-    <tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>оплачено ли? в сети ли?</td><td><code>bool(1)</code> → True</td><td><code>False</code></td></tr>
+    <tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>оплачено ли? онлайн ли?</td><td><code>bool(1)</code> → True</td><td><code>False</code></td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Почему номер карты — str?</span><p>Номер карты, телефон, серия паспорта — <b>состоят из цифр, но не являются числами</b>. С ними не производят вычислений, а нули в начале важны (<code>int("0090")</code> → 90 — ноль потерялся!). Поэтому они хранятся как <code>str</code>. Простое правило: <b>«имеет ли смысл складывать или считать среднее?»</b> Если нет — str.</p></div>
 </section>
@@ -686,7 +686,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p>Задача: начальный баланс 50 000 сум. На карту поступило 80 000 сум, затем сделана покупка на 35 000 сум, после чего 2% от покупки вернулись в виде кешбэка. Следите за балансом после каждого этапа.</p>
   <ol class="steps">
     <li><div class="st-title">Создайте переменную</div><p><code>balans = 50000</code> — значение целое, поэтому тип — <code>int</code>.</p></li>
-    <li><div class="st-title">Пополнение и покупка</div><p><code>balans += 80000</code>, затем <code>balans -= 35000</code>. После каждого значение меняется, а имя остаётся прежним.</p></li>
+    <li><div class="st-title">Пополнение и покупка</div><p><code>balans += 80000</code>, затем <code>balans -= 35000</code>. После каждой операции значение меняется, а имя остаётся тем же.</p></li>
     <li><div class="st-title">Вычислите кешбэк</div><p><code>keshbek = 35000 * 0.02</code>. Здесь int умножен на float — результат <code>float</code>: <code>700.0</code>.</p></li>
     <li><div class="st-title">Понаблюдайте, как тип «заражает»</div><p>После <code>balans += keshbek</code> баланс тоже становится <code>float</code>: <code>95700.0</code>. Одно float делает float всё выражение. Для денег это неприятно — чтобы хранить сумы как целое число, используем <code>int(keshbek)</code>.</p></li>
   </ol>
@@ -716,7 +716,7 @@ ism, yosh = <span class="ts">"Aziz"</span>, <span class="tn">18</span>   <span c
    {"t":"Динамическая типизация","task":"<p>Напишите: <code>x = 5</code>, <code>x = \"besh\"</code>, <code>print(x, type(x))</code></p>","predict":{"q":"Что сделает Python?","o":["Выдаст TypeError","besh &lt;class 'str'&gt;","5 &lt;class 'int'&gt;","5besh"],"a":1},"result":"<code>besh &lt;class 'str'&gt;</code>","why":"В Python переменная — это просто ярлык. Его можно «приклеить» к новому значению любого типа. Но на практике так не делайте — код запутается."},
    {"t":"Добавление к строке","task":"<p>Напишите: <code>xabar = \"Salom\"</code>, <code>xabar += \"!\" * 3</code>, <code>print(xabar)</code></p>","predict":{"q":"Результат?","o":["Salom!!!","Salom!","Salom 3","Ошибка"],"a":0},"result":"<code>Salom!!!</code>","why":"Сначала вычисляется правая часть: <code>\"!\" * 3</code> → <code>\"!!!\"</code>, затем она присоединяется к концу xabar."}]
   </script></div>
-  <div class="w-py" id="py-1" data-title="Лаборатория" data-desc="Выполняйте проверки здесь." data-rows="5">
+  <div class="w-py" id="py-1" data-title="Лабораторная" data-desc="Выполняйте проверки здесь." data-rows="5">
   <script type="text/plain" class="kod">
 x = 10
 x /= 2
@@ -777,7 +777,7 @@ print(f"Bonus x2: {ochko}")
 
 <section class="sec" data-toc="Типы и преобразование" data-sub="Пункт 4.2">
   <h2>Типы данных int, float, str, bool и их преобразование</h2>
-  <p class="lead-p">Преобразование типов — повседневная работа программиста: пользователь всегда вводит <b>текст</b>, а вы считаете с <b>числами</b> и результат снова выводите как <b>текст</b>. Нужно знать, что каждая функция «съест», а от чего «отравится».</p>
+  <p class="lead-p">Преобразование типов — повседневная работа программиста: пользователь всегда вводит <b>текст</b>, вы считаете с <b>числом</b>, а результат снова выводите как <b>текст</b>. Нужно знать, что каждая функция «ест» и чем она «отравляется».</p>
 
   <div class="table-wrap"><div class="cap">Таблица 4.3. Преобразование типов: что работает, что вызывает ошибку</div>
   <table><thead><tr><th>Выражение</th><th>Результат</th><th>Пояснение</th></tr></thead><tbody>
@@ -873,7 +873,7 @@ print(f"{0.1 + 0.2:.2f}")
    {"t":"Арифметика bool","task":"<p>Напишите: <code>print(True + True + False, type(True + 1))</code></p>","predict":{"q":"Результат?","o":["2 &lt;class 'int'&gt;","TrueTrueFalse","Ошибка","1 &lt;class 'bool'&gt;"],"a":0},"result":"<code>2 &lt;class 'int'&gt;</code>","why":"True = 1, False = 0. Результат арифметической операции с bool — int. Это свойство пригодится при подсчётах вроде «сколько условий выполнено?»."},
    {"t":"Банковское округление","task":"<p>Напишите: <code>print(round(0.5), round(1.5), round(2.5))</code></p>","predict":{"q":"Результат?","o":["1 2 3","0 2 2","0 1 2","1 2 2"],"a":1},"result":"<code>0 2 2</code>","why":"Python округляет «половину к чётному» (banker’s rounding): 0.5 → 0, 1.5 → 2, 2.5 → 2. Это сделано, чтобы при множестве округлений ошибки не накапливались."}]
   </script></div>
-  <div class="w-py" id="py-6" data-title="Лаборатория" data-desc="Выполняйте проверки здесь." data-rows="5">
+  <div class="w-py" id="py-6" data-title="Лабораторная" data-desc="Выполняйте проверки здесь." data-rows="5">
   <script type="text/plain" class="kod">
 print(int(float("7.8")))
   </script></div>

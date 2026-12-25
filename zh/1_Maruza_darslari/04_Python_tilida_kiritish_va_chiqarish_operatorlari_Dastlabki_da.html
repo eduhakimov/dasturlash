@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "py", "title": "Python 中的输入和输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算", "lead": "Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：<b>输入</b>、<b>在内存中存储</b>和<b>输出</b>。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。所有代码都能在本页面内直接运行。", "duration": "4学时（160分钟）", "goals": ["你能用print()函数按需要的格式输出文本、数字和多个值（sep、end、f字符串）", "你能用input()函数从用户处获取数据，并把它转换为所需的类型", "你能按“输入 → 处理 → 输出”的顺序独立编写最初的程序", "你能创建变量、修改其值，并运用命名规则", "你能区分int、float、str、bool类型，并用type()进行检查", "你能避免类型运算以及用int()、float()、str()转换类型时出现的错误"], "plan": ["Python中的输入语句", "Python中的输出语句", "编写最初的程序", "变量的概念及其在Python中的使用", "数据类型概述", "对数据类型执行的运算"], "file": "04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "py", "title": "Python 中的输入和输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算", "lead": "Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：<b>输入</b>、<b>在内存中存储</b>和<b>输出</b>。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。所有代码都能在本页面内直接运行。", "duration": "4学时（160分钟）", "goals": ["用print()函数按需要的格式输出文本、数字和多个值（sep、end、f字符串）", "用input()函数从用户处获取数据，并把它转换为所需的类型", "按“输入 → 处理 → 输出”的顺序独立编写最初的程序", "创建变量、修改其值，并运用命名规则", "区分int、float、str、bool类型，并用type()进行检查", "避免类型运算以及用int()、float()、str()转换类型时出现的错误"], "plan": ["Python中的输入语句", "Python中的输出语句", "编写最初的程序", "变量的概念及其在Python中的使用", "数据类型概述", "对数据类型执行的运算"], "file": "04_Python_tilida_kiritish_va_chiqarish_operatorlari_Dastlabki_da.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -628,20 +628,20 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1 class="uzun">Python 中的输入和输出语句。编写最初的程序。变量的概念、命名规则、数据类型及其运算</h1>
   <p class="lead">Telegram机器人会询问你的名字，并回复“你好，Aziz！”。商店应用会询问价格并计算折扣。所有这类程序都由三块砖搭建而成：<b>输入</b>、<b>在内存中存储</b>和<b>输出</b>。本节课你将学习用print()和input()与计算机“对话”，把数据放入变量，并了解数据类型。所有代码都能在本页面内直接运行。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第4讲</b></span>
-    <span class="chip">⏱ <b>4学时（160分钟）</b></span>
+    <span class="chip">📘 <b>讲座 4</b></span>
+    <span class="chip">⏱ <b>4 学时（160 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
     <span class="chip">⚡ 与计算机的第一次对话</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能用print()函数按需要的格式输出文本、数字和多个值（sep、end、f字符串）</li><li>你能用input()函数从用户处获取数据，并把它转换为所需的类型</li><li>你能按“输入 → 处理 → 输出”的顺序独立编写最初的程序</li><li>你能创建变量、修改其值，并运用命名规则</li><li>你能区分int、float、str、bool类型，并用type()进行检查</li><li>你能避免类型运算以及用int()、float()、str()转换类型时出现的错误</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Python中的输入语句</li><li>Python中的输出语句</li><li>编写最初的程序</li><li>变量的概念及其在Python中的使用</li><li>数据类型概述</li><li>对数据类型执行的运算</li></ol></div></div><div class="pyto"><p>你好！我是Pyto——你的Python伙伴 🐍。不要害怕修改代码块里的代码：<b>↺ 原始代码</b>按钮会把一切恢复原样。出错了——我来给你讲解。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用print()函数按需要的格式输出文本、数字和多个值（sep、end、f字符串）</li><li>用input()函数从用户处获取数据，并把它转换为所需的类型</li><li>按“输入 → 处理 → 输出”的顺序独立编写最初的程序</li><li>创建变量、修改其值，并运用命名规则</li><li>区分int、float、str、bool类型，并用type()进行检查</li><li>避免类型运算以及用int()、float()、str()转换类型时出现的错误</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Python中的输入语句</li><li>Python中的输出语句</li><li>编写最初的程序</li><li>变量的概念及其在Python中的使用</li><li>数据类型概述</li><li>对数据类型执行的运算</li></ol></div></div><div class="pyto"><p>你好！我是 Pyto，你的 Python 学习伙伴 🐍。不要害怕改动代码块里的代码：<b>↺ 原始代码</b>按钮可以让一切复原。如果报错，我会给你解释。</p></div></section>
 <div class="hook"><b class="q">计算机是怎样和你“对话”的？</b><p>你手机上的每个应用都做三件事：向你<b>询问</b>某些内容（输入），把它<b>记住并进行计算</b>（变量），然后<b>显示</b>结果（输出）。在Python中，完成这些只需要两个函数：<code>input()</code>和<code>print()</code>。今天你将把这两个都掌握。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，然后点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"函数（function）","d":"执行某项特定工作的现成命令。名称后面要加括号：<code>print()</code>、<code>input()</code>、<code>type()</code>。"},
    {"t":"参数（Argument）","d":"在括号内传给函数的值：<code>print(\"Salom\")</code>中的<code>\"Salom\"</code>。"},
@@ -805,7 +805,7 @@ print(f"Siz 2026-yilda {yosh} yoshga to‘lasiz")
   </figure>
 
   <h3>赋值：=号不是“等于”</h3>
-  <p>在Python中，<code>=</code>号的意思是<b>“计算右边，放进左边的盒子里”</b>。因此，在数学中毫无意义的<code>x = x + 1</code>在Python中十分自然：“把x原来的值加1，再把结果写回x”。在可视化工具中观察一下：</p>
+  <p>在 Python 中，<code>=</code> 号的意思是<b>“计算右边的值，再放进左边的盒子里”</b>。所以在数学里毫无意义的 <code>x = x + 1</code>，在 Python 里却非常自然：“把 x 的旧值加 1，再把结果写回 x”。请在可视化工具中观察：</p>
   <div class="w-trace" data-title="盒子里的值是怎样变化的？">
   <script type="text/plain" class="kod">
 ball = 10
@@ -846,7 +846,7 @@ print(ball, a, b)
     <tr><td><code>str</code></td><td>字符串、文本（string）</td><td><code>"Aziz"</code>、<code>'A'</code>、<code>"123"</code></td><td>姓名、地址、电话号码</td></tr>
     <tr><td><code>bool</code></td><td>逻辑值</td><td><code>True</code>、<code>False</code></td><td>在线吗？付款了吗？有订阅吗？</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">注意</span><p>小数使用<b>小数点</b>：<code>3.5</code>。如果用逗号书写（<code>3,5</code>），Python会把它理解为<b>两个独立的数</b>。而<code>"123"</code>因为放在引号里，所以不是数字，而是<b>文本</b>。</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>小数要用<b>小数点</b>：<code>3.5</code>。如果用逗号写（<code>3,5</code>），Python 会把它理解为<b>两个独立的数</b>。而 <code>"123"</code> 带有引号，所以不是数字，而是<b>文本</b>。</p></div>
   <p>可以用<code>type()</code>函数查看值的类型。运行后，把结果与表格对照：</p>
   <div class="w-py" id="py-6" data-title="用type()判断类型">
   <script type="text/plain" class="kod">
@@ -866,7 +866,7 @@ print(type(7 / 2))
   <h2>对数据类型执行的运算</h2>
   <p class="lead-p">同一个运算在不同类型上的表现不同。例如，<code>+</code>对数字是<b>相加</b>，对文本则是<b>连接</b>。如果类型混用，Python会报错或给出意想不到的结果。</p>
   <div class="table-wrap"><div class="cap">表4.4。按类型区分的运算</div>
-  <table><thead><tr><th>表达式</th><th>结果</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>表达式</th><th>结果</th><th>讲解</th></tr></thead><tbody>
     <tr><td><code>5 + 3</code></td><td><code>8</code></td><td>int + int → int</td></tr>
     <tr><td><code>5 + 2.5</code></td><td><code>7.5</code></td><td>int + float → float</td></tr>
     <tr><td><code>"5" + "3"</code></td><td><code>"53"</code></td><td>str + str → 连接（拼接）</td></tr>
@@ -933,7 +933,7 @@ print(ism, "kelasi yil", yosh + 1, "yoshda")
   <div class="hayot">
     <div><span class="e">💬</span><b>Telegram机器人</b>用户的消息——<code>input</code>，机器人的回复——<code>print</code>。逻辑完全相同。</div>
     <div><span class="e">🛒</span><b>网上商店</b>购物车中的价格（<code>int</code>）、商品名称（<code>str</code>）、“已付款”标记（<code>bool</code>）。</div>
-    <div><span class="e">🎮</span><b>游戏</b>玩家名字、得分、“生命”数——全都保存在变量中。</div>
+    <div><span class="e">🎮</span><b>游戏</b>玩家姓名、得分、“生命”数量，全都保存在变量里。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"如果用户输入的是数字，<code>input()</code>会自动返回<code>int</code>。","a":false,"e":"始终返回<code>str</code>。要转换成数字，得你自己来。"},
@@ -1008,7 +1008,7 @@ print(dollar, "dollar =", som, "so‘m")
     <details class="qa"><summary>什么是输出语句？它在Python中怎么写？</summary><p>向用户显示数据的命令——<code>print()</code>。括号内可以用逗号传入一个或多个值；它有<code>sep</code>和<code>end</code>参数。</p></details>
     <details class="qa"><summary>print()中的sep和end参数有什么区别？</summary><p><code>sep</code>——值之间的分隔符（默认是空格），<code>end</code>——输出之后加上的字符（默认是换行<code>\n</code>）。</p></details>
     <details class="qa"><summary>input()是怎样工作的？它返回什么？</summary><p>它让程序暂停，等待用户输入文本并按下Enter；对输入的值，始终以<code>str</code>类型返回。</p></details>
-    <details class="qa"><summary>为什么要写<code>int(input())</code>？</summary><p>为了把输入的文本转换成整数——否则无法对它进行算术运算。</p></details>
+    <details class="qa"><summary>为什么要写 <code>int(input())</code>？</summary><p>为了把输入的文本转换成整数——否则无法对它进行算术运算。</p></details>
     <details class="qa"><summary>什么是变量？它在什么时候创建？</summary><p>给内存中的值起的名字。在Python中，它在第一次赋值时（<code>nom = qiymat</code>）创建，类型由值决定。</p></details>
     <details class="qa"><summary>说出变量命名的4条规则。</summary><p>以字母或<code>_</code>开头；只能含字母、数字和<code>_</code>；区分大小写；不能使用关键字。</p></details>
     <details class="qa"><summary>请举例说出Python的四种简单数据类型。</summary><p><code>int</code>（18）、<code>float</code>（3.14）、<code>str</code>（"Andijon"）、<code>bool</code>（True/False）。</p></details>
@@ -1030,7 +1030,7 @@ print(dollar, "dollar =", som, "so‘m")
   ["咖啡馆账单：输入菜品价格和份数，输出含10%服务费的总金额。","出租车：输入距离（公里，可为小数）和每公里的价格，输出车费。","手机套餐：输入分钟数和每分钟的价格，输出月费。","助学金：输入每月助学金和月数，输出总金额。","移动网络：输入流量GB数和每GB的价格，输出费用。","书籍：输入页数和每天读的页数，输出多少天读完（取整数部分）。","温度：把输入的摄氏温度转换为华氏温度（F = C × 9/5 + 32）。","路程：输入速度（公里/小时）和时间（小时），输出所行驶的距离。","公用事业：输入用电量（千瓦·时）和电价，输出应付费用。","运动：输入跑过的距离（米）和时间（秒），输出平均速度。","集市：输入苹果每公斤的价格和购买的数量（小数），输出金额。","年龄：输入出生年份，输出2030年时的年龄。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误并给出正确结果</td><td>2</td></tr>
     <tr><td>input()的值已转换为正确的类型</td><td>1</td></tr>
     <tr><td>变量命名有意义（snake_case）</td><td>1</td></tr>

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "使用嵌套循环。复杂的重复过程以及生成表格形式的结果", "lead": "钟表的分针走完一整圈，时针才前进一格。电影院里，要在每一<b>排</b>里数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这一切都是<b>循环里面套循环</b>。今天你将用嵌套循环画出图案（金字塔、棋盘、边框），把毕达哥拉斯乘法表整齐地排成列输出，并做出你自己的<b>电影院订座系统</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能讲清楚嵌套循环的执行顺序（外层走一步——内层完整转一圈），并计算总迭代次数", "你能画出内层循环边界依赖于外层循环变量的图案（三角形、金字塔）", "你能用 f-字符串的宽度和对齐参数（{x:4}、{x:&lt;8}、{x:^6}、{x:02d}）生成表格形式的结果", "你能用检查所有组合（穷举）的方法解题", "你能弄清嵌套循环中 break 和 continue 作用于哪一层循环，并借助标志同时跳出两层循环"], "plan": ["使用嵌套循环", "复杂的重复过程与表格形式结果的生成"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "py", "title": "使用嵌套循环。复杂的重复过程以及生成表格形式的结果", "lead": "钟表上，分针转满一圈，时针才走一格。电影院里，在每一<b>排</b>内数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这些都是<b>循环套循环</b>。今天你将用嵌套循环画图案（金字塔、棋盘、边框），把乘法表排成整齐的列，并做出<b>自己的电影院订座系统</b>。", "duration": "2 个学时（80 分钟）", "goals": ["讲清楚嵌套循环的执行顺序（外层走一步——内层完整转一圈），并计算总迭代次数", "画出内层循环边界依赖于外层循环变量的图案（三角形、金字塔）", "用 f-字符串的宽度和对齐参数（{x:4}、{x:&lt;8}、{x:^6}、{x:02d}）生成表格形式的结果", "用检查所有组合（穷举）的方法解题", "弄清嵌套循环中 break 和 continue 作用于哪一层循环，并借助标志同时跳出两层循环"], "plan": ["使用嵌套循环", "复杂的重复过程与表格形式结果的生成"], "file": "10_Ichma_ich_sikllardan_foydalanish_Murakkab_takrorlanuvchi_jara.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -626,21 +626,21 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
   <h1 class="uzun">使用嵌套循环。复杂的重复过程以及生成表格形式的结果</h1>
-  <p class="lead">钟表的分针走完一整圈，时针才前进一格。电影院里，要在每一<b>排</b>里数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这一切都是<b>循环里面套循环</b>。今天你将用嵌套循环画出图案（金字塔、棋盘、边框），把毕达哥拉斯乘法表整齐地排成列输出，并做出你自己的<b>电影院订座系统</b>。</p>
+  <p class="lead">钟表上，分针转满一圈，时针才走一格。电影院里，在每一<b>排</b>内数<b>座位</b>。国际象棋棋盘是 8 行 × 8 列。这些都是<b>循环套循环</b>。今天你将用嵌套循环画图案（金字塔、棋盘、边框），把乘法表排成整齐的列，并做出<b>自己的电影院订座系统</b>。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 10</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 循环里套循环</span>
+    <span class="chip">⚡ 循环套循环</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能讲清楚嵌套循环的执行顺序（外层走一步——内层完整转一圈），并计算总迭代次数</li><li>你能画出内层循环边界依赖于外层循环变量的图案（三角形、金字塔）</li><li>你能用 f-字符串的宽度和对齐参数（{x:4}、{x:&lt;8}、{x:^6}、{x:02d}）生成表格形式的结果</li><li>你能用检查所有组合（穷举）的方法解题</li><li>你能弄清嵌套循环中 break 和 continue 作用于哪一层循环，并借助标志同时跳出两层循环</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用嵌套循环</li><li>复杂的重复过程与表格形式结果的生成</li></ol></div></div><div class="pyto"><p>把嵌套循环想象成“钟表”：<b>外层循环是时针，内层循环是分针</b>。分针没转满 60 圈，时针是不会动的。在 👣 模式下观察代码，在表格里看 i 和 j 是怎样变化的。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>讲清楚嵌套循环的执行顺序（外层走一步——内层完整转一圈），并计算总迭代次数</li><li>画出内层循环边界依赖于外层循环变量的图案（三角形、金字塔）</li><li>用 f-字符串的宽度和对齐参数（{x:4}、{x:&lt;8}、{x:^6}、{x:02d}）生成表格形式的结果</li><li>用检查所有组合（穷举）的方法解题</li><li>弄清嵌套循环中 break 和 continue 作用于哪一层循环，并借助标志同时跳出两层循环</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用嵌套循环</li><li>复杂的重复过程与表格形式结果的生成</li></ol></div></div><div class="pyto"><p>把嵌套循环想象成“钟表”：<b>外层循环是时针，内层循环是分针</b>。分针没转满 60 圈，时针是不会动的。在 👣 模式下观察代码，在表格里看 i 和 j 是怎样变化的。</p></div></section>
 <div class="hook"><b class="q">电子钟一天会显示多少种不同的时间？</b><p>从 00:00 到 23:59——共 24 × 60 = 1440 种。其中有多少个是“回文”（比如 12:21，倒着读也一样）？手工数很枯燥，而一个两层的嵌套循环瞬间就能找出来：对每个小时检查所有的分钟。答案就在这节课里——先猜一猜吧！⏰</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"嵌套循环（nested loop）","d":"位于另一个循环的循环体内部的循环。外层循环的每一次迭代中，内层循环都会完整地执行一遍。"},
    {"t":"外层 / 内层循环","d":"外层是“大”循环（行、小时），内层是它里面的循环（列、分钟）。"},
@@ -683,7 +683,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     </figure>
   </div>
   <div class="table-wrap"><div class="cap">表 10.1　在 f-字符串中格式化表格</div>
-  <table><thead><tr><th>写法</th><th>结果（· 表示空格）</th><th>含义</th></tr></thead><tbody>
+  <table><thead><tr><th>记录</th><th>结果（· 表示空格）</th><th>含义</th></tr></thead><tbody>
     <tr><td><code>f"{7:4}"</code></td><td><code>···7</code></td><td>数字占 4 个字符的位置，默认靠右对齐</td></tr>
     <tr><td><code>f"{'Ali':6}|"</code></td><td><code>Ali···|</code></td><td>字符串默认靠左对齐</td></tr>
     <tr><td><code>f"{'Ali':&gt;6}"</code></td><td><code>···Ali</code></td><td><code>&gt;</code>——靠右</td></tr>
@@ -879,7 +879,7 @@ print("Jami palindrom vaqtlar:", soni)
   </script></div>
 
   <h3>示例题 6。小组成绩表（嵌套的 input）</h3>
-  <p><b>条件：</b>对 n 名学生中的每一位，输入 m 门课程的分数。每名学生输出一行：序号、所有分数、总分和平均分。最后找出小组里最好的学生（平均分最高）。</p>
+  <p><b>题目：</b>输入 n 名学生各自 m 门课程的分数。为每名学生输出一行：序号、全部分数、总分和平均分。最后找出小组中最优秀的学生（平均分最高者）。</p>
   <ol class="steps">
     <li><div class="st-title">标题</div><p>列名的宽度和数值一样：<code>f"{'Jami':&gt;6}"</code>。</p></li>
     <li><div class="st-title">外层循环——学生</div><p>对每名学生，<code>jami = 0</code>——累加器要<b>在外层循环内部、内层循环之前</b>清零！</p></li>
@@ -1163,7 +1163,7 @@ print("Bo‘sh:", r * s - soni)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>for i in range(3): for j in range(4): print(\"*\")</code> 会输出多少个星号？","o":["12","7","3","4"],"a":0,"e":"3 × 4 = 12."},
    {"q":"<code>for i in range(1, 4): for j in range(i): ...</code> 中内层循环体会执行多少次？","o":["6","9","3","4"],"a":0,"e":"1 + 2 + 3 = 6."},
    {"q":"内层循环中的 <code>break</code> 会终止什么？","o":["只终止内层循环","终止两层循环","终止整个程序","只终止外层循环"],"a":0,"e":"break——跳出最近的（内层）循环。"},
@@ -1204,7 +1204,7 @@ print("Bo‘sh:", r * s - soni)
    "班级点名册：输入 n 名学生 × 5 节课的出勤情况（1——到了，0——没到）。输出表格、每名学生的出勤百分比，以及缺课最多的那节课。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序给出正确的结果</td><td>2</td></tr>
     <tr><td>嵌套循环的边界正确，break/continue 使用得当</td><td>1</td></tr>
     <tr><td>结果被整齐地格式化成表格/图案</td><td>1</td></tr>
@@ -1219,10 +1219,10 @@ print("Bo‘sh:", r * s - soni)
     <div><b>迭代次数</b>n × m；边界相关联时——1 + 2 + … + n。</div>
     <div><b>两个 print</b>内层用 end=""——并排；外层用 print()——换行。</div>
     <div><b>图案</b>先在表格中找出第 i 行的字符数，再把它写成公式。</div>
-    <div><b>表格</b>{x:4}、{s:&lt;8}、{s:^6}、{x:02d}、{x:7.1f}——各列整齐对齐。</div>
+    <div><b>表格</b>{x:4}、{s:&lt;8}、{s:^6}、{x:02d}、{x:7.1f} 能让各列对齐。</div>
     <div><b>累加器的位置</b>行的和要在外层循环内部清零。</div>
     <div><b>break / continue</b>只影响最内层循环；要跳出两层——用标志。</div>
-    <div><b>效率</b>嵌套循环很快就会变“沉重”——要缩小边界。</div>
+    <div><b>效率</b>嵌套循环的开销增长很快，要缩小循环范围。</div>
   </div>
 </section>
 <section class="final" id="natija">

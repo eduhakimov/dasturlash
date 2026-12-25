@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "py", "title": "Programming loop problems with the while operator. Working with infinite and conditional loops", "lead": "A phone keeps charging until it reaches 100%. An ATM keeps asking until you enter the PIN correctly (but no more than 3 times!). The while loop exists for such processes where “<b>you do not know in advance when it will end</b>”. Today you will learn to work with <code>while</code>, to avoid <b>infinite loops</b> (or to use them on purpose), and to use the loop controls <code>break</code> and <code>continue</code>. At the end, you will write your own ATM.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the syntax of the while loop and its order of execution (condition → body → condition …)", "you can apply the three rules of a while loop (initial value, condition, update) and write a loop that ends correctly", "you can solve problems with an unknown number of iterations, such as the digits of a number, the Euclidean algorithm and the Collatz sequence", "you can build loops with a “stop value” (sentinel) and input-validation loops", "you can identify the causes of an infinite loop and use the while True + break construction deliberately", "you can tell the difference between break and continue and apply them in for and while loops"], "plan": ["Programming Cyclic Problems Using the while Statement", "Working with Infinite and Conditional Loops"], "file": "09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "py", "title": "Programming loop problems with the while operator. Working with infinite and conditional loops", "lead": "A phone keeps charging until it reaches 100%. An ATM keeps asking until you enter the PIN correctly (but no more than 3 times!). The while loop exists for such processes where “<b>you do not know in advance when it will end</b>”. Today you will learn to work with <code>while</code>, to avoid <b>infinite loops</b> (or to use them on purpose), and to use the loop controls <code>break</code> and <code>continue</code>. At the end, you will write your own ATM.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the syntax of the while loop and its order of execution (condition → body → condition …)", "apply the three rules of a while loop (initial value, condition, update) and write a loop that ends correctly", "solve problems with an unknown number of iterations, such as the digits of a number, the Euclidean algorithm and the Collatz sequence", "build loops with a “stop value” (sentinel) and input-validation loops", "identify the causes of an infinite loop and use the while True + break construction deliberately", "tell the difference between break and continue and apply them in for and while loops"], "plan": ["Programming Cyclic Problems Using the while Statement", "Working with Infinite and Conditional Loops"], "file": "09_while_operatori_yordamida_siklik_masalalarni_dasturlash_Cheks.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Practical class 9</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ As long as the condition is true…</span>
+    <span class="chip">⚡ While the condition is true…</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the syntax of the while loop and its order of execution (condition → body → condition …)</li><li>you can apply the three rules of a while loop (initial value, condition, update) and write a loop that ends correctly</li><li>you can solve problems with an unknown number of iterations, such as the digits of a number, the Euclidean algorithm and the Collatz sequence</li><li>you can build loops with a “stop value” (sentinel) and input-validation loops</li><li>you can identify the causes of an infinite loop and use the while True + break construction deliberately</li><li>you can tell the difference between break and continue and apply them in for and while loops</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Programming Cyclic Problems Using the while Statement</li><li>Working with Infinite and Conditional Loops</li></ol></div></div><div class="pyto"><p>while is a powerful but “no way back” loop. Every time you write one, ask yourself: <b>“when will the condition become False?”</b> If you cannot find the answer, you have an infinite loop. Don’t worry: in this textbook it will not freeze the page — the editor stops it automatically.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the syntax of the while loop and its order of execution (condition → body → condition …)</li><li>apply the three rules of a while loop (initial value, condition, update) and write a loop that ends correctly</li><li>solve problems with an unknown number of iterations, such as the digits of a number, the Euclidean algorithm and the Collatz sequence</li><li>build loops with a “stop value” (sentinel) and input-validation loops</li><li>identify the causes of an infinite loop and use the while True + break construction deliberately</li><li>tell the difference between break and continue and apply them in for and while loops</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Programming Cyclic Problems Using the while Statement</li><li>Working with Infinite and Conditional Loops</li></ol></div></div><div class="pyto"><p>while is a powerful but “no way back” loop. Every time you write one, ask yourself: <b>“when will the condition become False?”</b> If you cannot find the answer, you have an infinite loop. Don’t worry: in this textbook it will not freeze the page — the editor stops it automatically.</p></div></section>
 <div class="hook"><b class="q">What if you don’t know how many times to repeat?</b><p><code>for</code> is convenient for <b>countable</b> repetitions such as “10 times” or “for every letter”. But in life we often don’t know: in how many attempts will the player guess the number? When will the user enter “0” and stop? In how many years will a deposit double? In such cases we say “<b>keep going as long as the condition holds</b>” — in Python that is <code>while</code>.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -751,7 +751,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script>
 
   <h3>Worked task 1. Sum of the digits of a number</h3>
-  <p><b>Condition:</b> a natural number is entered (for example, 2026). Find the sum of its digits using <b>arithmetic operations</b> (2 + 0 + 2 + 6 = 10).</p>
+  <p><b>Task:</b> a natural number is entered (for example, 2026). Find the sum of its digits using <b>arithmetic operations</b> (2 + 0 + 2 + 6 = 10).</p>
   <ol class="steps">
     <li><div class="st-title">Getting the last digit</div><p><code>n % 10</code> — the remainder after division by 10, that is, the last digit: 2026 % 10 = 6.</p></li>
     <li><div class="st-title">“Cutting off” the last digit</div><p><code>n // 10</code> — integer division: 2026 // 10 = 202.</p></li>
@@ -769,7 +769,7 @@ print("Raqamlar yig‘indisi:", s)
   </script></div>
 
   <h3>Worked task 2. In how many years does a deposit double?</h3>
-  <p><b>Condition:</b> an amount grows at p% per year. After how many years does it reach at least 2 times the initial amount? <code>for</code> is no good here — finding the number of years is exactly our job.</p>
+  <p><b>Task:</b> an amount grows by p% a year. After how many years will it reach at least twice the initial amount? <code>for</code> is no good here: the number of years is exactly what we have to find.</p>
   <div class="w-py" id="py-1" data-title="Example 2: doubling" data-stdin="10000000\n20" data-trace data-desc="The amount and the interest rate. How many years at 20%? And at 10%? (Financiers estimate this with the “rule of 72”: 72 / p.)">
   <script type="text/plain" class="kod">
 boshlangich = int(input())
@@ -783,11 +783,11 @@ print(f"{yil} yildan keyin: {summa:,} so‘m")
   </script></div>
 
   <h3>Worked task 3. The stop value (sentinel)</h3>
-  <p><b>Condition:</b> a cashier enters product prices one by one; if <b>0</b> is entered, the receipt is closed. Print the number of products and the total amount.</p>
+  <p><b>Task:</b> a cashier enters product prices one by one; when <b>0</b> is entered, the receipt is closed. Print the number of products and the total amount.</p>
   <ol class="steps">
     <li><div class="st-title">Read the first value before the loop</div><p>For the condition to be checked, <code>narx</code> must exist before the loop (rule 1).</p></li>
     <li><div class="st-title">Condition — it is not the sentinel</div><p><code>while narx != 0:</code></p></li>
-    <li><div class="st-title">Update — reading the next value</div><p><b>At the end</b> of the body: <code>narx = int(input())</code>. If this line is forgotten — an infinite loop!</p></li>
+    <li><div class="st-title">Update — reading the next value</div><p><b>At the end</b> of the body: <code>narx = int(input())</code>. Forget this line and you get an infinite loop!</p></li>
   </ol>
   <div class="w-py" id="py-2" data-title="Example 3: shop receipt" data-stdin="12000\n8500\n23000\n0" data-trace data-desc="Write the prices on separate lines, with 0 at the end. What happens if you enter only 0?">
   <script type="text/plain" class="kod">
@@ -821,7 +821,7 @@ print("EKUB:", a)
 
 <section class="sec" data-toc="Infinite and conditional loops" data-sub="Section 9.2">
   <h2>Working with Infinite and Conditional Loops</h2>
-  <p class="lead-p"><b>A conditional loop</b> is a loop whose stopping is controlled by a condition. <b>Infinite loops</b> come in two kinds: those that appear by mistake (bad) and those written on purpose and stopped from the inside with <code>break</code> (useful).</p>
+  <p class="lead-p">A <b>conditional loop</b> is a loop whose stopping is controlled by a condition. An <b>infinite loop</b> comes in two kinds: one that appears by mistake (bad) and one written on purpose and stopped from inside with <code>break</code> (useful).</p>
 
   <h3>1. An accidental infinite loop: a safe experiment</h3>
   <p>In the program below the update line has been forgotten. Run it — after a few seconds the editor stops the program and warns about an “infinite loop” (it stops after about 3 million lines have been executed). Then fix the bug and press 🧪 Check.</p>
@@ -845,7 +845,7 @@ print(s)
   </script></div>
   <div class="table-wrap"><div class="cap">Table 9.2. Typical causes of an accidental infinite loop</div>
   <table><thead><tr><th>Cause</th><th>Example</th><th>Fix</th></tr></thead><tbody>
-    <tr><td>The update is forgotten</td><td><code>while i &lt;= 10: s += i</code></td><td>add <code>i += 1</code></td></tr>
+    <tr><td>The update is forgotten</td><td><code>while i &lt;= 10: s += i</code></td><td>Add <code>i += 1</code></td></tr>
     <tr><td>The update goes in the wrong direction</td><td><code>while i &gt; 0: i += 1</code></td><td><code>i -= 1</code></td></tr>
     <tr><td>The update is outside the block (indentation)</td><td><code>i += 1</code> at the left edge</td><td>move it inside the body</td></tr>
     <tr><td>The <code>!=</code> condition is “jumped over”</td><td><code>while x != 10: x += 3</code></td><td><code>while x &lt; 10</code></td></tr>
@@ -1155,7 +1155,7 @@ print(s)
       <tr><td><code>2</code></td><td>the next line reads an amount; if the amount ≤ 0 — <code>Noto‘g‘ri summa</code> [Invalid amount], otherwise it is added to the balance and <code>To‘ldirildi</code> [Topped up]</td></tr>
       <tr><td><code>3</code></td><td>the next line contains the amount; amount ≤ 0 — <code>Noto‘g‘ri summa</code>; more than the balance — <code>Mablag‘ yetarli emas</code>; otherwise it is subtracted and <code>Pulni oling</code></td></tr>
       <tr><td><code>0</code></td><td><code>Xayr!</code> [Goodbye!] and the program ends</td></tr>
-      <tr><td>anything else</td><td><code>Noma’lum buyruq</code> [Unknown command]</td></tr>
+      <tr><td>anything else</td><td><code>Noma’lum buyruq</code></td></tr>
     </tbody></table></div>
     <p><b>Hint:</b> for an invalid amount use <code>continue</code> — it returns to waiting for the next command.</p>
     <div class="w-py" id="py-17" data-title="ATM" data-stdin="1\n3\n30000\n1\n0" data-rows="18">
@@ -1252,10 +1252,10 @@ while True:
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>while</b>The condition is checked first; while it is True — the body repeats.</div>
-    <div><b>Three rules</b>Initial value → condition → update. If one is missing — there is a problem.</div>
+    <div><b>Three rules</b>Initial value → condition → update. If one is missing, there is trouble.</div>
     <div><b>for or while</b>Number known — for; “while…”, “until…” — while.</div>
     <div><b>Sentinel</b>The first value is read before the loop, the following ones at the end of the body.</div>
-    <div><b>Infinite loop</b>If it is a mistake — Ctrl + C; if it is intentional — while True + break.</div>
+    <div><b>Infinite loop</b>If it is a bug, press Ctrl + C; if it is intentional, use while True + break.</div>
     <div><b>break</b>Stops the loop immediately (the innermost loop).</div>
     <div><b>continue</b>Skips the rest of the iteration and moves to the next. Be careful with the update in while.</div>
     <div><b>Validation</b>Asking again until a correct value is entered — a classic use of a conditional loop.</div>

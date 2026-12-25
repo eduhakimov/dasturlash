@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法", "lead": "红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。", "duration": "2 个学时（80 分钟）", "goals": ["你能用if语句检查条件，并编写只在条件成立时才运行的代码", "你能借助if…else构建双分支（是/否）算法", "你能用if…elif…else按正确的顺序组织多条件分支", "你能运用嵌套（nested）条件以及复合条件（and、or、not）", "你能借助for和range()编写重复计算（求和、计数）的程序", "你能把分支算法的流程图与代码联系起来加以讲解"], "plan": ["用if语句检查简单条件", "通过if...else语句构建双分支算法", "借助if...elif...else语句组织多条件分支", "在解决重复性问题时使用for语句", "实际示例与算法的设计"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法", "lead": "红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。", "duration": "2 个学时（80 分钟）", "goals": ["用if语句检查条件，并编写只在条件成立时才运行的代码", "借助if…else构建双分支（是/否）算法", "用if…elif…else按正确的顺序组织多条件分支", "运用嵌套（nested）条件以及复合条件（and、or、not）", "借助for和range()编写重复计算（求和、计数）的程序", "把分支算法的流程图与代码联系起来加以讲解"], "plan": ["用if语句检查简单条件", "通过if...else语句构建双分支算法", "借助if...elif...else语句组织多条件分支", "在解决重复性问题时使用for语句", "实际示例与算法的设计"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -628,20 +628,20 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1 class="uzun">借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法</h1>
   <p class="lead">红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第6讲</b></span>
-    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">📘 <b>讲座 6</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 程序做决定</span>
+    <span class="chip">⚡ 程序做出决定</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能用if语句检查条件，并编写只在条件成立时才运行的代码</li><li>你能借助if…else构建双分支（是/否）算法</li><li>你能用if…elif…else按正确的顺序组织多条件分支</li><li>你能运用嵌套（nested）条件以及复合条件（and、or、not）</li><li>你能借助for和range()编写重复计算（求和、计数）的程序</li><li>你能把分支算法的流程图与代码联系起来加以讲解</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用if语句检查简单条件</li><li>通过if...else语句构建双分支算法</li><li>借助if...elif...else语句组织多条件分支</li><li>在解决重复性问题时使用for语句</li><li>实际示例与算法的设计</li></ol></div></div><div class="pyto"><p>今天最重要的规则：<b>冒号（:）和4个空格</b>。在Python中，哪一行“属于”条件，只由缩进（indentation）决定。每段代码也请用<b>👣 逐步执行</b>模式运行一遍——你会亲眼看到程序走了哪条路。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用if语句检查条件，并编写只在条件成立时才运行的代码</li><li>借助if…else构建双分支（是/否）算法</li><li>用if…elif…else按正确的顺序组织多条件分支</li><li>运用嵌套（nested）条件以及复合条件（and、or、not）</li><li>借助for和range()编写重复计算（求和、计数）的程序</li><li>把分支算法的流程图与代码联系起来加以讲解</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用if语句检查简单条件</li><li>通过if...else语句构建双分支算法</li><li>借助if...elif...else语句组织多条件分支</li><li>在解决重复性问题时使用for语句</li><li>实际示例与算法的设计</li></ol></div></div><div class="pyto"><p>今天最重要的规则：<b>冒号（:）和4个空格</b>。在Python中，哪一行“属于”条件，只由缩进（indentation）决定。每段代码也请用<b>👣 逐步执行</b>模式运行一遍——你会亲眼看到程序走了哪条路。</p></div></section>
 <div class="hook"><b class="q">你的手机是怎样“思考”的？</b><p>登录Instagram时，如果密码正确——信息流就会打开，如果不正确——就会显示“密码错误”。Uzum应用在订单超过200 000苏姆时，会免费配送。这种“智能”的秘密非常简单：程序检查条件，并根据结果<b>选择一条路</b>。而步数则像每天10 000步的目标一样<b>不断重复</b>。今天我们就来学这两个思想——<b>分支</b>和<b>循环</b>。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">点击卡片之前，先自己回想一下术语的含义。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"条件（condition）","d":"结果为<code>True</code>或<code>False</code>的表达式：<code>yosh >= 18</code>、<code>parol == \"1234\"</code>。"},
    {"t":"分支算法","d":"根据条件执行几条路径之一的算法。在流程图中用菱形（◇）表示。"},
@@ -663,10 +663,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <div class="callout def"><span class="ct">定义</span><p><strong>if语句</strong>——检查条件，并且只有当条件为真（<code>True</code>）时才执行其代码块的语句。如果条件为假（<code>False</code>），代码块会被整个跳过，程序从下一行继续。</p></div>
 
-  <pre class="code"><span class="code-cap">if的语法</span><span class="tk">if</span> shart<b style="color:#F472B6">:</b>          <span class="tc"># 1) if，2) 条件，3) 冒号</span>
-    amal_1         <span class="tc"># 4) 缩进4个空格——在代码块内部</span>
+  <pre class="code"><span class="code-cap">if 语法</span><span class="tk">if</span> 条件<b style="color:#F472B6">:</b>          <span class="tc"># 1) if，2) 条件，3) 冒号</span>
+    amal_1         <span class="tc"># 4) 缩进 4 个空格：位于代码块内</span>
     amal_2
-keyingi_qator      <span class="tc"># 没有缩进——在代码块之外，总是会执行</span></pre>
+keyingi_qator      <span class="tc"># 无缩进：位于代码块外，总会执行</span></pre>
 
   <p>生活中的例子：Telegram频道只向成年人显示18+内容。输入年龄，观察结果。然后在<code>data-stdin</code>框中写入15再次运行——你会看到代码块被跳过了。</p>
   <div class="w-py" id="py-1" data-title="第一个if" data-stdin="19" data-trace data-desc="把输入的值分别设为19和15试试。在👣 逐步执行模式下，观察第3行什么时候被执行。">
@@ -711,7 +711,7 @@ print("Dastur tugadi.")
     <tr><td><code>in</code></td><td>是否在其中</td><td><code>"@" in email</code></td><td>邮箱地址正确吗？</td></tr>
   </tbody></table></div>
 
-  <div class="callout warn"><span class="ct">注意：冒号和缩进</span><p>在Python中，<b>缩进是语法的一部分</b>。其他语言用<code>{ }</code>标记代码块，而Python只用空格。如果忘了冒号（<code>:</code>）——会出现<code>SyntaxError</code>，如果忘了缩进——会出现<code>IndentationError</code>。在编辑器中，Tab键会插入4个空格。</p></div>
+  <div class="callout warn"><span class="ct">注意：冒号和缩进</span><p>在 Python 中，<b>缩进是语法的一部分</b>。其他语言用 <code>{ }</code> 标记代码块，而 Python 只用空格。漏写冒号（<code>:</code>）会出现 <code>SyntaxError</code>，忘记缩进会出现 <code>IndentationError</code>。在编辑器中按 Tab 键会插入 4 个空格。</p></div>
 
   <p>一个程序中可以有多个<b>相互独立的</b><code>if</code>。它们各自单独检查——一个被执行，不影响另一个。下面的“Uzum购物车”就是一例：折扣和免费配送——是两个独立的决定。</p>
   <div class="w-py" id="py-2" data-title="Uzum购物车：两个独立的if" data-stdin="250000" data-trace data-desc="把金额分别设为250000、120000和600000试试。先预测会输出几条消息。">
@@ -737,7 +737,7 @@ print("To‘lov:", summa + yetkazish, "so‘m")
 
 <section class="sec" data-toc="if…else" data-sub="主题6.2">
   <h2>通过if...else语句构建双分支算法</h2>
-  <p class="lead-p">很多时候，“条件不成立就什么都不做”是不够的。密码正确——进入，<b>否则</b>——显示错误消息。对于这种“是或否”的情形，要用<code>else</code>。</p>
+  <p class="lead-p">很多时候，“条件不满足就什么都不做”是不够的。密码正确就允许登录，<b>否则</b>显示错误信息。对于这种“是或否”的情况，就要用 <code>else</code>。</p>
 
   <div class="callout def"><span class="ct">定义</span><p><strong>if…else</strong>——双分支：条件为<code>True</code>时执行<code>if</code>代码块，为<code>False</code>时执行<code>else</code>代码块。<b>两个代码块中恰好有一个</b>总会被执行——不会两个都执行，也不会一个都不执行。</p></div>
 
@@ -951,7 +951,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
 
 <section class="sec" data-toc="for语句" data-sub="主题6.4">
   <h2>在解决重复性问题时使用for语句</h2>
-  <p class="lead-p">给小组里的25名学生发同一条消息，把1到100的数字加起来，每月计算助学金……手工把同一个操作写25遍，对程序员来说是丢脸的事 😅。为此有了<b>循环</b>。</p>
+  <p class="lead-p">给小组里的 25 名学生发同一条消息、把 1 到 100 的数加起来、每个月计算奖学金……同一个操作手工写 25 遍，对程序员来说太丢人了 😅。为此就有了<b>循环</b>。</p>
 
   <div class="callout def"><span class="ct">定义</span><p><strong>循环算法</strong>——某组操作被重复多次的算法。<strong>for语句</strong>——对序列（数字区间、字符串等）的每个元素各执行一次循环体的语句：<code>for o‘zgaruvchi in ketma_ketlik:</code></p></div>
 
@@ -977,7 +977,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
 
   <h3>range()——数字的“传送带”</h3>
   <div class="table-wrap"><div class="cap">表6.2。range()的三种形式</div>
-  <table><thead><tr><th>写法</th><th>取值</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>记录</th><th>取值</th><th>说明</th></tr></thead><tbody>
     <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>从0开始，<b>不包含5</b>；共5个</td></tr>
     <tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td><td>包含start，不包含stop</td></tr>
     <tr><td><code>range(2, 11, 2)</code></td><td>2, 4, 6, 8, 10</td><td>step——步长</td></tr>
@@ -1026,7 +1026,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
   </script>
 
   <h3>累加器：累积求和</h3>
-  <p>循环中最重要的技巧——<b>累加器</b>（累积）变量。在循环<b>之前</b>，它取初始值（求和用0，求积用1），在循环<b>内部</b>每一步更新，而结果在循环<b>之后</b>输出。例如，高斯在学校里发现的求和1 + 2 + … + 100：</p>
+  <p>循环中最重要的技巧是<b>累加器</b>变量。循环<b>之前</b>给它赋初值（求和用 0，求积用 1），循环<b>内部</b>每一步更新它，结果在循环<b>之后</b>输出。例如高斯上学时求出的和 1 + 2 + … + 100：</p>
   <div class="w-py" id="py-7" data-title="从1到n的和" data-stdin="5" data-trace data-desc="在👣模式下，在表格中观察s和i是怎样变化的。然后令n = 100：应该输出5050。">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -1037,7 +1037,7 @@ print("Yig‘indi:", s)
   </script></div>
 
   <h3>对字符串使用for</h3>
-  <p><code>for</code>不仅能处理数字，还能处理任何<b>序列</b>。字符串是字符的序列，因此<code>for harf in "Andijon"</code>会依次取出每一个字母。循环内部也可以写<code>if</code>——这样分支和循环就结合到了一起：</p>
+  <p><code>for</code> 不仅能处理数字，还能处理任何<b>序列</b>。字符串是字符的序列，所以 <code>for harf in "Andijon"</code> 会依次取出每个字母。循环内部还可以写 <code>if</code>，这样就把分支和重复结合起来了：</p>
   <div class="w-py" id="py-8" data-title="统计元音字母" data-stdin="Andijon davlat universiteti" data-trace data-desc="统计字符串中元音字母的个数。输入你自己的名字。">
   <script type="text/plain" class="kod">
 matn = input().lower()
@@ -1052,7 +1052,7 @@ print("Unli harflar:", unlilar)
 
 <section class="sec" data-toc="实际示例" data-sub="主题6.5">
   <h2>实际示例与算法的设计</h2>
-  <p class="lead-p">解题时不是“立刻写代码”，而是先设计<b>算法</b>：输入什么，有哪些条件，重复什么，输出什么。然后再把算法“翻译”成代码。</p>
+  <p class="lead-p">解题并不是“马上写代码”，而是先设计<b>算法</b>：输入什么、有哪些条件、什么需要重复、输出什么。然后再把算法“翻译”成代码。</p>
 
   <h3>例1。闰年</h3>
   <p>格里高利历的规则：如果年份<b>能被4整除</b>就是闰年，但如果<b>能被100整除</b>——就不是闰年，不过如果<b>能被400整除</b>——仍然是闰年。例如，2024是闰年，1900不是，2000是闰年。用一个复合条件来写：</p>
@@ -1128,10 +1128,10 @@ print()
     <tr><td><code>if x = 5:</code></td><td>SyntaxError——<code>=</code>是赋值，不是比较</td><td><code>if x == 5:</code></td></tr>
     <tr><td><code>if x &gt; 5</code>（没有冒号）</td><td>SyntaxError: expected ':'</td><td><code>if x &gt; 5:</code></td></tr>
     <tr><td>代码块没有缩进</td><td>IndentationError: expected an indented block</td><td>把代码块的各行向右缩进4个空格</td></tr>
-    <tr><td><code>if kun == "shanba" or "yakshanba":</code></td><td>不报错，但<b>始终为True</b>！非空字符串就是True</td><td><code>kun == "shanba" or kun == "yakshanba"</code></td></tr>
+    <tr><td><code>if kun == "shanba" or "yakshanba":</code></td><td>它不会报错，但<b>永远为 True</b>！非空字符串就是 True</td><td><code>kun == "shanba" or kun == "yakshanba"</code></td></tr>
     <tr><td><code>else x &lt; 0:</code></td><td>SyntaxError——else不能带条件</td><td><code>elif x &lt; 0:</code>或<code>else:</code></td></tr>
     <tr><td><code>for i in range(1, 10)</code>想要“到10为止”</td><td>不包含10——只有9次迭代</td><td><code>range(1, 11)</code></td></tr>
-    <tr><td><code>s = 0</code>写在循环<b>内部</b></td><td>每转一圈，和就回到零</td><td>要在循环<b>之前</b>创建累加器</td></tr>
+    <tr><td><code>s = 0</code> 写在循环<b>里面</b></td><td>每转一圈，和就回到零</td><td>要在循环<b>之前</b>创建累加器</td></tr>
     <tr><td><code>print(s)</code>写在循环内部（有缩进）</td><td>每一步都会输出结果</td><td>最终结果——放在循环之后，不缩进</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞：找出 4 个错误" data-desc="程序要输入n，输出从1到n（含n）的偶数之和，然后如果和大于50，就输出“Katta”（意为“大”），否则输出“Kichik”（意为“小”）。" data-stdin="10">
@@ -1261,7 +1261,7 @@ print("Yig‘indi:", s)
    {"q":"哪种写法在语法上是正确的？","o":["<code>if a == b:</code>","<code>if a = b:</code>","<code>if (a == b)</code>","<code>if a == b then:</code>"],"a":0,"e":"比较用<code>==</code>，末尾要有冒号。"},
    {"q":"<code>for i in range(3, 12, 3): print(i, end=\" \")</code>的结果是？","o":["3 6 9","3 6 9 12","0 3 6 9","3 4 5 … 11"],"a":0,"e":"从3开始，步长为3；不包含12。"},
    {"q":"<code>s = 0</code>；<code>for i in range(4): s += i</code>；s = ?","o":["6","10","4","0"],"a":0,"e":"0+1+2+3 = 6."},
-   {"q":"条件<code>if kun == \"shanba\" or \"yakshanba\":</code>在什么时候为True？","o":["始终","只在星期六","只在休息日","从不"],"a":0,"e":"<code>\"yakshanba\"</code>——是非空字符串，它本身就是True。正确的写法是：<code>kun == \"shanba\" or kun == \"yakshanba\"</code>。"},
+   {"q":"条件<code>if kun == \"shanba\" or \"yakshanba\":</code>在什么时候为True？","o":["总是执行","只在星期六","只在休息日","从不"],"a":0,"e":"<code>\"yakshanba\"</code>——是非空字符串，它本身就是True。正确的写法是：<code>kun == \"shanba\" or kun == \"yakshanba\"</code>。"},
    {"q":"<code>for h in \"Python\":</code>循环会转几圈？","o":["6","5","1","7"],"a":0,"e":"字符串中每个字符一次：P-y-t-h-o-n。"},
    {"q":"如果代码块各行的缩进不对，会出现哪种错误？","o":["IndentationError","NameError","TypeError","ValueError"],"a":0,"e":"缩进错误——IndentationError（SyntaxError的一种）。"},
    {"q":"计算乘积时，累加器怎样初始化？","o":["p = 1","p = 0","p = \"\"","p = None"],"a":0,"e":"乘法的单位元是1。"}]
@@ -1307,7 +1307,7 @@ print("Yig‘indi:", s)
    "学生出勤：输入课时数和缺课课时数。缺课超过25%——输出“Imtihonga kiritilmaydi”（不允许参加考试），10–25%——“Ogohlantirish”（警告），否则——“Yaxshi”（良好）。然后用for输出从2^0到2^n的各次幂。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>流程图绘制正确，并与代码一致</td><td>1</td></tr>
     <tr><td>条件部分在所有分支中都能正确运行（条件的顺序、边界值）</td><td>1.5</td></tr>
     <tr><td>for循环部分能正确运行（range的边界、累加器）</td><td>1.5</td></tr>

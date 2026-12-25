@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "用 Array 和多维数组处理数据。处理二维数组", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2 个学时（80 分钟）", "goals": ["你能够使用 array 模块和嵌套列表来存储和处理数据", "你能够从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "你能够用嵌套循环求出行和、列和、对角线、最大元素及其位置", "你能够手动转置矩阵，并能把两个矩阵相加", "你能够解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "你能够在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "用 Array 和多维数组处理数据。处理二维数组", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2 个学时（80 分钟）", "goals": ["使用 array 模块和嵌套列表来存储和处理数据", "从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "用嵌套循环求出行和、列和、对角线、最大元素及其位置", "手动转置矩阵，并能把两个矩阵相加", "解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 12</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 表格——列表的列表</span>
+    <span class="chip">⚡ 表格就是列表的列表</span>
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够使用 array 模块和嵌套列表来存储和处理数据</li><li>你能够从键盘读入二维数组，并通过 a[i][j] 访问任意元素</li><li>你能够用嵌套循环求出行和、列和、对角线、最大元素及其位置</li><li>你能够手动转置矩阵，并能把两个矩阵相加</li><li>你能够解释 [[0] * m] * n 这个错误，并正确地创建二维列表</li><li>你能够在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>借助 Array 与多维数组处理数据</li><li>二维数组的使用</li></ol></div></div><div class="pyto"><p>面对二维数组，永远问两个问题：<b>在哪一行？</b>（i）和<b>在哪一列？</b>（j）。<code>a[i][j]</code>——先行后列。就像电影票上的“第 3 排，第 7 座”那样来记住它。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>使用 array 模块和嵌套列表来存储和处理数据</li><li>从键盘读入二维数组，并通过 a[i][j] 访问任意元素</li><li>用嵌套循环求出行和、列和、对角线、最大元素及其位置</li><li>手动转置矩阵，并能把两个矩阵相加</li><li>解释 [[0] * m] * n 这个错误，并正确地创建二维列表</li><li>在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>借助 Array 与多维数组处理数据</li><li>二维数组的使用</li></ol></div></div><div class="pyto"><p>面对二维数组，永远问两个问题：<b>在哪一行？</b>（i）和<b>在哪一列？</b>（j）。<code>a[i][j]</code>——先行后列。就像电影票上的“第 3 排，第 7 座”那样来记住它。</p></div></section>
 <div class="hook"><b class="q">电影院的应用程序是怎么知道哪个座位被占用的？</b><p>购票时，屏幕上会出现影厅示意图：灰色座位已被占用，绿色座位为空。对程序来说，这张示意图只是一张<b>数字表格</b>：0 表示空位，1 表示已占用。当你点击“第 5 排，第 8 座”时，程序会记下<code>zal[4][7] = 1</code>。今天我们就来学习处理这样的表格。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -688,7 +688,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <table><thead><tr><th>任务</th><th>代码</th></tr></thead><tbody>
     <tr><td>行数和列数</td><td><code>n = len(a)</code>，<code>m = len(a[0])</code></td></tr>
     <tr><td>元素 / 整行</td><td><code>a[i][j]</code> / <code>a[i]</code></td></tr>
-    <tr><td>单独一列</td><td><code>ustun = []</code>；<code>for qator in a: ustun.append(qator[j])</code></td></tr>
+    <tr><td>单列</td><td><code>ustun = []</code>；<code>for qator in a: ustun.append(qator[j])</code></td></tr>
     <tr><td>遍历所有元素</td><td><code>for i in range(n):</code> → <code>for j in range(m):</code> → <code>a[i][j]</code></td></tr>
     <tr><td>从键盘读入（n×m）</td><td><code>for _ in range(n): a.append(list(map(int, input().split())))</code></td></tr>
     <tr><td>正确创建（全 0）</td><td><code>a = [[0] * m for _ in range(n)]</code></td></tr>
@@ -701,7 +701,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">先用一维 <code>array</code> 做个简短练习，然后主角登场——表格。现实中的数据常常以表格的形式出现：日期 × 班次、学生 × 科目、门店 × 月份。</p>
 
   <h3>array 模块：同一类型的测量值</h3>
-  <p>工厂里的温度传感器每小时发送一次测量值。对于这类同一类型的数字，<code>array('d')</code> 很方便：节省内存，而且 list 所有熟悉的操作都能用。但是 <code>array</code> 只能是<b>一维的</b>——处理表格需要嵌套列表或 NumPy。</p>
+  <p>工厂的温度传感器每小时发送一次测量值。对这类同一类型的数值，用 <code>array('d')</code> 很方便：节省内存，列表的常用操作也都适用。但 <code>array</code> 只能是<b>一维的</b>，表格需要用嵌套列表或 NumPy。</p>
   <div class="w-py" id="py-1" data-title="传感器测量值（array）" data-desc="找出超过标准值（75°C）的测量值及其对应的小时。">
   <script type="text/plain" class="kod">
 from array import array
@@ -799,7 +799,7 @@ print("Har bir filial tushumi:", np.dot(dona, narx))
    {"t":"二维中的负下标","task":"<p>输入：<code>print([[1, 2, 3], [4, 5, 6]][-1][-1])</code></p>","predict":{"q":"结果是？","o":["6","3","4","IndexError"],"a":0},"result":"<code>6</code>","why":"[-1] — oxirgi qator, keyingi [-1] — undagi oxirgi element."},
    {"t":"* 和 @","task":"<p>输入：<code>import numpy as np</code>，<code>A = np.array([[1, 0], [0, 1]])</code>，<code>B = np.array([[2, 3], [4, 5]])</code>，<code>print(A * B)</code></p>","predict":{"q":"会输出什么？","o":["[[2 3] [4 5]]","[[2 0] [0 5]]","[[2 3 4 5]]","错误"],"a":1},"result":"<code>[[2 0]<br> [0 5]]</code>","why":"<code>*</code> 是逐元素相乘：0 乘任何数得 0。而 <code>A @ B</code>（A 是单位矩阵）则恰好会返回 B。"}]
   </script></div>
-  <div class="w-py" id="py-5" data-title="实验室" data-rows="6" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-5" data-title="实验" data-rows="6" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 a = [[1, 2, 3], [4, 5, 6]]
 print(a[1])
@@ -891,7 +891,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
     <div class="a12-ekran">银幕</div>
     <div class="a12-zal" id="a12-zal"></div>
     <div class="a12-info"><pre id="a12-kod"></pre><pre id="a12-stat"></pre></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="a12-mashq">🎯 练习：找到座位</button><button class="btn sm" type="button" id="a12-tasodif">🎲 随机填充</button><button class="btn sm" type="button" id="a12-toza">↺ 清空</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="a12-mashq">🎯 练习：找到座位</button><button class="btn sm" type="button" id="a12-tasodif">🎲 随机填充</button><button class="btn sm" type="button" id="a12-toza">↺ 清除</button></div>
   </div>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -1003,7 +1003,7 @@ print(t)
    {"t":"按行求 sum","task":"<p>输入：<code>a = [[1, 2], [3, 4]]</code>，<code>print(sum(a[1]))</code></p>","predict":{"q":"结果是？","o":["7","3","10","6"],"a":0},"result":"<code>7</code>","why":"a[1] = [3, 4]——因为行本身就是列表，所以 sum() 可以直接把它加起来。"},
    {"t":"整个表格的和","task":"<p>输入：<code>print(sum([[1, 2], [3, 4]]))</code></p>","predict":{"q":"会发生什么？","o":["10","[4, 6]","TypeError","[1, 2, 3, 4]"],"a":2},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'int' and 'list'","why":"sum() 试图把列表加到 0 上。正确的做法：把每一行的和加起来——用循环，或者 <code>sum(sum(q) for q in a)</code>。"}]
   </script></div>
-  <div class="w-py" id="py-9" data-title="实验室" data-rows="6" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-9" data-title="实验" data-rows="6" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 k = 0
 for i in range(3):
@@ -1232,9 +1232,9 @@ print("Bo‘sh joylar:", bosh)
   <h2>复习题</h2>
   <div class="qa-list">
     <details class="qa"><summary>在 Python 中二维数组是如何表示的？</summary><p>表示为列表的列表：外层列表的每个元素就是一行（内层列表）。而在 NumPy 中则是 <code>np.array([[…], […]])</code>。</p></details>
-    <details class="qa"><summary><code>a[i]</code> 和 <code>a[i][j]</code> 有什么区别？</summary><p><code>a[i]</code> 是第 i 行本身（一个列表），<code>a[i][j]</code> 是该行中第 j 列的元素。</p></details>
+    <details class="qa"><summary><code>a[i]</code> 和 <code>a[i][j]</code> 有什么区别？</summary><p><code>a[i]</code> 是第 i 行本身（一个列表），<code>a[i][j]</code> 是该行第 j 列的元素。</p></details>
     <details class="qa"><summary>如何确定行数和列数？</summary><p><code>len(a)</code> 是行数，<code>len(a[0])</code> 是列数。在 NumPy 中用 <code>a.shape</code>。</p></details>
-    <details class="qa"><summary>为什么 <code>[[0] * m] * n</code> 是错误的？</summary><p>它只创建一个内层列表，并给它放 n 个引用；一个元素改变，所有行都会跟着改变。正确的写法：<code>[[0] * m for _ in range(n)]</code>。</p></details>
+    <details class="qa"><summary>为什么 <code>[[0] * m] * n</code> 是错的？</summary><p>它只创建一个内层列表，并给它放 n 个引用；一个元素改变，所有行都会跟着改变。正确的写法：<code>[[0] * m for _ in range(n)]</code>。</p></details>
     <details class="qa"><summary>如何计算列的和？</summary><p>外层循环按列（j），内层循环按行（i）：<code>s += a[i][j]</code>。在 NumPy 中用 <code>a.sum(axis=0)</code>。</p></details>
     <details class="qa"><summary>什么是矩阵转置，如何实现？</summary><p>交换行和列的位置：<code>t[j][i] = a[i][j]</code>。n×m 矩阵变成 m×n 矩阵。在 NumPy 中用 <code>a.T</code> 或 <code>a.transpose()</code>。</p></details>
     <details class="qa"><summary>reshape 有什么作用，有什么条件？</summary><p>在不改变元素的前提下改变数组的形状。元素的总数必须保持不变：12 个元素可以是 (3, 4)、(2, 6)、(12, 1)，但不能是 (5, 3)。</p></details>
@@ -1250,7 +1250,7 @@ print("Bo‘sh joylar:", bosh)
   ["电子成绩册：5 名学生 × 4 门科目的成绩。求出每名学生和每门科目的平均分，以及最优秀的学生。","影厅：6×10 的影厅（0/1）。求出每一行的空位数，并找出有 3 个相邻空位的行。","连锁商店：3 家分店 × 12 个月的销售额。求出每家分店的全年销售额、最佳月份和最佳分店。","天气：4 周 × 7 天的气温（reshape(4, 7)）。求出每周的平均气温，以及最冷的一天（第几周，第几天）。","工厂：3 个班次 × 5 台机床的产量。按班次和按机床分别求和，并找出效率最高的机床。","矩阵：n×n 矩阵的主对角线与副对角线之和，以及对角线上方元素之和。","矩阵运算：对两个 3×3 矩阵做加法、减法和矩阵乘法（手动实现与用 np.dot 实现），并比较结果。","国际象棋棋盘：用 (i + j) % 2 公式在 8×8 列表中生成白格（0）和黑格（1），并美观地输出。","乘法表：创建 9×9 矩阵；检查它是否等于自己的转置（是否对称）。","停车场：4 层 × 15 个车位。求出每层的空位数、空位最多的楼层，以及第一个空位的位置。","足球锦标赛：4 支球队 × 4 支球队的比分表（进球数）。求出每支球队的总进球数和总失球数（行和与列和）。","图像：5×5 的“像素”矩阵（0–255）。把图像反色（255 − x），旋转 90°（转置 + 行反转），并输出结果。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>纯 Python 解法运行无误，并给出正确结果</td><td>2</td></tr>
     <tr><td>二维列表创建和读取正确，嵌套循环组织得当</td><td>1</td></tr>
     <tr><td>运用了 NumPy 解法（shape、axis、T、reshape、np.dot），并对结果进行了比较</td><td>1</td></tr>
@@ -1261,7 +1261,7 @@ print("Bo‘sh joylar:", bosh)
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>array</b>用于一维、同类型数字的紧凑数组；不适用于表格。</div>
+    <div><b>array</b>用于同一类型数值的紧凑一维数组，不适合表格。</div>
     <div><b>二维列表</b>列表的列表：a[i] 是行，a[i][j] 是元素（先行后列！）。</div>
     <div><b>读取</b>n, m = map(int, input().split()) 以及重复 n 次的 list(map(int, input().split()))。</div>
     <div><b>创建</b>[[0] * m for _ in range(n)]；[[0] * m] * n 是陷阱。</div>

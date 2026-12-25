@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数编写程序。使用数学运算符和 math 模块", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2 个学时（80 分钟）", "goals": ["你能从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "// , % va divmod() yordamida raqamlar, vaqt va pul birliklari bilan ishlay olasiz", "你能恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "你能把复利、海伦公式、一元二次方程之类的公式编成程序", "你能用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "你能完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数编写程序。使用数学运算符和 math 模块", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2 个学时（80 分钟）", "goals": ["从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "// , % va divmod() yordamida raqamlar, vaqt va pul birliklari bilan ishlay olasiz", "恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "把复利、海伦公式、一元二次方程之类的公式编成程序", "用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -629,13 +629,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead">ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 5</b></span>
-    <span class="chip">⏱ <b>2 个学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
     <span class="chip">⚡ 公式 → 代码 → 结果</span>
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式</li><li>你能借助 //、% 和 divmod() 处理数字、时间和货币面额</li><li>你能恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数</li><li>你能把复利、海伦公式、一元二次方程之类的公式编成程序</li><li>你能用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出</li><li>你能完成至少 10 道带测试的题目</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>基于算术计算和数学函数的程序设计</li><li>数学运算符与 math 模块的使用</li></ol></div></div><div class="pyto"><p>把公式写成代码之前，先在纸上用一个例子算一遍。如果代码输出的结果与纸上的一致——程序就是对的。这个简单的习惯能让你免于花上几个小时去查错 🧮</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式</li><li>借助 //、% 和 divmod() 处理数字、时间和货币面额</li><li>恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数</li><li>把复利、海伦公式、一元二次方程之类的公式编成程序</li><li>用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出</li><li>完成至少 10 道带测试的题目</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>基于算术计算和数学函数的程序设计</li><li>数学运算符与 math 模块的使用</li></ol></div></div><div class="pyto"><p>把公式写成代码之前，先在纸上用一个例子算一遍。如果代码输出的结果与纸上的一致——程序就是对的。这个简单的习惯能让你免于花上几个小时去查错 🧮</p></div></section>
 <div class="hook"><b class="q">ATM 机是怎样瞬间把 870 000 苏姆拆分成各种面额纸币的？</b><p>你想从银行卡里取 870 000 苏姆。ATM 机里有 200 000、100 000、50 000 和 10 000 面额的纸币。它不用琢磨：<code>870000 // 200000</code> = 4 张大面额纸币，余数 <code>870000 % 200000</code> = 70 000；然后 50 000 面额的——1 张，余数 20 000；10 000 面额的——2 张。搞定！两个运算符——<code>//</code> 和 <code>%</code>——就是整台设备的“大脑”。今天你要亲手写出这样的程序。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -718,7 +718,7 @@ print("Qoldiq:", summa, "so‘m")
    {"t":"round 与 :.2f","task":"<p>输入：<code>x = 7.0</code>，<code>print(round(x, 2), f\"{x:.2f}\")</code></p>","predict":{"q":"结果？","o":["7.0 7.00","7.00 7.00","7 7.00","7.0 7.0"],"a":0},"result":"<code>7.0 7.00</code>","why":"round() 返回的是数，输出时不带多余的零。而 :.2f 是格式化成文本——恰好 2 位小数。"},
    {"t":"乘方与开方","task":"<p>输入：<code>print(27 ** 1/3)</code></p>","predict":{"q":"能得到立方根吗？","o":["是，3.0","否，9.0","否，27.0","错误"],"a":1},"result":"<code>9.0</code>","why":"<code>**</code> 优先：<code>(27 ** 1) / 3</code> = 9.0。求立方根应写：<code>27 ** (1/3)</code> → 3.0。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-2" data-title="实验" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 a, b, c = 4, 5, 6
 print(a + b + c / 3)
@@ -994,7 +994,7 @@ print(f"S = {s:.2f}")
   <h2>Boss level：装修预算</h2>
   <div class="boss">
     <h3>Boss level：房间粉刷计算器</h3>
-    <p>为建材商店的应用编写一个计算器。输入：房间的<b>长</b>、<b>宽</b>、<b>高</b>（米，小数），门窗的<b>总面积</b>（平方米，小数），以及一桶油漆的<b>价格</b>(int)。条件：墙面要刷<b>两遍</b>，1 升油漆可刷 8 平方米，一桶有 2.5 升。<span class="xp">+70 XP</span></p>
+    <p>为一家建材商店的应用编写计算器。输入：房间的<b>长</b>、<b>宽</b>、<b>高</b>（米，小数），门窗的<b>总面积</b>（平方米，小数）以及一桶油漆的<b>价格</b>（int）。条件：墙面刷<b>两遍</b>，1 升油漆可刷 8 m²，每桶 2.5 升。<span class="xp">+70 XP</span></p>
     <ul>
       <li>墙面面积 = 2 × (长 + 宽) × 高 − 门窗面积</li>
       <li>油漆（升）= 墙面面积 / 8 × 2</li>
@@ -1035,10 +1035,10 @@ print(f"Narxi: {banka * narx} so‘m")
     <li>公式 → 在纸上算一个例子 → 代码 → 对比结果。</li>
     <li><code>n % 10</code>——最后一位数字，<code>n // 10</code>——去掉最后一位的数；<code>divmod</code>——两者一起得到。</li>
     <li>“不能不够” → <code>math.ceil</code>；“不能超出” → <code>//</code> 或 <code>math.floor</code>。</li>
-    <li>三角函数——要通过 <code>math.radians()</code>。</li>
+    <li>三角函数计算要借助 <code>math.radians()</code>。</li>
     <li>小数结果：<code>round(x, 2)</code> 或 <code>f"{x:.2f}"</code>。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>divmod(100, 7)</code> 的结果是？","o":["(14, 2)","(14.28, 2)","(2, 14)","14"],"a":0,"e":"100 // 7 = 14, 100 % 7 = 2."},
    {"q":"7 名学生，每辆出租车 3 个座位。需要几辆出租车？","o":["<code>math.ceil(7 / 3)</code> → 3","<code>7 // 3</code> → 2","<code>round(7 / 3)</code> → 2","<code>int(7 / 3)</code> → 2"],"a":0,"e":"只有 ceil 能让所有学生都坐得下。"},
    {"q":"<code>math.sqrt(2) ** 2 == 2</code> 的结果是？","o":["False","True","错误","2"],"a":0,"e":"2.0000000000000004——float 精度问题。请使用 math.isclose。"},
@@ -1073,7 +1073,7 @@ print(f"Narxi: {banka * narx} so‘m")
   ["用 // 和 % 计算四位数的各位数字之和与乘积。","把分钟数转换成“X 天 Y 小时 Z 分钟”的形式 (divmod)。","硬币找零：把以 tiyin（苏姆的辅币）为单位的金额，拆分成 50、20、10、5、1 tiyin 的硬币，且硬币数最少。","用 2 位小数计算圆锥的体积 V = πr²h/3 和侧面积 S = πrl（l = √(r² + h²)）。","根据两点的坐标，用 math.hypot 和 math.dist 计算距离，并比较结果。","贷款：计算等额本息的月供、还款总额和多付的利息（输入金额、利率、月数）。","已知三角形的两条边及其夹角（度）：用余弦定理求第三条边。","球：输入半径；计算体积 (4/3·πr³) 和表面积 (4πr²)。半径增大到 2 倍，体积增大到几倍？","用 math.gcd 和 math.lcm 求两个数的最大公约数和最小公倍数，并验证 a × b = 最大公约数 × 最小公倍数。","汽车：已知里程（千米）、油耗（升/100 千米）和每升汽油的价格；计算路程所需的汽油和费用，汽油要向上取整到整升。","自由落体：已知高度 h（米）；计算下落时间 t = √(2h/g)，g = 9.81，以及落地速度 v = g·t。","瓷砖：已知房间尺寸和瓷砖尺寸（厘米）；用 math.ceil 计算所需的瓷砖数量，并留出 10% 的余量。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>公式转换成代码正确，结果与手算的例子一致</td><td>2</td></tr>
     <tr><td>恰当地使用了 math 模块以及 //、%、divmod</td><td>1</td></tr>
     <tr><td>结果用 round() 或 f-字符串正确格式化，并标明了单位</td><td>1</td></tr>
@@ -1084,13 +1084,13 @@ print(f"Narxi: {banka * narx} so‘m")
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>配方</b>输入 → 公式 → 输出；先在纸上检验公式。</div>
+    <div><b>步骤</b>输入 → 公式 → 输出；先在纸上验证公式。</div>
     <div><b>// 与 %</b>数字、时间、金额、纸币——整数运算的基础。</div>
     <div><b>divmod</b>商和余数一次得到：soat, daqiqa = divmod(m, 60)。</div>
     <div><b>括号</b>(a + b) / 2、(-b + √D) / (2 * a)——没有括号就是错的。</div>
     <div><b>math</b>sqrt、pi、ceil、floor、gcd、tan + radians。</div>
     <div><b>ceil</b>“不能不够”的问题：大巴、桶、箱子。</div>
-    <div><b>格式化</b>round(x, 2)——数；f"{x:.2f}"——恰好 2 位小数的文本。</div>
+    <div><b>格式化</b>round(x, 2) 得到数字；f"{x:.2f}" 得到恰好保留 2 位小数的文本。</div>
     <div><b>float 精度</b>round(2.675, 2) = 2.67——因为内存中存储的值。</div>
   </div>
 </section>

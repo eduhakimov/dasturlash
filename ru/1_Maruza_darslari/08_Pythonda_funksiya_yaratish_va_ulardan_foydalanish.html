@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Создание и использование функций в Python", "lead": "Uzum Market считает стоимость доставки в каждом заказе, Payme — комиссию в каждом платеже, Telegram — время отправки в каждом сообщении — миллионы раз в день, но с помощью <b>одного</b> кода. Как это возможно? Ответ — <b>функции</b>. В этой лекции вы научитесь создавать собственные функции, передавать им данные (параметры), получать результат (<code>return</code>) и собирать большую программу, как из кубиков «лего».", "duration": "2 академических часа (80 минут)", "goals": ["сможете объяснить, что такое функция и каковы её преимущества (принцип DRY), на примерах из жизни", "сможете объявить функцию с помощью ключевого слова def и вызывать её с разными аргументами", "сможете различать параметр и аргумент, позиционные и именованные (keyword) аргументы, а также значения по умолчанию", "поймёте разницу между return и print и сможете возвращать из функции одно или несколько значений", "сможете документировать функцию с помощью docstring и наблюдать стек вызовов в визуализаторе", "сможете решать реальные задачи (оценка, комиссия, пароль, статистика), разбивая их на небольшие функции"], "plan": ["Понятие функции и её преимущества", "Объявление и вызов функций в Python", "Практическое использование функций"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "Создание и использование функций в Python", "lead": "Uzum Market вычисляет стоимость доставки для каждого заказа, Payme — комиссию для каждого платежа, Telegram — время отправки каждого сообщения: миллионы раз в день, но <b>одним</b> и тем же кодом. Как это возможно? Ответ — <b>функции</b>. На этой лекции вы научитесь создавать собственные функции, передавать им данные (параметры), получать результат (<code>return</code>) и собирать большую программу, как из кубиков «лего».", "duration": "2 академических часа (80 минут)", "goals": ["объяснить, что такое функция и каковы её преимущества (принцип DRY), на примерах из жизни", "объявить функцию с помощью ключевого слова def и вызывать её с разными аргументами", "различать параметр и аргумент, позиционные и именованные (keyword) аргументы, а также значения по умолчанию", "поймёте разницу между return и print и сможете возвращать из функции одно или несколько значений", "документировать функцию с помощью docstring и наблюдать стек вызовов в визуализаторе", "решать реальные задачи (оценка, комиссия, пароль, статистика), разбивая их на небольшие функции"], "plan": ["Понятие функции и её преимущества", "Объявление и вызов функций в Python", "Практическое использование функций"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -626,7 +626,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">Лекция · Python</span>
   <h1>Создание и использование функций в Python</h1>
-  <p class="lead">Uzum Market считает стоимость доставки в каждом заказе, Payme — комиссию в каждом платеже, Telegram — время отправки в каждом сообщении — миллионы раз в день, но с помощью <b>одного</b> кода. Как это возможно? Ответ — <b>функции</b>. В этой лекции вы научитесь создавать собственные функции, передавать им данные (параметры), получать результат (<code>return</code>) и собирать большую программу, как из кубиков «лего».</p>
+  <p class="lead">Uzum Market вычисляет стоимость доставки для каждого заказа, Payme — комиссию для каждого платежа, Telegram — время отправки каждого сообщения: миллионы раз в день, но <b>одним</b> и тем же кодом. Как это возможно? Ответ — <b>функции</b>. На этой лекции вы научитесь создавать собственные функции, передавать им данные (параметры), получать результат (<code>return</code>) и собирать большую программу, как из кубиков «лего».</p>
   <div class="meta">
     <span class="chip">📘 <b>Лекция 8</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
@@ -635,8 +635,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>сможете объяснить, что такое функция и каковы её преимущества (принцип DRY), на примерах из жизни</li><li>сможете объявить функцию с помощью ключевого слова def и вызывать её с разными аргументами</li><li>сможете различать параметр и аргумент, позиционные и именованные (keyword) аргументы, а также значения по умолчанию</li><li>поймёте разницу между return и print и сможете возвращать из функции одно или несколько значений</li><li>сможете документировать функцию с помощью docstring и наблюдать стек вызовов в визуализаторе</li><li>сможете решать реальные задачи (оценка, комиссия, пароль, статистика), разбивая их на небольшие функции</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие функции и её преимущества</li><li>Объявление и вызов функций в Python</li><li>Практическое использование функций</li></ol></div></div><div class="pyto"><p>Функция — это новая команда, которую вы создаёте сами. Кто-то когда-то написал <code>print()</code>, а теперь очередь за вами! Обязательно нажмите в визуализаторе кнопку <b>👣 Шаг за шагом</b> и понаблюдайте, как программа «заходит» внутрь функции и как выходит обратно.</p></div></section>
-<div class="hook"><b class="q">Будете писать один и тот же код 25 раз?</b><p>В вашей группе 25 студентов. Если для каждого скопировать код из 6 строк, который считает средний балл и выставляет оценку, получится 150 строк. А что, если завтра деканат изменит критерий оценивания? Правка в 25 местах, забытая одна копия и неверная оценка гарантированы 😬. Программисты так не делают: они пишут код <b>один раз</b> в виде функции и <b>вызывают</b> её там, где нужно. Именно эту «суперсилу» мы сегодня и освоим.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>объяснить, что такое функция и каковы её преимущества (принцип DRY), на примерах из жизни</li><li>объявить функцию с помощью ключевого слова def и вызывать её с разными аргументами</li><li>различать параметр и аргумент, позиционные и именованные (keyword) аргументы, а также значения по умолчанию</li><li>поймёте разницу между return и print и сможете возвращать из функции одно или несколько значений</li><li>документировать функцию с помощью docstring и наблюдать стек вызовов в визуализаторе</li><li>решать реальные задачи (оценка, комиссия, пароль, статистика), разбивая их на небольшие функции</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие функции и её преимущества</li><li>Объявление и вызов функций в Python</li><li>Практическое использование функций</li></ol></div></div><div class="pyto"><p>Функция — это новая команда, которую вы создаёте сами. Кто-то когда-то написал <code>print()</code>, а теперь очередь за вами! Обязательно нажмите в визуализаторе кнопку <b>👣 Шаг за шагом</b> и понаблюдайте, как программа «заходит» внутрь функции и как выходит обратно.</p></div></section>
+<div class="hook"><b class="q">Будете писать один и тот же код 25 раз?</b><p>В вашей группе 25 студентов. Если скопировать для каждого 6 строк кода, которые считают средний балл и выводят оценку, получится 150 строк. А если завтра деканат изменит критерии оценивания? Исправлять в 25 местах, забыть одно и получить неверную оценку — гарантировано 😬. Программисты так не делают: они <b>один раз</b> пишут код в виде функции и <b>вызывают</b> её там, где нужно. Сегодня мы освоим именно эту «суперсилу».</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
@@ -660,9 +660,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="Понятие функции" data-sub="Тема 8.1">
   <h2>Понятие функции и её преимущества</h2>
-  <p class="lead-p">Вспомните <b>рецепт</b> на кухне. В рецепте «Плова» есть ингредиенты (рис, мясо, морковь), порядок приготовления и результат — готовый плов. Рецепт записывается один раз, а «использовать» его можно сколько угодно: на свадьбу на 300 человек или дома на 5. В программировании название рецепта — это <b>функция</b>.</p>
+  <p class="lead-p">Вспомните кухонный <b>рецепт</b>. В рецепте плова есть продукты (рис, мясо, морковь), порядок приготовления и результат — готовое блюдо. Рецепт пишется один раз, но «пользоваться» им можно сколько угодно: на свадьбе на 300 человек, дома на 5. В программировании рецепт называется <b>функцией</b>.</p>
 
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Функция</strong> — это именованный блок кода, выполняющий определённую задачу и пригодный для повторного использования. Она принимает входные значения (<b>параметры</b>), выполняет над ними действия и может вернуть результат (<b>возвращаемое значение</b>) в то место, откуда была вызвана.</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Функция</strong> — это именованный, многократно используемый блок кода, выполняющий определённую задачу. Она принимает входные значения (<b>параметры</b>), выполняет над ними действия и может вернуть результат (<b>возвращаемое значение</b>) в место вызова.</p></div>
 
   <p>Ещё одна аналогия — <b>блендер</b>. Вы кладёте в него банан и молоко (вход), нажимаете кнопку (вызов) и получаете коктейль (результат). Знать, как внутри блендера вращается нож, не обязательно — это называется <b>абстракцией</b>. Вы не знаете, что написано внутри <code>print()</code>, но свободно им пользуетесь.</p>
 
@@ -693,7 +693,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h3>Вы уже пользуетесь функциями</h3>
   <p><code>print()</code>, <code>input()</code>, <code>len()</code>, <code>int()</code>, <code>max()</code>, <code>sum()</code>, которые вы использовали на прошлых занятиях, — всё это функции. Они «встроены» (built-in) в Python. Теперь вы добавите к ним собственные функции.</p>
   <div class="table-wrap"><div class="cap">Таблица 8.1. Три вида функций</div>
-  <table><thead><tr><th>Тип</th><th>Примеры</th><th>Кто написал?</th></tr></thead><tbody>
+  <table><thead><tr><th>Вид</th><th>Примеры</th><th>Кто написал?</th></tr></thead><tbody>
     <tr><td>Встроенные (built-in) функции</td><td><code>print()</code>, <code>len()</code>, <code>max()</code>, <code>round()</code>, <code>sorted()</code></td><td>Создатели Python; всегда готовы к использованию (более 70)</td></tr>
     <tr><td>Функции модулей</td><td><code>math.sqrt()</code>, <code>random.randint()</code></td><td>Авторы библиотек; подключаются с помощью <code>import</code> (лекция 9)</td></tr>
     <tr><td>Пользовательские функции</td><td><code>chegirma()</code>, <code>baho_hisobla()</code>, <code>salomlash()</code></td><td><b>Вы</b> — с помощью <code>def</code></td></tr>
@@ -862,7 +862,7 @@ ogohlantir()
   <p>Параметр — это <b>имя пустой ячейки</b> в объявлении функции, а аргумент — <b>значение, которое в неё кладут</b> при вызове. Во время вызова Python присваивает каждый аргумент соответствующему параметру: при вызове <code>kvadrat(5)</code> внутри функции будет <code>x = 5</code>.</p>
   <div class="table-wrap"><div class="cap">Таблица 8.3. Разница между параметром и аргументом</div>
   <table><thead><tr><th></th><th>Параметр</th><th>Аргумент</th></tr></thead><tbody>
-    <tr><td>Где?</td><td>В объявлении: <code>def kvadrat(<b>x</b>):</code></td><td>В вызове: <code>kvadrat(<b>5</b>)</code></td></tr>
+    <tr><td>Где находится?</td><td>В объявлении: <code>def kvadrat(<b>x</b>):</code></td><td>В вызове: <code>kvadrat(<b>5</b>)</code></td></tr>
     <tr><td>Что это?</td><td>Имя переменной</td><td>Конкретное значение или выражение: <code>5</code>, <code>a + 1</code>, <code>"Aziz"</code></td></tr>
     <tr><td>Аналогия</td><td>Графа «Имя: ______» в анкете</td><td>«Aziz», вписанное в графу</td></tr>
   </tbody></table></div>
@@ -882,7 +882,7 @@ ogohlantir()
    {"t":"Строка после return","task":"<pre class=\"code\">def test():\n    return \"birinchi\"\n    print(\"ikkinchi\")\n\nprint(test())</pre>","predict":{"q":"Что будет выведено?","o":["birinchi","birinchi и ikkinchi","ikkinchi","Ничего"],"a":0},"result":"<code>birinchi</code>","why":"<code>return</code> сразу завершает функцию. Следующий за ним <code>print</code> никогда не выполнится — такой код называется «мёртвым кодом» (dead code)."},
    {"t":"Вычисления с None","task":"<pre class=\"code\">def yarim(x):\n    x / 2\n\nprint(yarim(10) + 1)</pre>","predict":{"q":"Каков результат?","o":["6.0","6","5.0","TypeError"],"a":3},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'NoneType' and 'int'","why":"<code>x / 2</code> вычислено, но не возвращено. <code>yarim(10)</code> → <code>None</code>, а <code>None + 1</code> невозможно.","more":"Эта ошибка чаще всего встречается у студентов: забытый <code>return</code>."}]
   </script></div>
-  <div class="w-py" id="py-3" data-title="Лаборатория" data-desc="Выполните приведённые выше проверки здесь." data-rows="7">
+  <div class="w-py" id="py-3" data-title="Лабораторная" data-desc="Выполните приведённые выше проверки здесь." data-rows="7">
   <script type="text/plain" class="kod">
 def ikkilantir(x):
     print(x * 2)
@@ -1065,7 +1065,7 @@ for orin, (ism, ball) in enumerate(reyting, 1):
   <table><thead><tr><th>Правило</th><th>Хорошо ✓</th><th>Плохо ✕</th></tr></thead><tbody>
     <tr><td>Имя с глаголом, говорит о задаче</td><td><code>hisobla_stipendiya()</code>, <code>tekshir_parol()</code></td><td><code>f1()</code>, <code>funksiya()</code></td></tr>
     <tr><td>Одна функция — одна задача</td><td><code>baho()</code> только вычисляет оценку</td><td>И считает, и пишет в файл, и отправляет сообщение</td></tr>
-    <tr><td>Делайте результат через <code>return</code></td><td><code>return jami</code></td><td>Только <code>print(jami)</code> — нельзя использовать повторно</td></tr>
+    <tr><td>Верните результат через <code>return</code></td><td><code>return jami</code></td><td>Только <code>print(jami)</code> — повторно использовать нельзя</td></tr>
     <tr><td>Должна быть короткой</td><td>5–20 строк</td><td>«Монстр» на 100 строк</td></tr>
     <tr><td>Получайте данные через параметры</td><td><code>def chegirma(narx, foiz):</code></td><td>Привязка к внешним переменным</td></tr>
     <tr><td>Пишите docstring</td><td><code>"""Narxni chegirma bilan qaytaradi."""</code></td><td>Никаких комментариев</td></tr>
@@ -1104,7 +1104,7 @@ print(f"Yetkazish: {yetkazish(km)} so‘m")
     <tr><td>Функция вызвана до объявления</td><td>NameError: name '…' is not defined</td><td>Сначала <code>def</code>, потом вызов</td></tr>
     <tr><td><code>salom</code> (без скобок)</td><td>Не ошибка, но функция не работает</td><td><code>salom()</code></td></tr>
     <tr><td><code>def f(a, b)</code> → <code>f(1)</code></td><td>TypeError: f() missing 1 required positional argument: 'b'</td><td>Передайте все аргументы или задайте значение по умолчанию</td></tr>
-    <tr><td><code>return</code> вместо <code>print</code></td><td>Результат будет <code>None</code> → затем TypeError</td><td><code>return natija</code></td></tr>
+    <tr><td><code>return</code> вместо <code>print</code></td><td>Результатом будет <code>None</code> → затем TypeError</td><td><code>return natija</code></td></tr>
     <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError (параметр со значением по умолчанию стоит раньше)</td><td><code>def f(b, a=1):</code></td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞: найдите 3 ошибки" data-desc="Вводятся три балла, программа должна вывести среднее с точностью до 1 знака: «O‘rtacha: 90.0» (то есть «Среднее: 90.0»). В коде 3 ошибки — запустите, прочитайте сообщение и исправьте." data-stdin="80\n90\n100">
@@ -1289,7 +1289,7 @@ print(f"min={kichik} max={katta} orta={orta}")
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Функция</b>Именованный, пригодный для повторного использования блок кода — «рецепт» или «блендер».</div>
+    <div><b>Функция</b>Именованный, многократно используемый блок кода — «рецепт» или «блендер».</div>
     <div><b>DRY</b>Повторяющийся код выносится в функцию: коротко, понятно, исправляется в одном месте.</div>
     <div><b>def</b><code>def nom(parametrlar):</code> + тело с отступом. Объявить ≠ выполнить.</div>
     <div><b>Параметр / аргумент</b>Имя в объявлении / значение в вызове.</div>

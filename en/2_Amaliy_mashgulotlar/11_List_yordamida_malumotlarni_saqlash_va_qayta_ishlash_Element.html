@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "Storing and processing data with a list. Adding, deleting, searching and sorting elements", "lead": "Today you will do some hands-on work with lists: print statistics for a group’s grades, manage a playlist, simulate a queue and write your very first <b>sorting algorithm</b>. Every task is checked by automatic tests.", "duration": "2 academic hours (80 minutes)", "goals": ["you can create a list of numbers from an input line and calculate statistics with sum, max, min, len", "you can loop over a list, count elements by a condition and collect them into a new list", "you can add and delete elements without mistakes with append, insert, remove, pop", "you can solve search and position-finding problems with in, index, count", "you can sort with sort, sorted, reverse and explain the bubble sort algorithm", "you can find and fix typical mistakes when working with lists (sort() → None, deleting inside a loop)"], "plan": ["Storing and Processing Data Using Lists", "Adding, Deleting, Searching and Sorting Elements"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "Storing and processing data with a list. Adding, deleting, searching and sorting elements", "lead": "Today you will do some hands-on work with lists: print statistics for a group’s grades, manage a playlist, simulate a queue and write your very first <b>sorting algorithm</b>. Every task is checked by automatic tests.", "duration": "2 academic hours (80 minutes)", "goals": ["create a list of numbers from an input line and calculate statistics with sum, max, min, len", "loop over a list, count elements by a condition and collect them into a new list", "add and delete elements without mistakes with append, insert, remove, pop", "solve search and position-finding problems with in, index, count", "sort with sort, sorted, reverse and explain the bubble sort algorithm", "find and fix typical mistakes when working with lists (sort() → None, deleting inside a loop)"], "plan": ["Storing and Processing Data Using Lists", "Adding, Deleting, Searching and Sorting Elements"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -635,8 +635,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can create a list of numbers from an input line and calculate statistics with sum, max, min, len</li><li>you can loop over a list, count elements by a condition and collect them into a new list</li><li>you can add and delete elements without mistakes with append, insert, remove, pop</li><li>you can solve search and position-finding problems with in, index, count</li><li>you can sort with sort, sorted, reverse and explain the bubble sort algorithm</li><li>you can find and fix typical mistakes when working with lists (sort() → None, deleting inside a loop)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Storing and Processing Data Using Lists</li><li>Adding, Deleting, Searching and Sorting Elements</li></ol></div></div><div class="pyto"><p>In every task, first read the <b>input format</b>: are the numbers entered on one line, or each on its own line? Half of all mistakes come from here.</p></div></section>
-<div class="hook"><b class="q">How many messages are in your Telegram “Saved Messages”?</b><p>Thousands of lists live inside every app: the cart in Uzum Market, the payment history in Click, the followers on Instagram. The app <b>adds</b> elements to them, <b>deletes</b> them, <b>searches</b> for what it needs and <b>sorts</b> them (for example, “cheapest first”). Today you will do exactly these four operations in Python with your own hands.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>create a list of numbers from an input line and calculate statistics with sum, max, min, len</li><li>loop over a list, count elements by a condition and collect them into a new list</li><li>add and delete elements without mistakes with append, insert, remove, pop</li><li>solve search and position-finding problems with in, index, count</li><li>sort with sort, sorted, reverse and explain the bubble sort algorithm</li><li>find and fix typical mistakes when working with lists (sort() → None, deleting inside a loop)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Storing and Processing Data Using Lists</li><li>Adding, Deleting, Searching and Sorting Elements</li></ol></div></div><div class="pyto"><p>In every task, first read the <b>input format</b>: are the numbers entered on one line, or each on its own line? Half of all mistakes come from here.</p></div></section>
+<div class="hook"><b class="q">How many messages are in your Telegram “Saved Messages”?</b><p>Thousands of lists live inside every app: the cart in Uzum Market, the payment history in Click, the followers on Instagram. The app <b>adds</b> elements to them, <b>deletes</b> them, <b>searches</b> for the one it needs and <b>sorts</b> them (for example, “cheapest first”). Today you will perform exactly these four operations in Python with your own hands.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -664,7 +664,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>Statistics</td><td><code>sum(a)</code>, <code>len(a)</code>, <code>max(a)</code>, <code>min(a)</code></td><td>average = <code>sum(a) / len(a)</code></td></tr>
     <tr><td>Adding</td><td><code>a.append(x)</code>, <code>a.insert(i, x)</code></td><td>at the end / at position i</td></tr>
     <tr><td>Deleting</td><td><code>a.remove(x)</code>, <code>a.pop()</code>, <code>a.pop(i)</code></td><td>by value / the last one / by index</td></tr>
-    <tr><td>Searching</td><td><code>x in a</code>, <code>a.index(x)</code>, <code>a.count(x)</code></td><td>index — ValueError if x is absent</td></tr>
+    <tr><td>Search</td><td><code>x in a</code>, <code>a.index(x)</code>, <code>a.count(x)</code></td><td>index — ValueError if x is absent</td></tr>
     <tr><td>Sorting</td><td><code>a.sort()</code>, <code>a.sort(reverse=True)</code>, <code>sorted(a)</code></td><td>sort() returns None!</td></tr>
     <tr><td>Reversing</td><td><code>a.reverse()</code> or <code>a[::-1]</code></td><td>in place / a new copy</td></tr>
     <tr><td>Neat output</td><td><code>print(*a)</code></td><td><code>[5, 3, 9]</code> → <code>5 3 9</code></td></tr>
@@ -699,7 +699,7 @@ print(f"O‘rtachadan yuqori: {yuqori} ta")
   </script></div>
 
   <h3>Without built-in functions: finding the largest ourselves</h3>
-  <p>It is important to understand what happens inside <code>max()</code> — in interviews you are often asked to “find it without using max()”. The idea: take the first element as “the largest so far” and compare the rest with it. If we also remember the index, we know <b>where</b> the largest element is as well.</p>
+  <p>It is important to understand what happens inside <code>max()</code>: interviews often ask you to “find it without using max()”. The idea: we take the first element as “the largest so far” and compare the others with it. If we also remember the index, we know <b>where</b> the largest element is.</p>
   <div class="w-trace" data-title="The largest element and its position" data-stdin="14 9 27 3 27">
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
@@ -711,7 +711,7 @@ for i in range(1, len(a)):
         orni = i
 print("Eng katta:", eng, "| o‘rni:", orni + 1)
   </script></div>
-  <div class="callout info"><span class="ct">Pay attention</span><p>Because the condition is <code>&gt;</code> (strictly greater), even if 27 occurs twice, the position (3) of the <b>first one</b> is kept. If <code>&gt;=</code> were written — it would be the last one (5). <code>a.index(max(a))</code> also gives the first one.</p></div>
+  <div class="callout info"><span class="ct">Pay attention</span><p>Because the condition is <code>&gt;</code> (strictly greater), the position of the <b>first one</b> (3) is kept even though 27 occurs twice. With <code>&gt;=</code> it would be the last one (5). <code>a.index(max(a))</code> also gives the first one.</p></div>
 
   <div class="w-trials" data-title="Tests: predict"><script type="application/json">
   [{"t":"The average and division","task":"<p>Write: <code>a = [4, 5, 5]</code>, <code>print(sum(a) / len(a))</code></p>","predict":{"q":"What will be printed?","o":["4","4.666666666666667","4.7","14"],"a":1},"result":"<code>4.666666666666667</code>","why":"<code>/</code> always gives a float and does not round. For a neat look use <code>f\"{x:.1f}\"</code> or <code>round(x, 1)</code>."},
@@ -804,7 +804,7 @@ print("Jami:", jami)
   #a11-sim .a11-maq{padding:10px 14px;border-radius:12px;border:1px dashed var(--line);margin-bottom:12px;font-size:.93rem}
   </style>
   <div class="widget" id="a11-sim">
-    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">List methods laboratory</span><span class="w-score" id="a11-ball"></span></div>
+    <div class="w-head"><span class="w-badge">Simulator</span><span class="w-title">List methods lab</span><span class="w-score" id="a11-ball"></span></div>
     <p class="w-desc">Type a value (and an index if needed) and press a method button. Below, the command and its result appear just as in the Python console. In “🎯 Goal” mode, bring the list to the given form with the fewest operations.</p>
     <div class="a11-maq" id="a11-maqsad">🎯 Goal mode is off. Experiment freely or press the “Goal” button.</div>
     <div class="a11-q" id="a11-qator"></div>
@@ -1098,7 +1098,7 @@ print(musbat)
   <div class="boss">
     <h3>Boss level: “Olympiad rating” <span class="xp">+60 XP</span></h3>
     <p>The results of a university olympiad are entered: line 1 holds the number of participants <code>n</code>, the next <code>n</code> lines hold “Name score”. The program must print the rating table in descending order of score: <code>1. Ism — ball</code> (Ism = name, ball = score). If scores are equal, the participant <b>entered earlier</b> stays higher. At the end print the line <code>O‘rtacha: X.X</code> [Average: X.X].</p>
-    <p><b>Condition:</b> store the names and scores in two parallel lists. Hint: at every step find the index of the largest score (<code>index(max(…))</code>), print it and <code>pop()</code> it from both lists — this is the idea of “selection sort”.</p>
+    <p><b>Task:</b> store names and scores in two parallel lists. Hint: at each step find the index of the highest score (<code>index(max(…))</code>), print it and <code>pop()</code> it from both lists. This is the idea of “selection sort”.</p>
     <div class="w-py" id="py-15" data-title="Olympiad rating" data-stdin="4\nAziz 85\nMalika 97\nJasur 85\nDilnoza 91" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1175,9 +1175,9 @@ print(f"O‘rtacha: {ortacha:.1f}")
     <div><b>Max by hand</b>“The largest so far” + comparison; if you save the index, the position is known too.</div>
     <div><b>Adding</b>append — at the end, insert — at the needed place (if it goes beyond the bounds — at the end).</div>
     <div><b>Deleting</b>remove — by value, pop — by index and returns it; check first.</div>
-    <div><b>Searching</b>in — is it there?, index — where?, count — how many times?</div>
+    <div><b>Searching</b>in: is it there? index: where? count: how many times?</div>
     <div><b>Sorting</b>sort() — in place (returns None), sorted() — a copy, reverse=True — descending.</div>
-    <div><b>Algorithm</b>Bubble sort: swapping neighbouring pairs, the largest goes to the end.</div>
+    <div><b>Algorithm</b>Bubble sort: swap neighbouring pairs, and the largest moves to the end.</div>
   </div>
 </section>
 <section class="final" id="natija">

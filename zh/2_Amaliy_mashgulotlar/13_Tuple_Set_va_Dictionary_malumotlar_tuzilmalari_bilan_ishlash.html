@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据", "lead": "手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。", "duration": "2 个学时（80 分钟）", "goals": ["你能够创建 tuple、从中解包取值（unpacking），并解释其不可变的特性", "你能够用 set 去除重复项，并进行并集、交集、差集运算", "你能够创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取", "你能够用 keys()、values()、items() 遍历字典", "你能够用字典解决词频统计、电话簿、翻译器之类的问题", "你能够根据任务，在 list、tuple、set 或 dict 中选出最合适的一种"], "plan": ["使用 Tuple、Set 和 Dictionary 数据结构", "数据的高效存储与处理"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据", "lead": "手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。", "duration": "2 个学时（80 分钟）", "goals": ["创建 tuple、从中解包取值（unpacking），并解释其不可变的特性", "用 set 去除重复项，并进行并集、交集、差集运算", "创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取", "用 keys()、values()、items() 遍历字典", "用字典解决词频统计、电话簿、翻译器之类的问题", "根据任务，在 list、tuple、set 或 dict 中选出最合适的一种"], "plan": ["使用 Tuple、Set 和 Dictionary 数据结构", "数据的高效存储与处理"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 13</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 选对容器——程序更快</span>
+    <span class="chip">⚡ 选对容器，程序才快</span>
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够创建 tuple、从中解包取值（unpacking），并解释其不可变的特性</li><li>你能够用 set 去除重复项，并进行并集、交集、差集运算</li><li>你能够创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取</li><li>你能够用 keys()、values()、items() 遍历字典</li><li>你能够用字典解决词频统计、电话簿、翻译器之类的问题</li><li>你能够根据任务，在 list、tuple、set 或 dict 中选出最合适的一种</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用 Tuple、Set 和 Dictionary 数据结构</li><li>数据的高效存储与处理</li></ol></div></div><div class="pyto"><p>别把括号弄混：<code>[ ]</code> 是 list，<code>( )</code> 是 tuple，<code>{ }</code> 是 set 或 dict。还有一个最大的陷阱：<code>{}</code> 是空<b>字典</b>，而空集合要写成 <code>set()</code>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>创建 tuple、从中解包取值（unpacking），并解释其不可变的特性</li><li>用 set 去除重复项，并进行并集、交集、差集运算</li><li>创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取</li><li>用 keys()、values()、items() 遍历字典</li><li>用字典解决词频统计、电话簿、翻译器之类的问题</li><li>根据任务，在 list、tuple、set 或 dict 中选出最合适的一种</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>使用 Tuple、Set 和 Dictionary 数据结构</li><li>数据的高效存储与处理</li></ol></div></div><div class="pyto"><p>别把括号搞混：<code>[ ]</code> 是 list，<code>( )</code> 是 tuple，<code>{ }</code> 是 set 或 dict。最大的陷阱是：<code>{}</code> 表示空<b>字典</b>，而空集合要写 <code>set()</code>。</p></div></section>
 <div class="hook"><b class="q">当你输入“Onam”（妈妈）时，手机是怎样一瞬间就找到号码的？</b><p>如果联系人只是放在普通列表里，手机就得把 500 个联系人逐个看一遍。实际上它们是像<b>字典</b>（dictionary）那样存储的：姓名是键，号码是值。按键查找几乎与列表长度无关。今天我们就来使用这样“聪明”的结构。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -661,7 +661,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <table><thead><tr><th>特性</th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr></thead><tbody>
     <tr><td>写法</td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{"a": 1}</code></td></tr>
     <tr><td>空的写法</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
-    <tr><td>顺序</td><td>有（下标）</td><td>有（下标）</td><td>否</td><td>保留添加的顺序</td></tr>
+    <tr><td>操作步骤</td><td>有（下标）</td><td>有（下标）</td><td>否</td><td>保留添加的顺序</td></tr>
     <tr><td>修改</td><td>可以</td><td><b>不可以</b></td><td>可以添加/删除</td><td>可以</td></tr>
     <tr><td>重复项</td><td>分辨率</td><td>分辨率</td><td><b>不允许</b></td><td>键唯一</td></tr>
     <tr><td>访问</td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>只能用 <code>in</code></td><td><code>d["kalit"]</code></td></tr>
@@ -696,7 +696,7 @@ print(hafta[0], hafta[-1], hafta[1:3], len(hafta), "Ju" in hafta)
   <div class="callout info"><span class="ct">既然有 list，为什么还需要 tuple？</span><p>1) <b>安全</b>：不可变的数据不会被意外破坏。2) Tuple 可以作为<b>字典的键</b>或集合的元素（list 不行）：<code>masofa[("Andijon", "Toshkent")] = 330</code>。3) 速度稍快，占用的内存也更少。</p></div>
 
   <h3>2. Set——不重复的集合与集合论</h3>
-  <p>在你的 Telegram 群里，不管谁发了多少条消息，只要你需要一份<b>活跃成员</b>名单，set 就是理想的选择：它会自动去掉重复项。Set 是无序的，所以没有下标；检查元素只能用 <code>in</code>。主要方法：<code>add(x)</code>、<code>remove(x)</code>（不存在时出现 KeyError）、<code>discard(x)</code>（不报错）、<code>len()</code>。</p>
+  <p>如果要列出 Telegram 群里的<b>活跃成员</b>，而不管每人发了多少条消息，set 最合适：它会自动去掉重复项。set 是无序的，所以没有下标；只能用 <code>in</code> 检查某个元素。主要方法：<code>add(x)</code>、<code>remove(x)</code>（元素不存在时引发 KeyError）、<code>discard(x)</code>（不报错）、<code>len()</code>。</p>
   <div class="w-py" id="py-2" data-title="Set：去除重复项" data-desc="打印 set 时，元素的顺序可能每次不同——所以为了美观输出，我们使用 sorted()。">
   <script type="text/plain" class="kod">
 xabar_yozganlar = ["Aziz", "Lola", "Aziz", "Jasur", "Lola", "Aziz"]
@@ -802,7 +802,7 @@ print(type({}), type(set()))   # {} — lug‘at!
   <div class="table-wrap"><div class="cap">表 13.2。集合运算</div>
   <table><thead><tr><th>运算</th><th>运算符</th><th>方法</th><th>含义</th></tr></thead><tbody>
     <tr><td>并集</td><td><code>A | B</code></td><td><code>A.union(B)</code></td><td>在 A 或 B 中</td></tr>
-    <tr><td>交集</td><td><code>A &amp; B</code></td><td><code>A.intersection(B)</code></td><td>既在 A 中，也在 B 中</td></tr>
+    <tr><td>交</td><td><code>A &amp; B</code></td><td><code>A.intersection(B)</code></td><td>既在 A 中，也在 B 中</td></tr>
     <tr><td>差集</td><td><code>A - B</code></td><td><code>A.difference(B)</code></td><td>在 A 中，不在 B 中</td></tr>
     <tr><td>对称差集</td><td><code>A ^ B</code></td><td><code>A.symmetric_difference(B)</code></td><td>只在其中一个里</td></tr>
     <tr><td>子集</td><td><code>A &lt;= B</code></td><td><code>A.issubset(B)</code></td><td>A 的所有元素都在 B 中</td></tr>
@@ -850,7 +850,7 @@ for ism, raqam in kontakt.items():
    {"t":"字典中的 in","task":"<p>输入：<code>d = {\"Aziz\": 90}</code>，<code>print(90 in d)</code></p>","predict":{"q":"结果是？","o":["True","False","错误","90"],"a":1},"result":"<code>False</code>","why":"在字典中，<code>in</code> 只检查<b>键</b>。要检查值：<code>90 in d.values()</code>。"},
    {"t":"不存在的键","task":"<p>输入：<code>d = {\"Aziz\": 90}</code>，<code>print(d[\"Lola\"])</code></p>","predict":{"q":"会发生什么？","o":["None","0","KeyError","''"],"a":2},"result":"<b>KeyError</b>: 'Lola'","why":"用方括号访问不存在的键会报错。而 <code>d.get(\"Lola\")</code> 则会返回 <code>None</code>。"}]
   </script></div>
-  <div class="w-py" id="py-4" data-title="实验室" data-rows="5" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-4" data-title="实验" data-rows="5" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 print(type((7)), type((7,)))
 d = {"a": 1, "a": 2}
@@ -1119,7 +1119,7 @@ print("Birinchi so‘z:", chastota[sozlar[0]])
   <h2>Boss level：仓库账目</h2>
   <div class="boss">
     <h3>Boss level：“Uzum 仓库” <span class="xp">+60 XP</span></h3>
-    <p>一个小型网店的仓库用字典来管理（键是商品，值是数量）。第 1 行是命令数 <code>n</code>，然后是 <code>n</code> 条命令：</p>
+    <p>一家小型网店的库存用字典管理（键是商品，值是数量）。第 1 行是命令条数 <code>n</code>，接下来是 <code>n</code> 条命令：</p>
     <ul class="checklist">
       <li data-pts="1"><code>+ nom son</code>——商品入库（如果是新商品则添加，如果已有则数量增加）；</li>
       <li data-pts="1"><code>- nom son</code> —— 销售：如果没有该商品 <code>Mahsulot yo‘q: nom</code>；数量不足 <code>Yetarli emas: nom</code>；否则减少数量（变为 0 时从字典中删除）；</li>
@@ -1178,7 +1178,7 @@ else:
   <h2>复习题</h2>
   <div class="qa-list">
     <details class="qa"><summary>tuple 与 list 有什么区别？什么时候使用？</summary><p>Tuple 是不可变的：不能替换、添加或删除其元素。它用于必须保持不变的数据（坐标、日期）、字典的键，以及函数返回多个值的时候。</p></details>
-    <details class="qa"><summary>只有一个元素的 tuple 怎么写？为什么？</summary><p><code>(5,)</code>——要加逗号。<code>(5)</code> 只是括号里的一个数（int），因为创建 tuple 的是逗号。</p></details>
+    <details class="qa"><summary>只有一个元素的 tuple 怎么写？为什么？</summary><p><code>(5,)</code> 要带逗号。<code>(5)</code> 只是括号里的一个数（int），因为创建元组靠的是逗号。</p></details>
     <details class="qa"><summary>什么是 Unpacking？请举例。</summary><p>把序列的元素一次性赋给多个变量：<code>kun, oy, yil = (27, 11, 2026)</code>；<code>a, b = b, a</code>。</p></details>
     <details class="qa"><summary>Set 的基本特点是什么？</summary><p>元素不重复、无序（没有下标）、可变（add/remove），元素必须是不可变类型；<code>in</code> 检查非常快。</p></details>
     <details class="qa"><summary>集合有哪些运算？</summary><p>并集 <code>|</code>，交集 <code>&amp;</code>，差集 <code>-</code>，对称差集 <code>^</code>，子集 <code>&lt;=</code>。</p></details>
@@ -1197,7 +1197,7 @@ else:
   ["电话簿：用字典实现，含添加、查找、删除、编辑命令；最后按字母顺序输出联系人。","英语–乌兹别克语词典：15 对单词；对句子做双向翻译（同时创建反向字典）。","文本分析：求出输入文本中出现次数最多的 5 个单词及其次数（dict + 排序）。","考试：两个班学生的 ID 号集合；找出在两个班都有记录的，以及只在其中一个班有记录的（集合运算）。","GPS：城市坐标（tuple）字典；找出距离给定点最近的城市。","选举：根据选票列表，求出每位候选人的得票数、得票率，并确定获胜者。","图书馆：“书 → 读者”字典；办理借书、还书，并输出谁借了哪些书。","字母频率：用字典统计输入单词中每个字母出现的次数；并输出不重复字母的集合。","商店仓库：值为 tuple 的字典，商品 → （单价，数量）；求仓库的总价值，以及已售罄的商品。","课表：“班级 → 学生列表”字典；求出每个班的人数以及人数最多的班级。","音乐：两位朋友喜爱的歌曲集合；求出共同喜欢的歌曲、只有其中一人有的歌曲，以及推荐列表。","体育：“球队 → 积分”字典；根据比赛结果（胜 3 分，平 1 分）更新并输出锦标赛积分榜。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误并给出正确结果</td><td>2</td></tr>
     <tr><td>所选结构与任务相匹配（并在注释中说明了选择的理由）</td><td>1</td></tr>
     <tr><td>已预防 KeyError 及其他错误（get、in、discard）</td><td>1</td></tr>
@@ -1215,7 +1215,7 @@ else:
     <div><b>dict</b>{kalit: qiymat}；d[k] = v——添加/更新；del、pop——删除。</div>
     <div><b>安全读取</b>d.get(k, 默认值)——不会出现 KeyError；in——只检查键。</div>
     <div><b>惯用写法</b>计数：d[x] = d.get(x, 0) + 1。分组：d[k] = [] 再 append。</div>
-    <div><b>效率</b>查找多——用 set/dict；需要顺序——用 list；不可变——用 tuple。</div>
+    <div><b>效率</b>查找频繁用 set/dict；需要顺序用 list；不可变数据用 tuple。</div>
   </div>
 </section>
 <section class="final" id="natija">

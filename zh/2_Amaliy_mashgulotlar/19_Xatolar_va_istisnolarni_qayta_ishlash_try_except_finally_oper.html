@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "py", "title": "错误与异常处理。用 try、except、finally 语句管理程序中的错误", "lead": "在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是<b>异常处理</b>。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。", "duration": "2 个学时（80 分钟）", "goals": ["你能够区分语法错误与运行时异常，并读懂 traceback（错误报告）", "你能够识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因", "你能够用 try … except 捕获错误，并向用户输出易懂的提示", "你能够按正确顺序使用多个 except 以及 else 和 finally 块", "你能够用 raise 主动抛出异常，并创建简单的自定义异常类", "你能够编写能容忍错误输入的（while + try）校验循环"], "plan": ["错误与异常处理", "用 try、except、finally 语句管理程序中的错误"], "file": "19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "py", "title": "错误与异常处理。用 try、except、finally 语句管理程序中的错误", "lead": "在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是<b>异常处理</b>。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。", "duration": "2 个学时（80 分钟）", "goals": ["区分语法错误与运行时异常，并读懂 traceback（错误报告）", "识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因", "用 try … except 捕获错误，并向用户输出易懂的提示", "按正确顺序使用多个 except 以及 else 和 finally 块", "用 raise 主动抛出异常，并创建简单的自定义异常类", "编写能容忍错误输入的（while + try）校验循环"], "plan": ["错误与异常处理", "用 try、except、finally 语句管理程序中的错误"], "file": "19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 19</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 保护程序不崩溃</span>
+    <span class="chip">⚡ 别让程序崩溃</span>
   </div>
   <div class="num">19</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够区分语法错误与运行时异常，并读懂 traceback（错误报告）</li><li>你能够识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因</li><li>你能够用 try … except 捕获错误，并向用户输出易懂的提示</li><li>你能够按正确顺序使用多个 except 以及 else 和 finally 块</li><li>你能够用 raise 主动抛出异常，并创建简单的自定义异常类</li><li>你能够编写能容忍错误输入的（while + try）校验循环</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>错误与异常处理</li><li>用 try、except、finally 语句管理程序中的错误</li></ol></div></div><div class="pyto"><p>错误不是敌人，而是顾问。请读 traceback 的<b>最后一行</b>：里面写着错误类型和原因。今天我们学习捕获这些信息，并用友好的语言告诉用户 🛡️</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分语法错误与运行时异常，并读懂 traceback（错误报告）</li><li>识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因</li><li>用 try … except 捕获错误，并向用户输出易懂的提示</li><li>按正确顺序使用多个 except 以及 else 和 finally 块</li><li>用 raise 主动抛出异常，并创建简单的自定义异常类</li><li>编写能容忍错误输入的（while + try）校验循环</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>错误与异常处理</li><li>用 try、except、finally 语句管理程序中的错误</li></ol></div></div><div class="pyto"><p>错误不是敌人，而是顾问。请读 traceback 的<b>最后一行</b>：里面写着错误类型和原因。今天我们学习捕获这些信息，并用友好的语言告诉用户 🛡️</p></div></section>
 <div class="hook"><b class="q">你的计算器被 0 除时会怎么样？</b><p>手机计算器会显示“错误”，然后继续工作。而你写的程序却会因为 <code>ZeroDivisionError</code> 而“飙红”并停止。区别只有一点：专业程序员事先就知道<b>哪里可能出错</b>，并用 <code>try … except</code> 把它包起来。今天你也要写出这样的程序：计算器、Payme 钱包和 ATM 的 PIN 校验。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -741,7 +741,7 @@ print("Dastur ishlashda davom etmoqda ✅")
   <h3>交互式示意图：哪个块会被执行？</h3>
   <p>选择输入的值，或自己输入。绿色的行会被执行，灰淡的行被跳过，红色的是错误“抛出”的位置。</p>
   <div class="widget" id="a19map">
-    <div class="w-head"><span class="w-badge">示意图</span><span class="w-title">try / except / else / finally 的执行路径</span></div>
+    <div class="w-head"><span class="w-badge">路线图</span><span class="w-title">try / except / else / finally 的执行路径</span></div>
     <div class="row" style="margin-bottom:12px">
       <div class="seg" id="a19mapPre"><button type="button" data-v="25" class="on">25</button><button type="button" data-v="abc">abc</button><button type="button" data-v="0">0</button><button type="button" data-v="4.5">4.5</button><button type="button" data-v="-8">-8</button></div>
       <input id="a19mapIn" type="text" value="25" aria-label="x 的值" style="width:130px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:500 .95rem var(--f-mono)">
@@ -791,7 +791,7 @@ print("Dastur ishlashda davom etmoqda ✅")
    {"t":"没有被捕获的类型","task":"<pre>try:\n    print(\"5\" + 5)\nexcept ValueError:\n    print(\"Ushlandi\")</pre>","predict":{"q":"会发生什么？","o":["Ushlandi","程序因 TypeError 而中断","什么都不输出","55"],"a":1},"result":"<b>TypeError</b>: can only concatenate str (not \"int\") to str","why":"except 只会捕获所指明的类型。这里是 TypeError，不是 ValueError——它会“从陷阱旁溜过去”。"},
    {"t":"负索引","task":"<pre>jamoa = [\"Aziz\", \"Jasur\", \"Bobur\"]\nn = 0\ntry:\n    print(jamoa[n - 1])\nexcept IndexError:\n    print(\"Bunday o‘yinchi yo‘q\")</pre>","predict":{"q":"会输出什么？","o":["Bunday o‘yinchi yo‘q","Bobur","Aziz","IndexError"],"a":1},"result":"<code>Bobur</code>","why":"<code>jamoa[-1]</code> ——是最后一个元素，不是错误！所以边界要自己用 <code>if</code> 来检查，必要时再 <code>raise IndexError</code>。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-rows="7" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-2" data-title="实验" data-rows="7" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 try:
     x = int("7")
@@ -1224,7 +1224,7 @@ finally:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>int(\"12a\")</code> 会抛出哪种异常？","o":["ValueError","TypeError","KeyError","SyntaxError"],"a":0,"e":"类型正确（str），但值无法转换成数字。"},
    {"q":"哪个块只有在 try 没有出错时才会执行？","o":["else","finally","except","都不是"],"a":0,"e":"finally——总是执行，except——出错时执行，else——没出错时执行。"},
    {"q":"要用一个 except 同时捕获 <code>{\"a\": 1}[\"b\"]</code> 和 <code>[1, 2][9]</code>，用哪种类型就够了？","o":["LookupError","ValueError","ArithmeticError","NameError"],"a":0,"e":"KeyError 和 IndexError 都是 LookupError 的“子类”。"},
@@ -1255,7 +1255,7 @@ finally:
   ["水电费缴纳：输入电表读数（旧、新）；如果新读数 < 旧读数，就抛出你自己的异常；不是数——ValueError。","电子成绩册：成绩必须在 2–5 之间（raise）；从文件读取成绩，跳过有问题的行。","打车订单：输入里程（km）和费率；里程 ≤ 0 — raise，文本 — ValueError，finally — “Yo‘lingiz bexatar bo‘lsin”（祝您一路平安）。","电影票：行号和座位号；影厅 10×12；尝试选择已被占用的座位时抛出 JoyBand 异常。","贷款计算器：金额、利率、月数；月数 = 0 — ZeroDivisionError，负值 — raise ValueError。","登录系统：3 次尝试，用户名只能包含字母/数字（raise），密码错误时减少尝试次数，被锁定时使用你自己的异常。","仓库：商品出库；商品不存在 — KeyError，库存不足 — QoldiqYetarliEmas 异常。","传感器监控：文件中的温度值；无法读取的行 — ValueError，超出范围（−40…+125）— SensorXatosi。","考试成绩：CSV 文件；分数不在 0–100 就 raise；找不到文件就 FileNotFoundError；finally — 输出统计结果。","货币兑换：汇率字典；未知货币 — KeyError，负金额 — raise，结果放在 else 中。","地铁卡：从余额中扣除车费；余额不足抛出 BalansYetarliEmas，卡号不是 16 位 — ValueError。","银行存款：期限不是 3/6/12 个月之一就 raise；计算利息收益；finally — “Bankimizni tanlaganingiz uchun rahmat”（感谢您选择我们的银行）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>面对任何错误输入，程序都不会因 traceback 而中断</td><td>2</td></tr>
     <tr><td>至少用具体类型捕获 2 种不同的异常，except 的顺序正确</td><td>1</td></tr>
     <tr><td>恰当地使用了 <code>raise</code> 和自定义异常类；包含 <code>else</code>/<code>finally</code></td><td>1</td></tr>
@@ -1269,7 +1269,7 @@ finally:
     <div><b>两种错误</b>语法错误——无法启动；异常——在运行时出现。</div>
     <div><b>Traceback</b>读最后一行：类型 + 原因；上面是行号。</div>
     <div><b>try / except</b>把危险的行包起来，捕获具体的类型，给出易懂的提示。</div>
-    <div><b>顺序</b>具体的 except 在上，通用的（Exception）在最下面。</div>
+    <div><b>顺序</b>具体的 except 放在上面，通用的（Exception）放在最下面。</div>
     <div><b>else 和 finally</b>else——成功时，finally——总是执行（关闭文件、道别）。</div>
     <div><b>raise</b>如果你的规则被违反，就自己抛出异常：raise ValueError("…")。</div>
     <div><b>你自己的异常</b>class MablagYetarliEmas(Exception): pass — 用来区分业务错误。</div>

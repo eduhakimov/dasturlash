@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "Working with the Tuple, Set and Dictionary data structures. Storing and processing data efficiently", "lead": "The contacts on your phone are «name → number» pairs, your Instagram followers are a set of unique names, a location on a map is a pair of unchangeable coordinates. Every task has its own «container»: <b>tuple</b>, <b>set</b> and <b>dictionary</b>. In this practical class you will learn when and how to use each of them.", "duration": "2 academic hours (80 minutes)", "goals": ["you will be able to create a tuple, unpack values from it, and explain the property of immutability", "you will be able to remove duplicates with a set and perform union, intersection and difference operations", "you will be able to create a dictionary, add, change and delete by key, and read safely with get()", "you will be able to loop over a dictionary using keys(), values() and items()", "you will be able to solve problems such as word frequency, a phone book and a translator with a dictionary", "you will be able to choose the most suitable of list, tuple, set or dict for a task"], "plan": ["Working with the Tuple, Set and Dictionary data structures", "Storing and processing data efficiently"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "Working with the Tuple, Set and Dictionary data structures. Storing and processing data efficiently", "lead": "The contacts on your phone are «name → number» pairs, your Instagram followers are a set of unique names, a location on a map is a pair of unchangeable coordinates. Every task has its own «container»: <b>tuple</b>, <b>set</b> and <b>dictionary</b>. In this practical class you will learn when and how to use each of them.", "duration": "2 academic hours (80 minutes)", "goals": ["create a tuple, unpack values from it, and explain the property of immutability", "remove duplicates with a set and perform union, intersection and difference operations", "create a dictionary, add, change and delete by key, and read safely with get()", "loop over a dictionary using keys(), values() and items()", "solve problems such as word frequency, a phone book and a translator with a dictionary", "choose the most suitable of list, tuple, set or dict for a task"], "plan": ["Working with the Tuple, Set and Dictionary data structures", "Storing and processing data efficiently"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Practical class 13</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ The right container — a fast program</span>
+    <span class="chip">⚡ The right container, a fast program</span>
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you will be able to create a tuple, unpack values from it, and explain the property of immutability</li><li>you will be able to remove duplicates with a set and perform union, intersection and difference operations</li><li>you will be able to create a dictionary, add, change and delete by key, and read safely with get()</li><li>you will be able to loop over a dictionary using keys(), values() and items()</li><li>you will be able to solve problems such as word frequency, a phone book and a translator with a dictionary</li><li>you will be able to choose the most suitable of list, tuple, set or dict for a task</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Working with the Tuple, Set and Dictionary data structures</li><li>Storing and processing data efficiently</li></ol></div></div><div class="pyto"><p>Don't mix up the brackets: <code>[ ]</code> — list, <code>( )</code> — tuple, <code>{ }</code> — set or dict. And the biggest trap: <code>{}</code> is an empty <b>dictionary</b>, while an empty set is <code>set()</code>.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>create a tuple, unpack values from it, and explain the property of immutability</li><li>remove duplicates with a set and perform union, intersection and difference operations</li><li>create a dictionary, add, change and delete by key, and read safely with get()</li><li>loop over a dictionary using keys(), values() and items()</li><li>solve problems such as word frequency, a phone book and a translator with a dictionary</li><li>choose the most suitable of list, tuple, set or dict for a task</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Working with the Tuple, Set and Dictionary data structures</li><li>Storing and processing data efficiently</li></ol></div></div><div class="pyto"><p>Do not mix up the brackets: <code>[ ]</code> is a list, <code>( )</code> a tuple, <code>{ }</code> a set or a dict. And the biggest trap: <code>{}</code> is an empty <b>dictionary</b>, while an empty set is <code>set()</code>.</p></div></section>
 <div class="hook"><b class="q">How does your phone find a number instantly when you type «Mom»?</b><p>If the contacts were in an ordinary list, the phone would have to check all 500 contacts one by one. In fact they are stored like a <b>dictionary</b>: the name is the key, the number is the value. Searching by key hardly depends on the length of the list. Today we will work with exactly such «smart» structures.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -661,8 +661,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <table><thead><tr><th>Feature</th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr></thead><tbody>
     <tr><td>Notation</td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{"a": 1}</code></td></tr>
     <tr><td>Empty state</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
-    <tr><td>Order</td><td>yes (index)</td><td>yes (index)</td><td>no</td><td>insertion order is preserved</td></tr>
-    <tr><td>Changing</td><td>possible</td><td><b>not possible</b></td><td>adding/removing is possible</td><td>possible</td></tr>
+    <tr><td>Procedure</td><td>yes (index)</td><td>yes (index)</td><td>no</td><td>insertion order is preserved</td></tr>
+    <tr><td>Modifying</td><td>possible</td><td><b>not possible</b></td><td>adding/removing is possible</td><td>possible</td></tr>
     <tr><td>Duplicates</td><td>resolution</td><td>resolution</td><td><b>no</b></td><td>keys are unique</td></tr>
     <tr><td>Access</td><td><code>a[0]</code></td><td><code>t[0]</code></td><td>only <code>in</code></td><td><code>d["kalit"]</code></td></tr>
     <tr><td>Real-life example</td><td>playlist</td><td>GPS coordinates, a date</td><td>unique followers</td><td>contacts, a dictionary</td></tr>
@@ -696,7 +696,7 @@ print(hafta[0], hafta[-1], hafta[1:3], len(hafta), "Ju" in hafta)
   <div class="callout info"><span class="ct">Why do we need a tuple when we already have a list?</span><p>1) <b>Safety</b>: immutable data cannot be damaged by accident. 2) A tuple can be a <b>dictionary key</b> or a set element (a list cannot): <code>masofa[("Andijon", "Toshkent")] = 330</code>. 3) It is slightly faster and takes less memory.</p></div>
 
   <h3>2. Set — a collection without duplicates, and set theory</h3>
-  <p>If you need a list of <b>active members</b> of your Telegram group, no matter how many messages each one wrote, a set is ideal: it removes duplicates automatically. A set is unordered, so it has no index; you can only check an element with <code>in</code>. The main methods: <code>add(x)</code>, <code>remove(x)</code> (KeyError if missing), <code>discard(x)</code> (no error), <code>len()</code>.</p>
+  <p>If you need a list of the <b>active members</b> of your Telegram group, no matter how many messages each one wrote, a set is ideal: it removes duplicates automatically. A set is unordered, so there are no indices; you check for an element only with <code>in</code>. The main methods: <code>add(x)</code>, <code>remove(x)</code> (KeyError if missing), <code>discard(x)</code> (no error), <code>len()</code>.</p>
   <div class="w-py" id="py-2" data-title="Set: removing duplicates" data-desc="When a set is printed, the order of its elements can vary — so we use sorted() for a neat output.">
   <script type="text/plain" class="kod">
 xabar_yozganlar = ["Aziz", "Lola", "Aziz", "Jasur", "Lola", "Aziz"]
@@ -1119,7 +1119,7 @@ print("Birinchi so‘z:", chastota[sozlar[0]])
   <h2>Boss level: warehouse accounting</h2>
   <div class="boss">
     <h3>Boss level: «Uzum warehouse» <span class="xp">+60 XP</span></h3>
-    <p>The warehouse of a small online shop is managed with a dictionary (key — product, value — quantity). The 1st line contains the number of commands <code>n</code>, then <code>n</code> commands:</p>
+    <p>The warehouse of a small online store is managed with a dictionary (the key is the product, the value its quantity). Line 1 holds the number of commands <code>n</code>, followed by <code>n</code> commands:</p>
     <ul class="checklist">
       <li data-pts="1"><code>+ nom son</code> — product received (added if new, the quantity increases if it exists);</li>
       <li data-pts="1"><code>- nom son</code> — a sale: if there is no such product <code>Mahsulot yo‘q: nom</code>; if there is not enough <code>Yetarli emas: nom</code>; otherwise the quantity is reduced (if it becomes 0, the item is removed from the dictionary);</li>
@@ -1178,7 +1178,7 @@ else:
   <h2>Review questions</h2>
   <div class="qa-list">
     <details class="qa"><summary>How does a tuple differ from a list and when is it used?</summary><p>A tuple is immutable: you cannot replace, add or remove its elements. It is used for data that must not change (coordinates, a date), for dictionary keys, and to return several values from a function.</p></details>
-    <details class="qa"><summary>How is a tuple with one element written, and why?</summary><p><code>(5,)</code> — with a comma. <code>(5)</code> is just a number in parentheses (int), because it is the comma that creates a tuple.</p></details>
+    <details class="qa"><summary>How is a tuple with one element written, and why?</summary><p><code>(5,)</code> with a comma. <code>(5)</code> is just a number in parentheses (int), because it is the comma that creates a tuple.</p></details>
     <details class="qa"><summary>What is unpacking? Give an example.</summary><p>Assigning the elements of a sequence to several variables at once: <code>kun, oy, yil = (27, 11, 2026)</code>; <code>a, b = b, a</code>.</p></details>
     <details class="qa"><summary>What are the main properties of a set?</summary><p>Unique elements, unordered (no index), mutable (add/remove), and its elements must be of immutable types; the <code>in</code> check is very fast.</p></details>
     <details class="qa"><summary>What operations are there on sets?</summary><p>Union <code>|</code>, intersection <code>&amp;</code>, difference <code>-</code>, symmetric difference <code>^</code>, subset <code>&lt;=</code>.</p></details>
@@ -1215,7 +1215,7 @@ else:
     <div><b>dict</b>{key: value}; d[k] = v — add/update; del, pop — delete.</div>
     <div><b>Safe reading</b>d.get(k, default) — no KeyError; in — checks only keys.</div>
     <div><b>Patterns</b>Counting: d[x] = d.get(x, 0) + 1. Grouping: d[k] = [] and append.</div>
-    <div><b>Efficiency</b>Many lookups — set/dict; need order — list; immutable — tuple.</div>
+    <div><b>Efficiency</b>Many lookups: set/dict; order needed: list; unchangeable data: tuple.</div>
   </div>
 </section>
 <section class="final" id="natija">

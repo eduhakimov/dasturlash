@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "py", "title": "从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件", "lead": "游戏里的“Save”、Telegram 里的聊天记录、Hemis 里的成绩表——这些都是<b>写入文件的</b>数据。今天你要给自己的程序加上“记忆”：把数据写入文件，再读出来，编辑后保存。每道题里，程序都会自己创建并读取文件——你可以马上检查结果。", "duration": "2 个学时（80 分钟）", "goals": ["你能够使用 with open(..., encoding=\"utf-8\") 独立编写向文件写入和从文件读取的程序", "你能够根据情况正确选择 w、a 和 r 模式", "你能够读取文件中的数值数据（成绩、价格）并计算其统计量", "你能够用 split() 处理“姓名;分数”这类带分隔符（类似 CSV）的行", "你能够运用编辑文件的固定模式：读取 → 在内存中修改 → 重新写入", "你能够编写程序，统计写入文件的单词、替换单词并删除行"], "plan": ["从文件读取数据与向文件写入数据", "创建、读取、编辑和保存文本文件"], "file": "18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "py", "title": "从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件", "lead": "游戏里的“Save”、Telegram 里的聊天记录、Hemis 里的成绩表——这些都是<b>写入文件的</b>数据。今天你要给自己的程序加上“记忆”：把数据写入文件，再读出来，编辑后保存。每道题里，程序都会自己创建并读取文件——你可以马上检查结果。", "duration": "2 个学时（80 分钟）", "goals": ["你能够使用 with open(..., encoding=\"utf-8\") 独立编写向文件写入和从文件读取的程序", "根据情况正确选择 w、a 和 r 模式", "读取文件中的数值数据（成绩、价格）并计算其统计量", "用 split() 处理“姓名;分数”这类带分隔符（类似 CSV）的行", "运用编辑文件的固定模式：读取 → 在内存中修改 → 重新写入", "编写程序，统计写入文件的单词、替换单词并删除行"], "plan": ["从文件读取数据与向文件写入数据", "创建、读取、编辑和保存文本文件"], "file": "18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 18</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 给程序加上记忆</span>
+    <span class="chip">⚡ 让程序拥有记忆</span>
   </div>
   <div class="num">18</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够使用 with open(..., encoding="utf-8") 独立编写向文件写入和从文件读取的程序</li><li>你能够根据情况正确选择 w、a 和 r 模式</li><li>你能够读取文件中的数值数据（成绩、价格）并计算其统计量</li><li>你能够用 split() 处理“姓名;分数”这类带分隔符（类似 CSV）的行</li><li>你能够运用编辑文件的固定模式：读取 → 在内存中修改 → 重新写入</li><li>你能够编写程序，统计写入文件的单词、替换单词并删除行</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>从文件读取数据与向文件写入数据</li><li>创建、读取、编辑和保存文本文件</li></ol></div></div><div class="pyto"><p>文件题的顺序始终相同：<b>写 → 关 → 开 → 读</b>。with 块结束后文件会自动关闭，所以写入和读取要分成两个独立的 with 块 📁</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>使用 with open(..., encoding="utf-8") 独立编写向文件写入和从文件读取的程序</li><li>根据情况正确选择 w、a 和 r 模式</li><li>读取文件中的数值数据（成绩、价格）并计算其统计量</li><li>用 split() 处理“姓名;分数”这类带分隔符（类似 CSV）的行</li><li>运用编辑文件的固定模式：读取 → 在内存中修改 → 重新写入</li><li>编写程序，统计写入文件的单词、替换单词并删除行</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>从文件读取数据与向文件写入数据</li><li>创建、读取、编辑和保存文本文件</li></ol></div></div><div class="pyto"><p>文件题的顺序始终相同：<b>写 → 关 → 开 → 读</b>。with 块结束后文件会自动关闭，所以写入和读取要分成两个独立的 with 块 📁</p></div></section>
 <div class="hook"><b class="q">为什么游戏不“Save”，第二天一切就要从头开始？</b><p>变量存放在内存（RAM）中——程序一关闭，变量也随之消失。要想保住你的等级、得分和设置，就得把它们<b>写入磁盘——也就是文件</b>。今天的实践课你将编写日记、成绩册、单词计数器和小型仓库程序。一切都建立在“先写，后读”的原则之上。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -687,7 +687,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <ol class="steps">
     <li><div class="st-title">第 1 步：输入并写入</div><p>读取 <code>n</code>，在循环中把每个积分写成<b>单独一行</b>。模式用 <code>"w"</code>，因为每次运行时文件都要重新生成。</p></li>
     <li><div class="st-title">第 2 步：关闭文件</div><p><code>with</code> 块一结束，文件就关闭，数据落到磁盘上。只有这之后才能读取。</p></li>
-    <li><div class="st-title">第 3 步：读取并转成列表</div><p>用 <code>"r"</code> 模式打开文件，把每一行用 <code>int()</code> 转换后收集成列表。</p></li>
+    <li><div class="st-title">第 3 步：读取并转成列表</div><p>以 <code>"r"</code> 模式打开文件，把每一行用 <code>int()</code> 转换后收集到列表中。</p></li>
     <li><div class="st-title">第 4 步：计算并输出</div><p>用 <code>sum()</code>、<code>count(3)</code> 和 <code>len()</code> 计算结果，再用 f-字符串输出。</p></li>
   </ol>
   <div class="w-py" id="py-1" data-title="示例：足球积分" data-stdin="5\n3\n1\n0\n3\n3" data-desc="运行一下，然后修改“输入的值”再试试。">
@@ -726,7 +726,7 @@ print("Jami:", jami)
    {"t":"print 与空行","task":"<p>文件内容是 <code>olma\\nanor\\n</code>。使用 <code>for q in f: print(q)</code>。</p>","predict":{"q":"屏幕上有几行（包括空行）？","o":["2","4","3","1"],"a":1},"result":"olma、空行、anor、空行","why":"每一行自带的 <code>\\n</code> + print 的 <code>\\n</code> = 两次换行。解决办法：<code>print(q.strip())</code> 或 <code>print(q, end=\"\")</code>。"},
    {"t":"写入数字","task":"<p>请这样写：<code>f.write(2026)</code>（文件以 \"w\" 模式打开）。</p>","predict":{"q":"会发生什么？","o":["文件中写入 2026","TypeError","文件保持为空，也不报错","ValueError"],"a":1},"result":"<b>TypeError</b>: write() argument must be str, not int","why":"<code>write()</code> 只接受字符串：<code>f.write(str(2026))</code> 或 <code>f.write(f\"{2026}\\n\")</code>。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-rows="7" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-2" data-title="实验" data-rows="7" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 with open("t.txt", "w", encoding="utf-8") as f:
     f.write("bir\n")
@@ -1049,7 +1049,7 @@ print(f"Ombor qiymati: {jami} so‘m")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"一个每次运行都向 log.txt <b>追加</b>新行的程序，应使用哪种模式？","o":["\"a\"","\"w\"","\"r\"","\"x\""],"a":0,"e":"append——旧记录会保留。"},
    {"q":"从文件读出的 <code>qator = \"Aziz;87\\n\"</code>。把分数取成数字的正确方法是？","o":["int(qator.strip().split(\";\")[1])","int(qator[1])","qator.split(\";\")[1] + 0","int(qator)"],"a":0,"e":"先去掉 \\n，再拆分，然后把第二部分转成数字。"},
    {"q":"修改文件中间某个单词的正确顺序是？","o":["用 r 读取 → 在内存中修改 → 用 w 重新写入","用 w 打开，写入该单词","用 a 打开，写入该单词","用 x 打开"],"a":0,"e":"文件不能原地编辑——要整个重写。"},
@@ -1066,7 +1066,7 @@ print(f"Ombor qiymati: {jami} so‘m")
     <details class="qa"><summary>怎样向文件写入数字，又怎样把它们读出来？</summary><p>写入：<code>f.write(f"{son}\n")</code>。读取：<code>int(qator)</code> 或 <code>float(qator)</code>——从文件读出的一切都是字符串。</p></details>
     <details class="qa"><summary>read()、readlines() 和 read().splitlines() 有什么区别？</summary><p>read() ——一个字符串；readlines() ——行列表（带 \n）；read().splitlines() ——行列表（不带 \n）。</p></details>
     <details class="qa"><summary>如何编辑文本文件？</summary><p>先把文件完整读入，在内存中（列表/字符串/字典）修改数据，然后用 <code>"w"</code> 模式重新写回。</p></details>
-    <details class="qa"><summary>如何处理“ism;ball”格式的行？</summary><p><code>ism, ball = qator.strip().split(";")</code>，然后 <code>ball = int(ball)</code>。</p></details>
+    <details class="qa"><summary>如何处理“ism;ball”格式的行？</summary><p>先写 <code>ism, ball = qator.strip().split(";")</code>，再写 <code>ball = int(ball)</code>。</p></details>
     <details class="qa"><summary>如何统计文件中的单词数？</summary><p>用 <code>read()</code> 读取文本，再 <code>len(matn.split())</code>；统计每个单词的频率则用字典。</p></details>
     <details class="qa"><summary>如何在一个 with 中打开两个文件？</summary><p><code>with open("a.txt") as fin, open("b.txt", "w") as fout:</code> ——便于从一个文件读取、向另一个文件写入。</p></details>
   </div>
@@ -1079,7 +1079,7 @@ print(f"Ombor qiymati: {jami} so‘m")
   ["奖学金记账：把每月收入以“oy;summa”（月份;金额）的形式持续追加到文件中；从文件计算总额和月平均收入。","读书日记：“sana;kitob;sahifa”（日期;书名;页数）记录；输出读得最多的那一天和总页数。","足球联赛：“jamoa;g‘alaba;durang;mag‘lubiyat”（球队;胜;平;负）文件；计算每支球队的积分（3/1/0），把排好序的积分榜写入新文件。","电话簿：添加、查找和删除联系人（删除时要重写文件）。","单词练习器：“inglizcha;o‘zbekcha”（英语;乌兹别克语）单词文件；随机抽词提问，把答错的写入 xatolar.txt。","开支记录本：“kategoriya;summa”（类别;金额）记录；用字典按类别计算总金额。","考勤：“talaba;bor/yo‘q”（学生;在/不在）文件；输出每位学生缺课的节数。","文本编辑器：给文件中的所有行编号，删除空行，保存到新文件。","天气日志：把 7 天的气温写入文件；找出最热和最冷的一天。","投票：把候选人的票数持续追加到文件；输出获胜者和每位候选人的得票百分比。","密码库（教学用）：把用户名和“加密”（凯撒 +3）后的密码写入文件，验证时再解密。","电影评分：“film;baho”（电影;评分）记录；计算每部电影的平均分，输出最好的 3 部。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>文件已创建，数据写入正确，重新运行时能够读取</td><td>2</td></tr>
     <tr><td>模式（r/w/a）选择得当，使用了 <code>with</code> 和 <code>encoding="utf-8"</code></td><td>1</td></tr>
     <tr><td>编辑（读取 → 修改 → 重新写入）执行正确</td><td>1</td></tr>

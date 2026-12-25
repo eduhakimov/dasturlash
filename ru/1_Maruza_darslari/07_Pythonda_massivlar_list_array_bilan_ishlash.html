@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Работа с массивами (list, array) в Python", "lead": "Плейлист в Spotify, список чатов в Telegram, оценки 30 студентов группы — всё это <b>списки</b>. Если заводить отдельную переменную для каждого значения, программа растянется на сотни строк. На этом занятии вы познакомитесь с <b>массивами</b>, которые хранят любое количество значений под одним именем: тип <code>list</code> в Python, модуль <code>array</code> и звезда научных вычислений — <b>NumPy</b>.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить понятие массива и свойства типа list в Python (упорядоченный, изменяемый)", "вы сможете создавать list, обращаться к элементу по положительному и отрицательному индексу и получать срезы (slicing)", "вы сможете изменять список с помощью операций append, insert, remove, pop, sort, len, in и других", "вы сможете обрабатывать элементы списка циклом for, находя сумму, наибольшее и наименьшее значения", "вы сможете создавать с помощью модуля array массив чисел одного типа и называть его отличие от list", "вы сможете создавать массивы NumPy и применять векторные операции, shape и основы двумерных массивов"], "plan": ["Понятие массива и тип данных list в Python", "Создание списка, обращение к элементам и выполнение операций над списком", "Работа с массивами с помощью библиотек array и NumPy"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Работа с массивами (list, array) в Python", "lead": "Плейлист в Spotify, список чатов в Telegram, оценки 30 студентов группы — всё это <b>списки</b>. Если для каждого значения заводить отдельную переменную, программа растянется на сотни строк. На этом занятии вы познакомитесь с <b>массивами</b>, которые хранят сколько угодно значений под одним именем: тип Python <code>list</code>, модуль <code>array</code> и звезда научных вычислений — <b>NumPy</b>.", "duration": "2 академических часа (80 минут)", "goals": ["объяснить понятие массива и свойства типа list в Python (упорядоченный, изменяемый)", "создавать list, обращаться к элементу по положительному и отрицательному индексу и получать срезы (slicing)", "изменять список с помощью операций append, insert, remove, pop, sort, len, in и других", "обрабатывать элементы списка циклом for, находя сумму, наибольшее и наименьшее значения", "создавать с помощью модуля array массив чисел одного типа и называть его отличие от list", "создавать массивы NumPy и применять векторные операции, shape и основы двумерных массивов"], "plan": ["Понятие массива и тип данных list в Python", "Создание списка, обращение к элементам и выполнение операций над списком", "Работа с массивами с помощью библиотек array и NumPy"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -626,16 +626,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">Лекция · Python</span>
   <h1>Работа с массивами (list, array) в Python</h1>
-  <p class="lead">Плейлист в Spotify, список чатов в Telegram, оценки 30 студентов группы — всё это <b>списки</b>. Если заводить отдельную переменную для каждого значения, программа растянется на сотни строк. На этом занятии вы познакомитесь с <b>массивами</b>, которые хранят любое количество значений под одним именем: тип <code>list</code> в Python, модуль <code>array</code> и звезда научных вычислений — <b>NumPy</b>.</p>
+  <p class="lead">Плейлист в Spotify, список чатов в Telegram, оценки 30 студентов группы — всё это <b>списки</b>. Если для каждого значения заводить отдельную переменную, программа растянется на сотни строк. На этом занятии вы познакомитесь с <b>массивами</b>, которые хранят сколько угодно значений под одним именем: тип Python <code>list</code>, модуль <code>array</code> и звезда научных вычислений — <b>NumPy</b>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Лекция 7</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · работает в браузере</span>
-    <span class="chip">⚡ Одно имя — сто значений</span>
+    <span class="chip">⚡ Одно имя — сотня значений</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете объяснить понятие массива и свойства типа list в Python (упорядоченный, изменяемый)</li><li>вы сможете создавать list, обращаться к элементу по положительному и отрицательному индексу и получать срезы (slicing)</li><li>вы сможете изменять список с помощью операций append, insert, remove, pop, sort, len, in и других</li><li>вы сможете обрабатывать элементы списка циклом for, находя сумму, наибольшее и наименьшее значения</li><li>вы сможете создавать с помощью модуля array массив чисел одного типа и называть его отличие от list</li><li>вы сможете создавать массивы NumPy и применять векторные операции, shape и основы двумерных массивов</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие массива и тип данных list в Python</li><li>Создание списка, обращение к элементам и выполнение операций над списком</li><li>Работа с массивами с помощью библиотек array и NumPy</li></ol></div></div><div class="pyto"><p>List — это «швейцарский нож» Python. Обязательно поиграйте с виджетом <b>«Карта индексов»</b> на сегодняшнем занятии: отрицательные индексы и срезы станут понятны мгновенно.</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>объяснить понятие массива и свойства типа list в Python (упорядоченный, изменяемый)</li><li>создавать list, обращаться к элементу по положительному и отрицательному индексу и получать срезы (slicing)</li><li>изменять список с помощью операций append, insert, remove, pop, sort, len, in и других</li><li>обрабатывать элементы списка циклом for, находя сумму, наибольшее и наименьшее значения</li><li>создавать с помощью модуля array массив чисел одного типа и называть его отличие от list</li><li>создавать массивы NumPy и применять векторные операции, shape и основы двумерных массивов</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие массива и тип данных list в Python</li><li>Создание списка, обращение к элементам и выполнение операций над списком</li><li>Работа с массивами с помощью библиотек array и NumPy</li></ol></div></div><div class="pyto"><p>List — это «швейцарский нож» Python. Обязательно поиграйте с виджетом <b>«Карта индексов»</b> на сегодняшнем занятии: отрицательные индексы и срезы станут понятны мгновенно.</p></div></section>
 <div class="hook"><b class="q">Где вы будете хранить оценки 30 студентов?</b><p>Представьте: вы староста группы и должны ввести тестовые баллы 30 человек и вычислить средний. <code>ball1</code>, <code>ball2</code>, … <code>ball30</code> — заведёте 30 переменных? А если завтра в группу придут ещё двое? Программисты решают эту проблему одной идеей: <b>сложить все значения на одну «полку»</b>. Такая полка называется массивом (в Python — <code>list</code>).</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -728,7 +728,7 @@ print("Bo‘sh ro‘yxat uzunligi:", len(bosh))
   <table><thead><tr><th>Признак</th><th>Классический массив (C, Java)</th><th>Python list</th></tr></thead><tbody>
     <tr><td>Длина</td><td>Задаётся при создании, не меняется</td><td>Динамическая: растёт с помощью <code>append()</code></td></tr>
     <tr><td>Тип элементов</td><td>Только один тип (например, только int)</td><td>Любые типы вперемешку</td></tr>
-    <tr><td>Индексация</td><td>С 0</td><td>С 0, а также есть отрицательные индексы</td></tr>
+    <tr><td>Индексация</td><td>с 0</td><td>С 0, а также есть отрицательные индексы</td></tr>
     <tr><td>Запись</td><td><code>int a[5] = {1,2,3,4,5};</code></td><td><code>a = [1, 2, 3, 4, 5]</code></td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Почему индекс начинается с 0? Индекс показывает, <b>на каком расстоянии от начала</b> находится элемент (смещение, offset). Первый элемент находится на расстоянии 0 шагов от начала. Эта традиция осталась от языка C 1970-х годов, и сейчас так почти во всех языках.</p></div>
@@ -781,7 +781,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
 <span class="tb">print</span>(meva[-<span class="tn">1</span>])    <span class="tc"># behi  — последний</span>
 <span class="tb">print</span>(meva[-<span class="tn">2</span>])    <span class="tc"># nok   — второй с конца</span>
 <span class="tb">print</span>(meva[<span class="tn">5</span>])     <span class="tc"># IndexError: list index out of range</span></pre>
-  <div class="callout tip"><span class="ct">Формула</span><p>В списке длины <code>n</code> допустимые индексы: <code>0 … n-1</code> и <code>-n … -1</code>. Отрицательный индекс <code>-k</code> на самом деле равен индексу <code>n-k</code>: <code>meva[-2]</code> = <code>meva[5-2]</code> = <code>meva[3]</code>.</p></div>
+  <div class="callout tip"><span class="ct">Формула</span><p>В списке длины <code>n</code> допустимы индексы <code>0 … n-1</code> и <code>-n … -1</code>. Отрицательный индекс <code>-k</code> на самом деле равен индексу <code>n-k</code>: <code>meva[-2]</code> = <code>meva[5-2]</code> = <code>meva[3]</code>.</p></div>
 
   <h3>3. Срез (slicing): получение части списка</h3>
   <p>Срез записывается как <code>a[start:stop:step]</code>: <b>start</b> — откуда (включается), <b>stop</b> — докуда (<b>не включается!</b>), <b>step</b> — шаг. Любую часть можно опустить: если start не указан — с начала, если stop не указан — до конца. Срез всегда возвращает <b>новый список</b> и не выдаёт ошибку, даже если выходит за границы.</p>
@@ -919,7 +919,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
   </script></div>
 
   <h3>4. Изменение элемента и основные методы</h3>
-  <p>Так как list изменяемый, его элемент можно заменить по индексу: <code>meva[0] = "gilos"</code>. Для добавления и удаления элементов используются <b>методы</b> — они вызываются через точку.</p>
+  <p>Список изменяемый, поэтому его элемент можно заменить по индексу: <code>meva[0] = "gilos"</code>. А для добавления и удаления элементов используются <b>методы</b> — они вызываются через точку.</p>
   <div class="table-wrap"><div class="cap">Таблица 7.5. Основные операции и методы над list</div>
   <table><thead><tr><th>Операция</th><th>Пример (<code>a = [3, 1, 2]</code>)</th><th>Результат / новое состояние <code>a</code></th></tr></thead><tbody>
     <tr><td><code>len(a)</code></td><td>длина</td><td><code>3</code></td></tr>
@@ -982,7 +982,7 @@ for ism in mehmonlar:
 print(uzunlar)
   </script></div>
 
-  <div class="callout note"><span class="ct">Важный нюанс: b = a — не копия!</span><p>Если написать <code>b = a</code>, новый список не создаётся — <code>b</code> становится вторым именем того же списка. Если выполнить <code>b.append(4)</code>, изменится и <code>a</code>. Настоящая копия: <code>b = a.copy()</code> или <code>b = a[:]</code>.</p></div>
+  <div class="callout note"><span class="ct">Важный нюанс: b = a — не копия!</span><p>Если написать <code>b = a</code>, новый список не создаётся: <code>b</code> становится вторым именем того же списка. Если выполнить <code>b.append(4)</code>, изменится и <code>a</code>. Настоящая копия: <code>b = a.copy()</code> или <code>b = a[:]</code>.</p></div>
   <div class="w-trace" data-title="Разница между именем и копией">
   <script type="text/plain" class="kod">
 a = [1, 2, 3]
@@ -1010,7 +1010,7 @@ print(a, b, c)
   <h3>Модуль array — компактный массив из стандартной библиотеки</h3>
   <p>Модуль <code>array</code> поставляется вместе с Python (устанавливать не нужно). При создании массива задаётся <b>код типа</b> (typecode), и все элементы могут быть только этого типа. Методы очень похожи на методы list: <code>append</code>, <code>insert</code>, <code>pop</code>, <code>remove</code>, индексация, срезы, <code>len()</code>.</p>
   <div class="table-wrap"><div class="cap">Таблица 7.6. Основные коды типов модуля array</div>
-  <table><thead><tr><th>Код</th><th>Тип</th><th>Обычный размер</th><th>Пример</th></tr></thead><tbody>
+  <table><thead><tr><th>Код</th><th>Вид</th><th>Обычный размер</th><th>Пример</th></tr></thead><tbody>
     <tr><td><code>'b'</code></td><td>малое целое число (−128…127)</td><td>1 байт</td><td><code>array('b', [1, -5])</code></td></tr>
     <tr><td><code>'i'</code></td><td>целое число (int)</td><td>обычно 4 байта</td><td><code>array('i', [10, 20])</code></td></tr>
     <tr><td><code>'f'</code></td><td>вещественное число (float, обычная точность)</td><td>4 байта</td><td><code>array('f', [1.5])</code></td></tr>
@@ -1128,7 +1128,7 @@ print(jurnal.reshape(2, 6))
    {"t":"Сложение NumPy","task":"<p>Напишите: <code>import numpy as np</code>, затем <code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"Что будет выведено?","o":["[11 22]","[1 2 10 20]","Ошибка","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"Массивы NumPy складываются поэлементно; при выводе запятых нет."},
    {"t":"shape","task":"<p>Напишите: <code>print(np.array([[1, 2, 3], [4, 5, 6]]).shape)</code></p>","predict":{"q":"Результат?","o":["(3, 2)","(2, 3)","6","(2,)"],"a":1},"result":"<code>(2, 3)</code>","why":"2 строки, в каждой по 3 столбца: (строки, столбцы)."}]
   </script></div>
-  <div class="w-py" id="py-8" data-title="Лаборатория" data-desc="Выполните приведённые выше проверки здесь." data-rows="6">
+  <div class="w-py" id="py-8" data-title="Лабораторная" data-desc="Выполните приведённые выше проверки здесь." data-rows="6">
   <script type="text/plain" class="kod">
 import numpy as np
 print([1, 2] + [10, 20])
@@ -1176,7 +1176,7 @@ print("Eng yuqori:", ballar[-1])
   <div class="hayot">
     <div><span class="e">🎵</span><b>Spotify / YouTube Music</b>Плейлист — список песен: добавление (append), удаление (remove), перемешивание (shuffle).</div>
     <div><span class="e">🚇</span><b>Метро Ташкента</b>Список станций: <code>bekatlar[-1]</code> — конечная станция, срез — часть маршрута.</div>
-    <div><span class="e">🤖</span><b>Искусственный интеллект</b>Все веса нейронных сетей — это массивы вроде NumPy и векторные операции над ними.</div>
+    <div><span class="e">🤖</span><b>Искусственный интеллект</b>Все веса нейронных сетей — это массивы, подобные NumPy, и векторные операции над ними.</div>
   </div>
   <div class="w-match" data-title="Сопоставьте операцию и результат (a = [4, 1, 3])"><script type="application/json">
   [["<code>a[-1]</code>","<code>3</code>"],["<code>a[:2]</code>","<code>[4, 1]</code>"],["<code>sorted(a)</code>","<code>[1, 3, 4]</code>"],["<code>a[::-1]</code>","<code>[3, 1, 4]</code>"],["<code>a.index(1)</code>","<code>1</code>"],["<code>a * 2</code>","<code>[4, 1, 3, 4, 1, 3]</code>"]]
@@ -1305,12 +1305,12 @@ print(playlist)
   <div class="takeaways">
     <div><b>Массив</b>Упорядоченные значения под одним именем; основной вид в Python — list.</div>
     <div><b>list</b>[ ], упорядоченный, изменяемый, разные типы, повторы допускаются.</div>
-    <div><b>Индекс</b>От 0 до n−1 или от −n до −1; иначе — IndexError.</div>
+    <div><b>Индекс</b>От 0 до n−1 или от −n до −1; всё остальное — IndexError.</div>
     <div><b>Срез</b>a[start:stop:step]: stop не включается, ошибки не даёт, возвращает новый список.</div>
     <div><b>Методы</b>append, insert, remove, pop, sort, index, count, reverse, extend.</div>
     <div><b>sort vs sorted</b>sort() — на месте и None; sorted() — новая копия.</div>
     <div><b>array</b>Компактный массив для чисел одного типа: array('i', …), array('d', …).</div>
-    <div><b>NumPy</b>Векторные операции (a * 2, a + b), shape, 2D-массив, mean/sum(axis).</div>
+    <div><b>NumPy</b>Векторные операции (a * 2, a + b), shape, двумерные массивы, mean/sum(axis).</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Working with arrays (list, array) in Python", "lead": "A playlist on Spotify, the list of chats in Telegram, the grades of 30 students in a group — all of these are <b>list</b>s. If we created a separate variable for every value, the program would stretch to hundreds of lines. In this lesson you will get to know <b>arrays</b>, which store any number of values under a single name: Python’s <code>list</code> type, the <code>array</code> module and the star of scientific computing — <b>NumPy</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of an array and the properties of Python’s list type (ordered, mutable)", "create a list, access an element with a positive and a negative index, and take a slice", "modify a list with operations such as append, insert, remove, pop, sort, len and in", "process list elements with a for loop and find the sum, the largest and the smallest value", "create an array of numbers of one type with the array module and state how it differs from a list", "create NumPy arrays and apply vector operations, shape and the basics of a two-dimensional array"], "plan": ["The concept of an array and the list data type in Python", "Creating a list, accessing elements and performing operations on a list", "Working with arrays using the array library and NumPy"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "Working with arrays (list, array) in Python", "lead": "A Spotify playlist, the list of chats in Telegram, the grades of 30 students in a group: all of these are <b>lists</b>. If we created a separate variable for each value, the program would stretch to hundreds of lines. In this lesson you will meet <b>arrays</b>, which hold as many values as you like under one name: Python's <code>list</code> type, the <code>array</code> module and the star of scientific computing, <b>NumPy</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of an array and the properties of Python’s list type (ordered, mutable)", "create a list, access an element with a positive and a negative index, and take a slice", "modify a list with operations such as append, insert, remove, pop, sort, len and in", "process list elements with a for loop and find the sum, the largest and the smallest value", "create an array of numbers of one type with the array module and state how it differs from a list", "create NumPy arrays and apply vector operations, shape and the basics of a two-dimensional array"], "plan": ["The concept of an array and the list data type in Python", "Creating a list, accessing elements and performing operations on a list", "Working with arrays using the array library and NumPy"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -626,16 +626,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">Lecture · Python</span>
   <h1>Working with arrays (list, array) in Python</h1>
-  <p class="lead">A playlist on Spotify, the list of chats in Telegram, the grades of 30 students in a group — all of these are <b>list</b>s. If we created a separate variable for every value, the program would stretch to hundreds of lines. In this lesson you will get to know <b>arrays</b>, which store any number of values under a single name: Python’s <code>list</code> type, the <code>array</code> module and the star of scientific computing — <b>NumPy</b>.</p>
+  <p class="lead">A Spotify playlist, the list of chats in Telegram, the grades of 30 students in a group: all of these are <b>lists</b>. If we created a separate variable for each value, the program would stretch to hundreds of lines. In this lesson you will meet <b>arrays</b>, which hold as many values as you like under one name: Python's <code>list</code> type, the <code>array</code> module and the star of scientific computing, <b>NumPy</b>.</p>
   <div class="meta">
     <span class="chip">📘 <b>Lecture 7</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ One name — a hundred values</span>
+    <span class="chip">⚡ One name, a hundred values</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the concept of an array and the properties of Python’s list type (ordered, mutable)</li><li>create a list, access an element with a positive and a negative index, and take a slice</li><li>modify a list with operations such as append, insert, remove, pop, sort, len and in</li><li>process list elements with a for loop and find the sum, the largest and the smallest value</li><li>create an array of numbers of one type with the array module and state how it differs from a list</li><li>create NumPy arrays and apply vector operations, shape and the basics of a two-dimensional array</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of an array and the list data type in Python</li><li>Creating a list, accessing elements and performing operations on a list</li><li>Working with arrays using the array library and NumPy</li></ol></div></div><div class="pyto"><p>A list is Python’s “Swiss army knife”. Be sure to play with today’s <b>Index map</b> widget: negative indexes and slices become clear at once.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concept of an array and the properties of Python’s list type (ordered, mutable)</li><li>create a list, access an element with a positive and a negative index, and take a slice</li><li>modify a list with operations such as append, insert, remove, pop, sort, len and in</li><li>process list elements with a for loop and find the sum, the largest and the smallest value</li><li>create an array of numbers of one type with the array module and state how it differs from a list</li><li>create NumPy arrays and apply vector operations, shape and the basics of a two-dimensional array</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of an array and the list data type in Python</li><li>Creating a list, accessing elements and performing operations on a list</li><li>Working with arrays using the array library and NumPy</li></ol></div></div><div class="pyto"><p>A list is Python’s “Swiss army knife”. Be sure to play with today’s <b>Index map</b> widget: negative indexes and slices become clear at once.</p></div></section>
 <div class="hook"><b class="q">Where do you store the grades of 30 students?</b><p>Imagine that, as the group leader, you must enter the test scores of 30 people and calculate the average. <code>ball1</code>, <code>ball2</code>, … <code>ball30</code> — will you create 30 variables? And what if 2 more people join the group tomorrow? Programmers solve this problem with one idea: <b>put all the values on a single “shelf”</b>. This shelf is called an array (in Python — a <code>list</code>).</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -728,7 +728,7 @@ print("Bo‘sh ro‘yxat uzunligi:", len(bosh))
   <table><thead><tr><th>Feature</th><th>Classic array (C, Java)</th><th>Python list</th></tr></thead><tbody>
     <tr><td>Length</td><td>Set at creation, does not change</td><td>Dynamic: grows with <code>append()</code></td></tr>
     <tr><td>Element type</td><td>Only one type (for example, only int)</td><td>Any types mixed</td></tr>
-    <tr><td>Indexing</td><td>From 0</td><td>From 0, and a negative index is available too</td></tr>
+    <tr><td>Indexing</td><td>from 0</td><td>From 0, and a negative index is available too</td></tr>
     <tr><td>Notation</td><td><code>int a[5] = {1,2,3,4,5};</code></td><td><code>a = [1, 2, 3, 4, 5]</code></td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">Did you know?</span><p>Why does the index start at 0? The index shows <b>how far from the start</b> an element stands (an offset). The first element is 0 steps from the start. This tradition comes from the C language of the 1970s, and almost all languages work this way now.</p></div>
@@ -781,7 +781,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
 <span class="tb">print</span>(meva[-<span class="tn">1</span>])    <span class="tc"># behi  — the last</span>
 <span class="tb">print</span>(meva[-<span class="tn">2</span>])    <span class="tc"># nok   — the second from the end</span>
 <span class="tb">print</span>(meva[<span class="tn">5</span>])     <span class="tc"># IndexError: list index out of range</span></pre>
-  <div class="callout tip"><span class="ct">Formula</span><p>In a list of length <code>n</code> the valid indexes are <code>0 … n-1</code> and <code>-n … -1</code>. A negative index <code>-k</code> actually equals the index <code>n-k</code>: <code>meva[-2]</code> = <code>meva[5-2]</code> = <code>meva[3]</code>.</p></div>
+  <div class="callout tip"><span class="ct">Formula</span><p>In a list of length <code>n</code> the valid indices are <code>0 … n-1</code> and <code>-n … -1</code>. A negative index <code>-k</code> is in fact equal to the index <code>n-k</code>: <code>meva[-2]</code> = <code>meva[5-2]</code> = <code>meva[3]</code>.</p></div>
 
   <h3>3. Slicing: taking a part of a list</h3>
   <p>A slice is written as <code>a[start:stop:step]</code>: <b>start</b> — where from (included), <b>stop</b> — where to (<b>not included!</b>), <b>step</b> — the increment. Any part can be left out: if start is omitted — from the beginning, if stop is omitted — to the end. A slice always returns a <b>new list</b> and gives no error even if it goes out of bounds.</p>
@@ -919,7 +919,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
   </script></div>
 
   <h3>4. Changing an element and the main methods</h3>
-  <p>Because a list is mutable, you can replace its element through its index: <code>meva[0] = "gilos"</code>. To add and delete elements, <b>methods</b> are used — they are called with a dot.</p>
+  <p>Because a list is mutable, you can replace an element by its index: <code>meva[0] = "gilos"</code>. To add and remove elements we use <b>methods</b>, which are called with a dot.</p>
   <div class="table-wrap"><div class="cap">Table 7.5. Main operations and methods on a list</div>
   <table><thead><tr><th>Operation</th><th>Example (<code>a = [3, 1, 2]</code>)</th><th>Result / the new state of <code>a</code></th></tr></thead><tbody>
     <tr><td><code>len(a)</code></td><td>length</td><td><code>3</code></td></tr>
@@ -982,7 +982,7 @@ for ism in mehmonlar:
 print(uzunlar)
   </script></div>
 
-  <div class="callout note"><span class="ct">An important subtlety: b = a is not a copy!</span><p>If you write <code>b = a</code>, no new list is created — <code>b</code> just becomes a second name for the same list. If you do <code>b.append(4)</code>, <code>a</code> changes too. For a real copy: <code>b = a.copy()</code> or <code>b = a[:]</code>.</p></div>
+  <div class="callout note"><span class="ct">An important subtlety: b = a is not a copy!</span><p>If you write <code>b = a</code>, no new list is created: <code>b</code> simply becomes a second name for the same list. If you do <code>b.append(4)</code>, <code>a</code> changes too. For a real copy use <code>b = a.copy()</code> or <code>b = a[:]</code>.</p></div>
   <div class="w-trace" data-title="The difference between a name and a copy">
   <script type="text/plain" class="kod">
 a = [1, 2, 3]
@@ -1176,7 +1176,7 @@ print("Eng yuqori:", ballar[-1])
   <div class="hayot">
     <div><span class="e">🎵</span><b>Spotify / YouTube Music</b>A playlist is a list of songs: adding (append), deleting (remove), shuffling (shuffle).</div>
     <div><span class="e">🚇</span><b>The Tashkent metro</b>A list of stations: <code>bekatlar[-1]</code> — the last station, a slice — a part of the route.</div>
-    <div><span class="e">🤖</span><b>Artificial intelligence</b>All the weights of neural networks are arrays like NumPy ones, and vector operations on them.</div>
+    <div><span class="e">🤖</span><b>Artificial intelligence</b>All the weights of neural networks are NumPy-like arrays, with vector operations on them.</div>
   </div>
   <div class="w-match" data-title="Match the operation and the result (a = [4, 1, 3])"><script type="application/json">
   [["<code>a[-1]</code>","<code>3</code>"],["<code>a[:2]</code>","<code>[4, 1]</code>"],["<code>sorted(a)</code>","<code>[1, 3, 4]</code>"],["<code>a[::-1]</code>","<code>[3, 1, 4]</code>"],["<code>a.index(1)</code>","<code>1</code>"],["<code>a * 2</code>","<code>[4, 1, 3, 4, 1, 3]</code>"]]
@@ -1305,7 +1305,7 @@ print(playlist)
   <div class="takeaways">
     <div><b>Array</b>Ordered values under one name; in Python its main form is a list.</div>
     <div><b>list</b>[ ], ordered, mutable, different types, repeats allowed.</div>
-    <div><b>Index</b>From 0 to n−1 or from −n to −1; anything else — IndexError.</div>
+    <div><b>Index</b>From 0 to n−1 or from −n to −1; anything else raises IndexError.</div>
     <div><b>Slice</b>a[start:stop:step]: stop is not included, no error, returns a new list.</div>
     <div><b>Methods</b>append, insert, remove, pop, sort, index, count, reverse, extend.</div>
     <div><b>sort vs sorted</b>sort() — in place and None; sorted() — a new copy.</div>

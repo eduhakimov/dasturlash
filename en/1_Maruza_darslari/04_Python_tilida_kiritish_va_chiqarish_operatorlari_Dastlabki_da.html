@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Lecture 4</b></span>
     <span class="chip">⏱ <b>4 academic hours (160 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ Your first conversation with a computer</span>
+    <span class="chip">⚡ Your first conversation with the computer</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>use print() to output text, numbers and several values in the format you need (sep, end, f-string)</li><li>use input() to get data from the user and convert it to the type you need</li><li>write first programs on your own in the order “input → processing → output”</li><li>create variables, change their values and apply the naming rules</li><li>tell int, float, str and bool apart and check them with type()</li><li>avoid errors in operations on types and in type conversion with int(), float() and str()</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The input operator in Python</li><li>The output operator in Python</li><li>Writing first programs</li><li>The concept of a variable and its use in Python</li><li>General overview of data types</li><li>Operations on data types</li></ol></div></div><div class="pyto"><p>Hi! I’m Pyto, your Python companion 🐍. Don’t be afraid to change the code in the code blocks: the <b>↺ Original code</b> button restores everything. If an error appears, I will explain it.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>use print() to output text, numbers and several values in the format you need (sep, end, f-string)</li><li>use input() to get data from the user and convert it to the type you need</li><li>write first programs on your own in the order “input → processing → output”</li><li>create variables, change their values and apply the naming rules</li><li>tell int, float, str and bool apart and check them with type()</li><li>avoid errors in operations on types and in type conversion with int(), float() and str()</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The input operator in Python</li><li>The output operator in Python</li><li>Writing first programs</li><li>The concept of a variable and its use in Python</li><li>General overview of data types</li><li>Operations on data types</li></ol></div></div><div class="pyto"><p>Hi! I am Pyto, your Python companion 🐍. Don't be afraid to change the code in the code blocks: the <b>↺ Original code</b> button puts everything back. If an error appears, I will explain it.</p></div></section>
 <div class="hook"><b class="q">How does a computer talk to you?</b><p>Any app on your phone does three things: it <b>asks</b> you for something (input), <b>remembers and calculates it</b> (variables), then <b>shows</b> the result (output). In Python you need just two functions for this: <code>input()</code> and <code>print()</code>. Today you will master both.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -805,7 +805,7 @@ print(f"Siz 2026-yilda {yosh} yoshga to‘lasiz")
   </figure>
 
   <h3>Assignment: the = sign is not “equals”</h3>
-  <p>In Python the <code>=</code> sign means <b>“calculate what is on the right and put it into the box on the left”</b>. That is why <code>x = x + 1</code>, which makes no sense in mathematics, is perfectly natural in Python: “take the old value of x, add 1 and write the result back into x”. Watch this in the visualizer:</p>
+  <p>In Python the <code>=</code> sign means <b>“evaluate what is on the right and put it in the box on the left”</b>. That is why <code>x = x + 1</code>, which makes no sense in mathematics, is perfectly natural in Python: “add 1 to the old value of x and write the result back into x”. Watch this in the visualizer:</p>
   <div class="w-trace" data-title="How does the value in the box change?">
   <script type="text/plain" class="kod">
 ball = 10
@@ -844,9 +844,9 @@ print(ball, a, b)
     <tr><td><code>int</code></td><td>integer</td><td><code>18</code>, <code>-5</code>, <code>0</code>, <code>2026</code></td><td>age, number of students, room number</td></tr>
     <tr><td><code>float</code></td><td>real (fractional) number</td><td><code>3.14</code>, <code>-0.5</code>, <code>36.6</code></td><td>temperature, GPA, exchange rate</td></tr>
     <tr><td><code>str</code></td><td>string, text</td><td><code>"Aziz"</code>, <code>'A'</code>, <code>"123"</code></td><td>name, address, phone number</td></tr>
-    <tr><td><code>bool</code></td><td>logical value</td><td><code>True</code>, <code>False</code></td><td>online? paid? subscribed?</td></tr>
+    <tr><td><code>bool</code></td><td>boolean value</td><td><code>True</code>, <code>False</code></td><td>online? paid? subscribed?</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Note</span><p>Fractional numbers use a <b>dot</b>: <code>3.5</code>. If you write it with a comma (<code>3,5</code>), Python understands it as <b>two separate numbers</b>. And <code>"123"</code> is not a number because it is in quotes — it is <b>text</b>.</p></div>
+  <div class="callout warn"><span class="ct">Note</span><p>Decimal numbers are written with a <b>dot</b>: <code>3.5</code>. If you write a comma (<code>3,5</code>), Python reads it as <b>two separate numbers</b>. And <code>"123"</code> is in quotes, so it is not a number but <b>text</b>.</p></div>
   <p>You can find out the type of a value with the <code>type()</code> function. Run it and compare the results with the table:</p>
   <div class="w-py" id="py-6" data-title="Find the type with type()">
   <script type="text/plain" class="kod">
@@ -933,7 +933,7 @@ print(ism, "kelasi yil", yosh + 1, "yoshda")
   <div class="hayot">
     <div><span class="e">💬</span><b>Telegram bot</b>The user’s message is <code>input</code>, the bot’s reply is <code>print</code>. The logic is exactly the same.</div>
     <div><span class="e">🛒</span><b>Online shop</b>The price in the cart (<code>int</code>), the product name (<code>str</code>), the “paid” flag (<code>bool</code>).</div>
-    <div><span class="e">🎮</span><b>Games</b>The player’s name, points, number of “lives” — all are stored in variables.</div>
+    <div><span class="e">🎮</span><b>Games</b>The player's name, score and number of “lives” are all stored in variables.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"If the user enters a number, <code>input()</code> automatically returns <code>int</code>.","a":false,"e":"It always returns <code>str</code>. You convert it to a number yourself."},

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else", "lead": "На лекции вы увидели, как программа «принимает решения». Сегодня день практической работы: калькулятор скидки, допуск к экзамену, координатная четверть, 12-часовые часы и <b>судья для игры «камень-ножницы-бумага»</b>. Вы научитесь проверять каждую программу по всем ветвям — особенно на <b>граничных значениях</b>.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете по условию задачи определить число ветвей и выбрать подходящий оператор (if, if…else, if…elif…else)", "вы сможете записать условия в правильном порядке и составить программу, которая верно работает на граничных значениях (например, 55, 71, 86)", "вы сможете выражать сложные условия с помощью and, or, not и вложенных if", "вы сможете проверять программу набором тестов по каждой ветви", "вы сможете самостоятельно написать не менее 7 разветвляющихся программ"], "plan": ["Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else", "lead": "На лекции вы увидели, как программа «принимает решения». Сегодня день практической работы: калькулятор скидки, допуск к экзамену, координатная четверть, 12-часовые часы и <b>судья для игры «камень-ножницы-бумага»</b>. Вы научитесь проверять каждую программу по всем ветвям — особенно на <b>граничных значениях</b>.", "duration": "2 академических часа (80 минут)", "goals": ["по условию задачи определить число ветвей и выбрать подходящий оператор (if, if…else, if…elif…else)", "записать условия в правильном порядке и составить программу, которая верно работает на граничных значениях (например, 55, 71, 86)", "выражать сложные условия с помощью and, or, not и вложенных if", "проверять программу набором тестов по каждой ветви", "самостоятельно написать не менее 7 разветвляющихся программ"], "plan": ["Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -631,12 +631,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Практическое занятие 7</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · работает в браузере</span>
-    <span class="chip">⚡ Проверяйте каждую ветку</span>
+    <span class="chip">⚡ Проверь каждую ветку</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете по условию задачи определить число ветвей и выбрать подходящий оператор (if, if…else, if…elif…else)</li><li>вы сможете записать условия в правильном порядке и составить программу, которая верно работает на граничных значениях (например, 55, 71, 86)</li><li>вы сможете выражать сложные условия с помощью and, or, not и вложенных if</li><li>вы сможете проверять программу набором тестов по каждой ветви</li><li>вы сможете самостоятельно написать не менее 7 разветвляющихся программ</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else</li></ol></div></div><div class="pyto"><p>Правило практики: перед написанием кода посчитайте, <b>сколько может быть результатов</b>. Если 2 — if…else, если 3 и больше — if…elif…else. Затем придумайте по одному тесту на каждый результат.</p></div></section>
-<div class="hook"><b class="q">Почему студент с 85 баллами получил «5»?</b><p>Представьте: программист, написавший программу оценок, вместо <code>ball &gt;= 86</code> написал <code>ball &gt; 85</code>, а позже кто-то сделал так, что баллы вводятся дробными (85.5)… В итоге оценки именно у студентов на границе путаются. Большинство ошибок в разветвляющихся программах живёт именно <b>на границе</b>. Сегодня мы не просто пишем программы, но и пробуем их «сломать».</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>по условию задачи определить число ветвей и выбрать подходящий оператор (if, if…else, if…elif…else)</li><li>записать условия в правильном порядке и составить программу, которая верно работает на граничных значениях (например, 55, 71, 86)</li><li>выражать сложные условия с помощью and, or, not и вложенных if</li><li>проверять программу набором тестов по каждой ветви</li><li>самостоятельно написать не менее 7 разветвляющихся программ</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Составление разветвляющихся программ с помощью операторов if, if...else и if...elif...else</li></ol></div></div><div class="pyto"><p>Правило практики: перед написанием кода посчитайте, <b>сколько может быть результатов</b>. Если 2 — if…else, если 3 и больше — if…elif…else. Затем придумайте по одному тесту на каждый результат.</p></div></section>
+<div class="hook"><b class="q">Почему студент с 85 баллами получил «5»?</b><p>Представьте: разработчик программы выставления оценок вместо <code>ball &gt;= 86</code> написал <code>ball &gt; 85</code>, а позже кто-то разрешил вводить дробные баллы (85.5)… В итоге путаются оценки именно тех студентов, кто на самой границе. Большинство ошибок в ветвящихся программах живут именно <b>на границах</b>. Сегодня мы будем не только писать программы, но и пробовать их «сломать».</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
@@ -686,7 +686,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">Мы шаг за шагом решим три образцовых задания: в каждом сначала алгоритм, потом код, в конце тест. Нажимайте кнопки «Выполнено».</p>
 
   <h3>Образцовое задание 1 (if). Скидка в Uzum</h3>
-  <p><b>Условие:</b> вводится цена товара. Если цена <b>превышает</b> 100 000 сумов, делается скидка 10%. В конце выводится «To‘lov: X» («Оплата: X»).</p>
+  <p><b>Задача:</b> вводится цена товара. Если цена <b>превышает</b> 100 000 сум, делается скидка 10%. В конце выводится «To‘lov: X».</p>
   <ol class="steps">
     <li><div class="st-title">Сколько ветвей?</div><p>Скидка <b>есть</b> или <b>нет</b>. Но если скидки нет, никаких дополнительных действий не требуется — цена не меняется. Значит, достаточно простого <code>if</code>, <code>else</code> не обязателен.</p></li>
     <li><div class="st-title">Точно запишите условие</div><p>«Превышает» — строго больше: <code>narx &gt; 100000</code>. При ровно 100 000 скидки <b>нет</b>. Это граничное значение!</p></li>
@@ -702,7 +702,7 @@ print("To‘lov:", narx)
   </script></div>
 
   <h3>Образцовое задание 2 (if…else). Допуск к экзамену</h3>
-  <p><b>Условие:</b> вводятся общее число учебных часов по предмету и число часов, пропущенных студентом. Если пропущенных часов <b>не больше 25%</b> от общего числа — «Ruxsat berildi» («Допущен»), иначе — «Ruxsat yo‘q» («Не допущен»).</p>
+  <p><b>Задача:</b> вводятся общее число часов по предмету и число пропущенных студентом часов. Если пропуски <b>не превышают 25%</b> от общего числа, выведите «Ruxsat berildi», иначе — «Ruxsat yo‘q».</p>
   <ol class="steps">
     <li><div class="st-title">Два результата → if…else</div><p>Допущен или не допущен — третьего случая нет.</p></li>
     <li><div class="st-title">Вычислите процент</div><p><code>foiz = qoldirgan * 100 / jami</code>. «Не превышает» — <code>foiz &lt;= 25</code> (ровно 25% — тоже допуск).</p></li>
@@ -720,7 +720,7 @@ else:
   </script></div>
 
   <h3>Образцовое задание 3 (if…elif…else). Дорожное движение: контроль скорости</h3>
-  <p><b>Условие:</b> разрешённая скорость в городе — 70 км/ч. Камера измеряет скорость автомобиля. До 70 (включая 70) — «Qoidaga muvofiq», 71–90 — «Ogohlantirish», 91–110 — «Jarima», выше 110 — «Jarima va guvohnomadan mahrum qilish xavfi». Отрицательная скорость — «Datchik xatosi».</p>
+  <p><b>Задача:</b> разрешённая скорость в городе — 70 км/ч. Камера измеряет скорость автомобиля. До 70 (включая 70) — «Qoidaga muvofiq», 71–90 — «Ogohlantirish», 91–110 — «Jarima», выше 110 — «Jarima va guvohnomadan mahrum qilish xavfi». Отрицательная скорость — «Datchik xatosi».</p>
   <ol class="steps">
     <li><div class="st-title">Посчитайте ветви</div><p>5 результатов → <code>if</code> + 3 <code>elif</code> + <code>else</code>.</p></li>
     <li><div class="st-title">Сначала валидация</div><p>Некорректные данные (отрицательное число) проверяйте <b>первыми</b>. Иначе −5 окажется «Qoidaga muvofiq».</p></li>
@@ -1057,8 +1057,8 @@ else:
   <div class="takeaways">
     <div><b>Сначала посчитайте</b>Число результатов определяет оператор: 1 → if, 2 → if…else, 3+ → if…elif…else.</div>
     <div><b>Валидация первой</b>Неверный ввод перехватывается в начале цепочки.</div>
-    <div><b>Порядок</b>Условия elif — по возрастанию или по убыванию, в одном направлении.</div>
-    <div><b>Границы</b>&gt; Разница между &gt;= видна только на границе — обязательно проверяйте их.</div>
+    <div><b>Порядок</b>Условия elif располагайте по возрастанию или убыванию — в одном направлении.</div>
+    <div><b>Границы</b>&gt; и &gt;= различаются только на самой границе — обязательно проверяйте её.</div>
     <div><b>Сложное условие</b>Приоритет and &gt; or; при сомнении ставьте скобки. Цепочечное сравнение: 0 &lt;= x &lt;= 100.</div>
     <div><b>Строки</b>Сравнение чувствительно к регистру — поможет lower().</div>
     <div><b>Набор тестов</b>Каждая ветвь хотя бы один раз + обе стороны каждой границы.</div>

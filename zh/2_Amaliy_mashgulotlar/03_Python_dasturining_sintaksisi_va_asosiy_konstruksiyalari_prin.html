@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "py", "title": "Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据", "lead": "讲座里你已经认识了 <code>print()</code> 和 <code>input()</code>。现在该动手了！这次实践课中，你将练习 Python 的“语法”——<b>语法</b>规则（缩进、注释、大小写、引号、特殊字符），并编写地铁小票、Telegram 问卷、电话号码格式化器这类小而真实的程序。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["你能运用 Python 语法的基本规则（一行一条语句、缩进、注释、区分大小写）", "你能读懂 SyntaxError、IndentationError 和 NameError 的提示信息，并自己找出错误", "你能借助不同的引号和特殊字符（\\n, \\t, \\\\, \\\"）正确书写字符串", "你能用 print() 的 sep 和 end 参数以及 f-字符串，把输出格式化得与样例完全一致", "你能用 input() 读取多个值，并编写“输入 → 处理 → 输出”结构的程序", "你能让至少 8 道代码题通过自动测试"], "plan": ["Python 程序的语法与基本结构", "用 print() 和 input() 函数输入和输出数据"], "file": "03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "py", "title": "Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据", "lead": "讲座里你已经认识了 <code>print()</code> 和 <code>input()</code>。现在该动手了！这次实践课中，你将练习 Python 的“语法”——<b>语法</b>规则（缩进、注释、大小写、引号、特殊字符），并编写地铁小票、Telegram 问卷、电话号码格式化器这类小而真实的程序。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["运用 Python 语法的基本规则（一行一条语句、缩进、注释、区分大小写）", "读懂 SyntaxError、IndentationError 和 NameError 的提示信息，并自己找出错误", "你能借助不同的引号和特殊字符（\\n, \\t, \\\\, \\\"）正确书写字符串", "用 print() 的 sep 和 end 参数以及 f-字符串，把输出格式化得与样例完全一致", "用 input() 读取多个值，并编写“输入 → 处理 → 输出”结构的程序", "让至少 8 道代码题通过自动测试"], "plan": ["Python 程序的语法与基本结构", "用 print() 和 input() 函数输入和输出数据"], "file": "03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -629,13 +629,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead">讲座里你已经认识了 <code>print()</code> 和 <code>input()</code>。现在该动手了！这次实践课中，你将练习 Python 的“语法”——<b>语法</b>规则（缩进、注释、大小写、引号、特殊字符），并编写地铁小票、Telegram 问卷、电话号码格式化器这类小而真实的程序。每道题都由自动测试来检查。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 3</b></span>
-    <span class="chip">⏱ <b>2 个学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 语法——代码的语法规则</span>
+    <span class="chip">⚡ 语法就是代码的文法</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能运用 Python 语法的基本规则（一行一条语句、缩进、注释、区分大小写）</li><li>你能读懂 SyntaxError、IndentationError 和 NameError 的提示信息，并自己找出错误</li><li>你能借助不同的引号和特殊字符（\n, \t, \\, \"）正确书写字符串</li><li>你能用 print() 的 sep 和 end 参数以及 f-字符串，把输出格式化得与样例完全一致</li><li>你能用 input() 读取多个值，并编写“输入 → 处理 → 输出”结构的程序</li><li>你能让至少 8 道代码题通过自动测试</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Python 程序的语法与基本结构</li><li>用 print() 和 input() 函数输入和输出数据</li></ol></div></div><div class="pyto"><p>今天你会犯很多错误——这非常好！每一条红色提示都是一堂免费的课。看到错误时别慌：读一读<b>行号</b>和<b>错误类型</b>，其余的我来解释 🐍</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>运用 Python 语法的基本规则（一行一条语句、缩进、注释、区分大小写）</li><li>读懂 SyntaxError、IndentationError 和 NameError 的提示信息，并自己找出错误</li><li>借助不同的引号和特殊字符（\n, \t, \\, \"）正确书写字符串</li><li>用 print() 的 sep 和 end 参数以及 f-字符串，把输出格式化得与样例完全一致</li><li>用 input() 读取多个值，并编写“输入 → 处理 → 输出”结构的程序</li><li>让至少 8 道代码题通过自动测试</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Python 程序的语法与基本结构</li><li>用 print() 和 input() 函数输入和输出数据</li></ol></div></div><div class="pyto"><p>今天你会犯很多错误——这非常好！每一条红色提示都是一堂免费的课。看到错误时别慌：读一读<b>行号</b>和<b>错误类型</b>，其余的我来解释 🐍</p></div></section>
 <div class="hook"><b class="q">为什么电脑会因为一个逗号就“生气”？</b><p>你在 Telegram 上给朋友写“slm qlsn”（口语缩写，意为“你好吗”），他也看得懂。电脑可不行：一个没闭合的引号或多余的一个空格，程序就完全跑不起来。原因很简单：编程语言也有<b>语法规则</b>，而且非常严格。这套语法规则叫作<b>语法</b>。懂它的人 10 秒钟就能找到错误，不懂的人要找一个小时。今天我们就加入第一类人。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -702,7 +702,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <pre class="code"><span class="code-cap">注释</span><span class="tc"># 计算地铁车费的程序</span>
 <span class="tc"># 作者：一年级学生，2026</span>
 narx = <span class="tn">2000</span>          <span class="tc"># 单程票价（苏姆）</span>
-soni = <span class="tn">44</span>            <span class="tc"># 每月大约 22 个工作日 × 2</span>
+soni = <span class="tn">44</span>            <span class="tc"># 每月约 22 个工作日 × 2</span>
 <span class="tb">print</span>(narx * soni)   <span class="tc"># 88000</span>
 <span class="tc"># print("bu qator bajarilmaydi")</span></pre>
   <p>请注意最后一行：要暂时“关掉”一段代码，就在它前面加 <code>#</code>。这叫“注释掉”，在查找错误时非常有用。大多数编辑器里都有对应的快捷键 <b>Ctrl + /</b>。</p>
@@ -786,9 +786,9 @@ print("Qoldiq:", balans, "so‘m")
 <span class="tb">Print</span>(<span class="ts">"Darsga xush kelibsiz!)</span></pre>
   <ol class="steps">
     <li><div class="st-title">运行它，并读信息的最后一行</div><p>Python 在发现第一个错误时就会停下：<code>IndentationError: unexpected indent</code>，<code>line 2</code>。也就是说，第 2 行行首多了空格。把它删掉。</p></li>
-    <li><div class="st-title">再次运行——下一个错误</div><p>现在是：<code>SyntaxError: unterminated string literal (detected at line 3)</code>。有意思的是，信息指向第 3 行，尽管第 2 行也有错：Python 先把文本切分成“词”，最先注意到的是没有闭合的引号。改正：<code>"Darsga xush kelibsiz!")</code>。</p></li>
+    <li><div class="st-title">再次运行——下一个错误</div><p>现在出现的是：<code>SyntaxError: unterminated string literal (detected at line 3)</code>。有趣的是，虽然第 2 行也有错，提示指向的却是第 3 行：Python 先把文本切分成“单词”，最先发现的是没有闭合的引号。改正为：<code>"Darsga xush kelibsiz!")</code>。</p></li>
     <li><div class="st-title">第三个错误——缺少逗号</div><p><code>SyntaxError: invalid syntax. Perhaps you forgot a comma?</code>。Python 甚至给出了提示：<code>"Salom,"</code> 和 <code>ism</code> 之间缺少逗号 → <code>print("Salom,", ism)</code>。</p></li>
-    <li><div class="st-title">第四个错误——程序开始运行后才出现</div><p><code>NameError: name 'Print' is not defined. Did you mean: 'print'?</code>——Python 甚至会建议正确的名称。这个错误只有在程序运行时才会被发现：先执行第 2 行，输出“Salom, Malika”，然后在第 3 行停下。解决办法：用小写——<code>print</code>。</p></li>
+    <li><div class="st-title">第四个错误——程序开始运行后才出现</div><p><code>NameError: name 'Print' is not defined. Did you mean: 'print'?</code> Python 甚至给出了正确的名称。这个错误只有在程序运行时才会发现：先执行第 2 行，显示“Salom, Malika”，然后在第 3 行停下。解决办法：改用小写字母 <code>print</code>。</p></li>
     <li><div class="st-title">总结一下</div><p>语法错误（<code>SyntaxError</code>、<code>IndentationError</code>）在程序<b>开始之前</b>就会被发现——一行都不会执行。而 <code>NameError</code> 则出现在<b>运行期间</b>——在它之前的行已经执行过了。</p></li>
   </ol>
   <div class="w-py" id="py-1" data-bug data-title="自己动手改" data-desc="在这里重复上面的步骤：每次都运行，读错误信息，一次改一个错误。正确的程序会输出两行：“Salom, Malika”和“Darsga xush kelibsiz!”。">
@@ -812,7 +812,7 @@ print("Darsga xush kelibsiz!")
    {"t":"Windows 路径","task":"<p>输入：<code>print(\"C:\\new\\test\")</code></p>","predict":{"q":"会输出什么？","o":["C:\\new\\test","分成两行，中间有制表符","错误","C:/new/test"],"a":1},"result":"<code>C:</code>，下一行是 <code>ew&nbsp;&nbsp;&nbsp;&nbsp;est</code>","why":"<code>\\n</code> 变成了换行，<code>\\t</code> 变成了制表符！正确写法：<code>\"C:\\\\new\\\\test\"</code> 或 <code>r\"C:\\new\\test\"</code>（r-字符串）。"},
    {"t":"大写字母","task":"<p>输入：<code>PRINT(\"Salom\")</code></p>","predict":{"q":"结果？","o":["Salom","SALOM","NameError","SyntaxError"],"a":2},"result":"<b>NameError</b>: name 'PRINT' is not defined","why":"从语法上看是正确的（名称 + 括号），所以不是 SyntaxError。但并不存在名为 <code>PRINT</code> 的函数——Python 区分大小写。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-desc="在这里做测试。每次只写一个测试——出错的话，后面的就不会执行。" data-rows="5">
+  <div class="w-py" id="py-2" data-title="实验" data-desc="在这里做测试。每次只写一个测试——出错的话，后面的就不会执行。" data-rows="5">
   <script type="text/plain" class="kod">
 print("Salom" "dunyo")
   </script></div>
@@ -920,7 +920,7 @@ print(elon)
 
   <h3>示例任务：地铁小票</h3>
   <p>任务：编写一个程序，输入乘客姓名和本月乘车次数，输出一张漂亮的小票。每次乘车的价格为 2000 苏姆（仅为示例）。结果应如下所示：</p>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>预期结果</span></div><pre>===== METRO CHEKI =====
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>预期输出</span></div><pre>===== METRO CHEKI =====
 Yo‘lovchi: Aziz
 Sayohatlar: 44 ta
 Jami: 88000 so‘m
@@ -928,7 +928,7 @@ Jami: 88000 so‘m
   <ol class="steps">
     <li><div class="st-title">输入：需要什么？</div><p>姓名（<code>str</code>，不必转换）和乘车次数（<code>int</code>——因为要用它做乘法）：<code>ism = input()</code>，<code>soni = int(input())</code>。</p></li>
     <li><div class="st-title">处理</div><p>把价格写成常量（固定值）——以后价格变了，只需改一处：<code>NARX = 2000</code>，<code>jami = NARX * soni</code>。</p></li>
-    <li><div class="st-title">计算边框线的长度</div><p>标题 <code>"===== METRO CHEKI ====="</code> 有 23 个字符。下面的线不用手数，直接写成 <code>"=" * 23</code>。</p></li>
+    <li><div class="st-title">计算边框线的长度</div><p>标题 <code>"===== METRO CHEKI ====="</code> 共 23 个字符。下面的分隔线不必手工数，直接写 <code>"=" * 23</code>。</p></li>
     <li><div class="st-title">输出：用 f-字符串</div><p>每一行分别用一个 <code>print</code>，通过 f-字符串来写。注意空格以及“ta”“so‘m”这两个词！</p></li>
   </ol>
   <div class="w-py" id="py-7" data-title="地铁小票（示例）" data-stdin="Aziz\n44" data-trace>
@@ -1054,7 +1054,7 @@ print(c)
     <tr><td><code>print(f"Jami: {jami} so‘m)</code></td><td>SyntaxError——引号没有闭合</td><td><code>…so‘m")</code></td></tr>
     <tr><td><code>print("Salom", ism, sep="")</code></td><td><code>SalomAziz</code>——空格没了</td><td>去掉 sep，或写成 <code>"Salom, "</code></td></tr>
     <tr><td><code>print"Salom"</code></td><td>SyntaxError（这是 Python 2 的写法）</td><td><code>print("Salom")</code></td></tr>
-    <tr><td>代码里被复制进了 <code>“…”</code>（Word 里的“弯”引号）</td><td>SyntaxError: invalid character</td><td>键盘上普通的 <code>"</code> 字符</td></tr>
+    <tr><td>把 <code>“…”</code>（Word 中的弯引号）复制进了代码</td><td>SyntaxError: invalid character</td><td>键盘上普通的 <code>"</code> 字符</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-14" data-bug data-title="Bug hunt 🐞：找出 4 个错误" data-desc="Click 小票程序里有 4 个错误。正确的程序读取商店名称和金额，输出三行：“Do‘kon: Korzinka”、“Summa: 125000 so‘m”、“Holat: to‘landi ✅”（程序输出的文字保持不变）。" data-stdin="Korzinka\n125000">
   <script type="text/plain" class="kod">
@@ -1079,7 +1079,7 @@ print("Holat: to‘landi ✅")
   <div class="boss">
     <h3>Boss level：学生问卷</h3>
     <p>你正在为大学的 Telegram 机器人编写问卷模块。机器人依次询问：<b>姓</b>、<b>名</b>、<b>年龄</b>（整数）、<b>班级</b>、两个<b>兴趣爱好</b>（每个占一行）。然后输出下面的卡片（出生年份 = 2026 − 年龄）。<span class="xp">+50 XP</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>预期结果</span></div><pre>==============================
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>预期输出</span></div><pre>==============================
 🎓 TALABA ANKETASI
 ==============================
 F.I.Sh.: Karimov Aziz
@@ -1121,9 +1121,9 @@ print(chiziq)
     <li><code>#</code>——注释（不在引号里时！）；<code>"""…"""</code>——多行字符串。</li>
     <li><code>\n</code> 换行，<code>\t</code> 制表符，<code>\\</code> 反斜杠，<code>\"</code> 双引号；<code>r"…"</code>——不处理转义字符。</li>
     <li>看错误信息时，先读<b>类型</b>和<b>行号</b>。</li>
-    <li><code>sep</code>——放在各值之间，<code>end</code>——放在末尾；<code>input()</code>——总是 str。</li>
+    <li><code>sep</code> 插在各个值之间，<code>end</code> 加在末尾；<code>input()</code> 返回的总是 str。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪一行会产生 <b>SyntaxError</b>？","o":["<code>print(\"Salom)</code>","<code>Print(\"Salom\")</code>","<code>print(\"#Salom\")</code>","<code>print('Salom')</code>"],"a":0,"e":"没有闭合的引号——语法错误。而 <code>Print</code> 会产生 NameError。"},
    {"q":"<code>print(\"A\\tB\\nC\")</code> 会输出成几行？","o":["2","1","3","会报错"],"a":0,"e":"<code>\\n</code> 产生一次换行：“A→B”和“C”。"},
    {"q":"<code>print(\"x\", \"y\", \"z\", sep=\"-\", end=\"!\")</code> 的结果是？","o":["x-y-z!","x-y-z-!","x y z!","x-y-z"],"a":0,"e":"sep 只放在各值之间，end 放在末尾。"},
@@ -1159,7 +1159,7 @@ print(chiziq)
   ["咖啡馆菜单：输入 3 道菜的名称和价格，输出带边框的菜单（线条为“-” * 30，价格带“so‘m”）。","公交车票：输入线路号、站点和票价，输出车票（日期用 sep=\".\"）。","体育比赛结果：输入两支球队的名称和比分，输出成“Paxtakor 2 : 1 Navbahor”的形式。","电影海报：输入电影名称、类型、场次时间（时和分分开），用三引号字符串输出海报。","手机联系人：输入名、姓和号码的各个部分，按“+998 (xx) xxx-xx-xx”的格式输出联系人卡片。","课程表：输入 3 门课和教室号，用 \\t 输出表格。","Uzum 订单：输入商品、数量和价格，输出订单小票（含总金额）。","天气：输入城市、温度和天气状况，输出成“Andijon: +12°C, bulutli ☁”的形式。","图书馆借阅单：输入书名、作者和归还日期（日、月、年），输出借阅单。","进度条：输入 0–20 之间的数，输出 20 格的进度条和百分比。","邀请函：输入嘉宾姓名、日期和地址，输出多行邀请函（f-字符串）。","银行卡：输入持卡人姓名和卡号的 4 组四位数，输出成“8600 1234 5678 9012”和“Egasi: AZIZ”的形式。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误，输出与设计的样例完全一致</td><td>2</td></tr>
     <tr><td>恰当地使用了 sep、end、转义字符或 f-字符串</td><td>1</td></tr>
     <tr><td>数值已转换为正确的类型，命名有意义</td><td>1</td></tr>
@@ -1174,7 +1174,7 @@ print(chiziq)
     <div><b>一行——一条语句</b>代码从最左边开始，多余的缩进——IndentationError。</div>
     <div><b>大小写</b>print ≠ Print；名称要写准确。</div>
     <div><b>注释</b># ——给人看的；字符串里的 # 不是注释。</div>
-    <div><b>字符串</b>' '、" "、""" """；内部的引号——用另一种或 \"。</div>
+    <div><b>字符串</b>' '、" "、""" """；内部引号用另一种引号或 \"。</div>
     <div><b>转义字符</b>\n、\t、\\；r"…"——原始字符串。</div>
     <div><b>sep / end</b>把输出精确格式化成与样例一致的工具。</div>
     <div><b>读懂错误</b>先看类型和行号——再改正。</div>

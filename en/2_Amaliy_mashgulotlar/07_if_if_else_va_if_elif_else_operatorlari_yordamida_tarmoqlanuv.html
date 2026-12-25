@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "Writing branching programs with the if, if...else and if...elif...else operators", "lead": "In the lecture you saw how a program “makes decisions”. Today is a hands-on day: a discount calculator, exam admission, a coordinate quadrant, a 12-hour clock and a <b>rock-paper-scissors judge</b>. You will learn to test every program on all of its branches — especially on <b>boundary values</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)", "you can write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)", "you can express complex conditions with and, or, not and with nested if", "you can check a program with a set of tests for every branch", "you can independently write at least 7 branching programs"], "plan": ["Writing branching programs with the if, if...else and if...elif...else operators"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "Writing branching programs with the if, if...else and if...elif...else operators", "lead": "In the lecture you saw how a program “makes decisions”. Today is a hands-on day: a discount calculator, exam admission, a coordinate quadrant, a 12-hour clock and a <b>rock-paper-scissors judge</b>. You will learn to test every program on all of its branches — especially on <b>boundary values</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)", "write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)", "express complex conditions with and, or, not and with nested if", "check a program with a set of tests for every branch", "independently write at least 7 branching programs"], "plan": ["Writing branching programs with the if, if...else and if...elif...else operators"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -635,8 +635,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)</li><li>you can write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)</li><li>you can express complex conditions with and, or, not and with nested if</li><li>you can check a program with a set of tests for every branch</li><li>you can independently write at least 7 branching programs</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Writing branching programs with the if, if...else and if...elif...else operators</li></ol></div></div><div class="pyto"><p>Rule of practice: before writing code, count <b>how many results are possible</b>. If there are 2 — if…else; if there are 3 or more — if…elif…else. Then think up one test for each result.</p></div></section>
-<div class="hook"><b class="q">Why did a student with 85 points get a “5”?</b><p>Imagine: the programmer who wrote the grading program wrote <code>ball &gt;= 86</code> instead of <code>ball &gt; 85</code>, and later someone made it accept fractional scores (85.5)… As a result, the grades of exactly the students on the boundary get mixed up. Most errors in branching programs live right on the <b>boundary</b>. Today we will not just write programs — we will also try to “break” them.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>determine the number of branches from the problem statement and choose the right statement (if, if…else, if…elif…else)</li><li>write conditions in the right order and build a program that works correctly on boundary values (such as 55, 71, 86)</li><li>express complex conditions with and, or, not and with nested if</li><li>check a program with a set of tests for every branch</li><li>independently write at least 7 branching programs</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Writing branching programs with the if, if...else and if...elif...else operators</li></ol></div></div><div class="pyto"><p>Rule of practice: before writing code, count <b>how many results are possible</b>. If there are 2 — if…else; if there are 3 or more — if…elif…else. Then think up one test for each result.</p></div></section>
+<div class="hook"><b class="q">Why did a student with 85 points get a “5”?</b><p>Imagine that the developer of a grading program wrote <code>ball &gt; 85</code> instead of <code>ball &gt;= 86</code>, and later someone allowed scores to be entered as decimals (85.5)… As a result, the grades of exactly the students on the borderline get mixed up. Most bugs in branching programs live precisely <b>at the boundaries</b>. Today we will not only write programs but also try to “break” them.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -686,7 +686,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">We will solve three worked tasks step by step: in each, first the algorithm, then the code, and finally the tests. Keep pressing the “Done” buttons as you go.</p>
 
   <h3>Worked task 1 (if). A discount at Uzum</h3>
-  <p><b>Condition:</b> the price of a product is entered. If the price is <b>over</b> 100 000 soum, a 10% discount is applied. At the end print “To‘lov: X” [Payment: X].</p>
+  <p><b>Task:</b> the price of a product is entered. If the price <b>exceeds</b> 100 000 soum, a 10% discount is applied. At the end print “To‘lov: X”.</p>
   <ol class="steps">
     <li><div class="st-title">How many branches?</div><p>There <b>is</b> a discount or there <b>is not</b>. But if there is no discount, there is no extra work — the price does not change. So a simple <code>if</code> is enough, <code>else</code> is not required.</p></li>
     <li><div class="st-title">Write the condition precisely</div><p>“Over” means strictly greater: <code>narx &gt; 100000</code>. At exactly 100 000 there is <b>no</b> discount. This is a boundary value!</p></li>
@@ -702,7 +702,7 @@ print("To‘lov:", narx)
   </script></div>
 
   <h3>Worked task 2 (if…else). Exam admission</h3>
-  <p><b>Condition:</b> the total class hours for a course and the hours the student missed are entered. If the missed hours <b>do not exceed 25%</b> of the total — “Ruxsat berildi” [Admitted], otherwise — “Ruxsat yo‘q” [Not admitted].</p>
+  <p><b>Task:</b> the total class hours for a course and the hours a student missed are entered. If the missed hours <b>do not exceed 25%</b> of the total, print “Ruxsat berildi”, otherwise “Ruxsat yo‘q”.</p>
   <ol class="steps">
     <li><div class="st-title">Two results → if…else</div><p>Admitted or not admitted — there is no third case.</p></li>
     <li><div class="st-title">Calculating the percentage</div><p><code>foiz = qoldirgan * 100 / jami</code>. “Does not exceed” — <code>foiz &lt;= 25</code> (exactly 25% is also admitted).</p></li>
@@ -720,9 +720,9 @@ else:
   </script></div>
 
   <h3>Worked task 3 (if…elif…else). Road traffic: speed control</h3>
-  <p><b>Condition:</b> the speed limit in the city is 70 km/h. A camera measures a car’s speed. Up to 70 (70 included) — «Qoidaga muvofiq», 71–90 — «Ogohlantirish», 91–110 — «Jarima», above 110 — «Jarima va guvohnomadan mahrum qilish xavfi». A negative speed — «Datchik xatosi».</p>
+  <p><b>Task:</b> the speed limit in the city is 70 km/h. A camera measures a car's speed. Up to 70 (70 included): “Qoidaga muvofiq”; 71–90: “Ogohlantirish”; 91–110: “Jarima”; above 110: “Jarima va guvohnomadan mahrum qilish xavfi”. A negative speed: “Datchik xatosi”.</p>
   <ol class="steps">
-    <li><div class="st-title">Count the branches</div><p>5 results → <code>if</code> + 3 <code>elif</code> + <code>else</code>.</p></li>
+    <li><div class="st-title">Count the branches</div><p>5 outcomes → <code>if</code> + 3 <code>elif</code> + <code>else</code>.</p></li>
     <li><div class="st-title">Validation first</div><p>Check the invalid data (a negative number) <b>first</b>. Otherwise −5 would end up as “Qoidaga muvofiq” [Compliant].</p></li>
     <li><div class="st-title">Then in ascending order</div><p>From small to large: <code>v &lt;= 70</code>, <code>v &lt;= 90</code>, <code>v &lt;= 110</code>, and the rest — <code>else</code>. In each elif you do not need to write the lower bound: it has already been checked.</p></li>
     <li><div class="st-title">Test the boundaries</div><p>70, 71, 90, 91, 110, 111 and −1 — 7 tests in total cover all branches and boundaries.</p></li>
@@ -1019,7 +1019,7 @@ else:
     <details class="qa"><summary>What is a boundary value, and why is it tested separately?</summary><p>The point where the result of a condition changes (for example, 54/55). Errors such as confusing <code>&gt;</code> with <code>&gt;=</code> show up only at these values.</p></details>
     <details class="qa"><summary>Why should validation come at the beginning of the chain?</summary><p>Otherwise an invalid value (for example, a negative speed) would match one of the earlier conditions and give a wrong result.</p></details>
     <details class="qa"><summary>What is a chained comparison? Give an example.</summary><p><code>a &lt; x &lt; b</code> is a short form of <code>a &lt; x and x &lt; b</code>. For example, <code>1 &lt;= oy &lt;= 12</code>.</p></details>
-    <details class="qa"><summary>In what order are <code>and</code> and <code>or</code> evaluated?</summary><p>First <code>not</code>, then <code>and</code>, then <code>or</code>. For clarity, it is recommended to use parentheses.</p></details>
+    <details class="qa"><summary>In what order are <code>and</code> and <code>or</code> evaluated?</summary><p>First <code>not</code>, then <code>and</code>, then <code>or</code>. Using parentheses for clarity is recommended.</p></details>
     <details class="qa"><summary>How do you tell which if an else belongs to?</summary><p>By indentation: an else belongs to the nearest if above it with the same indentation.</p></details>
     <details class="qa"><summary>Why is <code>lower()</code> used when comparing strings?</summary><p>Comparison is case-sensitive. <code>lower()</code> brings the text to the same form however the user types it.</p></details>
     <details class="qa"><summary>What should you pay attention to when calculating a progressive (tiered) payment?</summary><p>Each tier is calculated only for the part within its own range: the full amount of the previous tiers + the excess part in the current tier.</p></details>
@@ -1057,10 +1057,10 @@ else:
   <div class="takeaways">
     <div><b>Count first</b>The number of results decides the statement: 1 → if, 2 → if…else, 3+ → if…elif…else.</div>
     <div><b>Validation first</b>Invalid input is caught at the start of the chain.</div>
-    <div><b>Order</b>The elif conditions go in ascending or descending order — in one direction.</div>
-    <div><b>Boundaries</b>&gt; The difference between &gt;= shows only at the boundary — always test them.</div>
+    <div><b>Order</b>Put elif conditions in ascending or descending order, in one direction.</div>
+    <div><b>Boundaries</b>&gt; and &gt;= differ only right at the boundary, so be sure to test it.</div>
     <div><b>Complex condition</b>Precedence of and &gt; or; when in doubt, add parentheses. Chained comparison: 0 &lt;= x &lt;= 100.</div>
-    <div><b>Strings</b>Comparison is case-sensitive — lower() helps.</div>
+    <div><b>Strings</b>Comparison is case-sensitive; lower() helps.</div>
     <div><b>Test set</b>Every branch at least once + both sides of every boundary.</div>
   </div>
 </section>

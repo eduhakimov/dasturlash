@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "py", "title": "在 Python 中创建 GUI（图形界面）", "lead": "Click、Payme、Telegram、Uzum——没有一个会要求你输入命令：你点按钮、在输入框里写字、从列表中选择。这些就是<b>图形用户界面（GUI）</b>。这节课你将了解GUI是如何“思考”的（基于事件的编程），用<b>Tkinter</b>创建窗口、文字、按钮和输入框——它们就在本页面中运行——并认识专业的<b>PyQt5</b>库。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释GUI与CLI界面的区别、GUI的优点及其基本元素（控件）", "能够结合例子说明基于事件的编程（event-driven）、事件循环（mainloop）和回调函数（callback）的概念", "能够在Tkinter中创建Tk窗口以及Label、Button、Entry、Checkbutton、Radiobutton、Spinbox控件，并通过command为它们绑定函数", "能够使用pack()和grid()布局管理器把控件有序地排布", "能够借助StringVar/IntVar和messagebox编写与用户交互的简单应用", "能够解释PyQt5程序的结构（QApplication、QWidget、layout、signal–slot、exec_），并与Tkinter进行比较"], "plan": ["GUI的概念与意义", "用Tkinter库创建GUI", "使用PyQt5库"], "file": "12_Pythonda_GUI_grafik_interfeys_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "py", "title": "在 Python 中创建 GUI（图形界面）", "lead": "Click、Payme、Telegram、Uzum——没有一个会要求你输入命令：你点按钮、在输入框里写字、从列表中选择。这些就是<b>图形用户界面（GUI）</b>。这节课你将了解GUI是如何“思考”的（基于事件的编程），用<b>Tkinter</b>创建窗口、文字、按钮和输入框——它们就在本页面中运行——并认识专业的<b>PyQt5</b>库。", "duration": "2 个学时（80 分钟）", "goals": ["解释GUI与CLI界面的区别、GUI的优点及其基本元素（控件）", "结合例子说明基于事件的编程（event-driven）、事件循环（mainloop）和回调函数（callback）的概念", "在Tkinter中创建Tk窗口以及Label、Button、Entry、Checkbutton、Radiobutton、Spinbox控件，并通过command为它们绑定函数", "使用pack()和grid()布局管理器把控件有序地排布", "借助StringVar/IntVar和messagebox编写与用户交互的简单应用", "解释PyQt5程序的结构（QApplication、QWidget、layout、signal–slot、exec_），并与Tkinter进行比较"], "plan": ["GUI的概念与意义", "用Tkinter库创建GUI", "使用PyQt5库"], "file": "12_Pythonda_GUI_grafik_interfeys_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -628,14 +628,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1>在 Python 中创建 GUI（图形界面）</h1>
   <p class="lead">Click、Payme、Telegram、Uzum——没有一个会要求你输入命令：你点按钮、在输入框里写字、从列表中选择。这些就是<b>图形用户界面（GUI）</b>。这节课你将了解GUI是如何“思考”的（基于事件的编程），用<b>Tkinter</b>创建窗口、文字、按钮和输入框——它们就在本页面中运行——并认识专业的<b>PyQt5</b>库。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第12讲</b></span>
-    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">📘 <b>讲座 12</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 带按钮的程序时代</span>
+    <span class="chip">⚡ 按钮程序的时代</span>
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释GUI与CLI界面的区别、GUI的优点及其基本元素（控件）</li><li>能够结合例子说明基于事件的编程（event-driven）、事件循环（mainloop）和回调函数（callback）的概念</li><li>能够在Tkinter中创建Tk窗口以及Label、Button、Entry、Checkbutton、Radiobutton、Spinbox控件，并通过command为它们绑定函数</li><li>能够使用pack()和grid()布局管理器把控件有序地排布</li><li>能够借助StringVar/IntVar和messagebox编写与用户交互的简单应用</li><li>能够解释PyQt5程序的结构（QApplication、QWidget、layout、signal–slot、exec_），并与Tkinter进行比较</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>GUI的概念与意义</li><li>用Tkinter库创建GUI</li><li>使用PyQt5库</li></ol></div></div><div class="pyto"><p>在今天的代码块中点击 ▶ 后，下方会出现<b>真正的窗口</b>——点一点它的按钮，在输入框里写点什么吧！这是浏览器中的简化版Tkinter：在你的电脑上，同样的代码会打开一个独立的窗口。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释GUI与CLI界面的区别、GUI的优点及其基本元素（控件）</li><li>结合例子说明基于事件的编程（event-driven）、事件循环（mainloop）和回调函数（callback）的概念</li><li>在Tkinter中创建Tk窗口以及Label、Button、Entry、Checkbutton、Radiobutton、Spinbox控件，并通过command为它们绑定函数</li><li>使用pack()和grid()布局管理器把控件有序地排布</li><li>借助StringVar/IntVar和messagebox编写与用户交互的简单应用</li><li>解释PyQt5程序的结构（QApplication、QWidget、layout、signal–slot、exec_），并与Tkinter进行比较</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>GUI的概念与意义</li><li>用Tkinter库创建GUI</li><li>使用PyQt5库</li></ol></div></div><div class="pyto"><p>在今天的代码块中点击 ▶ 后，下方会出现<b>真正的窗口</b>——点一点它的按钮，在输入框里写点什么吧！这是浏览器中的简化版Tkinter：在你的电脑上，同样的代码会打开一个独立的窗口。</p></div></section>
 <div class="hook"><b class="q">如果在Payme里付款还得输入命令，会怎样？</b><p>想象一下：<code>pay --to 8600123412341234 --amount 50000 --confirm</code>。每次付款都得敲这样一行。99%的人都不会使用这样的应用！上世纪80年代，电脑之所以“只属于专业人士”，正是因为这个原因。是<b>窗口、按钮和鼠标</b>改变了一切。今天，我们就亲手来构建这个“神奇”的界面。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -664,7 +664,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">到目前为止，我们写的程序都是<b>控制台</b>程序：<code>input()</code>提问，<code>print()</code>输出回答。这就是CLI。现在我们要转向这样的程序：用户可以按自己想要的顺序点按钮、在输入框里写字。</p>
   <div class="callout def"><span class="ct">定义</span><p><strong>图形用户界面（GUI）</strong>是一种界面类型，用户通过窗口、按钮、菜单、图标、输入框等<b>图形元素（控件）</b>，以及鼠标、键盘或触摸屏与程序交互。</p></div>
   <div class="table-wrap"><div class="cap">表12.1 CLI与GUI的对比</div>
-  <table><thead><tr><th>标准</th><th>CLI（命令行）</th><th>GUI（图形界面）</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>CLI（命令行）</th><th>GUI（图形界面）</th></tr></thead><tbody>
     <tr><td>交互方式</td><td>文本命令</td><td>按钮、菜单、输入框、鼠标、触摸</td></tr>
     <tr><td>学习</td><td>需要记住命令</td><td>直观：看一眼就懂</td></tr>
     <tr><td>程序流程</td><td>由程序主导：“现在请输入姓名”</td><td>由用户主导：想按什么顺序点就按什么顺序点</td></tr>
@@ -706,7 +706,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </figure>
   <p>在模拟器中亲眼看看这个过程：在左边的“应用”里频繁点击按钮、在输入框里写字。事件会进入队列，<code>mainloop</code><b>逐个</b>处理它们。</p>
   <div class="widget" id="m12ev">
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">事件队列与mainloop</span></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">事件队列与 mainloop</span></div>
     <p class="w-desc">故意放慢了速度：处理每个事件需要0.8秒。连续点击按钮5–6次——看看队列是怎样被填满的。</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
       <div style="background:#f0f0f0;color:#111;border-radius:10px;border:1px solid #9aa3b5;overflow:hidden;font:14px 'Segoe UI',system-ui,sans-serif">
@@ -716,7 +716,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
           <span style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" id="m12evs" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">问候</button>
             <button type="button" id="m12evp" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">+1 赞</button>
-            <button type="button" id="m12evt" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">清除</button>
+            <button type="button" id="m12evt" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">清空</button>
           </span>
           <b id="m12evl" style="min-height:1.5em">结果：—</b>
         </div>
@@ -750,9 +750,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   })();
   </script>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">控制台程序（CLI）</h4><pre class="code" style="margin:0">ism = input(<span class="ts">"姓名："</span>)      <span class="tc"># 程序在等待</span>
-yosh = <span class="tb">int</span>(input(<span class="ts">"年龄："</span>))
-<span class="tb">print</span>(ism, yosh)           <span class="tc"># 结束</span></pre><p style="margin:.6em 0 0">顺序由<b>程序</b>决定，从头到尾只执行一遍。</p></div>
+    <div class="card"><h4 style="margin-top:0">控制台程序（CLI）</h4><pre class="code" style="margin:0">ism = input(<span class="ts">"Ism: "</span>)      <span class="tc"># 程序在等待</span>
+yosh = <span class="tb">int</span>(input(<span class="ts">"Yosh: "</span>))
+<span class="tb">print</span>(ism, yosh)           <span class="tc"># 结束</span></pre><p style="margin:.6em 0 0">顺序由<b>程序</b>决定，从头到尾执行一遍。</p></div>
     <div class="card"><h4 style="margin-top:0">GUI程序</h4><pre class="code" style="margin:0"><span class="tk">def</span> <span class="tb">salomlash</span>():           <span class="tc"># 回调函数</span>
     yozuv.config(text=<span class="ts">"你好！"</span>)
 Button(oyna, command=salomlash)
@@ -769,7 +769,7 @@ oyna.mainloop()             <span class="tc"># 等待 ↻</span></pre><p style="
     <tr><td>文本框</td><td><code>Text</code></td><td>多行文本</td><td>写消息的窗口</td></tr>
     <tr><td>复选框</td><td><code>Checkbutton</code></td><td>是/否选择（可多选）</td><td>“记住我”</td></tr>
     <tr><td>单选按钮</td><td><code>Radiobutton</code></td><td>从几个选项中选<b>一个</b></td><td>支付方式：Click / Payme / 现金</td></tr>
-    <tr><td>列表</td><td><code>Listbox</code></td><td>从元素列表中选择</td><td>联系人、任务</td></tr>
+    <tr><td>列出进程</td><td><code>Listbox</code></td><td>从元素列表中选择</td><td>联系人、任务</td></tr>
     <tr><td>数字选择器 / 滑块</td><td><code>Spinbox</code> / <code>Scale</code></td><td>选择数值</td><td>商品数量、音量</td></tr>
     <tr><td>框架</td><td><code>Frame</code></td><td>用于把控件分组的容器</td><td>表单的各个部分</td></tr>
     <tr><td>画布</td><td><code>Canvas</code></td><td>绘图区</td><td>图表、游戏区域</td></tr>
@@ -879,7 +879,7 @@ oyna.mainloop()
   <table><thead><tr><th>管理器</th><th>主要参数</th><th>适用场合</th></tr></thead><tbody>
     <tr><td><code>pack()</code></td><td><code>side</code>（TOP、LEFT、RIGHT、BOTTOM）、<code>padx</code>、<code>pady</code>、<code>fill</code></td><td>简单的依次排列</td></tr>
     <tr><td><code>grid()</code></td><td><code>row</code>、<code>column</code>、<code>columnspan</code>、<code>sticky</code>（"w"、"e"、"ew"）、<code>padx</code>、<code>pady</code></td><td>表单、计算器按钮、表格</td></tr>
-    <tr><td><code>place()</code></td><td><code>x</code>、<code>y</code>（或<code>relx</code>、<code>rely</code>）</td><td>需要精确的像素坐标时（很少使用）</td></tr>
+    <tr><td><code>place()</code></td><td><code>x</code>、<code>y</code>（或 <code>relx</code>、<code>rely</code>）</td><td>需要精确的像素坐标时（很少使用）</td></tr>
   </tbody></table></div>
   <div class="callout bad"><span class="ct">禁忌</span><p>在同一个容器（窗口或Frame）内，<code>pack()</code>和<code>grid()</code><b>不要混用</b>——真正的Tkinter会报错或“卡死”。如果需要不同的方式，就把控件分到各自独立的<code>Frame</code>中。</p></div>
   <div class="tabs">
@@ -1144,7 +1144,7 @@ sys.exit(app.exec_())</pre>
 
   <h3>Tkinter与PyQt5：该选哪个？</h3>
   <div class="table-wrap"><div class="cap">表12.6 Tkinter与PyQt5的对比</div>
-  <table><thead><tr><th>标准</th><th>Tkinter</th><th>PyQt5</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>Tkinter</th><th>PyQt5</th></tr></thead><tbody>
     <tr><td>安装</td><td>随Python一起提供</td><td><code>pip install PyQt5</code>（约60 MB）</td></tr>
     <tr><td>学习</td><td>非常容易，代码少</td><td>中等：类、信号–槽</td></tr>
     <tr><td>外观</td><td>朴素，略显“老旧”</td><td>现代，采用系统风格，可用QSS（类似CSS）美化</td></tr>
@@ -1167,7 +1167,7 @@ sys.exit(app.exec_())</pre>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>结果</th><th>纠错</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>结果</th><th>改正方法</th></tr></thead><tbody>
     <tr><td><code>command=hisobla()</code></td><td>函数被立即调用，按钮不起作用</td><td><code>command=hisobla</code></td></tr>
     <tr><td><code>oyna.mainloop</code>（没写括号）或者完全没写</td><td>在电脑上窗口打开后立刻关闭</td><td><code>oyna.mainloop()</code>——放在最后一行</td></tr>
     <tr><td>控件没有<code>pack()</code>/<code>grid()</code></td><td>控件不显示</td><td>每个控件都要布局</td></tr>
@@ -1373,7 +1373,7 @@ oyna.mainloop()
     <details class="qa"><summary>写出Tkinter程序的最小结构。</summary><p><code>import tkinter as tk</code>；<code>oyna = tk.Tk()</code>；创建控件并用<code>pack()/grid()</code>布局；<code>oyna.mainloop()</code>。</p></details>
     <details class="qa"><summary>Label、Button、Entry控件的作用及主要参数。</summary><p>Label——显示文字（text、font、fg、bg）；Button——被点击时调用command函数；Entry——单行输入（get、insert、delete，show="*"）。</p></details>
     <details class="qa"><summary>pack()与grid()的区别。能混用吗？</summary><p>pack——依次堆叠（side、padx、pady）；grid——表格（row、column、sticky、columnspan）。同一个容器中不能混用。</p></details>
-    <details class="qa"><summary>为什么<code>command=f()</code>是错的？</summary><p>函数被立即调用，其结果（通常是None）被传给了command。正确写法是<code>command=f</code>或<code>command=lambda: f(arg)</code>。</p></details>
+    <details class="qa"><summary>为什么 <code>command=f()</code> 是错的？</summary><p>函数被立即调用，其结果（通常是None）被传给了command。正确写法是<code>command=f</code>或<code>command=lambda: f(arg)</code>。</p></details>
     <details class="qa"><summary>StringVar有什么用？</summary><p>与控件绑定（textvariable）的变量：值一变，控件就自动更新；还可以用trace_add监听变化。</p></details>
     <details class="qa"><summary>PyQt5程序是如何构成的？什么是信号和槽？</summary><p>QApplication → QWidget（窗口）→ 控件 → layout → show() → app.exec_()。信号是控件发出的“事件”消息（clicked），槽是用connect()与之相连的函数。</p></details>
     <details class="qa"><summary>什么时候选Tkinter，什么时候选PyQt5？</summary><p>Tkinter——用于学习、小工具、快速原型（无需安装）。PyQt5——外观现代、复杂的专业应用（Qt Designer、丰富的控件）；需要注意许可证。</p></details>
@@ -1392,7 +1392,7 @@ oyna.mainloop()
   ["货币转换器：苏姆金额和货币（Radiobutton：USD、EUR、RUB）→ 结果显示在Label中。","年龄计算器：输入出生年份 → 显示年龄以及“成年 / 未成年”的提示。","助学金计算器：GPA（Entry）→ 助学金类型和金额（按条件）。","出租车费：里程（km）和档位（Radiobutton：Start、Komfort、Biznes）→ 车费。","考试成绩：分数（0–100）→ 5/4/3/2等级和彩色提示。","电费：月用电量（千瓦时）→ 应付金额（电价固定），用messagebox显示。","手机套餐选择：用Checkbutton选服务（流量、通话分钟、短信）→ 月费。","一元二次方程：输入a、b、c → 方程的根，或“没有实根”。","步数计算器：步数 → 行走的公里数和消耗的卡路里。","日期：日、月、年（Spinbox）→ 星期几（datetime模块）。","贷款计算器：金额、年利率、月数 → 月供（等额本息公式）。","密码生成器：长度（Spinbox）和字符类型（Checkbutton）→ 随机密码显示在Entry中。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>应用能运行，结果计算正确</td><td>2</td></tr>
     <tr><td>至少3种控件，布局整齐（grid/pack），文字说明清晰</td><td>1</td></tr>
     <tr><td>输入错误时程序不会“崩溃”：使用try/except并给出提示（Label或messagebox）</td><td>1</td></tr>

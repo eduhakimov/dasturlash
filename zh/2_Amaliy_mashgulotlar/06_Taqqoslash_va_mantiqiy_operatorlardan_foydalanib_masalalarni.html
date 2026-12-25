@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序", "lead": "地铁闸机一秒钟内就能做出决定：卡有没有被锁定？余额够不够，或者有没有优惠资格？Uzum Nasiya、Click、大学系统——它们每天都要处理成千上万个这样的<b>逻辑问题</b>。在这节实践课中，你将用比较运算符和逻辑运算符把生活中的条件写成 Python 表达式，以 <code>True</code> / <code>False</code> 的形式输出结果，并在边界值上测试复杂条件。", "duration": "2 个学时（80 分钟）", "goals": ["你能用 ==、!=、<, >、<=, >= 运算符和链式比较正确地比较数字和字符串", "你能用 math.isclose() 安全地比较 float 值", "你能把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式", "你能在实践中运用运算符优先级与括号、短路求值以及德摩根定律", "你能把复杂条件拆分成有意义的中间变量，并在边界值上进行测试", "你能完成至少 10 道带测试的题目"], "plan": ["运用比较运算符和逻辑运算符解决问题", "复杂逻辑条件的编程"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序", "lead": "地铁闸机一秒钟内就能做出决定：卡有没有被锁定？余额够不够，或者有没有优惠资格？Uzum Nasiya、Click、大学系统——它们每天都要处理成千上万个这样的<b>逻辑问题</b>。在这节实践课中，你将用比较运算符和逻辑运算符把生活中的条件写成 Python 表达式，以 <code>True</code> / <code>False</code> 的形式输出结果，并在边界值上测试复杂条件。", "duration": "2 个学时（80 分钟）", "goals": ["用 ==、!=、<, >、<=, >= 运算符和链式比较正确地比较数字和字符串", "用 math.isclose() 安全地比较 float 值", "把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式", "在实践中运用运算符优先级与括号、短路求值以及德摩根定律", "把复杂条件拆分成有意义的中间变量，并在边界值上进行测试", "完成至少 10 道带测试的题目"], "plan": ["运用比较运算符和逻辑运算符解决问题", "复杂逻辑条件的编程"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 6</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 要么 True 要么 False——没有第三种</span>
+    <span class="chip">⚡ 非 True 即 False，别无其他</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>==, !=, <, >, <=, >你能用 = 运算符和链式比较正确地比较数字和字符串</li><li>你能用 math.isclose() 安全地比较 float 值</li><li>你能把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式</li><li>你能在实践中运用运算符优先级与括号、短路求值以及德摩根定律</li><li>你能把复杂条件拆分成有意义的中间变量，并在边界值上进行测试</li><li>你能完成至少 10 道带测试的题目</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>运用比较运算符和逻辑运算符解决问题</li><li>复杂逻辑条件的编程</li></ol></div></div><div class="pyto"><p>这节课我们不使用 <code>if</code>——这是故意的！我们先学会把条件本身写好。下节课你会把这些条件放到 <code>if</code> 后面，它们就“活”起来了。条件写得好，程序就成功了一半 😉</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>==, !=, <, >, <=, >你能用 = 运算符和链式比较正确地比较数字和字符串</li><li>用 math.isclose() 安全地比较 float 值</li><li>把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式</li><li>在实践中运用运算符优先级与括号、短路求值以及德摩根定律</li><li>把复杂条件拆分成有意义的中间变量，并在边界值上进行测试</li><li>完成至少 10 道带测试的题目</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>运用比较运算符和逻辑运算符解决问题</li><li>复杂逻辑条件的编程</li></ol></div></div><div class="pyto"><p>这节课我们不使用 <code>if</code>——这是故意的！我们先学会把条件本身写好。下节课你会把这些条件放到 <code>if</code> 后面，它们就“活”起来了。条件写得好，程序就成功了一半 😉</p></div></section>
 <div class="hook"><b class="q">闸机会放你通过吗？</b><p>你在地铁站刷了卡。0.3 秒内，系统是这样推理的：<code>not bloklangan and (imtiyoz or balans &gt;= yol_haqi)</code>。如果卡被锁定——它连后面的都不会检查。如果有学生／退休人员优惠——它就不看余额。只要括号放错一个，被锁定的卡的持有者也会开始免费通过。今天我们就来学习如何准确无误地写出这样的条件。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -668,7 +668,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <div class="table-wrap"><div class="cap">表 6.2　优先级（从高到低）</div>
     <table><thead><tr><th>№</th><th>运算符</th></tr></thead><tbody>
       <tr><td>1</td><td>算术：<code>** * / // % + -</code></td></tr>
-      <tr><td>2</td><td>比较：<code>== != &lt; &gt; &lt;= &gt;=</code></td></tr>
+      <tr><td>2</td><td>比较运算：<code>== != &lt; &gt; &lt;= &gt;=</code></td></tr>
       <tr><td>3</td><td><code>not</code></td></tr>
       <tr><td>4</td><td><code>and</code></td></tr>
       <tr><td>5</td><td><code>or</code></td></tr>
@@ -706,7 +706,7 @@ print("Zanjir bilan:", 18 <= t <= 25)
    {"t":"大小写","task":"<p>请写：<code>print(\"Aziz\" == \"aziz\", \"Aziz\".lower() == \"aziz\")</code></p>","predict":{"q":"结果是？","o":["False True","True True","False False","True False"],"a":0},"result":"<code>False True</code>","why":"大小写是有区别的。比较用户名、邮箱和优惠码时，通常的做法是先用 <code>.lower()</code> 把两边都转成小写。"},
    {"t":"不同类型之间的相等比较","task":"<p>请写：<code>print(1 == 1.0, True == 1, None == 0)</code></p>","predict":{"q":"结果是？","o":["True True False","True False False","False True False","True True True"],"a":0},"result":"<code>True True False</code>","why":"int 和 float 按数值判断相等；True 实际上就是 1；而 None 表示“什么都没有”——它既不等于 0，也不等于 \"\"。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-2" data-title="实验" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 print(bool("yo‘q"), "yo‘q" == "ha")
   </script></div>
@@ -787,7 +787,7 @@ print("Kirish:", login_ok and parol_ok)
   <p class="lead-p">生活中的规则往往有很多层：“A <b>并且</b> (B <b>或者</b> C) <b>并且</b> D <b>不成立</b>”。为了准确无误地写出它们，我们把复杂条件拆成一块块“积木”，把每块积木存进一个有名字的变量，最后再把它们组合起来。</p>
 
   <div class="widget" id="a06-sk">
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">奖学金与资助：条件是如何计算的？</span></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">奖学金与助学金：条件是如何计算的？</span></div>
     <p class="w-desc">改一改数值。每个小条件会变成<span style="color:var(--ok)">绿色（True）</span>或<span style="color:var(--bad)">红色（False）</span>。<span style="opacity:.5">灰色</span>的部分表示——Python <b>根本没有检查它们</b>（短路求值）。规则只是举例。</p>
     <div class="demo">
       <div class="controls">
@@ -871,7 +871,7 @@ print("O‘tadi:", not bloklangan and (imtiyoz or balans >= narx))
    {"t":"Mehmon","task":"<p>输入时留空（只按 Enter）：<code>ism = input() or \"Mehmon\"</code>，<code>print(ism)</code></p>","predict":{"q":"结果是？","o":["（空行）","Mehmon","False","错误"],"a":1},"result":"<code>Mehmon</code>","why":"空字符串是“假”，所以 or 返回第二个操作数。这是设置默认值的简便写法。"},
    {"t":"统计 bool 的个数","task":"<p>请写：<code>print((5 &gt; 3) + (2 &gt; 9) + (1 == 1))</code></p>","predict":{"q":"结果是？","o":["2","True","3","错误"],"a":0},"result":"<code>2</code>","why":"True = 1，False = 0：1 + 0 + 1 = 2。“有几个条件成立？”这个问题就是这样得到答案的——在 Boss 题里会用到。"}]
   </script></div>
-  <div class="w-py" id="py-9" data-title="实验室" data-desc="请在这里完成测试。" data-rows="5">
+  <div class="w-py" id="py-9" data-title="实验" data-desc="请在这里完成测试。" data-rows="5">
   <script type="text/plain" class="kod">
 kun = "juma"
 print(kun == "shanba" or "yakshanba")
@@ -947,7 +947,7 @@ print("Faqat bittasi:", a != b)
   </script></div>
 
   <h3>德摩根定律的实际应用</h3>
-  <p>有时“反过来”写条件更容易。例如“数字<b>不在</b> 1 到 100 的范围内”：</p>
+  <p>有时“反过来”写条件更简单。例如“这个数<b>不在</b> 1 到 100 的范围内”：</p>
   <div class="grid c2">
     <div class="card"><code>not (1 &lt;= n &lt;= 100)</code><p style="margin:6px 0 0">对“在范围内”这个条件取反</p></div>
     <div class="card"><code>n &lt; 1 or n &gt; 100</code><p style="margin:6px 0 0">德摩根：and → or，每一部分都取反</p></div>
@@ -988,7 +988,7 @@ print("Ishlamaymiz:", dam or bayram)
   <h2>Boss level：分期付款评分</h2>
   <div class="boss">
     <h3>Boss level：分期付款评分系统</h3>
-    <p>你正在为网店的“分期付款”（nasiya）服务编写评分模块。输入：<b>年龄</b>（yosh）、<b>月收入</b>（oylik daromad）、<b>每月还款额</b>（oylik to‘lov）、<b>工作年限</b>（ish staji，以月计）和<b>黑名单</b>（qora ro‘yxat）(ha/yo‘q)。规则（仅为示例）：年龄在 18 到 70 岁之间（包含边界）；每月还款额不超过收入的一半；工龄至少 6 个月；不在黑名单中。最后通过把 bool 相加来统计有多少个条件成立。<span class="xp">+80 XP</span></p>
+    <p>你在为网上商店的分期付款服务编写信用评分模块。输入：<b>年龄</b>、<b>月收入</b>、<b>月还款额</b>、<b>工龄</b>（月）以及是否在<b>黑名单</b>中（ha/yo‘q）。规则（示例）：年龄 18 到 70 岁（含边界）；月还款额不超过收入的一半；工龄至少 6 个月；不在黑名单中。最后通过把 bool 值相加，统计满足了几个条件。<span class="xp">+80 XP</span></p>
     <div class="term"><div class="tbar"><i></i><i></i><i></i><span>预期结果（25, 6000000, 2500000, 12, yo‘q）</span></div><pre>Yosh mos: True
 Daromad yetarli: True
 Staj yetarli: True
@@ -1026,12 +1026,12 @@ print("Nasiya tasdiqlandi:", yosh_ok and daromad_ok and staj_ok and toza)
   <h2>巩固</h2>
   <div class="minut"><h4>// 1分钟记住要点</h4><ol>
     <li>比较的结果是 bool；把它存进有名字的变量。</li>
-    <li>“ha/yo‘q” → <code>javob == "ha"</code>，而不是 <code>bool(javob)</code>。</li>
+    <li>“ha/yo‘q”应写成 <code>javob == "ha"</code>，而不是 <code>bool(javob)</code>。</li>
     <li>“并且” → and，“或者” → or，“非” → not；混用时——加括号。</li>
     <li><code>x == 1 or x == 2</code> ——每一部分都要写完整的比较。</li>
     <li>边界值：17、18、19——一定要测试。</li>
   </ol></div>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"“年龄在 18 到 30 之间（两端都包含）”这个条件的正确写法是？","o":["<code>18 &lt;= yosh &lt;= 30</code>","<code>18 &lt; yosh &lt; 30</code>","<code>yosh &gt;= 18 or yosh &lt;= 30</code>","<code>18 =&lt; yosh =&lt; 30</code>"],"a":0,"e":"两端边界都包含 → &lt;=；用 or 的话，任何年龄都会得到 True。"},
    {"q":"与 <code>not (a or b)</code> 等价的表达式是？","o":["<code>not a and not b</code>","<code>not a or not b</code>","<code>a and b</code>","<code>not a or b</code>"],"a":0,"e":"德摩根定律。"},
    {"q":"在 <code>faol = input() == \"ha\"</code> 中，如果用户输入“Ha”，faol = ？","o":["False","True","\"Ha\"","错误"],"a":0,"e":"大小写是有区别的。更可靠的写法：<code>input().lower() == \"ha\"</code>。"},
@@ -1066,7 +1066,7 @@ print("Nasiya tasdiqlandi:", yosh_ok and daromad_ok and staj_ok and toza)
   ["驾驶证：年龄、体检证明（ha/yo‘q）、考试分数（0–100）。允许条件：年满 18 岁以上、有体检证明，并且分数 ≥ 70。","三位数：各位数字是否递增？各位数字是否互不相同？这个数是不是回文数（第一位 = 最后一位）？","检查某年是否是闰年，以及是否属于 21 世纪（2001–2100）。","停车场：小时（0–23）、星期几和 VIP (ha/yo‘q)。免费条件：VIP，或休息日，或时间在 20:00 到 08:00 之间。","国际象棋：两个格子的坐标（x1, y1, x2, y2；1–8）。车一步能走到吗？象呢？后呢？","三角形：三条边（小数）。它是否存在、是锐角、直角还是钝角三角形（用 math.isclose）？","参加考试：出勤率 (%)、合同学费 (ha/yo‘q)、助学金 (ha/yo‘q)、期中考核分数。准入条件：出勤率 ≥ 75，并且（合同学费或助学金），并且分数 ≥ 30。","密码强度：长度 (len) ≥ 8、是否含数字、是否含大写字母——每项以 ha/yo‘q 输入；全部满足为“强”，至少满足两项为“中”。","点是否在圆内：圆心 (a, b)、半径 r 和点 (x, y)；落在边界上也算在内。","咖啡馆：订单金额、小时和学生证 (ha/yo‘q)。9 折优惠：金额 ≥ 100 000，或（是学生并且 12 ≤ 小时 < 16）。","体育队：年龄（14–18）、身高（≥ 170 厘米）或（身高 ≥ 165 并且跳高 ≥ 50 厘米）、有体检许可。","银行卡：PIN 正确、尝试次数 < 3，并且银行卡未过期（输入年和月，当前日期为 2026 年 11 月）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>逻辑表达式正确，程序在所有情况下都能给出正确的 True/False</td><td>2</td></tr>
     <tr><td>至少附上 4 个边界值测试及其结果</td><td>1</td></tr>
     <tr><td>复杂条件已拆分成有意义命名的中间变量，括号使用正确</td><td>1</td></tr>

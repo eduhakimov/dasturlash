@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在 Python 中创建并使用函数", "lead": "Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠<b>一段</b>代码。这是怎么做到的？答案就是<b>函数</b>。在本讲中，你将学会创建自己的函数、给函数传递数据（形参）、获得结果（<code>return</code>），并像拼乐高「积木」一样组装大型程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "你能用 def 关键字声明函数，并用不同的实参调用它", "你能区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "你能理解 return 与 print 的区别，并让函数返回一个或多个值", "你能编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "你能把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在 Python 中创建并使用函数", "lead": "Uzum Market 为每个订单计算配送费，Payme 为每笔支付计算手续费，Telegram 为每条消息记录发送时间：每天数百万次，用的却是<b>同一段</b>代码。这是怎么做到的？答案是<b>函数</b>。本讲中你将学习编写自己的函数、向函数传递数据（参数）、获取结果（<code>return</code>），并像搭乐高积木一样组装大型程序。", "duration": "2 个学时（80 分钟）", "goals": ["结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "用 def 关键字声明函数，并用不同的实参调用它", "区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "理解 return 与 print 的区别，并让函数返回一个或多个值", "编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -626,7 +626,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">讲座 · Python</span>
   <h1>在 Python 中创建并使用函数</h1>
-  <p class="lead">Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠<b>一段</b>代码。这是怎么做到的？答案就是<b>函数</b>。在本讲中，你将学会创建自己的函数、给函数传递数据（形参）、获得结果（<code>return</code>），并像拼乐高「积木」一样组装大型程序。</p>
+  <p class="lead">Uzum Market 为每个订单计算配送费，Payme 为每笔支付计算手续费，Telegram 为每条消息记录发送时间：每天数百万次，用的却是<b>同一段</b>代码。这是怎么做到的？答案是<b>函数</b>。本讲中你将学习编写自己的函数、向函数传递数据（参数）、获取结果（<code>return</code>），并像搭乐高积木一样组装大型程序。</p>
   <div class="meta">
     <span class="chip">📘 <b>第8讲</b></span>
     <span class="chip">⏱ <b>2学时（80分钟）</b></span>
@@ -635,8 +635,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）</li><li>你能用 def 关键字声明函数，并用不同的实参调用它</li><li>你能区分形参与实参、位置参数与关键字（keyword）参数，以及默认值</li><li>你能理解 return 与 print 的区别，并让函数返回一个或多个值</li><li>你能编写 docstring 为函数写文档，并在可视化工具中观察调用栈</li><li>你能把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>函数的概念与优点</li><li>在Python中声明和调用函数</li><li>函数的实际应用</li></ol></div></div><div class="pyto"><p>函数就是由你自己创建的新命令。<code>print()</code> 是别人写好的，现在轮到你了！在可视化工具中点击 <b>👣 逐步执行</b> 按钮，一定要观察程序是如何「跳进」函数内部、又是如何返回的。</p></div></section>
-<div class="hook"><b class="q">同样的代码要写25遍吗？</b><p>你们小组有25名学生。如果为每个学生都复制粘贴一段6行的代码来计算平均分并给出成绩，就是150行。要是明天教务处修改了评分标准呢？要改25处，只要漏掉一处，就必然出现错误的成绩 😬。程序员不会这样做：他们把代码<b>只写一次</b>做成函数，在需要的地方<b>调用</b>它。今天我们就来学习这个「超能力」。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）</li><li>用 def 关键字声明函数，并用不同的实参调用它</li><li>区分形参与实参、位置参数与关键字（keyword）参数，以及默认值</li><li>理解 return 与 print 的区别，并让函数返回一个或多个值</li><li>编写 docstring 为函数写文档，并在可视化工具中观察调用栈</li><li>把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>函数的概念与优点</li><li>在Python中声明和调用函数</li><li>函数的实际应用</li></ol></div></div><div class="pyto"><p>函数就是由你自己创建的新命令。<code>print()</code> 是别人写好的，现在轮到你了！在可视化工具中点击 <b>👣 逐步执行</b> 按钮，一定要观察程序是如何「跳进」函数内部、又是如何返回的。</p></div></section>
+<div class="hook"><b class="q">同样的代码要写25遍吗？</b><p>你们小组有 25 名学生。如果把计算平均分并给出成绩的 6 行代码为每个学生复制一遍，就会有 150 行。要是明天教务处改了评分标准呢？要改 25 处，漏掉一处、打出错误成绩几乎是必然的 😬。程序员不会这么做：他们把代码写成函数，只写<b>一次</b>，需要时就<b>调用</b>。今天我们学的正是这种“超能力”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
@@ -660,9 +660,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="函数的概念" data-sub="主题8.1">
   <h2>函数的概念与优点</h2>
-  <p class="lead-p">想想厨房里的<b>食谱</b>。「手抓饭」的食谱里有食材（大米、肉、胡萝卜）、制作步骤和成果——做好的饭。食谱只写一次，却可以随意「使用」：婚宴上做300人份，在家做5人份。在编程中，食谱的名字就是<b>函数</b>。</p>
+  <p class="lead-p">想想厨房里的<b>菜谱</b>。“抓饭”菜谱里有食材（大米、肉、胡萝卜）、做法步骤和成果，也就是做好的抓饭。菜谱只写一次，却可以想“用”多少次就用多少次：婚宴上做 300 人份，家里做 5 人份。在编程中，菜谱就叫作<b>函数</b>。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>函数</strong>是完成某项特定任务、有名字且可重复使用的代码块。它接收输入值（<b>形参</b>），对其进行运算，并可以把结果（<b>返回值</b>）返回到调用处。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>函数</strong>是完成特定任务、有名称且可重复使用的代码块。它接收输入值（<b>参数</b>），对其进行运算，并可以把结果（<b>返回值</b>）返回到调用处。</p></div>
 
   <p>再打个比方——<b>搅拌机</b>。你放进香蕉和牛奶（输入），按下按钮（调用），就得到奶昔（结果）。你不必知道搅拌机里的刀片是怎么转的——这叫做<b>抽象</b>。你并不知道 <code>print()</code> 内部写了什么，却可以放心地使用它。</p>
 
@@ -696,7 +696,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <table><thead><tr><th>类型</th><th>示例</th><th>由谁编写？</th></tr></thead><tbody>
     <tr><td>内置（built-in）函数</td><td><code>print()</code>、<code>len()</code>、<code>max()</code>、<code>round()</code>、<code>sorted()</code></td><td>Python 的开发者；随时可用（70多个）</td></tr>
     <tr><td>模块函数</td><td><code>math.sqrt()</code>、<code>random.randint()</code></td><td>库的作者；通过 <code>import</code> 引入（第9讲）</td></tr>
-    <tr><td>自定义函数</td><td><code>chegirma()</code>、<code>baho_hisobla()</code>、<code>salomlash()</code></td><td><b>你</b>——借助 <code>def</code></td></tr>
+    <tr><td>自定义函数</td><td><code>chegirma()</code>、<code>baho_hisobla()</code>、<code>salomlash()</code></td><td><b>你</b>，用 <code>def</code></td></tr>
   </tbody></table></div>
 
   <h3>DRY：「不要重复自己」</h3>
@@ -882,7 +882,7 @@ ogohlantir()
    {"t":"return 之后的那一行","task":"<pre class=\"code\">def test():\n    return \"birinchi\"\n    print(\"ikkinchi\")\n\nprint(test())</pre>","predict":{"q":"会输出什么？","o":["birinchi","birinchi 和 ikkinchi","ikkinchi","什么也没有"],"a":0},"result":"<code>birinchi</code>","why":"<code>return</code> 会立即结束函数。其后的 <code>print</code> 永远不会执行——这样的代码叫做「死代码」（dead code）。"},
    {"t":"用 None 做运算","task":"<pre class=\"code\">def yarim(x):\n    x / 2\n\nprint(yarim(10) + 1)</pre>","predict":{"q":"结果如何？","o":["6.0","6","5.0","TypeError"],"a":3},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'NoneType' and 'int'","why":"<code>x / 2</code> 算出来了，但没有被返回。<code>yarim(10)</code> → <code>None</code>，而 <code>None + 1</code> 是不可能的。","more":"这是学生最常犯的错误：忘记写 <code>return</code>。"}]
   </script></div>
-  <div class="w-py" id="py-3" data-title="实验室" data-desc="在这里完成上面的测试。" data-rows="7">
+  <div class="w-py" id="py-3" data-title="实验" data-desc="在这里完成上面的测试。" data-rows="7">
   <script type="text/plain" class="kod">
 def ikkilantir(x):
     print(x * 2)
@@ -1065,7 +1065,7 @@ for orin, (ism, ball) in enumerate(reyting, 1):
   <table><thead><tr><th>规则</th><th>好 ✓</th><th>差 ✕</th></tr></thead><tbody>
     <tr><td>名字用动词，说明任务</td><td><code>hisobla_stipendiya()</code>、<code>tekshir_parol()</code></td><td><code>f1()</code>、<code>funksiya()</code></td></tr>
     <tr><td>一个函数——一项任务</td><td><code>baho()</code> 只计算成绩</td><td>既计算，又写入文件，还发送消息</td></tr>
-    <tr><td>把结果改用 <code>return</code> 返回</td><td><code>return jami</code></td><td>只有 <code>print(jami)</code>——无法再次使用</td></tr>
+    <tr><td>用 <code>return</code> 返回结果</td><td><code>return jami</code></td><td>只写 <code>print(jami)</code>：结果无法再利用</td></tr>
     <tr><td>保持简短</td><td>5–20行</td><td>100行的「怪物」</td></tr>
     <tr><td>通过形参获取数据</td><td><code>def chegirma(narx, foiz):</code></td><td>依赖外部变量</td></tr>
     <tr><td>编写 docstring</td><td><code>"""Narxni chegirma bilan qaytaradi."""</code></td><td>没有任何说明</td></tr>
@@ -1104,7 +1104,7 @@ print(f"Yetkazish: {yetkazish(km)} so‘m")
     <tr><td>在声明之前就调用了函数</td><td>NameError: name '…' is not defined</td><td>先写 <code>def</code>，再调用</td></tr>
     <tr><td><code>salom</code>（没有括号）</td><td>不是错误，但函数不会运行</td><td><code>salom()</code></td></tr>
     <tr><td><code>def f(a, b)</code> → <code>f(1)</code></td><td>TypeError: f() missing 1 required positional argument: 'b'</td><td>传入全部实参，或设置默认值</td></tr>
-    <tr><td>用 <code>print</code> 代替 <code>return</code></td><td>结果会是 <code>None</code> → 随后出现 TypeError</td><td><code>return natija</code></td></tr>
+    <tr><td>用 <code>print</code> 代替 <code>return</code></td><td>结果将是 <code>None</code> → 随后引发 TypeError</td><td><code>return natija</code></td></tr>
     <tr><td><code>def f(a=1, b):</code></td><td>SyntaxError（带默认值的形参放在了前面）</td><td><code>def f(b, a=1):</code></td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-13" data-bug data-title="Bug hunt 🐞：找出 3 处错误" data-desc="输入三个分数，程序应输出保留1位小数的平均值：「O‘rtacha: 90.0」（即「平均分：90.0」，输出文字保持原样）。代码里有3个错误——运行它，阅读报错信息并修正。" data-stdin="80\n90\n100">
@@ -1144,7 +1144,7 @@ print("O‘rtacha:", round(natija, 1))
   </ol></div>
   <div class="hayot">
     <div><span class="e">🛒</span><b>Uzum、Yandex Eats</b>每笔订单都会调用 <code>yetkazish_narxi(masofa)</code>、<code>chegirma(narx, promokod)</code> 之类的函数。</div>
-    <div><span class="e">🤖</span><b>Telegram机器人</b>每条命令（<code>/start</code>、<code>/help</code>）都是单独的函数。机器人会根据消息调用对应的函数。</div>
+    <div><span class="e">🤖</span><b>Telegram 机器人</b>每条命令（<code>/start</code>、<code>/help</code>）都是一个单独的函数。机器人根据消息调用相应的函数。</div>
     <div><span class="e">🏭</span><b>自动化</b>来自传感器的数值由 <code>haroratni_tekshir(t)</code> 函数分析，并发出警告。</div>
   </div>
   <div class="w-match" data-title="术语及其含义"><script type="application/json">
@@ -1278,7 +1278,7 @@ print(f"min={kichik} max={katta} orta={orta}")
   ["出租车：<code>yol_haqi(km, tarif=\"ekonom\")</code>——经济型每公里2000苏姆，舒适型每公里3000苏姆，最低收费8000苏姆。输出多次行程的总金额。","奖学金：<code>stipendiya(orta_baho, asosiy=600000)</code>——若为5.0则加25%，高于4.5则加10%，低于3.0则为0。为整个小组输出表格。","Kommunal: <code>elektr_tolov(kvt, tarif=1000)</code> va <code>gaz_tolov(m3, tarif=1500)</code>; oylik umumiy to‘lovni hisoblang.","Valyuta: <code>almashtir(summa, kurs, komissiya=0.5)</code> — komissiya foizini ayirib natijani qaytaring; 3 xil valyuta uchun sinang.","体育：<code>tezlik(masofa_m, vaqt_s)</code> 以千米/小时为单位返回速度，<code>natija_bahosi(tezlik)</code> 返回「优秀/良好/及格」（a’lo/yaxshi/qoniqarli）。","商店：<code>savat_jami(narxlar, chegirma=0)</code> 和 <code>qqs_bilan(summa, qqs=12)</code>；输出账单。","Geometriya: <code>tortburchak(a, b)</code> yuza va perimetrni birga qaytarsin; <code>kvadratmi(a, b)</code> bool qaytarsin.","考试：<code>baho(ball)</code>（五分制）和 <code>reyting(ballar)</code>（最小值、最大值、平均值）——输出小组报告。","手机资费：<code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code>——超出额度的部分按额外价格计算。","贷款：<code>oylik_tolov(summa, oy, foiz=24)</code>——按单利返回每月还款额和多付的总利息。","Parol: <code>parol_bahosi(parol)</code> 0–4 ball qaytarsin (uzunlik, raqam, katta harf, belgi); <code>maslahat(ball)</code> matn qaytarsin.","年龄：<code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> 和 <code>toifa(yosh)</code>（儿童/少年/青年/成年）——为5个人输出结果。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误并给出正确结果</td><td>2</td></tr>
     <tr><td>问题被正确地拆分成至少2个函数，结果通过 <code>return</code> 返回</td><td>1</td></tr>
     <tr><td>恰当地使用了默认值参数和关键字参数</td><td>1</td></tr>
@@ -1289,7 +1289,7 @@ print(f"min={kichik} max={katta} orta={orta}")
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>函数</b>有名字、可重复使用的代码块——「食谱」或「搅拌机」。</div>
+    <div><b>函数</b>有名称、可重复使用的代码块，就像“菜谱”或“搅拌机”。</div>
     <div><b>DRY</b>把重复的代码提取成函数：简短、易懂、只需在一处修复。</div>
     <div><b>def</b><code>def nom(parametrlar):</code> + 带缩进的函数体。声明 ≠ 执行。</div>
     <div><b>形参 / 实参</b>声明中的名字 / 调用时的值。</div>

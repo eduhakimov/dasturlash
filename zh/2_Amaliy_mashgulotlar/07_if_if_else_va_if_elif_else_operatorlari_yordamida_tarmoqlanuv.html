@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "借助 if、if...else 和 if...elif...else 语句编写分支程序", "lead": "在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。", "duration": "2 个学时（80 分钟）", "goals": ["你能根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）", "你能按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序", "你能用 and、or、not 以及嵌套的 if 来表达复杂条件", "你能用测试集（test）按每个分支检查程序", "你能独立编写至少 7 个分支程序"], "plan": ["借助 if、if...else 和 if...elif...else 语句编写分支程序"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "借助 if、if...else 和 if...elif...else 语句编写分支程序", "lead": "在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）", "按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序", "用 and、or、not 以及嵌套的 if 来表达复杂条件", "用测试集（test）按每个分支检查程序", "独立编写至少 7 个分支程序"], "plan": ["借助 if、if...else 和 if...elif...else 语句编写分支程序"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,16 +631,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 7</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 把每个分支都试一遍</span>
+    <span class="chip">⚡ 每个分支都要测试</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）</li><li>你能按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序</li><li>你能用 and、or、not 以及嵌套的 if 来表达复杂条件</li><li>你能用测试集（test）按每个分支检查程序</li><li>你能独立编写至少 7 个分支程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>借助 if、if...else 和 if...elif...else 语句编写分支程序</li></ol></div></div><div class="pyto"><p>练习规则：写代码之前，先数一数<b>可能有几种结果</b>。如果是 2 种——用 if…else；3 种及以上——用 if…elif…else。然后为每种结果设计一个测试。</p></div></section>
-<div class="hook"><b class="q">为什么得了 85 分的学生拿到了“5”？</b><p>想象一下：编写评分程序的程序员写成了 <code>ball &gt; 85</code>，而不是 <code>ball &gt;= 86</code>，后来又有人让程序可以输入带小数的分数（85.5）……结果，恰好在边界上的学生成绩就乱套了。分支程序中的大多数错误，恰恰就藏在<b>边界上</b>。今天我们不仅要写程序，还要试着“搞坏”它们。</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）</li><li>按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序</li><li>用 and、or、not 以及嵌套的 if 来表达复杂条件</li><li>用测试集（test）按每个分支检查程序</li><li>独立编写至少 7 个分支程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>借助 if、if...else 和 if...elif...else 语句编写分支程序</li></ol></div></div><div class="pyto"><p>练习规则：写代码之前，先数一数<b>可能有几种结果</b>。如果是 2 种——用 if…else；3 种及以上——用 if…elif…else。然后为每种结果设计一个测试。</p></div></section>
+<div class="hook"><b class="q">为什么得了 85 分的学生拿到了“5”？</b><p>想象一下：写成绩程序的开发者本该写 <code>ball &gt;= 86</code>，却写成了 <code>ball &gt; 85</code>，后来又有人让程序支持输入小数分数（85.5）……结果恰恰是处在分界线上的学生成绩乱了套。分支程序中的大多数错误就藏在<b>边界上</b>。今天我们不仅要写程序，还要想办法把它们“搞坏”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"分支（branch）","d":"根据条件执行的几条路径之一。if…else 有 2 个分支，if…elif…else 有“条件数 + 1”个分支。"},
    {"t":"边界值","d":"条件发生变化的点：对于 <code>ball &gt;= 55</code> 是 54 和 55。错误往往就出在这里。"},
@@ -657,7 +657,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
   <div class="table-wrap"><div class="cap">表 7.1　什么时候选哪种语句？</div>
-  <table><thead><tr><th>情形</th><th>语句</th><th>示例</th></tr></thead><tbody>
+  <table><thead><tr><th>场景</th><th>语句</th><th>示例</th></tr></thead><tbody>
     <tr><td>只在一种情况下需要额外处理</td><td><code>if</code></td><td>金额超过 100 000——打折</td></tr>
     <tr><td>二选一（是 / 否）</td><td><code>if…else</code></td><td>密码正确——登录，否则——报错</td></tr>
     <tr><td>三种及以上情况</td><td><code>if…elif…else</code></td><td>分数 → 5、4、3、2</td></tr>
@@ -686,7 +686,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">我们将一步一步解三道示例题：每道题先写算法，再写代码，最后测试。请逐个点击“Bajardim”（我做完了）按钮。</p>
 
   <h3>示例题 1（if）。Uzum 上的折扣</h3>
-  <p><b>条件：</b>输入商品价格。如果价格<b>超过</b> 100 000 苏姆，就打 10% 的折扣。最后输出“To‘lov: X”（To‘lov = 应付金额）。</p>
+  <p><b>题目：</b>输入商品价格。如果价格<b>超过</b> 100 000 苏姆，打 9 折（优惠 10%）。最后输出“To‘lov: X”。</p>
   <ol class="steps">
     <li><div class="st-title">有几个分支？</div><p>折扣要么<b>有</b>，要么<b>没有</b>。但没有折扣时什么额外的事都不用做——价格保持不变。所以简单的 <code>if</code> 就够了，不一定需要 <code>else</code>。</p></li>
     <li><div class="st-title">把条件写准确</div><p>“超过”——是严格大于：<code>narx &gt; 100000</code>。恰好 100 000 时<b>没有</b>折扣。这就是一个边界值！</p></li>
@@ -702,7 +702,7 @@ print("To‘lov:", narx)
   </script></div>
 
   <h3>示例题 2（if…else）。考试资格</h3>
-  <p><b>条件：</b>输入某门课程的总学时和学生缺课的学时。如果缺课学时<b>不超过总学时的 25%</b>——输出“Ruxsat berildi”（允许参加），否则输出“Ruxsat yo‘q”（不允许）。</p>
+  <p><b>题目：</b>输入某课程的总学时和学生缺课学时。如果缺课学时<b>不超过总学时的 25%</b>，输出“Ruxsat berildi”，否则输出“Ruxsat yo‘q”。</p>
   <ol class="steps">
     <li><div class="st-title">两种结果 → if…else</div><p>要么允许，要么不允许——没有第三种情况。</p></li>
     <li><div class="st-title">计算百分比</div><p><code>foiz = qoldirgan * 100 / jami</code>。“不超过”——<code>foiz &lt;= 25</code>（恰好 25% 也允许）。</p></li>
@@ -720,7 +720,7 @@ else:
   </script></div>
 
   <h3>示例题 3（if…elif…else）。交通：测速监控</h3>
-  <p><b>题目：</b>市区限速 70 公里/小时。摄像头测量汽车速度。70 及以下（含 70）—— «Qoidaga muvofiq»，71–90 —— «Ogohlantirish»，91–110 —— «Jarima»，高于 110 —— «Jarima va guvohnomadan mahrum qilish xavfi»。速度为负数 —— «Datchik xatosi»。</p>
+  <p><b>题目：</b>市区限速 70 公里/小时。摄像头测量车速。不超过 70（含 70）输出“Qoidaga muvofiq”；71–90 输出“Ogohlantirish”；91–110 输出“Jarima”；超过 110 输出“Jarima va guvohnomadan mahrum qilish xavfi”。车速为负数时输出“Datchik xatosi”。</p>
   <ol class="steps">
     <li><div class="st-title">数一数分支</div><p>5 种结果 → <code>if</code> + 3 个 <code>elif</code> + <code>else</code>。</p></li>
     <li><div class="st-title">先做数据验证</div><p><b>先</b>检查不合理的数据（负数）。否则 −5 会变成“Qoidaga muvofiq”（符合规定）。</p></li>
@@ -1003,7 +1003,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"对于有 5 种结果的题目，if…elif…else 链应该怎么搭建？","o":["if + 3 个 elif + else","if + 5 个 elif","5 个独立的 if","if + 4 个 elif + else"],"a":0,"e":"分支数 = if（1）+ elif（3）+ else（1）= 5。"},
    {"q":"对于条件 <code>ball &gt;= 55</code>，最重要的测试值是哪些？","o":["54 和 55","0 和 100","50 和 60","55 和 56"],"a":0,"e":"边界的两侧：条件为 False 的最后一个值和条件为 True 的第一个值。"},
    {"q":"<code>x = 0</code>；<code>if x &gt; 0: print(\"A\")</code> / <code>elif x == 0: print(\"B\")</code> / <code>if x &lt; 1: print(\"C\")</code> 的结果是？","o":["B 和 C","B","C","A, B, C"],"a":0,"e":"第一条链输出 B；最后一个 if 是新的、独立的条件，它也是 True。"},
@@ -1019,7 +1019,7 @@ else:
     <details class="qa"><summary>什么是边界值？为什么要单独测试它？</summary><p>条件结果发生变化的点（例如 54/55）。把 <code>&gt;</code> 和 <code>&gt;=</code> 弄混之类的错误，只有在这些值上才会显现。</p></details>
     <details class="qa"><summary>为什么数据验证应当放在链的开头？</summary><p>否则不合理的值（例如负的速度）会符合前面某个条件，从而给出错误的结果。</p></details>
     <details class="qa"><summary>什么是链式比较？请举例。</summary><p><code>a &lt; x &lt; b</code> 是 <code>a &lt; x and x &lt; b</code> 的简写形式。例如 <code>1 &lt;= oy &lt;= 12</code>。</p></details>
-    <details class="qa"><summary><code>and</code> 和 <code>or</code> 以什么顺序执行？</summary><p>先 <code>not</code>，再 <code>and</code>，最后 <code>or</code>。为了清晰起见，建议使用括号。</p></details>
+    <details class="qa"><summary><code>and</code> 和 <code>or</code> 以什么顺序执行？</summary><p>先算 <code>not</code>，再算 <code>and</code>，最后算 <code>or</code>。为清楚起见，建议使用括号。</p></details>
     <details class="qa"><summary>如何判断 else 属于哪个 if？</summary><p>看缩进：else 属于上方最近的、与它缩进相同的那个 if。</p></details>
     <details class="qa"><summary>为什么比较字符串时要使用 <code>lower()</code>？</summary><p>比较是区分大小写的。<code>lower()</code> 不管用户怎么写，都把它变成同一种形式。</p></details>
     <details class="qa"><summary>计算累进（阶梯）收费时要注意什么？</summary><p>每一档只对属于本档范围的部分计费：之前各档的完整金额 + 当前档中超出的部分。</p></details>
@@ -1044,7 +1044,7 @@ else:
    "货币兑换：输入金额和货币代码（USD、EUR、RUB）。如果代码未知——输出“Bunday valyuta yo‘q”（没有这种货币）。在程序开头把汇率设为变量，并输出以苏姆计的金额。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序在所有分支上都给出正确的结果</td><td>2</td></tr>
     <tr><td>考虑了数据验证（不合理的输入），边界值处理正确</td><td>1</td></tr>
     <tr><td>流程图与代码一致</td><td>1</td></tr>
@@ -1057,10 +1057,10 @@ else:
   <div class="takeaways">
     <div><b>先数一数</b>结果的数量决定使用哪种语句：1 → if，2 → if…else，3+ → if…elif…else。</div>
     <div><b>先验证</b>不合理的输入要在链的开头拦截。</div>
-    <div><b>顺序</b>elif 的条件按递增或递减排列——只朝一个方向。</div>
-    <div><b>边界</b>&gt; 与 &gt;= 的区别只在边界上才看得出——一定要测试。</div>
+    <div><b>顺序</b>elif 的条件按从小到大或从大到小排列，保持一个方向。</div>
+    <div><b>边界值</b>&gt; 与 &gt;= 的差别只在边界处才显现，一定要测试边界值。</div>
     <div><b>复合条件</b>and &gt; or 的优先级；拿不准就加括号。链式比较：0 &lt;= x &lt;= 100。</div>
-    <div><b>字符串</b>比较区分大小写——lower() 能帮上忙。</div>
+    <div><b>字符串</b>比较时区分大小写，可以用 lower() 解决。</div>
     <div><b>测试集</b>每个分支至少测一次 + 每个边界的两侧。</div>
   </div>
 </section>

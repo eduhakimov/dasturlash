@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "创建函数并使用参数。使用函数参数和返回值", "lead": "在第 8 讲中你已经知道了什么是函数。现在我们来<b>动手</b>巩固它：借助函数解决体重指数、质数、折扣、GPA 和考试报告之类的生活化问题。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["你能够根据题目条件，自己确定函数名、参数和返回值", "你能够编写带一个或多个参数的函数，并用输入的数据来调用它们", "你能够恰当地使用位置实参、关键字实参和带默认值的参数", "你能够让函数返回数字、字符串、bool 以及多个值（元组），并在主程序中使用结果", "你能够在一个函数内调用另一个函数，把问题拆分成小的部分", "你能够发现并修正与函数有关的典型错误（None、TypeError、NameError）"], "plan": ["创建函数并使用参数", "使用函数的实参与返回值"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "创建函数并使用参数。使用函数参数和返回值", "lead": "在第 8 讲中你已经知道了什么是函数。现在我们来<b>动手</b>巩固它：借助函数解决体重指数、质数、折扣、GPA 和考试报告之类的生活化问题。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目条件，自己确定函数名、参数和返回值", "编写带一个或多个参数的函数，并用输入的数据来调用它们", "恰当地使用位置实参、关键字实参和带默认值的参数", "让函数返回数字、字符串、bool 以及多个值（元组），并在主程序中使用结果", "在一个函数内调用另一个函数，把问题拆分成小的部分", "发现并修正与函数有关的典型错误（None、TypeError、NameError）"], "plan": ["创建函数并使用参数", "使用函数的实参与返回值"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够根据题目条件，自己确定函数名、参数和返回值</li><li>你能够编写带一个或多个参数的函数，并用输入的数据来调用它们</li><li>你能够恰当地使用位置实参、关键字实参和带默认值的参数</li><li>你能够让函数返回数字、字符串、bool 以及多个值（元组），并在主程序中使用结果</li><li>你能够在一个函数内调用另一个函数，把问题拆分成小的部分</li><li>你能够发现并修正与函数有关的典型错误（None、TypeError、NameError）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建函数并使用参数</li><li>使用函数的实参与返回值</li></ol></div></div><div class="pyto"><p>每道题先问自己 3 个问题：<b>函数接收什么？返回什么？叫什么名字？</b> 找到了答案，工作就完成了一半。结果要用 <code>print</code>，而不是 <code>return</code>！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据题目条件，自己确定函数名、参数和返回值</li><li>编写带一个或多个参数的函数，并用输入的数据来调用它们</li><li>恰当地使用位置实参、关键字实参和带默认值的参数</li><li>让函数返回数字、字符串、bool 以及多个值（元组），并在主程序中使用结果</li><li>在一个函数内调用另一个函数，把问题拆分成小的部分</li><li>发现并修正与函数有关的典型错误（None、TypeError、NameError）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>创建函数并使用参数</li><li>使用函数的实参与返回值</li></ol></div></div><div class="pyto"><p>每道题先问自己 3 个问题：<b>函数接收什么？返回什么？叫什么名字？</b> 找到了答案，工作就完成了一半。结果要用 <code>print</code>，而不是 <code>return</code>！</p></div></section>
 <div class="hook"><b class="q">健身应用是怎么评估你的体重的？</b><p>你输入身高和体重——应用瞬间就会告诉你“正常 ✅”或“超重 ⚠”。应用里其实只有两个小函数在工作：一个计算指数，另一个把它归入某个类别。今天你要亲手写出这样的函数——之后就能把它们“接入”任何你想要的程序。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -658,16 +658,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h2>理论提示</h2>
   <p class="lead-p">使用函数就是一条“声明 → 调用 → 使用结果”的链条。请把下面的“速查表”放在眼前。</p>
   <pre class="code"><span class="code-cap">速查表</span><span class="tk">def</span> <span class="tb">nom</span>(p1, p2, p3=<span class="tn">0</span>):        <span class="tc"># p3 带默认值，放在最后</span>
-    <span class="ts">"""函数要做什么。"""</span>
+    <span class="ts">"""函数的功能说明。"""</span>
     natija = p1 + p2 + p3
     <span class="tk">return</span> natija                 <span class="tc"># 返回结果并结束函数</span>
 
-x = nom(<span class="tn">1</span>, <span class="tn">2</span>)              <span class="tc"># 位置实参：  p1=1, p2=2, p3=0  → 3</span>
-y = nom(<span class="tn">1</span>, <span class="tn">2</span>, p3=<span class="tn">10</span>)        <span class="tc"># 关键字实参：    p3=10            → 13</span>
-z = nom(p2=<span class="tn">5</span>, p1=<span class="tn">1</span>)          <span class="tc"># 顺序无关             → 6</span>
+x = nom(<span class="tn">1</span>, <span class="tn">2</span>)              <span class="tc"># 位置参数：p1=1, p2=2, p3=0  → 3</span>
+y = nom(<span class="tn">1</span>, <span class="tn">2</span>, p3=<span class="tn">10</span>)        <span class="tc"># 关键字参数：p3=10          → 13</span>
+z = nom(p2=<span class="tn">5</span>, p1=<span class="tn">1</span>)          <span class="tc"># 顺序无关紧要               → 6</span>
 
 <span class="tk">def</span> <span class="tb">ikki_natija</span>(a, b):
-    <span class="tk">return</span> a + b, a * b             <span class="tc"># 返回元组：(和, 积)</span>
+    <span class="tk">return</span> a + b, a * b             <span class="tc"># 返回元组：（和, 积）</span>
 s, k = ikki_natija(<span class="tn">3</span>, <span class="tn">4</span>)          <span class="tc"># s=7, k=12</span></pre>
   <div class="table-wrap"><div class="cap">表 15.1。把题目转化为函数的方法</div>
   <table><thead><tr><th>问题</th><th>答案在哪里？</th><th>例子：“求圆的面积”</th></tr></thead><tbody>
@@ -676,7 +676,7 @@ s, k = ikki_natija(<span class="tn">3</span>, <span class="tn">4</span>)        
     <tr><td>返回什么？</td><td>题目中的“求”“确定”</td><td>面积 → <code>return 3.14159 * r ** 2</code></td></tr>
     <tr><td>由谁来输出？</td><td>主程序</td><td><code>print(round(doira_yuzi(r), 2))</code></td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">黄金法则</span><p>尽量不要在函数内部使用 <code>input()</code> 和 <code>print()</code>：数据通过<b>参数</b>进来，结果通过 <b>return</b> 出去。这样函数就可以在任何地方——控制台、Telegram 机器人或网站——重复使用。</p></div>
+  <div class="callout tip"><span class="ct">黄金法则</span><p>尽量不要在函数内部使用 <code>input()</code> 和 <code>print()</code>：让数据通过<b>参数</b>传入，结果通过 <b>return</b> 传出。这样函数就可以在任何地方重复使用：控制台、Telegram 机器人或网站。</p></div>
 </section>
 
 <section class="sec" data-toc="函数与参数" data-sub="主题 15.1">
@@ -686,7 +686,7 @@ s, k = ikki_natija(<span class="tn">3</span>, <span class="tn">4</span>)        
   <ol class="steps">
     <li><div class="st-title">第 1 步。把问题一分为二</div><p>有两件不同的事：(1) 计算指数，(2) 把指数归入类别。所以要两个函数：<code>tmi()</code> 和 <code>toifa()</code>。</p></li>
     <li><div class="st-title">第 2 步。写出签名</div><p><code>def tmi(vazn, boy_sm):</code>——两个参数。<code>def toifa(indeks):</code>——一个参数。名称要有意义：读代码的人一看就明白。</p></li>
-    <li><div class="st-title">第 3 步。tmi() 的函数体</div><p>把身高换算成米：<code>boy_m = boy_sm / 100</code>，然后 <code>return round(vazn / boy_m ** 2, 1)</code>。要记得乘方（<code>**</code>）先于除法执行。</p></li>
+    <li><div class="st-title">第 3 步。tmi() 的函数体</div><p>先把身高换算成米：<code>boy_m = boy_sm / 100</code>，再写 <code>return round(vazn / boy_m ** 2, 1)</code>。记住：乘方（<code>**</code>）先于除法计算。</p></li>
     <li><div class="st-title">第 4 步。toifa() 的函数体</div><p><code>if … elif … else</code> 链，每个分支都有自己的 <code>return</code>。第一个满足的条件会结束函数。</p></li>
     <li><div class="st-title">第 5 步。主程序</div><p>读入数据，调用 <code>tmi()</code>，把结果传给 <code>toifa()</code> 并输出。一个函数的结果可以作为另一个函数的实参！</p></li>
   </ol>
@@ -719,7 +719,7 @@ print("TMI:", i, "-", toifa(i))
    {"t":"名称必须一致吗？","task":"<pre class=\"code\">def salom(ism):\n    return \"Salom, \" + ism\n\nfoydalanuvchi = \"Lola\"\nprint(salom(foydalanuvchi))</pre>","predict":{"q":"能运行吗？","o":["不能，变量必须叫 ism","能：Salom, Lola","能：Salom, foydalanuvchi","NameError"],"a":1},"result":"<code>Salom, Lola</code>","why":"传给形参的是实参的<b>值</b>，而不是它的名称。外面的变量可以叫任何名字。"},
    {"t":"函数的结果——作为另一个函数的实参","task":"<pre class=\"code\">def ikki(x):\n    return x * 2\n\ndef bir_qosh(x):\n    return x + 1\n\nprint(ikki(bir_qosh(ikki(3))))</pre>","predict":{"q":"结果是？","o":["14","13","8","12"],"a":0},"result":"<code>14</code>","why":"由里向外：ikki(3) = 6 → bir_qosh(6) = 7 → ikki(7) = 14。"}]
   </script></div>
-  <div class="w-py" id="py-1" data-title="实验室" data-desc="请在这里完成测试。" data-rows="6">
+  <div class="w-py" id="py-1" data-title="实验" data-desc="请在这里完成测试。" data-rows="6">
   <script type="text/plain" class="kod">
 def kvadrat(x):
     return x * x
@@ -826,7 +826,7 @@ else:
 <section class="sec" data-toc="实参与 return" data-sub="主题 15.2">
   <h2>使用函数的实参与返回值</h2>
   <h3>示例任务：网店收银台</h3>
-  <p>题目：函数 <code>yakuniy_narx(narx, chegirma=0, yetkazish=True)</code> 要减去折扣百分比，并且如果需要配送，再加上 15000 苏姆。我们用不同的方式来调用这个函数。</p>
+  <p>题目：函数 <code>yakuniy_narx(narx, chegirma=0, yetkazish=True)</code> 要减去折扣百分比，如果需要配送，再加 15000 苏姆。我们用不同方式调用这个函数。</p>
   <div class="w-py" id="py-6" data-title="一个函数——四种调用" data-trace>
   <script type="text/plain" class="kod">
 def yakuniy_narx(narx, chegirma=0, yetkazish=True):
@@ -842,7 +842,7 @@ print(yakuniy_narx(200000, yetkazish=False))      # chegirmani o‘tkazib
 print(yakuniy_narx(chegirma=25, narx=80000))      # hammasi kalitli
   </script></div>
   <div class="table-wrap"><div class="cap">表 15.2。调用分析</div>
-  <table><thead><tr><th>调用</th><th>价格</th><th>chegirma</th><th>yetkazish</th><th>结果</th></tr></thead><tbody>
+  <table><thead><tr><th>调用</th><th>narx</th><th>chegirma</th><th>yetkazish</th><th>结果</th></tr></thead><tbody>
     <tr><td><code>yakuniy_narx(200000)</code></td><td>200000</td><td>0（默认）</td><td>True（默认）</td><td>215000</td></tr>
     <tr><td><code>yakuniy_narx(200000, 10)</code></td><td>200000</td><td>10</td><td>True</td><td>195000</td></tr>
     <tr><td><code>yakuniy_narx(200000, yetkazish=False)</code></td><td>200000</td><td>0</td><td>False</td><td>200000</td></tr>
@@ -993,7 +993,7 @@ print(f"Marafon: {s} soat {m} daqiqa")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>现象</th><th>原因</th><th>解决办法</th></tr></thead><tbody>
-    <tr><td>结果的位置上出现 <code>None</code></td><td>函数里没有 <code>return</code>，或者它只是 <code>print</code></td><td>把结果改用 <code>return</code> 返回</td></tr>
+    <tr><td>结果的位置上出现 <code>None</code></td><td>函数里没有 <code>return</code>，或者它只是 <code>print</code></td><td>用 <code>return</code> 返回结果</td></tr>
     <tr><td><code>TypeError: missing … argument</code></td><td>实参的个数比形参少</td><td>把所有实参都传上，或者设置默认值</td></tr>
     <tr><td><code>TypeError: takes 2 positional arguments but 3 were given</code></td><td>实参多了</td><td>检查函数签名</td></tr>
     <tr><td><code>TypeError: can only concatenate str (not "int") to str</code></td><td>用 <code>+</code> 连接字符串和数字</td><td>f-字符串或 <code>str()</code></td></tr>
@@ -1130,7 +1130,7 @@ print(f"Eng yaxshi: {ism} ({ball})")
   ["一元二次方程：<code>diskriminant(a, b, c)</code>，<code>ildizlar(a, b, c)</code>（用元组返回两个根，或者返回“ildiz yo‘q”，即无实根），并输出结果。","银行存款：<code>omonat(summa, yil, foiz=18)</code> 按复利返回最终金额，<code>foyda(…)</code> 返回净收益。","三角形：<code>mavjudmi(a, b, c)</code>（是否存在），<code>turi(a, b, c)</code>（等边/等腰/不等边），<code>geron(a, b, c)</code> 求面积（海伦公式）。","货币兑换：<code>sotib_olish(summa, kurs, komissiya=1)</code> 和 <code>sotish(…)</code>；根据汇率差计算盈亏。","汽车销售店：<code>kredit(narx, boshlangich=30, oy=36)</code> 用元组返回每月还款额和还款总额。","学生排名：<code>orta(ballar)</code>，<code>daraja(orta)</code>（a’lo / yaxshi / qoniqarli，即优 / 良 / 及格），<code>min_max(ballar)</code>。","智能家居：<code>sarf(vatt, soat, kun=30)</code> 计算 kWh（千瓦时），<code>tolov(kvt, tarif=1000)</code>；为 5 台设备制作表格。","健身：<code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code>（yugurish 跑步 10，velosiped 骑行 8，yurish 步行 4 kcal/kg/小时）以及每周总计。","数字：<code>raqamlar(n)</code> 用元组返回数字的个数和数字之和，<code>palindrommi(n)</code> 返回 bool。","时间：<code>sekund_format(s)</code> 返回（小时，分钟，秒）元组，<code>chiroyli(s, ajratuvchi=\":\")</code> 返回字符串“01:05:09”。","商店仓库：<code>qoldiq(kirim, chiqim)</code>，<code>ogohlantirish(qoldiq, chegara=10)</code> 返回 bool，并为 5 种商品出具报告。","路程：<code>vaqt(masofa, tezlik=60)</code> 返回（小时，分钟）元组，<code>yoqilgi(masofa, sarf=8)</code> 返回升数；请针对安集延–塔什干（≈ 340 公里）进行计算。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误，并且在至少 3 组不同的输入下给出正确结果</td><td>2</td></tr>
     <tr><td>至少 3 个函数；结果通过 <code>return</code> 返回，函数中没有 input/print</td><td>1</td></tr>
     <tr><td>使用了带默认值的参数、关键字实参和返回元组</td><td>1</td></tr>

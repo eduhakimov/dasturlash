@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Lecture 6</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ The program makes decisions</span>
+    <span class="chip">⚡ The program makes a decision</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>use the if statement to check a condition and write code that runs only when the condition is met</li><li>build a two-way (yes/no) algorithm with if…else</li><li>organize multi-condition branching in the correct order with if…elif…else</li><li>apply nested conditions and complex conditions (and, or, not)</li><li>program repeated calculations (sums, counting) with for and range()</li><li>explain the flowchart of a branching algorithm by linking it to code</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Checking simple conditions with the if statement</li><li>Building a two-way algorithm with the if...else statement</li><li>Organizing multi-condition branching with the if...elif...else statement</li><li>Using the for statement to solve repetitive problems</li><li>Practical examples and developing algorithms</li></ol></div></div><div class="pyto"><p>Today’s main rule: <b>a colon (:) and 4 spaces</b>. In Python, only the indentation tells which lines “belong” to a condition. Also run every code in the <b>👣 Step by step</b> mode — you will see with your own eyes which path the program took.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>use the if statement to check a condition and write code that runs only when the condition is met</li><li>build a two-way (yes/no) algorithm with if…else</li><li>organize multi-condition branching in the correct order with if…elif…else</li><li>apply nested conditions and complex conditions (and, or, not)</li><li>program repeated calculations (sums, counting) with for and range()</li><li>explain the flowchart of a branching algorithm by linking it to code</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Checking simple conditions with the if statement</li><li>Building a two-way algorithm with the if...else statement</li><li>Organizing multi-condition branching with the if...elif...else statement</li><li>Using the for statement to solve repetitive problems</li><li>Practical examples and developing algorithms</li></ol></div></div><div class="pyto"><p>Today’s main rule: <b>a colon (:) and 4 spaces</b>. In Python, only the indentation tells which lines “belong” to a condition. Also run every code in the <b>👣 Step by step</b> mode — you will see with your own eyes which path the program took.</p></div></section>
 <div class="hook"><b class="q">How does your phone “think”?</b><p>When you log in to Instagram, if the password is correct the feed opens, and if it is wrong “Wrong password” appears. The Uzum app makes delivery free if the order exceeds 200 000 soums. The secret of this “intelligence” is very simple: the program checks a condition and, depending on the result, <b>chooses one path</b>. And the number of steps is <b>repeated</b> like the daily goal of 10 000 steps. Today we study these two ideas — <b>branching</b> and <b>repetition</b>.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -663,10 +663,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <div class="callout def"><span class="ct">Definition</span><p><strong>The if statement</strong> is a statement that checks a condition and runs its block only when the condition is true (<code>True</code>). If the condition is false (<code>False</code>), the block is skipped entirely and the program continues from the next line.</p></div>
 
-  <pre class="code"><span class="code-cap">if syntax</span><span class="tk">if</span> shart<b style="color:#F472B6">:</b>          <span class="tc"># 1) if, 2) the condition, 3) a colon</span>
-    amal_1         <span class="tc"># 4) indented by 4 spaces — inside the block</span>
+  <pre class="code"><span class="code-cap">if syntax</span><span class="tk">if</span> condition<b style="color:#F472B6">:</b>          <span class="tc"># 1) if, 2) condition, 3) colon</span>
+    amal_1         <span class="tc"># 4) indented by 4 spaces: inside the block</span>
     amal_2
-keyingi_qator      <span class="tc"># no indentation — outside the block, always runs</span></pre>
+keyingi_qator      <span class="tc"># not indented: outside the block, always executed</span></pre>
 
   <p>A real-life example: a Telegram channel shows 18+ content only to adults. Enter the age and watch the result. Then write 15 in the <code>data-stdin</code> field and run again — you will see that the block is skipped.</p>
   <div class="w-py" id="py-1" data-title="The first if" data-stdin="19" data-trace data-desc="Try the input values 19 and 15. In the 👣 Step by step mode, watch when line 3 is executed.">
@@ -711,7 +711,7 @@ print("Dastur tugadi.")
     <tr><td><code>in</code></td><td>is it contained in</td><td><code>"@" in email</code></td><td>is the e-mail address valid?</td></tr>
   </tbody></table></div>
 
-  <div class="callout warn"><span class="ct">Note: the colon and indentation</span><p>In Python <b>indentation is part of the syntax</b>. In other languages a block is marked with <code>{ }</code>, but in Python only with spaces. If you forget the colon (<code>:</code>) — <code>SyntaxError</code>; if you forget the indentation — <code>IndentationError</code>. In the editor the Tab key inserts 4 spaces.</p></div>
+  <div class="callout warn"><span class="ct">Note: the colon and indentation</span><p>In Python <b>indentation is part of the syntax</b>. Where other languages mark a block with <code>{ }</code>, Python uses only spaces. Forget the colon (<code>:</code>) and you get a <code>SyntaxError</code>; forget the indentation and you get an <code>IndentationError</code>. In the editor the Tab key inserts 4 spaces.</p></div>
 
   <p>One program can have several <b>independent</b> <code>if</code> statements. Each is checked separately — one being executed does not affect the other. The “Uzum cart” below is an example: the discount and free delivery are two separate decisions.</p>
   <div class="w-py" id="py-2" data-title="Uzum cart: two independent ifs" data-stdin="250000" data-trace data-desc="Try the amount 250000, 120000 and 600000. Predict in advance how many messages will be printed.">
@@ -737,7 +737,7 @@ print("To‘lov:", summa + yetkazish, "so‘m")
 
 <section class="sec" data-toc="if…else" data-sub="Topic 6.2">
   <h2>Building a two-way algorithm with the if...else statement</h2>
-  <p class="lead-p">Often “if the condition is not met, do nothing” is not enough. If the password is correct — log in, <b>otherwise</b> — an error message. For such a “yes or no” situation <code>else</code> is used.</p>
+  <p class="lead-p">Often “if the condition is not met, do nothing” is not enough. If the password is correct, let the user in; <b>otherwise</b> show an error message. For such a “yes or no” situation we use <code>else</code>.</p>
 
   <div class="callout def"><span class="ct">Definition</span><p><strong>if…else</strong> is two-way branching: if the condition is <code>True</code>, the <code>if</code> block runs; if it is <code>False</code>, the <code>else</code> block runs. <b>Exactly one of the two blocks</b> always runs — not both, and not neither.</p></div>
 
@@ -951,7 +951,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
 
 <section class="sec" data-toc="The for statement" data-sub="Topic 6.4">
   <h2>Using the for statement to solve repetitive problems</h2>
-  <p class="lead-p">Sending one message to 25 students in a group, adding the numbers from 1 to 100, calculating the stipend every month… Writing the same operation by hand 25 times is a shame for a programmer 😅. For this there is the <b>loop</b>.</p>
+  <p class="lead-p">Sending one message to the 25 students of a group, adding up the numbers from 1 to 100, calculating a scholarship every month… Writing the same operation out by hand 25 times is a disgrace for a programmer 😅. That is what the <b>loop</b> is for.</p>
 
   <div class="callout def"><span class="ct">Definition</span><p><strong>A repetitive (cyclic) algorithm</strong> is an algorithm in which a certain group of operations is repeated several times. <strong>The for statement</strong> is a statement that runs the loop body once for each element of a sequence (a range of numbers, a string, etc.): <code>for o‘zgaruvchi in ketma_ketlik:</code></p></div>
 
@@ -977,7 +977,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
 
   <h3>range() — a “conveyor” of numbers</h3>
   <div class="table-wrap"><div class="cap">Table 6.2. The three forms of range()</div>
-  <table><thead><tr><th>Notation</th><th>Values</th><th>Note</th></tr></thead><tbody>
+  <table><thead><tr><th>Record</th><th>Values</th><th>Note</th></tr></thead><tbody>
     <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>starts from 0, <b>5 is not included</b>; 5 values in total</td></tr>
     <tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td><td>start is included, stop is not</td></tr>
     <tr><td><code>range(2, 11, 2)</code></td><td>2, 4, 6, 8, 10</td><td>step — the increment</td></tr>
@@ -1026,7 +1026,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
   </script>
 
   <h3>Accumulator: collecting a sum</h3>
-  <p>The most important technique in loops is the <b>accumulator</b> variable. <b>Before</b> the loop it gets an initial value (0 for a sum, 1 for a product), <b>inside</b> the loop it is updated at every step, and the result is printed <b>after</b> the loop. For example, the sum 1 + 2 + … + 100 that Gauss found at school:</p>
+  <p>The most important technique in a loop is the <b>accumulator</b> variable. <b>Before</b> the loop it gets an initial value (0 for a sum, 1 for a product), <b>inside</b> the loop it is updated at every step, and the result is printed <b>after</b> the loop. For example, the sum 1 + 2 + … + 100 that Gauss found at school:</p>
   <div class="w-py" id="py-7" data-title="The sum from 1 to n" data-stdin="5" data-trace data-desc="In the 👣 mode, watch in the table how s and i change. Then set n = 100: 5050 should appear.">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -1037,7 +1037,7 @@ print("Yig‘indi:", s)
   </script></div>
 
   <h3>for over a string</h3>
-  <p><code>for</code> works not only with numbers but with any <b>sequence</b>. A string is a sequence of characters, so <code>for harf in "Andijon"</code> takes each letter in turn. You can also write an <code>if</code> inside a loop — then branching and repetition combine:</p>
+  <p><code>for</code> works not only with numbers but with any <b>sequence</b>. A string is a sequence of characters, so <code>for harf in "Andijon"</code> takes the letters one by one. You can also write an <code>if</code> inside a loop, which combines branching and repetition:</p>
   <div class="w-py" id="py-8" data-title="Counting vowels" data-stdin="Andijon davlat universiteti" data-trace data-desc="Counts the vowels in a string. Enter your own name.">
   <script type="text/plain" class="kod">
 matn = input().lower()
@@ -1052,7 +1052,7 @@ print("Unli harflar:", unlilar)
 
 <section class="sec" data-toc="Practical examples" data-sub="Topic 6.5">
   <h2>Practical examples and developing algorithms</h2>
-  <p class="lead-p">When solving a problem, you don’t “write code right away”; first you build an <b>algorithm</b>: what is input, what conditions there are, what is repeated, what is output. Then the algorithm is “translated” into code.</p>
+  <p class="lead-p">Solving a problem does not mean “writing code straight away”. First you design an <b>algorithm</b>: what is input, what conditions there are, what repeats, what is output. Then the algorithm is “translated” into code.</p>
 
   <h3>Example 1. A leap year</h3>
   <p>The rule of the Gregorian calendar: a year <b>divisible by 4</b> is a leap year, but <b>divisible by 100</b> — not a leap year, yet <b>divisible by 400</b> — a leap year anyway. For example, 2024 is a leap year, 1900 is not, 2000 is. With a single complex condition:</p>
@@ -1128,7 +1128,7 @@ print()
     <tr><td><code>if x = 5:</code></td><td>SyntaxError — <code>=</code> is assignment, not comparison</td><td><code>if x == 5:</code></td></tr>
     <tr><td><code>if x &gt; 5</code> (without a colon)</td><td>SyntaxError: expected ':'</td><td><code>if x &gt; 5:</code></td></tr>
     <tr><td>the block is written without indentation</td><td>IndentationError: expected an indented block</td><td>indent the block’s lines by 4 spaces</td></tr>
-    <tr><td><code>if kun == "shanba" or "yakshanba":</code></td><td>Not an error, but <b>always True</b>! A non-empty string is True</td><td><code>kun == "shanba" or kun == "yakshanba"</code></td></tr>
+    <tr><td><code>if kun == "shanba" or "yakshanba":</code></td><td>It is not an error, but it is <b>always True</b>! A non-empty string is True</td><td><code>kun == "shanba" or kun == "yakshanba"</code></td></tr>
     <tr><td><code>else x &lt; 0:</code></td><td>SyntaxError — else has no condition</td><td><code>elif x &lt; 0:</code> or <code>else:</code></td></tr>
     <tr><td><code>for i in range(1, 10)</code> for “up to 10”</td><td>10 is not included — 9 iterations</td><td><code>range(1, 11)</code></td></tr>
     <tr><td><code>s = 0</code> <b>inside</b> the loop</td><td>On every turn the sum goes back to zero</td><td>create the accumulator <b>before</b> the loop</td></tr>

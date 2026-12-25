@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "Решение задач с помощью операторов сравнения и логических операторов. Программирование сложных логических условий", "lead": "Турникет метро принимает решение за секунду: карта не заблокирована? Хватает ли баланса или есть льгота? Uzum Nasiya, Click, университетская система — все они решают тысячи таких <b>логических вопросов</b>. На этом занятии вы превратите жизненные условия в выражения Python с помощью сравнений и логических операторов, выведете результат в виде <code>True</code> / <code>False</code> и проверите сложные условия на граничных значениях.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете правильно сравнивать числа и строки с помощью операторов ==, !=, <, >, <=, >= и цепочечного сравнения", "вы сможете безопасно сравнивать значения float с помощью math.isclose()", "вы сможете без ошибок превращать условие на узбекском (va, yoki, emas) в выражение с and, or, not", "вы сможете применять на практике приоритет операторов и скобки, короткое замыкание и законы де Моргана", "вы сможете разбивать сложное условие на осмысленные промежуточные переменные и тестировать его на граничных значениях", "вы сможете выполнить не менее 10 заданий с тестами"], "plan": ["Решение задач с помощью операторов сравнения и логических операторов", "Программирование сложных логических условий"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "Решение задач с помощью операторов сравнения и логических операторов. Программирование сложных логических условий", "lead": "Турникет метро принимает решение за секунду: карта не заблокирована? Хватает ли баланса или есть льгота? Uzum Nasiya, Click, университетская система — все они решают тысячи таких <b>логических вопросов</b>. На этом занятии вы превратите жизненные условия в выражения Python с помощью сравнений и логических операторов, выведете результат в виде <code>True</code> / <code>False</code> и проверите сложные условия на граничных значениях.", "duration": "2 академических часа (80 минут)", "goals": ["правильно сравнивать числа и строки с помощью операторов ==, !=, <, >, <=, >= и цепочечного сравнения", "безопасно сравнивать значения float с помощью math.isclose()", "без ошибок превращать условие на узбекском (va, yoki, emas) в выражение с and, or, not", "применять на практике приоритет операторов и скобки, короткое замыкание и законы де Моргана", "разбивать сложное условие на осмысленные промежуточные переменные и тестировать его на граничных значениях", "выполнить не менее 10 заданий с тестами"], "plan": ["Решение задач с помощью операторов сравнения и логических операторов", "Программирование сложных логических условий"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>==, !=, <, >, <=, >вы сможете правильно сравнивать числа и строки с помощью операторов = и цепочечного сравнения</li><li>вы сможете безопасно сравнивать значения float с помощью math.isclose()</li><li>вы сможете без ошибок превращать условие на узбекском (va, yoki, emas) в выражение с and, or, not</li><li>вы сможете применять на практике приоритет операторов и скобки, короткое замыкание и законы де Моргана</li><li>вы сможете разбивать сложное условие на осмысленные промежуточные переменные и тестировать его на граничных значениях</li><li>вы сможете выполнить не менее 10 заданий с тестами</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Решение задач с помощью операторов сравнения и логических операторов</li><li>Программирование сложных логических условий</li></ol></div></div><div class="pyto"><p>В этом занятии мы намеренно не используем <code>if</code>! Сначала научимся идеально записывать само условие. На следующем занятии вы поставите эти условия после <code>if</code>, и они «оживут». Хорошо написанное условие — это полпрограммы 😉</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>==, !=, <, >, <=, >вы сможете правильно сравнивать числа и строки с помощью операторов = и цепочечного сравнения</li><li>безопасно сравнивать значения float с помощью math.isclose()</li><li>без ошибок превращать условие на узбекском (va, yoki, emas) в выражение с and, or, not</li><li>применять на практике приоритет операторов и скобки, короткое замыкание и законы де Моргана</li><li>разбивать сложное условие на осмысленные промежуточные переменные и тестировать его на граничных значениях</li><li>выполнить не менее 10 заданий с тестами</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Решение задач с помощью операторов сравнения и логических операторов</li><li>Программирование сложных логических условий</li></ol></div></div><div class="pyto"><p>В этом занятии мы намеренно не используем <code>if</code>! Сначала научимся идеально записывать само условие. На следующем занятии вы поставите эти условия после <code>if</code>, и они «оживут». Хорошо написанное условие — это полпрограммы 😉</p></div></section>
 <div class="hook"><b class="q">Пропустит ли вас турникет?</b><p>Вы приложили карту в метро. За 0,3 секунды система рассуждает так: <code>not bloklangan and (imtiyoz or balans &gt;= yol_haqi)</code>. Если карта заблокирована, остальное она даже не проверяет. Если есть льгота студента или пенсионера, на баланс не смотрит. Поставите одну скобку неправильно — и владельцы заблокированных карт начнут проходить бесплатно. Сегодня мы научимся записывать такие условия без ошибок.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -706,7 +706,7 @@ print("Zanjir bilan:", 18 <= t <= 25)
    {"t":"Регистр букв","task":"<p>Напишите: <code>print(\"Aziz\" == \"aziz\", \"Aziz\".lower() == \"aziz\")</code></p>","predict":{"q":"Каков результат?","o":["False True","True True","False False","True False"],"a":0},"result":"<code>False True</code>","why":"Регистр имеет значение. При сравнении логинов, email и промокодов обычная практика — приводить обе стороны к нижнему регистру через <code>.lower()</code>."},
    {"t":"Равенство разных типов","task":"<p>Напишите: <code>print(1 == 1.0, True == 1, None == 0)</code></p>","predict":{"q":"Каков результат?","o":["True True False","True False False","False True False","True True True"],"a":0},"result":"<code>True True False</code>","why":"int и float равны по значению; True на самом деле равно 1; а None — это «ничего»: он не равен ни 0, ни \"\"."}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="Лаборатория" data-desc="Выполняйте проверки здесь." data-rows="5">
+  <div class="w-py" id="py-2" data-title="Лабораторная" data-desc="Выполняйте проверки здесь." data-rows="5">
   <script type="text/plain" class="kod">
 print(bool("yo‘q"), "yo‘q" == "ha")
   </script></div>
@@ -871,7 +871,7 @@ print("O‘tadi:", not bloklangan and (imtiyoz or balans >= narx))
    {"t":"Mehmon","task":"<p>Оставьте вводимое значение пустым (просто Enter): <code>ism = input() or \"Mehmon\"</code>, <code>print(ism)</code></p>","predict":{"q":"Каков результат?","o":["(пустая строка)","Mehmon","False","Ошибка"],"a":1},"result":"<code>Mehmon</code>","why":"Пустая строка «ложна», и or возвращает второй операнд. Это короткий способ задать значение по умолчанию."},
    {"t":"Подсчёт значений bool","task":"<p>Напишите: <code>print((5 &gt; 3) + (2 &gt; 9) + (1 == 1))</code></p>","predict":{"q":"Каков результат?","o":["2","True","3","Ошибка"],"a":0},"result":"<code>2</code>","why":"True = 1, False = 0: 1 + 0 + 1 = 2. Так получают ответ на вопрос «сколько условий выполнено?» — это пригодится в задании Boss level."}]
   </script></div>
-  <div class="w-py" id="py-9" data-title="Лаборатория" data-desc="Выполняйте проверки здесь." data-rows="5">
+  <div class="w-py" id="py-9" data-title="Лабораторная" data-desc="Выполняйте проверки здесь." data-rows="5">
   <script type="text/plain" class="kod">
 kun = "juma"
 print(kun == "shanba" or "yakshanba")
@@ -947,7 +947,7 @@ print("Faqat bittasi:", a != b)
   </script></div>
 
   <h3>Законы де Моргана на практике</h3>
-  <p>Иногда условие проще записать «от противного». Например, «число <b>не</b> лежит в промежутке от 1 до 100»:</p>
+  <p>Иногда условие проще записать «от обратного». Например, «число <b>не</b> лежит в диапазоне от 1 до 100»:</p>
   <div class="grid c2">
     <div class="card"><code>not (1 &lt;= n &lt;= 100)</code><p style="margin:6px 0 0">отрицание условия «лежит в промежутке»</p></div>
     <div class="card"><code>n &lt; 1 or n &gt; 100</code><p style="margin:6px 0 0">Де Морган: and → or, каждая часть инвертируется</p></div>
@@ -988,7 +988,7 @@ print("Ishlamaymiz:", dam or bayram)
   <h2>Boss level: скоринг рассрочки</h2>
   <div class="boss">
     <h3>Boss level: система скоринга рассрочки</h3>
-    <p>Вы пишете модуль скоринга для услуги «оплата в рассрочку» (nasiya) интернет-магазина. Вводятся: <b>yosh</b> (возраст), <b>oylik daromad</b> (месячный доход), <b>oylik to‘lov</b> (ежемесячный платёж), <b>ish staji</b> (стаж, в месяцах) и <b>qora ro‘yxat</b> («чёрный список»; ha/yo‘q). Правила (для примера): возраст от 18 до 70 (границы включены); ежемесячный платёж не превышает половины дохода; стаж не менее 6 месяцев; не в чёрном списке. В конце подсчитайте, сколько условий выполнено, сложив значения bool. <span class="xp">+80 XP</span></p>
+    <p>Вы пишете модуль скоринга для сервиса рассрочки интернет-магазина. Вводятся: <b>возраст</b>, <b>месячный доход</b>, <b>ежемесячный платёж</b>, <b>стаж работы</b> (в месяцах) и <b>чёрный список</b> (ha/yo‘q). Правила (для примера): возраст от 18 до 70 (границы включены); ежемесячный платёж не превышает половины дохода; стаж не менее 6 месяцев; не в чёрном списке. В конце подсчитайте, сколько условий выполнено, складывая значения bool. <span class="xp">+80 XP</span></p>
     <div class="term"><div class="tbar"><i></i><i></i><i></i><span>ожидаемый результат (25, 6000000, 2500000, 12, yo‘q)</span></div><pre>Yosh mos: True
 Daromad yetarli: True
 Staj yetarli: True
@@ -1026,7 +1026,7 @@ print("Nasiya tasdiqlandi:", yosh_ok and daromad_ok and staj_ok and toza)
   <h2>Закрепление</h2>
   <div class="minut"><h4>// ЗАПОМНИТЕ ЗА 1 МИНУТУ</h4><ol>
     <li>Результат сравнения — bool; сохраняйте его в переменную с понятным именем.</li>
-    <li>«ha/yo‘q» («да/нет») → <code>javob == "ha"</code>, а не <code>bool(javob)</code>.</li>
+    <li>«ha/yo‘q» → <code>javob == "ha"</code>, а не <code>bool(javob)</code>.</li>
     <li>«va» → and, «yoki» → or, «emas» → not; если они смешаны — скобки.</li>
     <li><code>x == 1 or x == 2</code> — в каждой части полное сравнение.</li>
     <li>Граничные значения: 17, 18, 19 — проверяйте всегда.</li>
@@ -1044,7 +1044,7 @@ print("Nasiya tasdiqlandi:", yosh_ok and daromad_ok and staj_ok and toza)
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
     <details class="qa"><summary>Что такое цепочечное сравнение? Приведите пример.</summary><p>Запись нескольких сравнений подряд: <code>18 &lt;= t &lt;= 25</code> ⇔ <code>18 &lt;= t and t &lt;= 25</code>.</p></details>
-    <details class="qa"><summary>Почему <code>bool("yo‘q")</code> равно True?</summary><p>bool() смотрит не на содержание строки, а на её пустоту. Чтобы проверить ответ, нужно сравнение: <code>s == "ha"</code>.</p></details>
+    <details class="qa"><summary>Почему <code>bool("yo‘q")</code> — True?</summary><p>bool() смотрит не на содержание строки, а на её пустоту. Чтобы проверить ответ, нужно сравнение: <code>s == "ha"</code>.</p></details>
     <details class="qa"><summary>Как правильно сравнивать числа float?</summary><p>Вместо <code>==</code> используйте <code>math.isclose(a, b)</code> или <code>abs(a - b) &lt; 1e-9</code>.</p></details>
     <details class="qa"><summary>Назовите 5 шагов записи сложного условия.</summary><p>Выделить требования → превратить в сравнения → выбрать связки → расставить скобки → проверить на граничных значениях.</p></details>
     <details class="qa"><summary>Почему <code>x == 1 or 2</code> — ошибка?</summary><p>Оно читается как <code>(x == 1) or 2</code>; если x ≠ 1, возвращается 2 — а это «истина». Правильно: <code>x == 1 or x == 2</code>.</p></details>

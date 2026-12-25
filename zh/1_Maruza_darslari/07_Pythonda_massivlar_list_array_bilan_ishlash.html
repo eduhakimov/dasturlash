@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "在 Python 中使用数组（list、array）", "lead": "Spotify中的播放列表、Telegram中的聊天列表、小组里30名学生的成绩——这一切都是<b>列表</b>。如果为每个值单独定义一个变量，程序就会拉长到几百行。本节课你将认识在一个名字下保存任意多个值的<b>数组</b>：Python的<code>list</code>类型、<code>array</code>模块，以及科学计算的明星——<b>NumPy</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能解释数组的概念和Python中list类型的特性（有序、可变）", "你能创建list，用正负索引访问元素，并进行切片（slicing）", "你能用append、insert、remove、pop、sort、len、in等操作修改列表", "你能用for循环处理列表元素，求出总和、最大值和最小值", "你能用array模块创建同一类型数字的数组，并说出它与list的区别", "你能创建NumPy数组，并运用向量运算、shape和二维数组的基础知识"], "plan": ["数组的概念与Python中的list数据类型", "创建list、访问元素以及对list进行操作", "借助array库和NumPy使用数组"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "在 Python 中使用数组（list、array）", "lead": "Spotify 的歌单、Telegram 的聊天列表、小组里 30 名学生的成绩，这些都是<b>列表</b>。如果为每个值单独开一个变量，程序会拖到几百行。本节课你将认识能在一个名称下保存任意多个值的<b>数组</b>：Python 的 <code>list</code> 类型、<code>array</code> 模块，以及科学计算的明星 <b>NumPy</b>。", "duration": "2 个学时（80 分钟）", "goals": ["解释数组的概念和Python中list类型的特性（有序、可变）", "创建list，用正负索引访问元素，并进行切片（slicing）", "用append、insert、remove、pop、sort、len、in等操作修改列表", "用for循环处理列表元素，求出总和、最大值和最小值", "用array模块创建同一类型数字的数组，并说出它与list的区别", "创建NumPy数组，并运用向量运算、shape和二维数组的基础知识"], "plan": ["数组的概念与Python中的list数据类型", "创建list、访问元素以及对list进行操作", "借助array库和NumPy使用数组"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -626,22 +626,22 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">讲座 · Python</span>
   <h1>在 Python 中使用数组（list、array）</h1>
-  <p class="lead">Spotify中的播放列表、Telegram中的聊天列表、小组里30名学生的成绩——这一切都是<b>列表</b>。如果为每个值单独定义一个变量，程序就会拉长到几百行。本节课你将认识在一个名字下保存任意多个值的<b>数组</b>：Python的<code>list</code>类型、<code>array</code>模块，以及科学计算的明星——<b>NumPy</b>。</p>
+  <p class="lead">Spotify 的歌单、Telegram 的聊天列表、小组里 30 名学生的成绩，这些都是<b>列表</b>。如果为每个值单独开一个变量，程序会拖到几百行。本节课你将认识能在一个名称下保存任意多个值的<b>数组</b>：Python 的 <code>list</code> 类型、<code>array</code> 模块，以及科学计算的明星 <b>NumPy</b>。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第7讲</b></span>
-    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">📘 <b>讲座 7</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 一个名字——一百个值</span>
+    <span class="chip">⚡ 一个名称，上百个值</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能解释数组的概念和Python中list类型的特性（有序、可变）</li><li>你能创建list，用正负索引访问元素，并进行切片（slicing）</li><li>你能用append、insert、remove、pop、sort、len、in等操作修改列表</li><li>你能用for循环处理列表元素，求出总和、最大值和最小值</li><li>你能用array模块创建同一类型数字的数组，并说出它与list的区别</li><li>你能创建NumPy数组，并运用向量运算、shape和二维数组的基础知识</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数组的概念与Python中的list数据类型</li><li>创建list、访问元素以及对list进行操作</li><li>借助array库和NumPy使用数组</li></ol></div></div><div class="pyto"><p>list是Python的“瑞士军刀”。今天课程中的<b>索引地图</b>小部件一定要玩一玩：负索引和切片一下子就明白了。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释数组的概念和Python中list类型的特性（有序、可变）</li><li>创建list，用正负索引访问元素，并进行切片（slicing）</li><li>用append、insert、remove、pop、sort、len、in等操作修改列表</li><li>用for循环处理列表元素，求出总和、最大值和最小值</li><li>用array模块创建同一类型数字的数组，并说出它与list的区别</li><li>创建NumPy数组，并运用向量运算、shape和二维数组的基础知识</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数组的概念与Python中的list数据类型</li><li>创建list、访问元素以及对list进行操作</li><li>借助array库和NumPy使用数组</li></ol></div></div><div class="pyto"><p>list是Python的“瑞士军刀”。今天课程中的<b>索引地图</b>小部件一定要玩一玩：负索引和切片一下子就明白了。</p></div></section>
 <div class="hook"><b class="q">30名学生的成绩保存在哪里？</b><p>想象一下：作为班长，你要输入30个人的测验分数并计算平均分。<code>ball1</code>、<code>ball2</code>、……<code>ball30</code>——要定义30个变量吗？如果明天小组又来了2个人呢？程序员用一个思路就解决了这个问题：<b>把所有值都放进一个“柜子”里</b>。这个柜子就叫数组（在Python中是<code>list</code>）。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，然后点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"数组（array）","d":"在一个名字下按顺序保存的一组值。每个值都有自己的序号。"},
    {"t":"列表（list）","d":"Python的主要数组类型：<code>[12, 7, 30]</code>。有序、可变，可以保存不同类型的值。"},
@@ -728,7 +728,7 @@ print("Bo‘sh ro‘yxat uzunligi:", len(bosh))
   <table><thead><tr><th>特征</th><th>经典数组（C、Java）</th><th>Python的list</th></tr></thead><tbody>
     <tr><td>长度</td><td>创建时确定，不可更改</td><td>动态：通过<code>append()</code>增长</td></tr>
     <tr><td>元素类型</td><td>只能是一种类型（例如只能是int）</td><td>任意类型混合</td></tr>
-    <tr><td>索引</td><td>从0开始</td><td>从0开始，另外还有负索引</td></tr>
+    <tr><td>索引</td><td>从 0 开始</td><td>从0开始，另外还有负索引</td></tr>
     <tr><td>写法</td><td><code>int a[5] = {1,2,3,4,5};</code></td><td><code>a = [1, 2, 3, 4, 5]</code></td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">你知道吗？</span><p>索引为什么从0开始？索引表示元素<b>距离开头有多远</b>（偏移量，offset）。第一个元素距离开头0步。这个惯例来自20世纪70年代的C语言，如今几乎所有语言都是这样。</p></div>
@@ -781,7 +781,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
 <span class="tb">print</span>(meva[-<span class="tn">1</span>])    <span class="tc"># behi  —— 最后一个</span>
 <span class="tb">print</span>(meva[-<span class="tn">2</span>])    <span class="tc"># nok   —— 倒数第二个</span>
 <span class="tb">print</span>(meva[<span class="tn">5</span>])     <span class="tc"># IndexError: list index out of range</span></pre>
-  <div class="callout tip"><span class="ct">公式</span><p>在长度为<code>n</code>的列表中，合法的索引是：<code>0 … n-1</code>以及<code>-n … -1</code>。负索引<code>-k</code>实际上等于索引<code>n-k</code>：<code>meva[-2]</code> = <code>meva[5-2]</code> = <code>meva[3]</code>。</p></div>
+  <div class="callout tip"><span class="ct">公式</span><p>在长度为 <code>n</code> 的列表中，有效下标是 <code>0 … n-1</code> 和 <code>-n … -1</code>。负下标 <code>-k</code> 实际上等于下标 <code>n-k</code>：<code>meva[-2]</code> = <code>meva[5-2]</code> = <code>meva[3]</code>。</p></div>
 
   <h3>3. 切片（slicing）：取出列表的一部分</h3>
   <p>切片写作<code>a[start:stop:step]</code>：<b>start</b>——从哪里开始（包含），<b>stop</b>——到哪里为止（<b>不包含！</b>），<b>step</b>——步长。任何一部分都可以省略：不写start——从开头，不写stop——到末尾。切片总是返回<b>新列表</b>，即使超出边界也不会报错。</p>
@@ -919,7 +919,7 @@ print(sonlar2, "yig‘indi:", sum(sonlar2))
   </script></div>
 
   <h3>4. 修改元素与基本方法</h3>
-  <p>因为list是可变的，所以可以通过索引替换其元素：<code>meva[0] = "gilos"</code>。而添加和删除元素则使用<b>方法</b>——它们用点来调用。</p>
+  <p>列表是可变的，所以可以按下标替换其中的元素：<code>meva[0] = "gilos"</code>。添加和删除元素则使用<b>方法</b>，方法通过点号调用。</p>
   <div class="table-wrap"><div class="cap">表7.5。对list的基本操作和方法</div>
   <table><thead><tr><th>操作</th><th>示例（<code>a = [3, 1, 2]</code>）</th><th>结果 / <code>a</code>的新状态</th></tr></thead><tbody>
     <tr><td><code>len(a)</code></td><td>长度</td><td><code>3</code></td></tr>
@@ -982,7 +982,7 @@ for ism in mehmonlar:
 print(uzunlar)
   </script></div>
 
-  <div class="callout note"><span class="ct">重要的细节：b = a 不是副本！</span><p>如果写<code>b = a</code>，并不会创建新列表——<code>b</code>只是同一个列表的第二个名字。如果你执行<code>b.append(4)</code>，<code>a</code>也会改变。要得到真正的副本：<code>b = a.copy()</code>或<code>b = a[:]</code>。</p></div>
+  <div class="callout note"><span class="ct">重要的细节：b = a 不是副本！</span><p>写 <code>b = a</code> 时并不会创建新列表：<code>b</code> 只是同一个列表的第二个名字。执行 <code>b.append(4)</code> 后，<code>a</code> 也会跟着改变。要得到真正的副本，请用 <code>b = a.copy()</code> 或 <code>b = a[:]</code>。</p></div>
   <div class="w-trace" data-title="名称与副本的区别">
   <script type="text/plain" class="kod">
 a = [1, 2, 3]
@@ -1128,7 +1128,7 @@ print(jurnal.reshape(2, 6))
    {"t":"NumPy相加","task":"<p>输入：<code>import numpy as np</code>，然后<code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"会输出什么？","o":["[11 22]","[1 2 10 20]","错误","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"NumPy数组按元素逐个相加；输出时没有逗号。"},
    {"t":"shape","task":"<p>输入：<code>print(np.array([[1, 2, 3], [4, 5, 6]]).shape)</code></p>","predict":{"q":"结果是？","o":["(3, 2)","(2, 3)","6","(2,)"],"a":1},"result":"<code>(2, 3)</code>","why":"2行，每行3列：(行数, 列数)。"}]
   </script></div>
-  <div class="w-py" id="py-8" data-title="实验室" data-desc="在这里完成上面的测试。" data-rows="6">
+  <div class="w-py" id="py-8" data-title="实验" data-desc="在这里完成上面的测试。" data-rows="6">
   <script type="text/plain" class="kod">
 import numpy as np
 print([1, 2] + [10, 20])
@@ -1142,7 +1142,7 @@ print(np.array([1, 2]) + np.array([10, 20]))
     <tr><td><code>a = [1, 2, 3]; print(a[3])</code></td><td>IndexError——最后一个索引是2</td><td><code>a[2]</code>或<code>a[-1]</code></td></tr>
     <tr><td><code>a = a.sort()</code></td><td>现在a是<code>None</code>！</td><td><code>a.sort()</code>或<code>a = sorted(a)</code></td></tr>
     <tr><td><code>a = input().split(); sum(a)</code></td><td>TypeError——元素是字符串</td><td><code>list(map(int, input().split()))</code></td></tr>
-    <tr><td><code>a.remove(7)</code>（没有7）</td><td>ValueError: x not in list</td><td>先检查：<code>if 7 in a: a.remove(7)</code></td></tr>
+    <tr><td><code>a.remove(7)</code>（没有7）</td><td>ValueError: x not in list</td><td>先做检查：<code>if 7 in a: a.remove(7)</code></td></tr>
     <tr><td><code>a.append(4, 5)</code></td><td>TypeError——append只接收一个值</td><td><code>a.extend([4, 5])</code></td></tr>
     <tr><td><code>b = a</code>——误以为是“副本”</td><td>b变了，a也会变</td><td><code>b = a.copy()</code></td></tr>
     <tr><td><code>a = [] ; a[0] = 5</code></td><td>IndexError——空列表中没有第0个位置</td><td><code>a.append(5)</code></td></tr>
@@ -1176,7 +1176,7 @@ print("Eng yuqori:", ballar[-1])
   <div class="hayot">
     <div><span class="e">🎵</span><b>Spotify / YouTube Music</b>播放列表——歌曲的列表：添加（append）、删除（remove）、随机打乱（shuffle）。</div>
     <div><span class="e">🚇</span><b>塔什干地铁</b>站点列表：<code>bekatlar[-1]</code>——终点站，切片——线路的一段。</div>
-    <div><span class="e">🤖</span><b>人工智能</b>神经网络的所有权重——都是像NumPy这样的数组，以及对它们的向量运算。</div>
+    <div><span class="e">🤖</span><b>人工智能</b>神经网络的全部权重都是类似 NumPy 的数组，并在其上做向量运算。</div>
   </div>
   <div class="w-match" data-title="把操作与结果配对（a = [4, 1, 3]）"><script type="application/json">
   [["<code>a[-1]</code>","<code>3</code>"],["<code>a[:2]</code>","<code>[4, 1]</code>"],["<code>sorted(a)</code>","<code>[1, 3, 4]</code>"],["<code>a[::-1]</code>","<code>[3, 1, 4]</code>"],["<code>a.index(1)</code>","<code>1</code>"],["<code>a * 2</code>","<code>[4, 1, 3, 4, 1, 3]</code>"]]
@@ -1269,7 +1269,7 @@ print(playlist)
   <div class="qa-list">
     <details class="qa"><summary>什么是数组？它解决什么问题？</summary><p>在一个名字下按顺序保存的一组值。对于多个值，不用定义许多变量，而是使用一个名字加索引；还可以用循环处理所有元素。</p></details>
     <details class="qa"><summary>说出Python list的4个基本特性。</summary><p>有序（带索引）、可变（mutable）、可以保存不同类型的值、允许重复值。</p></details>
-    <details class="qa"><summary>负索引是怎样工作的？<code>a[-1]</code>得到什么？</summary><p>负索引从末尾开始数：<code>a[-k]</code> = <code>a[len(a) - k]</code>。<code>a[-1]</code>——最后一个元素。</p></details>
+    <details class="qa"><summary>负索引是怎样工作的？<code>a[-1]</code>得到什么？</summary><p>负下标从末尾开始数：<code>a[-k]</code> = <code>a[len(a) - k]</code>。<code>a[-1]</code> 是最后一个元素。</p></details>
     <details class="qa"><summary>在切片<code>a[start:stop:step]</code>中，哪个边界不包含？怎样得到倒序的列表？</summary><p>stop索引不包含。倒序列表：<code>a[::-1]</code>。</p></details>
     <details class="qa"><summary>append()、insert()和extend()有什么区别？</summary><p>append(x)——在末尾添加一个元素；insert(i, x)——在第i个位置插入一个元素；extend(b)——把列表b的所有元素添加到末尾。</p></details>
     <details class="qa"><summary>remove()和pop()有什么区别？</summary><p>remove(x)——按值删除（第一个出现的），不返回任何东西；pop(i)——按索引删除，并返回被删除的元素（不给i则删除最后一个）。</p></details>
@@ -1292,7 +1292,7 @@ print(playlist)
   ["助学金：把6个月的助学金金额放进列表。输出总计、平均值和最高的月份金额；找出金额最低的月份（从1开始数）。","地铁：把Chilonzor线的站点写进列表。输出起点站和终点站，以及用切片取出的中间3站；添加一个新站点（insert）。","气温：一周的气温列表。输出低于0的天数、最热那天的序号，以及倒序的列表。","商店：商品价格列表。按升序和降序输出价格；用切片显示最便宜的3个。","足球：球队10场比赛的进球数。输出总进球数、平均数，以及无进球场次的数量（count）。","Telegram：频道帖子的浏览量。找出浏览量最高和最低的帖子的序号（index）；把浏览量超过1000的收集到新列表中。","图书馆：图书排队。用pop(0)从队首取出两本，在末尾添加一本新书，显示最终列表。","考试：12名学生的分数。输出86分及以上（“优秀”）的分数个数及其列表，以及平均分。","NumPy：把5种商品的价格和数量做成np.array，输出每一种的金额、总计，以及打八折（20%折扣）后的价格。","NumPy：创建一个3×3的表格（3天 × 3个班次）的产量；输出每一天和每个班次的合计（axis）。","array模块：用array('d')创建7天的汇率数组；找出涨幅最大的一天，并append一个新的日期。","健身房：会员年龄列表。删除18岁以下的（收集成新列表），把其余的排序后输出。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误并给出正确结果</td><td>2</td></tr>
     <tr><td>列表创建正确，恰当地使用了至少3种不同的方法/操作（append、pop、sort、切片……）</td><td>1</td></tr>
     <tr><td>使用了循环处理或NumPy向量运算</td><td>1</td></tr>
@@ -1305,11 +1305,11 @@ print(playlist)
   <div class="takeaways">
     <div><b>数组</b>在一个名字下有序排列的值；在Python中主要形式是list。</div>
     <div><b>list</b>[ ]，有序、可变、可含多种类型、允许重复。</div>
-    <div><b>索引</b>从0到n−1或从−n到−1；其他情况——IndexError。</div>
+    <div><b>下标</b>从 0 到 n−1，或从 −n 到 −1；超出范围会引发 IndexError。</div>
     <div><b>切片</b>a[start:stop:step]：不包含stop，不会报错，返回新列表。</div>
     <div><b>方法</b>append、insert、remove、pop、sort、index、count、reverse、extend。</div>
     <div><b>sort与sorted</b>sort()——原地排序，返回None；sorted()——得到新副本。</div>
-    <div><b>array</b>用于同一类型数字的紧凑数组：array('i', …)、array('d', …)。</div>
+    <div><b>array</b>用于同一类型数值的紧凑数组：array('i', …)、array('d', …)。</div>
     <div><b>NumPy</b>向量运算（a * 2、a + b）、shape、二维数组、mean/sum(axis)。</div>
   </div>
 </section>

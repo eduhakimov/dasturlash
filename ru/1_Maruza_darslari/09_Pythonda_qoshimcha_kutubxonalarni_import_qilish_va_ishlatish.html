@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Импорт и использование дополнительных библиотек в Python", "lead": "Когда вы покупаете новый телефон, в нём уже есть камера, калькулятор, часы — остальное вы скачиваете из Play Market. Python устроен так же: в нём «из коробки» есть сотни готовых <b>модулей</b>, а ещё более 600 тысяч <b>библиотек</b> можно установить одной командой. В этой лекции вы узнаете, что такое модуль и библиотека, четыре способа их <code>import</code> и как устанавливать внешние библиотеки с помощью <code>pip</code>.", "duration": "2 академических часа (80 минут)", "goals": ["сможете различать понятия модуля, пакета, библиотеки и стандартной библиотеки и приводить примеры", "сможете выбирать основные модули стандартной библиотеки (math, random, datetime, statistics, calendar, os, sys, json) по их назначению", "сможете применять способы import, from … import, as и * и объяснять их достоинства и недостатки", "сможете самостоятельно изучить незнакомый модуль с помощью dir() и help()", "сможете создать собственный модуль и подключить его к другому файлу", "будете знать порядок установки и управления внешними библиотеками с помощью pip, PyPI и виртуального окружения (venv)"], "plan": ["Понятие библиотеки и модуля", "Способы импорта модулей", "Установка внешних библиотек"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Импорт и использование дополнительных библиотек в Python", "lead": "Когда вы покупаете новый телефон, в нём уже есть камера, калькулятор, часы — остальное вы скачиваете из Play Market. Python устроен так же: в нём «из коробки» есть сотни готовых <b>модулей</b>, а ещё более 600 тысяч <b>библиотек</b> можно установить одной командой. В этой лекции вы узнаете, что такое модуль и библиотека, четыре способа их <code>import</code> и как устанавливать внешние библиотеки с помощью <code>pip</code>.", "duration": "2 академических часа (80 минут)", "goals": ["различать понятия модуля, пакета, библиотеки и стандартной библиотеки и приводить примеры", "выбирать основные модули стандартной библиотеки (math, random, datetime, statistics, calendar, os, sys, json) по их назначению", "применять способы import, from … import, as и * и объяснять их достоинства и недостатки", "самостоятельно изучить незнакомый модуль с помощью dir() и help()", "создать собственный модуль и подключить его к другому файлу", "будете знать порядок установки и управления внешними библиотеками с помощью pip, PyPI и виртуального окружения (venv)"], "plan": ["Понятие библиотеки и модуля", "Способы импорта модулей", "Установка внешних библиотек"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>сможете различать понятия модуля, пакета, библиотеки и стандартной библиотеки и приводить примеры</li><li>сможете выбирать основные модули стандартной библиотеки (math, random, datetime, statistics, calendar, os, sys, json) по их назначению</li><li>сможете применять способы import, from … import, as и * и объяснять их достоинства и недостатки</li><li>сможете самостоятельно изучить незнакомый модуль с помощью dir() и help()</li><li>сможете создать собственный модуль и подключить его к другому файлу</li><li>будете знать порядок установки и управления внешними библиотеками с помощью pip, PyPI и виртуального окружения (venv)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие библиотеки и модуля</li><li>Способы импорта модулей</li><li>Установка внешних библиотек</li></ol></div></div><div class="pyto"><p>Золотое правило программистов: <b>«Не изобретай велосипед»</b>. Прежде чем писать что-то с нуля, проверьте, нет ли готового модуля, который это делает. Чаще всего есть! На этом занятии мы откроем склад таких «готовых колёс».</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>различать понятия модуля, пакета, библиотеки и стандартной библиотеки и приводить примеры</li><li>выбирать основные модули стандартной библиотеки (math, random, datetime, statistics, calendar, os, sys, json) по их назначению</li><li>применять способы import, from … import, as и * и объяснять их достоинства и недостатки</li><li>самостоятельно изучить незнакомый модуль с помощью dir() и help()</li><li>создать собственный модуль и подключить его к другому файлу</li><li>будете знать порядок установки и управления внешними библиотеками с помощью pip, PyPI и виртуального окружения (venv)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие библиотеки и модуля</li><li>Способы импорта модулей</li><li>Установка внешних библиотек</li></ol></div></div><div class="pyto"><p>Золотое правило программистов: <b>«Не изобретай велосипед»</b>. Прежде чем писать что-то с нуля, проверьте, нет ли готового модуля, который это делает. Чаще всего есть! На этом занятии мы откроем склад таких «готовых колёс».</p></div></section>
 <div class="hook"><b class="q">Будете сами считать квадратный корень или возьмёте готовое?</b><p>Чтобы написать алгоритм вычисления √2, нужно несколько часов. А <code>math.sqrt(2)</code> за секунду даёт точный ответ, проверенный миллионы раз. Хотите написать Telegram-бота? Есть <code>aiogram</code>. Нужно прочитать таблицу Excel? Есть <code>openpyxl</code>. Искусственный интеллект? <code>scikit-learn</code>, <code>PyTorch</code>. Главная сила Python не в самом языке, а в огромной <b>экосистеме библиотек</b> вокруг него. Сегодня мы откроем дверь в эту экосистему.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -659,7 +659,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="Библиотека и модуль" data-sub="Тема 9.1">
   <h2>Понятие библиотеки и модуля</h2>
-  <p class="lead-p">Большую программу нельзя уместить в один файл — найти нужную функцию в файле на 10 000 строк просто ужасно. Поэтому код делят на логические части — <b>модули</b>. Представьте книжный шкаф: <b>библиотека</b> → <b>полка</b> (пакет) → <b>книга</b> (модуль) → <b>глава</b> (функция).</p>
+  <p class="lead-p">Большую программу нельзя написать в одном файле: искать нужную функцию в файле из 10 000 строк — кошмар. Поэтому код делят на логические части — <b>модули</b>. Представьте книжный шкаф: <b>библиотека</b> → <b>полка</b> (пакет) → <b>книга</b> (модуль) → <b>глава</b> (функция).</p>
 
   <div class="callout def"><span class="ct">Определение</span><p><strong>Модуль</strong> — отдельный файл (<code>.py</code>) с кодом на Python, который другие программы могут использовать через <code>import</code>. <strong>Пакет</strong> — папка, в которой собраны модули. <strong>Библиотека</strong> — набор модулей и пакетов для определённых задач. Библиотека, поставляемая вместе с Python, называется <strong>стандартной библиотекой</strong>.</p></div>
 
@@ -692,7 +692,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <h3>Зачем нужны модули?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>Порядок</h4><p>Код разделяется по файлам в соответствии с темами: вычисления отдельно, интерфейс отдельно. Нужное место легко найти.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Порядок выполнения</h4><p>Код разделяется по файлам в соответствии с темами: вычисления отдельно, интерфейс отдельно. Нужное место легко найти.</p></div>
     <div class="feature"><div class="ic">2</div><h4>Повторное использование</h4><p>Модуль, написанный один раз, используется в десятках проектов. Принцип DRY из лекции 8 — теперь на уровне файлов.</p></div>
     <div class="feature"><div class="ic">3</div><h4>Имена не конфликтуют</h4><p><code>math.log()</code> и <code>logging</code> — у каждого модуля своё пространство имён, одинаковые имена не смешиваются.</p></div>
   </div>
@@ -880,7 +880,7 @@ KAFEDRA = <span class="ts">"Kompyuter injiniringi"</span>
 <span class="tb">print</span>(baho(<span class="tn">77</span>))          <span class="tc"># 4</span></pre>
     <p style="margin:0">Имя файла = имя модуля (без <code>.py</code>). Оба файла должны лежать в одной папке.</p></div>
   </div>
-  <div class="callout info"><span class="ct">Что такое __name__ == "__main__"?</span><p>В каждом модуле есть специальная переменная <code>__name__</code>. Если файл запущен <b>напрямую</b>, она равна <code>"__main__"</code>; если его <b>импортируют</b> — имени модуля (<code>"talaba_utils"</code>). Код под этим условием (тесты, примеры) при импорте не выполняется.</p></div>
+  <div class="callout info"><span class="ct">Что такое __name__ == "__main__"?</span><p>В каждом модуле есть специальная переменная <code>__name__</code>. Если файл запущен <b>напрямую</b>, она равна <code>"__main__"</code>; если выполнен <b>import</b> — имени модуля (<code>"talaba_utils"</code>). Код под этим условием (тесты, примеры) при импорте не выполняется.</p></div>
   <p>Редактор в браузере работает с одним файлом, но у него есть виртуальная файловая система. Поэтому в следующем опыте мы сначала <b>создадим</b> файл модуля кодом, а потом импортируем его — на своём компьютере вы сделаете это, открыв отдельный файл в редакторе.</p>
   <div class="w-py" id="py-7" data-title="Опыт: создаём собственный модуль и импортируем его" data-desc="Измените значение KAFEDRA в тексте модуля и запустите снова." data-rows="18">
   <script type="text/plain" class="kod">
@@ -941,13 +941,13 @@ Name: requests
 Version: 2.32.3
 Summary: Python HTTP for Humans.
 Requires: certifi, charset-normalizer, idna, urllib3</pre></div>
-  <p>Обратите внимание: для работы <code>requests</code> нужны ещё 4 пакета — pip установил и их автоматически. Они называются <b>зависимостями</b> (dependencies).</p>
+  <p>Обратите внимание: чтобы <code>requests</code> заработал, понадобилось ещё 4 пакета — pip установил и их автоматически. Они называются <b>зависимостями</b> (dependencies).</p>
   <div class="table-wrap"><div class="cap">Таблица 9.3. Самые нужные команды pip</div>
   <table><thead><tr><th>Команда</th><th>Назначение</th></tr></thead><tbody>
     <tr><td><code>pip install numpy</code></td><td>Установить библиотеку (последняя версия)</td></tr>
     <tr><td><code>pip install numpy==2.1.3</code></td><td>Установить точную версию</td></tr>
     <tr><td><code>pip install --upgrade numpy</code></td><td>Обновить до новой версии</td></tr>
-    <tr><td><code>pip uninstall numpy</code></td><td>Удалить</td></tr>
+    <tr><td><code>pip uninstall numpy</code></td><td>Удаление</td></tr>
     <tr><td><code>pip list</code></td><td>Список всех установленных пакетов</td></tr>
     <tr><td><code>pip show numpy</code></td><td>Сведения о пакете (версия, зависимости)</td></tr>
     <tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Сохранить список пакетов проекта в файл</td></tr>
@@ -1159,7 +1159,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   <p>Тема самостоятельной работы (блок «Библиотеки»): <b>«Модули стандартной библиотеки Python. Способы импорта модулей. Установка внешних библиотек с помощью pip, PyPI и виртуального окружения»</b>.</p>
   <ol class="num-list">
     <li>Создайте на своём компьютере виртуальное окружение, установите в него <code>requests</code> или <code>numpy</code> и сделайте скриншоты результатов <code>pip list</code> и <code>pip freeze</code>.</li>
-    <li>Создайте собственный модуль (не менее 3 функций и 1 константы, с блоком <code>if __name__ == "__main__":</code>) и импортируйте его в другом файле двумя способами.</li>
+    <li>Создайте свой модуль (не менее 3 функций и 1 константы, с блоком <code>if __name__ == "__main__":</code>) и импортируйте его в другом файле двумя разными способами.</li>
     <li>Изучите модуль стандартной библиотеки по следующему варианту: найдите 5 его функций с помощью <code>dir()</code> и <code>help()</code> и напишите пример для каждой.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
@@ -1183,7 +1183,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <div><b>Пространство имён</b>Каждый способ добавляет в программу разные имена — отсюда NameError.</div>
     <div><b>Исследование</b><code>dir()</code>, <code>help()</code>, docs.python.org.</div>
     <div><b>Свой модуль</b>Имя файла = имя модуля; <code>__name__ == "__main__"</code>.</div>
-    <div><b>pip и PyPI</b>В терминале <code>pip install nom</code>; в Windows — <code>py -m pip</code>.</div>
+    <div><b>pip и PyPI</b>В терминале <code>pip install nom</code>; в Windows <code>py -m pip</code>.</div>
     <div><b>venv</b>Отдельное окружение для каждого проекта; передаётся через <code>requirements.txt</code>.</div>
   </div>
 </section>

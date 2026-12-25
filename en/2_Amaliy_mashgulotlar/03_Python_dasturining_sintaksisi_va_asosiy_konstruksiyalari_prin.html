@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "py", "title": "The syntax and basic constructs of a Python program. Inputting and outputting data with the print() and input() functions", "lead": "You met <code>print()</code> and <code>input()</code> in the lecture. Now it is time for hands-on work! In this practical class you will practice Python's \"grammar\" — the rules of <b>syntax</b> (indentation, comments, upper and lower case, quotes, special characters) — and write small but real programs such as a metro receipt, a Telegram questionnaire and a phone number formatter. Automatic tests check every task.", "duration": "2 academic hours (80 minutes)", "goals": ["you can apply the basic rules of Python syntax (one command per line, indentation, comments, case)", "you can read SyntaxError, IndentationError and NameError messages and find the error on your own", "you can write strings correctly with different quotes and special characters (\\n, \\t, \\\\, \\\")", "you can format the output exactly like a sample using the sep and end parameters of print() and f-strings", "you can read several values with input() and write programs in the \"input → processing → output\" order", "you can pass at least 8 coding tasks through the automatic tests"], "plan": ["The syntax and basic constructs of a Python program", "Input and output of data with the print() and input() functions"], "file": "03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "py", "title": "The syntax and basic constructs of a Python program. Inputting and outputting data with the print() and input() functions", "lead": "You met <code>print()</code> and <code>input()</code> in the lecture. Now it is time for hands-on work! In this practical class you will practice Python's \"grammar\" — the rules of <b>syntax</b> (indentation, comments, upper and lower case, quotes, special characters) — and write small but real programs such as a metro receipt, a Telegram questionnaire and a phone number formatter. Automatic tests check every task.", "duration": "2 academic hours (80 minutes)", "goals": ["apply the basic rules of Python syntax (one command per line, indentation, comments, case)", "read SyntaxError, IndentationError and NameError messages and find the error on your own", "you can write strings correctly with different quotes and special characters (\\n, \\t, \\\\, \\\")", "format the output exactly like a sample using the sep and end parameters of print() and f-strings", "read several values with input() and write programs in the \"input → processing → output\" order", "pass at least 8 coding tasks through the automatic tests"], "plan": ["The syntax and basic constructs of a Python program", "Input and output of data with the print() and input() functions"], "file": "03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Practical class 3</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ Syntax — the grammar of code</span>
+    <span class="chip">⚡ Syntax is the grammar of code</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can apply the basic rules of Python syntax (one command per line, indentation, comments, case)</li><li>you can read SyntaxError, IndentationError and NameError messages and find the error on your own</li><li>you can write strings correctly with different quotes and special characters (\n, \t, \\, \")</li><li>you can format the output exactly like a sample using the sep and end parameters of print() and f-strings</li><li>you can read several values with input() and write programs in the "input → processing → output" order</li><li>you can pass at least 8 coding tasks through the automatic tests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The syntax and basic constructs of a Python program</li><li>Input and output of data with the print() and input() functions</li></ol></div></div><div class="pyto"><p>Today you will make a lot of mistakes — and that is great! Every red message is a free lesson. When you see an error, don't panic: read the <b>line number</b> and the <b>error type</b>, and I will explain the rest 🐍</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>apply the basic rules of Python syntax (one command per line, indentation, comments, case)</li><li>read SyntaxError, IndentationError and NameError messages and find the error on your own</li><li>write strings correctly with different quotes and special characters (\n, \t, \\, \")</li><li>format the output exactly like a sample using the sep and end parameters of print() and f-strings</li><li>read several values with input() and write programs in the "input → processing → output" order</li><li>pass at least 8 coding tasks through the automatic tests</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The syntax and basic constructs of a Python program</li><li>Input and output of data with the print() and input() functions</li></ol></div></div><div class="pyto"><p>Today you will make a lot of mistakes — and that is great! Every red message is a free lesson. When you see an error, don't panic: read the <b>line number</b> and the <b>error type</b>, and I will explain the rest 🐍</p></div></section>
 <div class="hook"><b class="q">Why does a computer get "upset" over a single comma?</b><p>If you write "wassup m8" to a friend on Telegram, they will still understand you. A computer does not: one unclosed quote or an extra space — and the program does not work at all. The reason is simple: a programming language has a <b>grammar</b> too, and it is very strict. This grammar is called <b>syntax</b>. A person who knows it finds mistakes in 10 seconds; a person who doesn't searches for an hour. Today we join the first group.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -699,12 +699,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <h3>Comments: code is for the computer, a comment is for a person</h3>
   <p>When you come back to your own code after a month, it will feel like seeing it for the first time. A comment is a letter to your future self. In Python a comment starts with the <code>#</code> sign and continues to the end of the line. A comment can be at the start of a line or next to code.</p>
-  <pre class="code"><span class="code-cap">comments</span><span class="tc"># A program that calculates the metro fare</span>
-<span class="tc"># Author: a first-year student, 2026</span>
-narx = <span class="tn">2000</span>          <span class="tc"># one-way fare (soums)</span>
+  <pre class="code"><span class="code-cap">comments</span><span class="tc"># A program that calculates metro fares</span>
+<span class="tc"># Author: first-year student, 2026</span>
+narx = <span class="tn">2000</span>          <span class="tc"># price of a single ride (soum)</span>
 soni = <span class="tn">44</span>            <span class="tc"># about 22 working days a month × 2</span>
 <span class="tb">print</span>(narx * soni)   <span class="tc"># 88000</span>
-<span class="tc"># print("this line is not run")</span></pre>
+<span class="tc"># print("bu qator bajarilmaydi")</span></pre>
   <p>Pay attention to the last line: to "switch off" code temporarily, put <code>#</code> in front of it. This is called "commenting out" and is very handy when looking for errors. Most editors have the <b>Ctrl + /</b> shortcut for this.</p>
   <div class="callout tip"><span class="ct">A # inside quotes is not a comment!</span><p><code>print("#1 talaba")</code> prints <code>#1 talaba</code> on the screen. A <code>#</code> inside a string is an ordinary character. For a multi-line comment, put <code>#</code> on every line or use a triple-quoted string (<code>"""…"""</code>) — it is widely used at the start of a file as a program description (docstring).</p></div>
 
@@ -786,9 +786,9 @@ print("Qoldiq:", balans, "so‘m")
 <span class="tb">Print</span>(<span class="ts">"Darsga xush kelibsiz!)</span></pre>
   <ol class="steps">
     <li><div class="st-title">Run it and read the LAST line of the message</div><p>Python stops at the first error it finds: <code>IndentationError: unexpected indent</code>, <code>line 2</code>. So there is an extra space at the start of line 2. We remove it.</p></li>
-    <li><div class="st-title">Run it again — the next error</div><p>Now: <code>SyntaxError: unterminated string literal (detected at line 3)</code>. Interestingly, the message points to line 3, although line 2 also has an error: Python first splits the text into "words" and notices the unclosed quote first. We fix it: <code>"Darsga xush kelibsiz!")</code>.</p></li>
+    <li><div class="st-title">Run it again — the next error</div><p>Now: <code>SyntaxError: unterminated string literal (detected at line 3)</code>. Curiously, the message points to line 3 although line 2 also has an error: Python first splits the text into “words” and notices the unclosed quotation mark first. Let us fix it: <code>"Darsga xush kelibsiz!")</code>.</p></li>
     <li><div class="st-title">The third error — a missing comma</div><p><code>SyntaxError: invalid syntax. Perhaps you forgot a comma?</code>. Python even gives a hint: there is no comma between <code>"Salom,"</code> and <code>ism</code> → <code>print("Salom,", ism)</code>.</p></li>
-    <li><div class="st-title">The fourth error — it appears when the program starts running</div><p><code>NameError: name 'Print' is not defined. Did you mean: 'print'?</code> — Python even suggests the right name. This error is detected only while the program is running: first line 2 runs and prints "Salom, Malika", then it stops at line 3. The solution: lower case — <code>print</code>.</p></li>
+    <li><div class="st-title">The fourth error — it appears when the program starts running</div><p><code>NameError: name 'Print' is not defined. Did you mean: 'print'?</code> Python even suggests the correct name. This error is detected only while the program is running: line 2 is executed first and “Salom, Malika” appears, then it stops at line 3. The fix is a lower-case letter: <code>print</code>.</p></li>
     <li><div class="st-title">Draw the conclusion</div><p>Syntax errors (<code>SyntaxError</code>, <code>IndentationError</code>) are found <b>before the program starts</b> — not a single line is executed. <code>NameError</code>, on the other hand, appears <b>at run time</b> — the lines before it manage to run.</p></li>
   </ol>
   <div class="w-py" id="py-1" data-bug data-title="Fix it yourself" data-desc="Repeat the steps above here: run it each time, read the error message and fix one error at a time. The correct program prints two lines: «Salom, Malika» [Hello, Malika] and «Darsga xush kelibsiz!» [Welcome to the class!].">
@@ -920,7 +920,7 @@ print(elon)
 
   <h3>Sample task: a metro receipt</h3>
   <p>Task: write a program that takes the passenger's name and the number of trips in the month and prints a nice receipt. The price of one trip is 2000 soums (as an example). The result should look like this:</p>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>expected result</span></div><pre>===== METRO CHEKI =====
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>expected output</span></div><pre>===== METRO CHEKI =====
 Yo‘lovchi: Aziz
 Sayohatlar: 44 ta
 Jami: 88000 so‘m
@@ -928,7 +928,7 @@ Jami: 88000 so‘m
   <ol class="steps">
     <li><div class="st-title">Input: what is needed?</div><p>The name (<code>str</code>, no conversion needed) and the number of trips (<code>int</code> — because we multiply by it): <code>ism = input()</code>, <code>soni = int(input())</code>.</p></li>
     <li><div class="st-title">Processing</div><p>We write the price as a constant — then, if the price changes, we fix only one place: <code>NARX = 2000</code>, <code>jami = NARX * soni</code>.</p></li>
-    <li><div class="st-title">Work out the frame line</div><p>The title <code>"===== METRO CHEKI ====="</code> is 23 characters long. Instead of counting the bottom line by hand, we write <code>"=" * 23</code>.</p></li>
+    <li><div class="st-title">Work out the frame line</div><p>The heading <code>"===== METRO CHEKI ====="</code> is 23 characters long. Instead of counting out the underline by hand, we write <code>"=" * 23</code>.</p></li>
     <li><div class="st-title">Output: with an f-string</div><p>We write each line with a separate <code>print</code> using an f-string. Pay attention to the spaces and to the words "ta" [pcs] and "so‘m" [soums]!</p></li>
   </ol>
   <div class="w-py" id="py-7" data-title="Metro receipt (sample)" data-stdin="Aziz\n44" data-trace>
@@ -1054,7 +1054,7 @@ print(c)
     <tr><td><code>print(f"Jami: {jami} so‘m)</code></td><td>SyntaxError — the quote is not closed</td><td><code>…so‘m")</code></td></tr>
     <tr><td><code>print("Salom", ism, sep="")</code></td><td><code>SalomAziz</code> — the space is gone</td><td>Remove sep or use <code>"Salom, "</code></td></tr>
     <tr><td><code>print"Salom"</code></td><td>SyntaxError (this is the Python 2 style)</td><td><code>print("Salom")</code></td></tr>
-    <tr><td><code>“…”</code> (the "curly" quotes from Word) was copied into the code</td><td>SyntaxError: invalid character</td><td>The ordinary <code>"</code> character on the keyboard</td></tr>
+    <tr><td><code>“…”</code> (Word's curly quotes) were copied into the code</td><td>SyntaxError: invalid character</td><td>The ordinary <code>"</code> character on the keyboard</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-14" data-bug data-title="Bug hunt 🐞: find 4 errors" data-desc="The Click receipt program has 4 errors. The correct program takes a shop name and an amount and prints three lines: «Do‘kon: Korzinka» [Shop: Korzinka], «Summa: 125000 so‘m» [Amount: 125000 soums], «Holat: to‘landi ✅» [Status: paid ✅]. Print the text in Uzbek." data-stdin="Korzinka\n125000">
   <script type="text/plain" class="kod">
@@ -1079,7 +1079,7 @@ print("Holat: to‘landi ✅")
   <div class="boss">
     <h3>Boss level: a student questionnaire</h3>
     <p>You are writing the questionnaire module for a university Telegram bot. The bot asks in turn: <b>last name</b>, <b>first name</b>, <b>age</b> (an integer), <b>group</b>, and two <b>interests</b> (each on a separate line). Then it prints the card below (year of birth = 2026 − age). Print the card in Uzbek exactly as in the sample (F.I.Sh. = full name; «Yoshi» = age; «Guruh» = group; «Qiziqishlar» = interests). <span class="xp">+50 XP</span></p>
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>expected result</span></div><pre>==============================
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>expected output</span></div><pre>==============================
 🎓 TALABA ANKETASI
 ==============================
 F.I.Sh.: Karimov Aziz
@@ -1121,7 +1121,7 @@ print(chiziq)
     <li><code>#</code> — a comment (not inside quotes!); <code>"""…"""</code> — a multi-line string.</li>
     <li><code>\n</code> new line, <code>\t</code> tab, <code>\\</code> backslash, <code>\"</code> quotation mark; <code>r"…"</code> — without special characters.</li>
     <li>In an error message, first read the <b>type</b> and the <b>line number</b>.</li>
-    <li><code>sep</code> — between values, <code>end</code> — at the end; <code>input()</code> — always str.</li>
+    <li><code>sep</code> goes between values, <code>end</code> at the end; <code>input()</code> always returns str.</li>
   </ol></div>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Which line gives a <b>SyntaxError</b>?","o":["<code>print(\"Salom)</code>","<code>Print(\"Salom\")</code>","<code>print(\"#Salom\")</code>","<code>print('Salom')</code>"],"a":0,"e":"An unclosed quote is a syntax error. <code>Print</code>, on the other hand, gives a NameError."},
@@ -1174,7 +1174,7 @@ print(chiziq)
     <div><b>One line — one statement</b>Code from the left edge; extra indentation — IndentationError.</div>
     <div><b>Case</b>print ≠ Print; spell names exactly.</div>
     <div><b>Comment</b># — for people; a # inside a string is not a comment.</div>
-    <div><b>Strings</b>' ', " ", """ """; an inner quote — the other kind or \".</div>
+    <div><b>Strings</b>' ', " ", """ """; for a quote inside, use the other type or \".</div>
     <div><b>Special characters</b>\n, \t, \\; r"…" — a raw string.</div>
     <div><b>sep / end</b>Tools for formatting the output exactly like the sample.</div>
     <div><b>Read the error</b>First the type and the line number — then the fix.</div>

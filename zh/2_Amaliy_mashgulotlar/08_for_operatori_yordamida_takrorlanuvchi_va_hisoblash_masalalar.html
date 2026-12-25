@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "py", "title": "用 for 语句编写重复和计算类题目的程序", "lead": "每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。", "duration": "2 个学时（80 分钟）", "goals": ["你能根据题目要求合理选择 range(start, stop, step) 的参数", "你能正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们", "你能在循环中用 input() 读取 n 个值并进行统计计算", "你能用 for 遍历字符串中的字符，并对它们进行计算", "你能编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序"], "plan": ["用 for 语句编写重复和计算类题目的程序"], "file": "08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "py", "title": "用 for 语句编写重复和计算类题目的程序", "lead": "每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目要求合理选择 range(start, stop, step) 的参数", "正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们", "在循环中用 input() 读取 n 个值并进行统计计算", "用 for 遍历字符串中的字符，并对它们进行计算", "编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序"], "plan": ["用 for 语句编写重复和计算类题目的程序"], "file": "08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,16 +631,16 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 8</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 电脑不会疲倦</span>
+    <span class="chip">⚡ 计算机不知疲倦</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能根据题目要求合理选择 range(start, stop, step) 的参数</li><li>你能正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们</li><li>你能在循环中用 input() 读取 n 个值并进行统计计算</li><li>你能用 for 遍历字符串中的字符，并对它们进行计算</li><li>你能编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 for 语句编写重复和计算类题目的程序</li></ol></div></div><div class="pyto"><p>遇到每道循环题，都先问自己三个问题：<b>1）什么在重复？2）重复几次（range 怎么写）？3）结果累积在哪个变量里？</b> 这三个问题有了答案，代码也就写好了。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据题目要求合理选择 range(start, stop, step) 的参数</li><li>正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们</li><li>在循环中用 input() 读取 n 个值并进行统计计算</li><li>用 for 遍历字符串中的字符，并对它们进行计算</li><li>编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 for 语句编写重复和计算类题目的程序</li></ol></div></div><div class="pyto"><p>遇到每道循环题，都先问自己三个问题：<b>1）什么在重复？2）重复几次（range 怎么写）？3）结果累积在哪个变量里？</b> 这三个问题有了答案，代码也就写好了。</p></div></section>
 <div class="hook"><b class="q">1 到 1 000 000 的所有数之和是多少？</b><p>如果手工相加，每秒加一个数，大约需要 11.5 天。而 Python 用 <code>for</code> 循环，不到一秒钟就能完成。计算机真正的力量在于<b>把枯燥的工作无差错地重复一百万遍</b>。今天的实践课，我们就来学习如何运用这种力量。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"循环体（loop body）","d":"<code>for</code> 那一行之后带缩进书写的、每次迭代都会执行的代码行。"},
    {"t":"循环变量","d":"<code>for i in …</code> 中的 <code>i</code>。每次迭代都取序列中的下一个值。"},
@@ -725,10 +725,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </script>
 
   <h3>示例题 1。乘法表</h3>
-  <p><b>条件：</b>输入数 n；输出它从 1 到 10 的乘法表。</p>
+  <p><b>题目：</b>输入一个数 n，输出它从 1 到 10 的乘法表。</p>
   <ol class="steps">
     <li><div class="st-title">什么在重复？</div><p>输出一行：<code>n x i = n*i</code>。</p></li>
-    <li><div class="st-title">重复几次？</div><p>i = 1, 2, …, 10 → <code>range(1, 11)</code>。</p></li>
+    <li><div class="st-title">出现几次？</div><p>i = 1, 2, …, 10 → <code>range(1, 11)</code>。</p></li>
     <li><div class="st-title">结果累积在哪里？</div><p>哪里也不累积——每一步都立即输出。不需要累加器。</p></li>
     <li><div class="st-title">漂亮的对齐列</div><p>f-字符串中的宽度：<code>{i:2}</code> 把数字右对齐在 2 个字符宽的位置，<code>{n*i:3}</code> 是 3 个字符宽。这样“=”号就在同一列上了。</p></li>
   </ol>
@@ -740,11 +740,11 @@ for i in range(1, 11):
   </script></div>
 
   <h3>示例题 2。小组统计（循环中使用 input）</h3>
-  <p><b>条件：</b>先输入学生人数 n，再输入 n 个分数。要求输出平均分（保留 2 位小数）、最低分，以及得到 86 分及以上的优秀生人数。</p>
+  <p><b>题目：</b>先输入学生人数 n，再输入 n 个分数。输出平均分（保留 2 位小数）、最低分以及得分 86 及以上的优秀生人数。</p>
   <ol class="steps">
     <li><div class="st-title">什么在重复？</div><p>读取一个分数，并把它“加入”三个累加器。</p></li>
-    <li><div class="st-title">重复几次？</div><p>重复 n 次：<code>for _ in range(n)</code>——不需要这个变量的值，所以用 <code>_</code>。</p></li>
-    <li><div class="st-title">累加器</div><p><code>jami = 0</code>、<code>alochi = 0</code>，而求最小值时则要用<b>很大的</b>初始值：<code>eng_past = 101</code>（分数不超过 100——任何真实的分数都比它小）。</p></li>
+    <li><div class="st-title">出现几次？</div><p>重复 n 次：<code>for _ in range(n)</code>——不需要这个变量的值，所以用 <code>_</code>。</p></li>
+    <li><div class="st-title">累加器</div><p><code>jami = 0</code>、<code>alochi = 0</code>，而求最小值要用一个<b>较大的</b>初值：<code>eng_past = 101</code>（分数不超过 100，任何实际分数都比它小）。</p></li>
   </ol>
   <div class="w-py" id="py-2" data-title="示例 2：统计" data-stdin="5\n78\n92\n55\n100\n64" data-trace data-desc="第一行是 n，后面是各个分数。在 👣 模式下观察 eng_past 什么时候会被更新。">
   <script type="text/plain" class="kod">
@@ -765,7 +765,7 @@ print("A’lochilar:", alochi)
   </script></div>
 
   <h3>示例题 3。字符串中的数字</h3>
-  <p><b>条件：</b>输入一行文本（例如地址）。求其中数字的个数以及数字之和。</p>
+  <p><b>题目：</b>输入一行文本（例如一个地址）。求其中数字的个数以及这些数字之和。</p>
   <p>字符串是字符的序列，所以用 <code>for belgi in matn</code>。一个字符是不是数字——可以用 <code>belgi.isdigit()</code> 方法判断（或者用 <code>"0" &lt;= belgi &lt;= "9"</code>）。因为数字字符是字符串，所以要把 <code>int(belgi)</code> 加到和里。</p>
   <div class="w-trace" data-title="示例 3：分步讲解" data-stdin="Uy 25, xona 3">
   <script type="text/plain" class="kod">
@@ -781,7 +781,7 @@ print("Yig‘indisi:", yigindi)
   </script></div>
 
   <h3>示例题 4。银行存款（复利）</h3>
-  <p><b>条件：</b>把 S 苏姆以年利率 p% 存入银行。利息在每年年底加入本金，下一年的利息按<b>新的金额</b>计算。输出每年年底的金额。这是一道经典题目，用循环比用普通公式更容易理解。</p>
+  <p><b>题目：</b>将 S 苏姆按年利率 p% 存入银行。利息在每年年末计入，下一年的利息按<b>新的金额</b>计算。输出每年年末的金额。这是一道经典题目，用循环比直接套公式更好理解。</p>
   <div class="w-py" id="py-3" data-title="示例 4：存款" data-stdin="10000000\n20\n5" data-trace data-desc="输入金额、利率和年数。看看 1000 万在 5 年后会变成多少。然后把利率设为 0 试一试。">
   <script type="text/plain" class="kod">
 summa = int(input())
@@ -795,7 +795,7 @@ for yil in range(1, yillar + 1):
 
   <h3>测试题</h3>
   <div class="w-trials" data-title="先预测"><script type="application/json">
-  [{"t":"修改循环变量","task":"<pre class=\"code\">for i in range(3):\n    print(i)\n    i = 10</pre>","predict":{"q":"会输出什么？","o":["0, 1, 2（各占一行）","0 和 10","0（然后循环结束）","无限循环"],"a":0},"result":"<code>0</code><br><code>1</code><br><code>2</code>","why":"for 在每次迭代时都会用 range 中的下一个值重新覆盖 <code>i</code>。在循环中修改 <code>i</code> 不会影响迭代的次数。","more":"在这一点上，for 与 while 不同（下一课你会看到）。"},
+  [{"t":"修改循环变量","task":"<pre class=\"code\">for i in range(3):\n    print(i)\n    i = 10</pre>","predict":{"q":"会输出什么？","o":["0, 1, 2（各占一行）","0 和 10","0（然后循环结束）","死循环"],"a":0},"result":"<code>0</code><br><code>1</code><br><code>2</code>","why":"for 在每次迭代时都会用 range 中的下一个值重新覆盖 <code>i</code>。在循环中修改 <code>i</code> 不会影响迭代的次数。","more":"在这一点上，for 与 while 不同（下一课你会看到）。"},
    {"t":"循环内部的累加器","task":"<pre class=\"code\">for i in range(1, 4):\n    s = 0\n    s += i\nprint(s)</pre>","predict":{"q":"结果是？","o":["6","3","0","1"],"a":1},"result":"<code>3</code>","why":"每次迭代时 <code>s</code> 都会重新回到 0；最后一次迭代是 0 + 3 = 3。","more":"累加器要在循环之前创建。"},
    {"t":"空的 range","task":"<pre class=\"code\">s = 100\nfor i in range(5, 2):\n    s += i\nprint(s)</pre>","predict":{"q":"结果是？","o":["100","107","112","错误"],"a":0},"result":"<code>100</code>","why":"<code>range(5, 2)</code> 是空的（步长为正，start &gt; stop），循环体一次也不会执行。","more":"要倒着数：<code>range(5, 2, -1)</code> → 5, 4, 3。"},
    {"t":"end parametri","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"结果是？","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"每次 print 结束时输出的不是换行而是“-”，最后的“!”也跟在同一行。","more":"要想去掉最后的短横线，需要使用 sep 或条件判断。"}]
@@ -970,7 +970,7 @@ print(f"{n}! = {f}")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level：银行卡校验器（Luhn 算法）</h3>
-    <p>在 Payme 或 Click 中输入卡号时，只要有一位数字写错，应用就会立刻提示“卡号不正确”——甚至不用向银行发送请求。这是 <b>Luhn 算法</b> 做到的：<span class="xp">+60 XP</span></p>
+    <p>在 Payme 或 Click 中输入银行卡号时，只要错一位数字，应用会立刻提示“卡号错误”，甚至无需向银行发送请求。这靠的是 <b>Luhn 算法</b>：<span class="xp">+60 XP</span></p>
     <ol class="num-list">
       <li>我们<b>从右往左</b>数数字。从右数第 2、4、6、……位上的数字要乘以 2。</li>
       <li>如果乘积大于 9，就减去 9（例如 7·2 = 14 → 5）。</li>
@@ -978,7 +978,7 @@ print(f"{n}! = {f}")
       <li>如果总和能被 10 整除——卡号正确。</li>
     </ol>
     <p><b>任务：</b>输入一个字符串。如果它不是恰好 16 位数字——输出 <code>Format xato</code>（格式错误）。否则按 Luhn 算法检查，输出 <code>Karta raqami to‘g‘ri</code>（卡号正确）或 <code>Karta raqami noto‘g‘ri</code>（卡号不正确）。<b>提示：</b>从左数（从 0 开始）第 <code>i</code> 位的数字，从右数是第 <code>16 − i</code> 位；如果 <code>(16 - i) % 2 == 0</code>——就乘以 2。<code>len(s)</code> 是字符串长度，<code>s.isdigit()</code> 判断是否全为数字。</p>
-    <div class="callout note"><span class="ct">提醒</span><p>测试中的数字只是为演示算法而编造的，并不是真实的银行卡。千万不要把真实的银行卡信息输入到陌生的程序中！</p></div>
+    <div class="callout note"><span class="ct">说明</span><p>测试中的数字只是为演示算法而编造的，并不是真实的银行卡。千万不要把真实的银行卡信息输入到陌生的程序中！</p></div>
     <div class="w-py" id="py-13" data-title="Luhn 校验器" data-stdin="4561261212345467" data-rows="16" data-trace>
     <script type="text/plain" class="kod">
 s = input()
@@ -1011,7 +1011,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"<code>for i in range(2, 20, 5): print(i, end=\" \")</code> 的结果是？","o":["2 7 12 17","2 7 12 17 22","5 10 15","2 5 10 15"],"a":0,"e":"从 2 开始，步长为 5，小于 20 的数：2, 7, 12, 17。"},
    {"q":"<code>p = 1</code>；<code>for i in range(1, 5): p *= 2</code>；p = ？","o":["16","8","32","10"],"a":0,"e":"循环执行 4 次：1·2·2·2·2 = 16。"},
    {"q":"如果不需要循环变量，建议用什么名字？","o":["_","i","x","None"],"a":0,"e":"<code>for _ in range(n):</code>——表示“我不需要这个值”的约定。"},
@@ -1052,7 +1052,7 @@ else:
    "把输入的单词中的每个字母都重复两次，得到新单词（\"ota\" → \"oottaa\"），并统计大写字母的个数。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序给出正确的结果（用 3 个测试证明）</td><td>2</td></tr>
     <tr><td>range 的边界和累加器选择正确</td><td>1.5</td></tr>
     <tr><td>“三个问题”的注释和变量名有意义</td><td>1</td></tr>
@@ -1063,13 +1063,13 @@ else:
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>三个问题</b>什么在重复？重复几次？结果累积在哪里？</div>
+    <div><b>三个问题</b>什么在重复？重复几次？结果累积到哪里？</div>
     <div><b>range</b>start 包含，stop 不包含；“从 1 到 n” = range(1, n + 1)。</div>
     <div><b>累加器</b>求和 0，求积 1，计数 0——都在循环之前初始化。</div>
     <div><b>最大 / 最小值</b>用第一个值开始——对负数也能正确运行。</div>
     <div><b>循环中的 input</b>读入 n 个值并立即处理。</div>
     <div><b>遍历字符串的 for</b>每个字符都是 str；需要数字时用 int(belgi)。</div>
-    <div><b>格式化</b>{x:3}——宽度，{x:.2f}——精度，{x:,}——千位分隔符。</div>
+    <div><b>格式化</b>{x:3} 指定宽度，{x:.2f} 指定精度，{x:,} 添加千位分隔符。</div>
   </div>
 </section>
 <section class="final" id="natija">

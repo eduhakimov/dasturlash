@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Lecture 11</b></span>
     <span class="chip">⏱ <b>4 academic hours (160 minutes)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · runs in the browser</span>
-    <span class="chip">⚡ We draw pictures with code</span>
+    <span class="chip">⚡ Drawing pictures with code</span>
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the concepts of graphic object, pixel, screen size (resolution), RGB color and HEX code with examples</li><li>tell the turtle coordinate system (center is (0, 0), y points up) from the screen coordinate system (top-left corner is (0, 0), y points down) and convert a point from one to the other</li><li>describe the difference between vector and raster graphics, and their advantages and disadvantages</li><li>draw polygons, stars, spirals, flowers and flags using turtle commands (forward, left, goto, circle, color, begin_fill, write) and the for loop</li><li>draw a complex picture in parts using several Turtle() objects and functions</li><li>explain the structure of a pygame program (init, set_mode, game loop: events → update → draw → flip, FPS) and run it on your own computer</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a graphic object</li><li>Drawing graphic objects with the turtle library</li><li>Creating graphic objects with Pygame</li></ol></div></div><div class="pyto"><p>Today I turn into a turtle 🐢. Press ▶ in the Turtle blocks and the picture is drawn below the code. Change the numbers (angle, length, color) and press again: the fastest way to learn graphics is <b>experiment</b>.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concepts of graphic object, pixel, screen size (resolution), RGB color and HEX code with examples</li><li>tell the turtle coordinate system (center is (0, 0), y points up) from the screen coordinate system (top-left corner is (0, 0), y points down) and convert a point from one to the other</li><li>describe the difference between vector and raster graphics, and their advantages and disadvantages</li><li>draw polygons, stars, spirals, flowers and flags using turtle commands (forward, left, goto, circle, color, begin_fill, write) and the for loop</li><li>draw a complex picture in parts using several Turtle() objects and functions</li><li>explain the structure of a pygame program (init, set_mode, game loop: events → update → draw → flip, FPS) and run it on your own computer</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a graphic object</li><li>Drawing graphic objects with the turtle library</li><li>Creating graphic objects with Pygame</li></ol></div></div><div class="pyto"><p>Today I turn into a turtle 🐢. Press ▶ in the Turtle blocks and the picture is drawn below the code. Change the numbers (angle, length, color) and press again: the fastest way to learn graphics is <b>experiment</b>.</p></div></section>
 <div class="hook"><b class="q">How many "dots" are on your phone screen?</b><p>A typical smartphone screen is 1080 × 2400, which means <b>more than 2.5 million</b> tiny colored dots (pixels). In every frame, 60 times a second, the processor tells each of them "which color should you light up?". The same thing happens when you scroll the Instagram feed or when a hero runs in a game. Today we take hold of the key to this magic: in Python <b>we draw by ourselves</b>.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -662,9 +662,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <section class="sec" data-toc="The concept of a graphic object" data-sub="Topic 11.1">
   <h2>The concept of a graphic object</h2>
   <p class="lead-p">Computer graphics is the field of creating, storing and modifying images with a computer. Its smallest "brick" is the <b>graphic object</b>.</p>
-  <div class="callout def"><span class="ct">Definition</span><p>A <strong>graphic object</strong> is an element displayed on the screen that has its own <b>properties</b> (coordinates, size, color, line thickness, visibility). A point, line, rectangle, circle, polygon, text, image and a game character are all graphic objects. A program <b>creates</b> them, <b>changes</b> their properties (moves, colors, rotates) and <b>draws</b> them.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>graphic object</strong> is an element shown on the screen that has its own <b>properties</b> (coordinates, size, colour, line width, visibility). A point, a line, a rectangle, a circle, a polygon, text, an image and a game character are all graphic objects. A program <b>creates</b> them, <b>changes</b> their properties (moves, colours, rotates) and <b>draws</b> them.</p></div>
   <div class="grid c3">
-    <div class="feature"><div class="ic">📍</div><h4>Where?</h4><p>Coordinates: <code>(x, y)</code>. For example, the center of a circle is <code>(120, 80)</code>.</p></div>
+    <div class="feature"><div class="ic">📍</div><h4>Where is it?</h4><p>Coordinates: <code>(x, y)</code>. For example, the center of a circle is <code>(120, 80)</code>.</p></div>
     <div class="feature"><div class="ic">📏</div><h4>How big?</h4><p>Size: radius, width, height, line thickness (<code>pensize</code>).</p></div>
     <div class="feature"><div class="ic">🎨</div><h4>What color?</h4><p>Line color and fill color: <code>"red"</code>, <code>(255, 0, 0)</code>, <code>"#FF0000"</code>.</p></div>
   </div>
@@ -944,7 +944,7 @@ t.forward(100)
 
 turtle.done()           # oynani ochiq qoldirish
   </script></div>
-  <p>Note: <code>t = turtle.Turtle()</code> is <b>creating an object</b>. <code>t</code> is a graphic object; it has properties (position, heading, color, thickness) and methods (<code>forward</code>, <code>left</code>, …). This is the simplest form of object-oriented programming (OOP).</p>
+  <p>Note that <code>t = turtle.Turtle()</code> is <b>creating an object</b>. <code>t</code> is a graphic object: it has properties (position, heading, colour, width) and methods (<code>forward</code>, <code>left</code>, …). This is the simplest form of object-oriented programming (OOP).</p>
 
   <h3>Basic commands</h3>
   <div class="table-wrap"><div class="cap">Table 11.5. The most commonly used commands of the turtle library</div>
@@ -1420,7 +1420,7 @@ pygame.quit()                                  <span class="tc"># 4. Finish</spa
   <div class="table-wrap"><div class="cap">Table 11.6. The main functions of the pygame.draw module</div>
   <table><thead><tr><th>Function</th><th>What it draws</th><th>Example</th></tr></thead><tbody>
     <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>a rectangle; (x, y) is the top-left corner</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
-    <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>a circle; (x, y) is the <b>center</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
+    <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>circle; (x, y) is the <b>centre</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
     <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>a line segment</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
     <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>a polygon</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
     <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>an ellipse inscribed in a rectangle</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
@@ -1552,7 +1552,7 @@ pygame.quit()</pre>
   <table><thead><tr><th>Criterion</th><th>turtle</th><th>pygame</th><th>tkinter Canvas</th></tr></thead><tbody>
     <tr><td>Installation</td><td>standard (no installation needed)</td><td><code>pip install pygame</code></td><td>standard</td></tr>
     <tr><td>Coordinates</td><td>(0, 0) at the center, y ↑</td><td>(0, 0) at the top-left, y ↓</td><td>(0, 0) at the top-left, y ↓</td></tr>
-    <tr><td>Speed</td><td>slow</td><td>fast (60+ frames per second)</td><td>average</td></tr>
+    <tr><td>Speed</td><td>slow</td><td>fast (60+ frames per second)</td><td>medium</td></tr>
     <tr><td>For whom / for what</td><td>learning, geometric patterns, fractals</td><td>2D games, simulations, multimedia</td><td>a chart or drawing inside an application (within a GUI)</td></tr>
     <tr><td>Main idea</td><td>the turtle's heading and movement</td><td>the game loop, Surface, events</td><td>objects inside a widget</td></tr>
   </tbody></table></div>
@@ -1563,8 +1563,8 @@ pygame.quit()</pre>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
-  <div class="table-wrap"><table><thead><tr><th>Error</th><th>Result</th><th>Fixing errors</th></tr></thead><tbody>
-    <tr><td>Naming the file <code>turtle.py</code> or <code>pygame.py</code></td><td>AttributeError: module has no attribute …</td><td>Give the file another name and delete the <code>turtle.pyc</code>/<code>__pycache__</code> next to it</td></tr>
+  <div class="table-wrap"><table><thead><tr><th>Error</th><th>Result</th><th>Fix</th></tr></thead><tbody>
+    <tr><td>Naming your file <code>turtle.py</code> or <code>pygame.py</code></td><td>AttributeError: module has no attribute …</td><td>Give the file another name and delete the <code>turtle.pyc</code>/<code>__pycache__</code> next to it</td></tr>
     <tr><td><code>t.begin_fill</code> (without parentheses)</td><td>no error appears, but the shape is not filled</td><td><code>t.begin_fill()</code> — parentheses are required to call a function</td></tr>
     <tr><td><code>end_fill()</code> forgotten</td><td>the shape is not filled</td><td><code>end_fill()</code> after the closed shape is drawn</td></tr>
     <tr><td>Turning by the interior angle in a polygon: <code>left(120)</code> for a hexagon</td><td>a triangle is drawn</td><td>turn = <code>360 / n</code> = 60</td></tr>
@@ -1619,7 +1619,7 @@ turtle.done()
     <li>Pygame game loop: events → update → draw → <code>flip()</code> → <code>tick(FPS)</code>.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">🎮</span><b>Games</b>Every character, bullet and coin is a graphic object with coordinates, a size and an image; the game loop redraws them 60 times per second.</div>
+    <div><span class="e">🎮</span><b>Games</b>Every character, bullet and coin is a graphic object with coordinates, a size and an image; the game loop redraws them 60 times a second.</div>
     <div><span class="e">🗺️</span><b>Yandex Maps, Google Maps</b>Roads and buildings arrive in vector form, so they stay sharp even when you zoom in.</div>
     <div><span class="e">📊</span><b>Reports</b>The expense chart in a banking app is the "big brother" of the bar chart we drew in turtle.</div>
     <div><span class="e">🏭</span><b>Manufacturing</b>On the operator screen of automation systems (SCADA), pipes, sensors and tanks are drawn as graphic objects, and their color changes depending on their state.</div>
@@ -1738,7 +1738,7 @@ turtle.done()
     <details class="qa"><summary>The differences between raster and vector graphics, and where they are used.</summary><p>Raster stores pixels (photos, PNG/JPG) and gets blurry when enlarged. Vector stores formulas (logos, fonts, SVG/PDF) and stays sharp at any size.</p></details>
     <details class="qa"><summary>How is a regular n-gon drawn in turtle? Why is the turn 360 / n?</summary><p><code>for i in range(n): t.forward(a); t.left(360 / n)</code>. When walking around the shape, the turtle turns 360° in total, divided equally among the n vertices (the exterior angle).</p></details>
     <details class="qa"><summary>How are penup(), pendown() and goto() used together?</summary><p>To move to another place without leaving a trail: <code>penup()</code> → <code>goto(x, y)</code> → <code>pendown()</code>. Otherwise goto also draws a line.</p></details>
-    <details class="qa"><summary>How is a shape filled? How are colors specified?</summary><p><code>color(chiziq, ichki)</code> or <code>fillcolor()</code>, then <code>begin_fill()</code> … closed shape … <code>end_fill()</code>. A color is given by a name, HEX or an (r, g, b) tuple (<code>colormode(255)</code> for 0–255).</p></details>
+    <details class="qa"><summary>How is a shape filled? How are colors specified?</summary><p><code>color(chiziq, ichki)</code> or <code>fillcolor()</code>, then <code>begin_fill()</code> … closed shape … <code>end_fill()</code>. A colour is given by name, HEX code or an (r, g, b) tuple (for 0–255 use <code>colormode(255)</code>).</p></details>
     <details class="qa"><summary>Describe the basic structure (skeleton) of a Pygame program.</summary><p><code>pygame.init()</code> → <code>set_mode()</code> → game loop: read events (<code>event.get()</code>, QUIT), update the state, <code>fill()</code> and draw, <code>display.flip()</code>, <code>clock.tick(FPS)</code> → <code>pygame.quit()</code>.</p></details>
     <details class="qa"><summary>What is FPS and how is it controlled in pygame?</summary><p>The number of frames per second. <code>soat = pygame.time.Clock()</code> and <code>soat.tick(60)</code> in the loop: it does not exceed 60 FPS; the game speed does not depend on the computer.</p></details>
   </div>

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "py", "title": "用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形", "lead": "在讲座中你认识了小乌龟——现在我们让它<b>动起来</b>。今天你要绘制快递员的路线，用命令控制机器人，计算钟表指针的角度，制作国际象棋棋盘和柱状图。每幅图背后都有确切的几何知识——所以很多作业中，计算机会自动检查结果。", "duration": "2 个学时（80 分钟）", "goals": ["你能够创建 Turtle() 对象，并在程序运行过程中控制它们的属性（位置、方向、颜色、粗细）", "你能够借助 goto、setheading、distance、xcor/ycor、heading 等命令处理坐标和角度", "你能够计算正多边形的角度、周长和面积，并用 turtle 把它画出来", "你能够把重复出现的图形（正方形、圆、多边形）提取成函数，并用它们拼出复杂的图案", "你能够用嵌套循环绘制网格（国际象棋棋盘），并根据数据绘制图表", "你能够在 tkinter Canvas 上用屏幕坐标绘制简单图形"], "plan": ["用 Python 创建和控制图形对象", "借助 turtle 或其他图形库创建几何图形"], "file": "20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "py", "title": "用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形", "lead": "在讲座中你认识了小乌龟——现在我们让它<b>动起来</b>。今天你要绘制快递员的路线，用命令控制机器人，计算钟表指针的角度，制作国际象棋棋盘和柱状图。每幅图背后都有确切的几何知识——所以很多作业中，计算机会自动检查结果。", "duration": "2 个学时（80 分钟）", "goals": ["创建 Turtle() 对象，并在程序运行过程中控制它们的属性（位置、方向、颜色、粗细）", "借助 goto、setheading、distance、xcor/ycor、heading 等命令处理坐标和角度", "计算正多边形的角度、周长和面积，并用 turtle 把它画出来", "把重复出现的图形（正方形、圆、多边形）提取成函数，并用它们拼出复杂的图案", "用嵌套循环绘制网格（国际象棋棋盘），并根据数据绘制图表", "在 tkinter Canvas 上用屏幕坐标绘制简单图形"], "plan": ["用 Python 创建和控制图形对象", "借助 turtle 或其他图形库创建几何图形"], "file": "20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -635,12 +635,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">20</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够创建 Turtle() 对象，并在程序运行过程中控制它们的属性（位置、方向、颜色、粗细）</li><li>你能够借助 goto、setheading、distance、xcor/ycor、heading 等命令处理坐标和角度</li><li>你能够计算正多边形的角度、周长和面积，并用 turtle 把它画出来</li><li>你能够把重复出现的图形（正方形、圆、多边形）提取成函数，并用它们拼出复杂的图案</li><li>你能够用嵌套循环绘制网格（国际象棋棋盘），并根据数据绘制图表</li><li>你能够在 tkinter Canvas 上用屏幕坐标绘制简单图形</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 Python 创建和控制图形对象</li><li>借助 turtle 或其他图形库创建几何图形</li></ol></div></div><div class="pyto"><p>今天大多数 turtle 代码块都有两个结果：<b>图形</b>（点击 ▶）和<b>文字</b>（🧪 检查会测试它）。先看图，再运行测试——两者都要正确！</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>创建 Turtle() 对象，并在程序运行过程中控制它们的属性（位置、方向、颜色、粗细）</li><li>借助 goto、setheading、distance、xcor/ycor、heading 等命令处理坐标和角度</li><li>计算正多边形的角度、周长和面积，并用 turtle 把它画出来</li><li>把重复出现的图形（正方形、圆、多边形）提取成函数，并用它们拼出复杂的图案</li><li>用嵌套循环绘制网格（国际象棋棋盘），并根据数据绘制图表</li><li>在 tkinter Canvas 上用屏幕坐标绘制简单图形</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 Python 创建和控制图形对象</li><li>借助 turtle 或其他图形库创建几何图形</li></ol></div></div><div class="pyto"><p>今天大多数 turtle 代码块有两种结果：<b>图形</b>（点击 ▶）和<b>文本</b>（由 🧪 检查来测试）。先看图形，再运行测试，两者都要正确！</p></div></section>
 <div class="hook"><b class="q">快递员应用是如何在地图上画出路线的？</b><p>Uzum 或 Yandex Eda 的快递员接单时，应用会在地图上画一条连接各点的线，并标出“2,4 km”这样的距离。这就是图形对象（点、线、文字）加上简单的几何（两点之间的距离）。今天你要用 turtle 做同样的事，然后再做机器人、钟表、国际象棋棋盘和图表。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Turtle() 对象","d":"<code>t = turtle.Turtle()</code> ——一个图形对象，有属性（位置、方向、颜色）和方法（forward、left……）。"},
    {"t":"状态（state）","d":"对象当前的属性：<code>t.position()</code>、<code>t.heading()</code>、<code>t.pencolor()</code>、<code>t.isdown()</code>。"},
@@ -659,7 +659,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">实践课之前，我们把第 11 讲中最需要的内容汇总到一起。</p>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">Turtle 画布（本教材中）</h4><p style="margin:0">480 × 360。中心为 (0, 0)；x：−240…240，y：−180…180。初始方向为 0°（向右）。<code>left</code> ——逆时针转动。</p></div>
-    <div class="card"><h4 style="margin-top:0">tkinter Canvas 与 pygame</h4><p style="margin:0">(0, 0) 是左上角，y 向<b>下</b>增大。图形由两个角点给出：<code>(x1, y1, x2, y2)</code>。</p></div>
+    <div class="card"><h4 style="margin-top:0">tkinter Canvas 与 pygame</h4><p style="margin:0">(0, 0) 是左上角，y 值<b>向下</b>增大。图形由两个对角顶点确定：<code>(x1, y1, x2, y2)</code>。</p></div>
   </div>
   <div class="table-wrap"><div class="cap">表 20.1。实践课中需要的公式</div>
   <table><thead><tr><th>内容</th><th>公式</th><th>Python</th></tr></thead><tbody>
@@ -1263,7 +1263,7 @@ oyna.mainloop()
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>症状</th><th>纠正方法</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>症状</th><th>改正方法</th></tr></thead><tbody>
     <tr><td>函数里没有 <code>setheading(0)</code></td><td>第二个图形画歪了</td><td>每个图形开始时都要恢复方向</td></tr>
     <tr><td><code>goto</code> 之前没有 <code>penup()</code></td><td>图形之间出现多余的线</td><td><code>penup() → goto() → pendown()</code></td></tr>
     <tr><td>从 <code>goto(x, y)</code> 开始画圆</td><td>圆出现在圆心上方 r 处</td><td><code>goto(x, y - r)</code></td></tr>
@@ -1399,7 +1399,7 @@ turtle.done()
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"乌龟在 (0, 0)。<code>t.distance(-30, 40)</code> 返回什么？","o":["50.0","10.0","70.0","−50.0"],"a":0,"e":"√(30² + 40²) = 50。距离永远不会是负数。"},
    {"q":"6:00 时，时针的角度（从 12 点起顺时针）是多少？","o":["180°","90°","360°","60°"],"a":0,"e":"6 · 30 = 180°."},
    {"q":"要画一个圆心为 (0, 0)、半径为 50 的圆，乌龟应该从哪里、朝哪个方向开始 <code>circle(50)</code>？","o":["从 (0, −50) 出发，朝向 0°","从 (0, 0) 出发，朝向 0°","从 (50, 0) 出发，朝向 90°","从 (0, 50) 出发，朝向 0°"],"a":0,"e":"圆心位于乌龟的左侧，距离为 r。"},
@@ -1429,7 +1429,7 @@ turtle.done()
   ["从一个点出发，画出 n 个（由输入给定）正多边形（3…n 边形）；输出每个多边形的内角。","画 k 个以 (0, 0) 为圆心的同心圆（靶标），颜色交替；输出圆周总长（2πr 之和）。","红绿灯：根据输入的状态（红 / 黄 / 绿），只有对应的灯亮，其余为灰色；输出灯与灯之间的距离。","指针式钟表：根据输入的时间画出时针、分针和秒针；输出时针与分针之间的夹角。","n × m 的国际象棋棋盘（矩形）：输出黑格和白格的数量。","机器人路线：执行命令列表，输出走过的路径总长度。","三角形：输入三个顶点的坐标；画出三角形，输出周长和面积（海伦公式）。","Uzum Market 快递员：输入 5 个地址；画出路线并输出最长的一段。","图表：输入 7 天的步数；输出柱状图和平均步数。","玫瑰花饰：输入 n（图形个数）；画 n 个正方形，每次旋转 360 / n，输出转角。","城市：k 栋高度不同的楼房（来自列表）和窗户；输出最高楼房的编号。","在 tkinter Canvas 上用 create_oval 画出方案 2 中的靶标；输出每个圆的 (x1, y1, x2, y2) 坐标。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>图形符合题目要求并且能放入画布，程序运行无错误</td><td>2</td></tr>
     <tr><td>计算结果正确（已用多组输入验证）</td><td>1</td></tr>
     <tr><td>至少有 2 个图形函数，并恰当地使用了循环和列表</td><td>1</td></tr>
@@ -1441,7 +1441,7 @@ turtle.done()
   <h2>小结</h2>
   <div class="takeaways">
     <div><b>对象状态</b>position、heading、distance、towards——向对象询问；输出结果时用 round()。</div>
-    <div><b>控制</b>goto、setheading、left/right、color、pensize——改变状态。</div>
+    <div><b>控制</b>goto、setheading、left/right、color、pensize 用于改变状态。</div>
     <div><b>角度</b>转角 360 / n，内角 180 − 360 / n；钟表上方向 = 90 − 角度。</div>
     <div><b>图形函数</b>penup → goto → setheading(0) → pendown → fill；用 return 返回计算结果。</div>
     <div><b>嵌套循环</b>网格和棋盘：索引 i、j，(i + j) % 2。</div>

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "py", "title": "引入并使用 Python 库。使用 math、random、datetime 等标准模块", "lead": "离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——<b>math</b>、<b>random</b>、<b>datetime</b> 和 <b>statistics</b>——几行代码就能回答这些问题。今天我们要把它们用到实际中，让它们“听我们的话”。", "duration": "2 个学时（80 分钟）", "goals": ["你能够根据题目选择并运用各种 import 导入模块的方式", "你能够借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题", "你能够借助 statistics 模块计算平均数、中位数和众数", "你能够解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果", "你能够借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几", "你能够把多个模块结合起来，编写出贴近生活的程序（考试日程表）"], "plan": ["引入并使用 Python 库", "使用 math、random、datetime 等标准模块"], "file": "17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "py", "title": "引入并使用 Python 库。使用 math、random、datetime 等标准模块", "lead": "离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——<b>math</b>、<b>random</b>、<b>datetime</b> 和 <b>statistics</b>——几行代码就能回答这些问题。今天我们要把它们用到实际中，让它们“听我们的话”。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目选择并运用各种 import 导入模块的方式", "借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题", "借助 statistics 模块计算平均数、中位数和众数", "解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果", "借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几", "把多个模块结合起来，编写出贴近生活的程序（考试日程表）"], "plan": ["引入并使用 Python 库", "使用 math、random、datetime 等标准模块"], "file": "17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 17</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 模块——超能力</span>
+    <span class="chip">⚡ 模块就是超能力</span>
   </div>
   <div class="num">17</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够根据题目选择并运用各种 import 导入模块的方式</li><li>你能够借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题</li><li>你能够借助 statistics 模块计算平均数、中位数和众数</li><li>你能够解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果</li><li>你能够借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几</li><li>你能够把多个模块结合起来，编写出贴近生活的程序（考试日程表）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>引入并使用 Python 库</li><li>使用 math、random、datetime 等标准模块</li></ol></div></div><div class="pyto"><p>使用随机数时别忘了 <code>random.seed(…)</code>：它能让“随机”变得可重复——测试和游戏的“回放”靠的就是它。输入日期时，请始终使用 <code>YYYY-MM-DD</code> 格式：<code>2026-11-28</code>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据题目选择并运用各种 import 导入模块的方式</li><li>借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题</li><li>借助 statistics 模块计算平均数、中位数和众数</li><li>解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果</li><li>借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几</li><li>把多个模块结合起来，编写出贴近生活的程序（考试日程表）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>引入并使用 Python 库</li><li>使用 math、random、datetime 等标准模块</li></ol></div></div><div class="pyto"><p>使用随机数时别忘了 <code>random.seed(…)</code>：它能让“随机”变得可重复——测试和游戏的“回放”靠的就是它。输入日期时，请始终使用 <code>YYYY-MM-DD</code> 格式：<code>2026-11-28</code>。</p></div></section>
 <div class="hook"><b class="q">你的手机是怎么记住你的生日的？</b><p>日历应用会说“Aziz 就要满 19 岁了 🎂”，Telegram 会写“3 天前在线”，而游戏每次都会“随机”生成一张新地图。这一切的背后，是处理日期时间和随机数的模块。在 Python 里它们都是现成的：只要一个 <code>import</code>，你也就拥有了这些超能力。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -691,7 +691,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
       </tbody></table></div>
     </div>
     <div class="tab" data-label="statistics">
-      <div class="table-wrap"><table><thead><tr><th>函数</th><th>作用</th><th>针对 <code>[5, 4, 4, 3, 5, 5]</code></th></tr></thead><tbody>
+      <div class="table-wrap"><table><thead><tr><th>函数</th><th>作用</th><th>对于 <code>[5, 4, 4, 3, 5, 5]</code></th></tr></thead><tbody>
         <tr><td><code>mean</code></td><td>算术平均数</td><td>4.333…</td></tr>
         <tr><td><code>median</code></td><td>排序后位于中间的值</td><td>4.5</td></tr>
         <tr><td><code>mode</code></td><td>出现次数最多的值</td><td>5</td></tr>
@@ -727,7 +727,7 @@ print("4 kishilik guruhlar:", ceil(n / 4))
    {"t":"日期之差","task":"<pre class=\"code\">from datetime import date\nfarq = date(2027, 1, 1) - date(2026, 11, 28)\nprint(farq)\nprint(farq.days)</pre>","predict":{"q":"第二行会输出什么？","o":["34","35","1 个月零 4 天","错误"],"a":0},"result":"<code>34 days, 0:00:00</code><br><code>34</code>","why":"日期之差是一个 <code>timedelta</code> 对象。纯粹的天数在它的 <code>.days</code> 属性里。11 月还剩 2 天（11 月 30 日）：2 + 31 + 1 = 34。"},
    {"t":"整除还是 ceil？","task":"<pre class=\"code\">import math\nprint(17 // 4, math.ceil(17 / 4))</pre>","predict":{"q":"结果是？","o":["4 4","4 5","5 5","4.25 5"],"a":1},"result":"<code>4 5</code>","why":"要让 17 个人坐上每辆坐 4 人的出租车，需要 5 辆——这时 <code>ceil</code> 是对的，而 <code>//</code> 会少算一辆。"}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="实验室" data-rows="6">
+  <div class="w-py" id="py-2" data-title="实验" data-rows="6">
   <script type="text/plain" class="kod">
 import random
 r = [1, 2, 3]
@@ -936,7 +936,7 @@ print(f"Yangi yilgacha {kun} kun ({hafta} hafta {qoldiq} kun)")
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>修正</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>改正方法</th></tr></thead><tbody>
     <tr><td><code>NameError: name 'date' is not defined</code></td><td>写了 <code>import datetime</code>，却直接使用了 <code>date</code></td><td><code>from datetime import date</code></td></tr>
     <tr><td>输出了 <code>34 days, 0:00:00</code></td><td>直接输出了 timedelta 本身</td><td><code>.days</code></td></tr>
     <tr><td><code>ValueError: Invalid isoformat string</code></td><td>日期输入成了“28.11.2026”的形式</td><td>ISO：“2026-11-28”或者 <code>datetime.strptime</code></td></tr>
@@ -1031,7 +1031,7 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary><code>import datetime</code> 和 <code>from datetime import date</code> 有什么区别？</summary><p>前者引入的是模块名——要写成 <code>datetime.date(…)</code>；后者直接引入 <code>date</code> 类——写成 <code>date(…)</code>。</p></details>
+    <details class="qa"><summary><code>import datetime</code> 和 <code>from datetime import date</code> 有什么区别？</summary><p>第一种引入的是模块名，要写成 <code>datetime.date(…)</code>；第二种直接引入 <code>date</code> 类，写 <code>date(…)</code> 即可。</p></details>
     <details class="qa"><summary>math.comb 和 math.perm 有什么区别？</summary><p>comb——顺序无关的选择（配对、分组）；perm——顺序有关（班长和副班长、奖牌）。</p></details>
     <details class="qa"><summary>什么是伪随机数？seed 有什么用？</summary><p>伪随机数是按公式生成的、看起来像随机的数。Seed 是起点；相同的 seed 会给出相同的序列——用于测试、游戏的“回放”，以及科学实验的重复。</p></details>
     <details class="qa"><summary>random.choice、shuffle 和 sample 有什么区别？</summary><p>choice——返回一个元素；shuffle——原地打乱列表（返回 None）；sample——返回由不重复的 k 个元素组成的新列表。</p></details>
@@ -1049,7 +1049,7 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
   ["彩票：用 <code>random.sample</code> 从 1–49 中取 6 个数（seed 由输入给出），并确定与用户输入的数字有几个相同。","生日：输出距离下一个生日还有多少天，以及那一天是星期几。","数学测验生成器：用 seed 生成 5 道随机算式（a + b、a × b），检查答案并打分。","统计：10 次气温测量——平均数、中位数、最热和最冷的一天、标准差。","贷款还款表：从起始日期开始，输出每个月的还款日期（用 timedelta 或加月份）以及剩余本金。","密码生成器：用 <code>random</code> 和 <code>string</code> 生成长度由输入给出的密码（带 seed），并评估它们的强度。","值日表：把学生名单打乱，从给定日期开始为每一天安排一位值日生（跳过星期日）。","几何：给定坐标的三角形的边长（<code>math.dist</code>）、周长、面积和各个角（<code>math.acos</code>、<code>math.degrees</code>）。","体育：跑步成绩（秒）——平均、最好、最差，以及以 km/h 计的速度；按日期显示进步情况。","抛硬币模拟：用 seed 抛 1000 次硬币，求“gerb”（国徽面，即正面）出现的频率和最长连续相同结果的长度。","图书馆：根据借书日期和还书日期，计算逾期的天数和罚款（每天 1000 苏姆）。","斋月/假期计算器：根据给定的起始日期和持续时间，求结束日期和工作日（星期一至星期六）的天数。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误，并给出正确结果（至少用 3 组不同的输入测试过）</td><td>2</td></tr>
     <tr><td>至少恰当地导入并使用了两个标准模块</td><td>1</td></tr>
     <tr><td>结果可重复：random——带 seed，日期——通过输入给出</td><td>1</td></tr>

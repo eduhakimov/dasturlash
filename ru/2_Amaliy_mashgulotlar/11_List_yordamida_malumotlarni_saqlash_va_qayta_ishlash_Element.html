@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "Хранение и обработка данных с помощью list. Добавление, удаление, поиск и сортировка элементов", "lead": "Сегодня вы поработаете со списками «руками»: выведете статистику по оценкам группы, будете управлять плейлистом, смоделируете очередь и напишете свой первый <b>алгоритм сортировки</b>. Каждое задание проверяется автоматическими тестами.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете создать список чисел из введённой строки и вычислить статистику с помощью sum, max, min, len", "вы сможете обходить список циклом, подсчитывать элементы по условию и собирать их в новый список", "вы сможете без ошибок добавлять и удалять элементы с помощью append, insert, remove, pop", "вы сможете решать задачи поиска и определения позиции с помощью in, index, count", "вы сможете сортировать с помощью sort, sorted, reverse и объяснять алгоритм пузырьковой сортировки", "вы сможете находить и исправлять типичные ошибки при работе со списками (sort() → None, удаление внутри цикла)"], "plan": ["Хранение и обработка данных с помощью списка (list)", "Добавление, удаление, поиск и сортировка элементов"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "py", "title": "Хранение и обработка данных с помощью list. Добавление, удаление, поиск и сортировка элементов", "lead": "Сегодня вы поработаете со списками «руками»: выведете статистику по оценкам группы, будете управлять плейлистом, смоделируете очередь и напишете свой первый <b>алгоритм сортировки</b>. Каждое задание проверяется автоматическими тестами.", "duration": "2 академических часа (80 минут)", "goals": ["создать список чисел из введённой строки и вычислить статистику с помощью sum, max, min, len", "обходить список циклом, подсчитывать элементы по условию и собирать их в новый список", "без ошибок добавлять и удалять элементы с помощью append, insert, remove, pop", "решать задачи поиска и определения позиции с помощью in, index, count", "сортировать с помощью sort, sorted, reverse и объяснять алгоритм пузырьковой сортировки", "находить и исправлять типичные ошибки при работе со списками (sort() → None, удаление внутри цикла)"], "plan": ["Хранение и обработка данных с помощью списка (list)", "Добавление, удаление, поиск и сортировка элементов"], "file": "11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -635,8 +635,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете создать список чисел из введённой строки и вычислить статистику с помощью sum, max, min, len</li><li>вы сможете обходить список циклом, подсчитывать элементы по условию и собирать их в новый список</li><li>вы сможете без ошибок добавлять и удалять элементы с помощью append, insert, remove, pop</li><li>вы сможете решать задачи поиска и определения позиции с помощью in, index, count</li><li>вы сможете сортировать с помощью sort, sorted, reverse и объяснять алгоритм пузырьковой сортировки</li><li>вы сможете находить и исправлять типичные ошибки при работе со списками (sort() → None, удаление внутри цикла)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Хранение и обработка данных с помощью списка (list)</li><li>Добавление, удаление, поиск и сортировка элементов</li></ol></div></div><div class="pyto"><p>В каждом задании сначала прочитайте <b>формат ввода</b>: числа вводятся в одну строку или каждое на отдельной строке? Половина ошибок происходит именно отсюда.</p></div></section>
-<div class="hook"><b class="q">Сколько сообщений в вашем «Избранном» в Telegram?</b><p>Внутри каждого приложения живут тысячи списков: корзина в Uzum Market, история платежей в Click, подписчики в Instagram. Приложение <b>добавляет</b> в них элементы, <b>удаляет</b>, <b>ищет</b> нужные и <b>сортирует</b> (например, «сначала дешёвые»). Сегодня вы выполните именно эти четыре операции в Python своими руками.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>создать список чисел из введённой строки и вычислить статистику с помощью sum, max, min, len</li><li>обходить список циклом, подсчитывать элементы по условию и собирать их в новый список</li><li>без ошибок добавлять и удалять элементы с помощью append, insert, remove, pop</li><li>решать задачи поиска и определения позиции с помощью in, index, count</li><li>сортировать с помощью sort, sorted, reverse и объяснять алгоритм пузырьковой сортировки</li><li>находить и исправлять типичные ошибки при работе со списками (sort() → None, удаление внутри цикла)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Хранение и обработка данных с помощью списка (list)</li><li>Добавление, удаление, поиск и сортировка элементов</li></ol></div></div><div class="pyto"><p>В каждом задании сначала прочитайте <b>формат ввода</b>: числа вводятся в одну строку или каждое на отдельной строке? Половина ошибок происходит именно отсюда.</p></div></section>
+<div class="hook"><b class="q">Сколько сообщений в вашем «Избранном» в Telegram?</b><p>Внутри каждого приложения живут тысячи списков: корзина в Uzum Market, история платежей в Click, подписчики в Instagram. Приложение <b>добавляет</b> в них элементы, <b>удаляет</b>, <b>ищет</b> нужный и <b>сортирует</b> (например, «сначала дешёвые»). Сегодня вы своими руками выполните в Python именно эти четыре операции.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
@@ -699,7 +699,7 @@ print(f"O‘rtachadan yuqori: {yuqori} ta")
   </script></div>
 
   <h3>Без готовых функций: наибольшее найдём сами</h3>
-  <p>Важно понимать, что происходит внутри <code>max()</code> — на собеседованиях часто просят «найдите без max()». Идея: берём первый элемент как «пока наибольший» и сравниваем с ним остальные. Если запоминать и индекс, мы узнаем, <b>где</b> стоит наибольший элемент.</p>
+  <p>Важно понимать, что происходит внутри <code>max()</code>: на собеседованиях часто просят «найти без max()». Идея: считаем первый элемент «пока что самым большим» и сравниваем с ним остальные. Если запоминать ещё и индекс, мы будем знать, <b>где</b> стоит наибольший элемент.</p>
   <div class="w-trace" data-title="Наибольший элемент и его позиция" data-stdin="14 9 27 3 27">
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
@@ -711,7 +711,7 @@ for i in range(1, len(a)):
         orni = i
 print("Eng katta:", eng, "| o‘rni:", orni + 1)
   </script></div>
-  <div class="callout info"><span class="ct">Обратите внимание</span><p>Поскольку условие <code>&gt;</code> (строго больше), даже если 27 встречается дважды, сохраняется позиция <b>первого</b> (3). Если записать <code>&gt;=</code> — получилась бы позиция последнего (5). <code>a.index(max(a))</code> тоже даёт первый.</p></div>
+  <div class="callout info"><span class="ct">Обратите внимание</span><p>Поскольку условие — <code>&gt;</code> (строго больше), даже если 27 встречается дважды, сохраняется позиция <b>первого</b> из них (3). При <code>&gt;=</code> получился бы последний (5). <code>a.index(max(a))</code> тоже даёт первый.</p></div>
 
   <div class="w-trials" data-title="Проверочные задания: предскажите результат"><script type="application/json">
   [{"t":"Среднее и деление","task":"<p>Напишите: <code>a = [4, 5, 5]</code>, <code>print(sum(a) / len(a))</code></p>","predict":{"q":"Что будет выведено?","o":["4","4.666666666666667","4.7","14"],"a":1},"result":"<code>4.666666666666667</code>","why":"<code>/</code> всегда возвращает float и не округляет. Для красивого вида — <code>f\"{x:.1f}\"</code> или <code>round(x, 1)</code>."},
@@ -719,7 +719,7 @@ print("Eng katta:", eng, "| o‘rni:", orni + 1)
    {"t":"Пустой список","task":"<p>Напишите: <code>print(max([]))</code></p>","predict":{"q":"Что произойдёт?","o":["0","None","ValueError","[]"],"a":2},"result":"<b>ValueError</b>: max() iterable argument is empty","why":"В пустом списке нет наибольшего элемента. Поэтому в реальных программах сначала проверяют через <code>if a:</code>."},
    {"t":"count()","task":"<p>Напишите: <code>print([5, 4, 5, 3, 5].count(5))</code></p>","predict":{"q":"Результат?","o":["3","1","0","[0, 2, 4]"],"a":0},"result":"<code>3</code>","why":"count(x) — возвращает, сколько раз x встречается в списке."}]
   </script></div>
-  <div class="w-py" id="py-2" data-title="Лаборатория" data-rows="5" data-desc="Выполняйте проверки здесь.">
+  <div class="w-py" id="py-2" data-title="Лабораторная" data-rows="5" data-desc="Выполняйте проверки здесь.">
   <script type="text/plain" class="kod">
 a = [4, 5, 5]
 print(sum(a) / len(a))
@@ -918,7 +918,7 @@ print("Jami:", jami)
   <h3>Образцовое задание: менеджер плейлиста с командами</h3>
   <p><b>Задача.</b> Программа должна выполнять над плейлистом последовательность команд: <code>+ Nom</code> — добавить в конец (Nom — название), <code>- Nom</code> — удалить (если нет — «… topilmadi», то есть «… не найдено»), <code>?</code> — показать в отсортированном виде. Это маленькая копия модели «ответ на команду», по которой работают Telegram-боты.</p>
   <ol class="steps">
-    <li><div class="st-title">Считываем число команд</div><p><code>n = int(input())</code>, затем через <code>for _ in range(n)</code> читаем каждую строку с командой.</p></li>
+    <li><div class="st-title">Считываем число команд</div><p><code>n = int(input())</code>, затем в цикле <code>for _ in range(n)</code> читаем каждую строку с командой.</p></li>
     <li><div class="st-title">Разбиваем команду на части</div><p><code>q = input().split()</code>: <code>q[0]</code> — знак (<code>+</code>, <code>-</code>, <code>?</code>), <code>q[1]</code> — название песни.</p></li>
     <li><div class="st-title">Своё действие для каждого знака</div><p><code>if / elif</code>: добавление — <code>append</code>; удаление — сначала проверка через <code>in</code>, затем <code>remove</code>; показ — <code>sorted()</code> (чтобы не нарушить исходный порядок).</p></li>
   </ol>
@@ -963,7 +963,7 @@ print(a)
    {"t":"insert() за границей","task":"<p>Напишите: <code>a = [1, 2]</code>, <code>a.insert(10, 9)</code>, <code>print(a)</code></p>","predict":{"q":"Что произойдёт?","o":["IndexError","[1, 2, 9]","[9, 1, 2]","[1, 2, None, …, 9]"],"a":1},"result":"<code>[1, 2, 9]</code>","why":"Если индекс в insert() больше длины, элемент просто ставится в конец — ошибки нет."},
    {"t":"pop(0) — очередь","task":"<p>Напишите: <code>q = [\"Aziz\", \"Malika\"]</code>, <code>print(q.pop(0), q)</code></p>","predict":{"q":"Результат?","o":["Aziz ['Malika']","Malika ['Aziz']","0 ['Aziz', 'Malika']","Ошибка"],"a":0},"result":"<code>Aziz ['Malika']</code>","why":"pop(0) удаляет первый элемент и возвращает его — первому человеку в очереди оказана услуга."}]
   </script></div>
-  <div class="w-py" id="py-8" data-title="Лаборатория" data-rows="5" data-desc="Выполняйте проверки здесь.">
+  <div class="w-py" id="py-8" data-title="Лабораторная" data-rows="5" data-desc="Выполняйте проверки здесь.">
   <script type="text/plain" class="kod">
 a = [3, 1, 2]
 print(a.sort())
@@ -1098,7 +1098,7 @@ print(musbat)
   <div class="boss">
     <h3>Boss level: «Рейтинг олимпиады» <span class="xp">+60 XP</span></h3>
     <p>Вводятся результаты университетской олимпиады: в 1-й строке число участников <code>n</code>, в следующих <code>n</code> строках — «Ism ball» («Имя балл»). Программа должна вывести таблицу рейтинга по убыванию баллов: <code>1. Ism — ball</code> (то есть «1. Имя — балл»). При равных баллах выше стоит участник, <b>введённый раньше</b>. В конце выведите строку <code>O‘rtacha: X.X</code> («Средний: X.X»).</p>
-    <p><b>Условие:</b> храните имена и баллы в двух параллельных списках. Подсказка: на каждом шаге находите индекс наибольшего балла (<code>index(max(…))</code>), выводите его и делайте <code>pop()</code> из обоих списков — это идея «сортировки выбором» (selection sort).</p>
+    <p><b>Задача:</b> храните имена и баллы в двух параллельных списках. Подсказка: на каждом шаге находите индекс наибольшего балла (<code>index(max(…))</code>), выводите его и удаляйте из обоих списков с помощью <code>pop()</code> — это идея «сортировки выбором» (selection sort).</p>
     <div class="w-py" id="py-15" data-title="Рейтинг олимпиады" data-stdin="4\nAziz 85\nMalika 97\nJasur 85\nDilnoza 91" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1175,9 +1175,9 @@ print(f"O‘rtacha: {ortacha:.1f}")
     <div><b>Max вручную</b>«Пока наибольший» + сравнение; если запоминать индекс — известна и позиция.</div>
     <div><b>Добавление</b>append — в конец, insert — на нужное место (если за границей — в конец).</div>
     <div><b>Удаление</b>remove — по значению, pop — по индексу и возвращает; сначала проверяйте.</div>
-    <div><b>Поиск</b>in — есть ли?, index — где?, count — сколько раз?</div>
+    <div><b>Поиск</b>in — есть ли? index — где? count — сколько раз?</div>
     <div><b>Сортировка</b>sort() — на месте (возвращает None), sorted() — копия, reverse=True — по убыванию.</div>
-    <div><b>Алгоритм</b>Пузырьковая сортировка: обмен соседних пар, наибольший всплывает в конец.</div>
+    <div><b>Алгоритм</b>Сортировка пузырьком: меняем местами соседние пары, наибольший уходит в конец.</div>
   </div>
 </section>
 <section class="final" id="natija">

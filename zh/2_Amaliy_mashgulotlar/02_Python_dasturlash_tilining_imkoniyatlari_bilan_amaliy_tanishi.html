@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "py", "title": "Python 编程语言功能的实践入门。安装 Python 开发环境并创建第一个程序", "lead": "今天你将与 Python“亲密接触”：把它当作超大计算器、文字处理高手、画家，甚至带窗口的应用程序制作者来试用。第二部分里你要检查 Python 是否已安装到电脑上，在 IDLE 和 VS Code 中工作，并用 <b>input()</b> 和 <b>print()</b> 写出第一批能与用户“对话”的程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能把 Python 当作计算器使用，进行大数、乘方和除法运算", "你能通过文本（字符串）、math 和 random 模块、turtle 绘图和 tkinter 窗口来展示 Python 的功能", "你能在终端中用 python --version、pip --version、where python 命令检查 Python 是否已安装", "你能在 IDLE 和 VS Code 中创建、保存并运行 .py 文件", "你能用 input() 和 print() 编写与用户交互的初级程序", "你能读懂并修正 SyntaxError、NameError 和 IndentationError 错误"], "plan": ["Python 编程语言功能的实践入门", "安装 Python 开发环境并创建第一个程序"], "file": "02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "py", "title": "Python 编程语言功能的实践入门。安装 Python 开发环境并创建第一个程序", "lead": "今天你将与 Python“亲密接触”：把它当作超大计算器、文字处理高手、画家，甚至带窗口的应用程序制作者来试用。第二部分里你要检查 Python 是否已安装到电脑上，在 IDLE 和 VS Code 中工作，并用 <b>input()</b> 和 <b>print()</b> 写出第一批能与用户“对话”的程序。", "duration": "2 个学时（80 分钟）", "goals": ["把 Python 当作计算器使用，进行大数、乘方和除法运算", "通过文本（字符串）、math 和 random 模块、turtle 绘图和 tkinter 窗口来展示 Python 的功能", "在终端中用 python --version、pip --version、where python 命令检查 Python 是否已安装", "在 IDLE 和 VS Code 中创建、保存并运行 .py 文件", "用 input() 和 print() 编写与用户交互的初级程序", "读懂并修正 SyntaxError、NameError 和 IndentationError 错误"], "plan": ["Python 编程语言功能的实践入门", "安装 Python 开发环境并创建第一个程序"], "file": "02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -629,13 +629,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead">今天你将与 Python“亲密接触”：把它当作超大计算器、文字处理高手、画家，甚至带窗口的应用程序制作者来试用。第二部分里你要检查 Python 是否已安装到电脑上，在 IDLE 和 VS Code 中工作，并用 <b>input()</b> 和 <b>print()</b> 写出第一批能与用户“对话”的程序。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 2</b></span>
-    <span class="chip">⏱ <b>2 个学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
     <span class="chip">⚡ 第一批程序</span>
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能把 Python 当作计算器使用，进行大数、乘方和除法运算</li><li>你能通过文本（字符串）、math 和 random 模块、turtle 绘图和 tkinter 窗口来展示 Python 的功能</li><li>你能在终端中用 python --version、pip --version、where python 命令检查 Python 是否已安装</li><li>你能在 IDLE 和 VS Code 中创建、保存并运行 .py 文件</li><li>你能用 input() 和 print() 编写与用户交互的初级程序</li><li>你能读懂并修正 SyntaxError、NameError 和 IndentationError 错误</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Python 编程语言功能的实践入门</li><li>安装 Python 开发环境并创建第一个程序</li></ol></div></div><div class="pyto"><p>今天我们要写很多代码！每道题先用 ▶ 试运行，再用 🧪 检查。没试满 3 次之前，不要去看 💡 答案——你的大脑正是在这些尝试中成长的 🧠。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>把 Python 当作计算器使用，进行大数、乘方和除法运算</li><li>通过文本（字符串）、math 和 random 模块、turtle 绘图和 tkinter 窗口来展示 Python 的功能</li><li>在终端中用 python --version、pip --version、where python 命令检查 Python 是否已安装</li><li>在 IDLE 和 VS Code 中创建、保存并运行 .py 文件</li><li>用 input() 和 print() 编写与用户交互的初级程序</li><li>读懂并修正 SyntaxError、NameError 和 IndentationError 错误</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Python 编程语言功能的实践入门</li><li>安装 Python 开发环境并创建第一个程序</li></ol></div></div><div class="pyto"><p>今天我们要写很多代码！每道题先用 ▶ 试运行，再用 🧪 检查。没试满 3 次之前，不要去看 💡 答案——你的大脑正是在这些尝试中成长的 🧠。</p></div></section>
 <div class="hook"><b class="q">你知道你的电脑有多“聪明”吗？</b><p>手机计算器算不出 2<sup>100</sup>——屏幕放不下。而 Python 瞬间就能给出 31 位的精确答案。它能画星星，能把单词倒着读，能打开带按钮的窗口，还能和你聊天。做到这些，只需要几行代码。今天的课就是一次 Python 功能的实践之旅，也是你的第一批真正的程序。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -658,7 +658,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h2>理论提示</h2>
   <p class="lead-p">讲座 3 和讲座 4 中最需要的内容——浓缩在一页里。</p>
   <div class="table-wrap"><div class="cap">表 1。今天要用到的命令</div>
-  <table><thead><tr><th>写法</th><th>结果</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>记录</th><th>结果</th><th>说明</th></tr></thead><tbody>
     <tr><td><code>print("Salom", "dunyo")</code></td><td><code>Salom dunyo</code></td><td>逗号——中间自动加一个空格</td></tr>
     <tr><td><code>print("=" * 10)</code></td><td><code>==========</code></td><td>文本乘以整数——重复</td></tr>
     <tr><td><code>ism = input()</code></td><td>输入的文本</td><td>总是 str</td></tr>
@@ -666,7 +666,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td><code>print(f"Salom, {ism}!")</code></td><td><code>Salom, Aziz!</code></td><td>f-字符串：值放在 <code>{ }</code> 里</td></tr>
     <tr><td><code>7 / 2</code>, <code>7 // 2</code>, <code>7 % 2</code>, <code>7 ** 2</code></td><td><code>3.5</code>, <code>3</code>, <code>1</code>, <code>49</code></td><td>除法、整除、取余、乘方</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">关于本教材中的编辑器</span><p>代码在你的浏览器中运行（Pyodide——适用于浏览器的 Python）。对于 <code>input()</code>，请把值写进编辑器下方的“输入的值”框里，<b>每个值占一行</b>。在带测试的题目中，要让 <code>input()</code> 的括号保持<b>为空</b>——否则提示文字也会混进结果，测试就无法通过。</p></div>
+  <div class="callout tip"><span class="ct">关于本教材中的编辑器</span><p>代码在你的浏览器中运行（Pyodide 是浏览器版的 Python）。<code>input()</code> 需要的值请填写在编辑器下方的“输入值”框中，<b>每个值单独占一行</b>。在带测试的题目中，<code>input()</code> 的括号请<b>留空</b>，否则提示文字也会进入输出结果，导致测试不通过。</p></div>
 </section>
 
 <section class="sec" data-toc="Python 的功能" data-sub="第 1 部分">
@@ -746,7 +746,7 @@ print("Jami:", jami, "so‘m")
    {"t":"乘方","task":"<p>输入：<code>print(2 ** 10)</code></p>","predict":{"q":"会输出什么？","o":["20","1024","100","210"],"a":1},"result":"<code>1024</code>","why":"<code>**</code>——乘方：2¹⁰ = 1024（1 千字节中的字节数）。"},
    {"t":"长度","task":"<p>输入：<code>print(len(\"O‘zbekiston\"))</code></p>","predict":{"q":"有几个字符？","o":["10","11","12","9"],"a":1},"result":"<code>11</code>","why":"O, ‘, z, b, e, k, i, s, t, o, n——撇号 (‘) 也算作一个单独的字符。"}]
   </script></div>
-  <div class="w-py" id="py-6" data-title="实验室" data-desc="请在这里完成测试。" data-rows="6">
+  <div class="w-py" id="py-6" data-title="实验" data-desc="请在这里完成测试。" data-rows="6">
   <script type="text/plain" class="kod">
 print(10 / 2)
 print(0.1 + 0.2)
@@ -904,7 +904,7 @@ print(a, "*", b, "=", a * b)
 print(a, "/", b, "=", a / b)
   </script></div>
 
-  <pre class="code"><span class="code-cap">预期结果</span>   /\
+  <pre class="code"><span class="code-cap">预期输出</span>   /\
   /  \
  /____\
  |    |
@@ -941,7 +941,7 @@ print("Tejam:", tejam, "so‘m")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <p>别怕错误信息——它会告诉你<b>在哪一行</b>、<b>什么</b>出了问题。请读信息的<b>最后一行</b>。</p>
-  <div class="table-wrap"><table><thead><tr><th>错误信息</th><th>原因</th><th>修改方法</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误信息</th><th>原因</th><th>改正方法</th></tr></thead><tbody>
     <tr><td><code>NameError: name 'prnt' is not defined</code></td><td>函数名拼写错误</td><td><code>print</code></td></tr>
     <tr><td><code>SyntaxError: unterminated string literal</code></td><td>引号没有闭合</td><td><code>print("Salom")</code></td></tr>
     <tr><td><code>SyntaxError: '(' was never closed</code></td><td>括号没有闭合</td><td>每个 <code>(</code> 都要有对应的 <code>)</code></td></tr>
@@ -1003,7 +1003,7 @@ print("=" * 30)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪条命令可以在终端中检查 Python 是否已安装？","o":["<code>python --version</code>","<code>print(version)</code>","<code>install python</code>","<code>python.exe /help</code>"],"a":0,"e":"如果显示出版本号——说明 Python 已在 PATH 中并且能正常运行。"},
    {"q":"运行在 IDLE 中编写的程序的按键是？","o":["F5","F1","Ctrl + Z","Esc"],"a":0,"e":"Run → Run Module (F5)。文件会先被保存。"},
    {"q":"<code>print(\"=\" * 5)</code> 的结果是？","o":["=====","= 5","5","错误"],"a":0,"e":"文本乘以整数——重复。"},
@@ -1016,7 +1016,7 @@ print("=" * 30)
   <h2>复习题</h2>
   <div class="qa-list">
     <details class="qa"><summary>今天你在实践中见识了 Python 的哪些功能？</summary><p>大数的精确计算、文本处理、math 和 random 模块、turtle 绘图、tkinter 窗口。</p></details>
-    <details class="qa"><summary>为什么 <code>print(0.1 + 0.2)</code> 不是 0.3？</summary><p>小数在计算机中以二进制近似存储；结果可以用 <code>round()</code> 四舍五入。</p></details>
+    <details class="qa"><summary>为什么 <code>print(0.1 + 0.2)</code> 不等于 0.3？</summary><p>小数在计算机中以二进制近似存储；结果可以用 <code>round()</code> 四舍五入。</p></details>
     <details class="qa"><summary><code>/</code>、<code>//</code>、<code>%</code>、<code>**</code> 这几种运算有什么区别？</summary><p>真除法、整除、取余、乘方。</p></details>
     <details class="qa"><summary>怎样检查 Python 是否安装正确？</summary><p>在 cmd 中运行 <code>python --version</code> 和 <code>pip --version</code>；打开 IDLE，运行一个简单程序。</p></details>
     <details class="qa"><summary><code>where python</code> 命令显示什么？</summary><p>显示找到 python.exe 的文件夹；列表中的第一个会被运行。如果 WindowsApps 路径排在第一位，Microsoft Store 的别名可能会造成干扰。</p></details>
@@ -1032,13 +1032,13 @@ print("=" * 30)
   <p>课程大纲中的自主学习主题：<b>“安装 Python 程序”</b>和<b>“使用 Python 开发环境（IDLE、Jupyter Notebook、PyCharm）。用 print() 函数输出信息。用 input() 函数与用户交互”</b>。</p>
   <ol class="num-list">
     <li>完成检查清单中所有必做项；把终端和 IDLE 的屏幕截图附在报告里。</li>
-    <li>在题目指定的环境中编写个人作业，保存为 <code>.py</code>（或 <code>.ipynb</code>）文件，并用 3 组不同的输入值测试。</li>
+    <li>在题目指定的环境中完成个人作业，保存为 <code>.py</code>（或 <code>.ipynb</code>）文件，并用 3 组不同的输入值进行测试。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["IDLE：询问姓名和最喜欢的科目，用 f-字符串输出“Aziz, sizning sevimli faningiz — Fizika!”（程序输出的文字保持不变，意为“Aziz，你最喜欢的科目是——物理！”）。","IDLE：询问长方形的边长，输出周长和面积。","VS Code：咖啡馆结账——输入菜品价格和份数，加 10% 服务费后计算总金额。","VS Code：输入温度（摄氏度），换算成华氏度和开尔文。","Thonny：输入出生年份，输出 2030 年时是多少岁。","Thonny：输入秒数，按“时 : 分 : 秒”的形式输出。","Jupyter 或 Colab：输入圆的半径，输出周长和面积（math.pi），保留 2 位小数。","Jupyter 或 Colab：输入一个单词，输出它的大写形式、倒序形式和长度。","PyCharm：输入商品价格和折扣百分比，输出折后价格。","PyCharm：ASCII 艺术——用星号画出你名字的首字母（至少 5 行）。","IDLE：手机流量——输入 GB 数量和每 GB 的价格，输出月费用。","VS Code：用你自己的信息扩展“学生卡片”(Boss level)：增加电话和 email 两行。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>用屏幕截图证明 Python 已安装并通过检查</td><td>1</td></tr>
     <tr><td>程序在指定的环境中编写、保存，并且运行无误</td><td>2</td></tr>
     <tr><td>input() 的值已转换为正确的类型，结果的格式清晰易懂</td><td>1</td></tr>

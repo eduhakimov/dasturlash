@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python", "lead": "Каждое сообщение в Telegram, каждый комментарий в Instagram, даже эмодзи 😂 — для компьютера это <b>последовательность символов</b>. Даже если закрыть приложение, чаты, контакты и настройки не пропадают — потому что они хранятся <b>в файлах</b>. На этом занятии вы заглянете внутрь символов и строк «рентгеном», а затем научитесь работать с файлами, которые дают вашей программе память: создание, запись, чтение и дозапись.", "duration": "2 академических часа (80 минут)", "goals": ["сможете с помощью ord() и chr() переходить между символом и его кодом Unicode и объяснять, что эмодзи — тоже символ", "сможете делить символы на виды с помощью методов isalpha(), isdigit(), isupper(), isspace()", "сможете применять к строкам len(), срезы (slicing), методы, split()/join() и форматирование f-строками", "сможете объяснить понятия файла, расширения, пути (path) и кодировки (UTF-8), а также разницу между текстовым и бинарным файлом", "сможете различать режимы r, w, a, x функции open() и писать программы записи в файл и чтения из него с помощью оператора with", "сможете выбирать подходящий способ чтения: read(), readline(), readlines() или цикл", "сможете безопасно работать с файлами с помощью os.path.exists(), os.listdir() и модуля csv"], "plan": ["Функции для работы с символами в Python", "Функции для работы с текстами в Python", "Понятие файла", "Работа с файлами в Python", "Использование функций для работы с файлами в языке Python"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Работа с символами (characters) и текстами (string) в Python. Чтение данных из файлов и запись в файлы в Python", "lead": "Каждое сообщение в Telegram, каждый комментарий в Instagram, даже эмодзи 😂 — для компьютера это <b>последовательность символов</b>. Даже если закрыть приложение, чаты, контакты и настройки не пропадают — потому что они хранятся <b>в файлах</b>. На этом занятии вы заглянете внутрь символов и строк «рентгеном», а затем научитесь работать с файлами, которые дают вашей программе память: создание, запись, чтение и дозапись.", "duration": "2 академических часа (80 минут)", "goals": ["с помощью ord() и chr() переходить между символом и его кодом Unicode и объяснять, что эмодзи — тоже символ", "делить символы на виды с помощью методов isalpha(), isdigit(), isupper(), isspace()", "применять к строкам len(), срезы (slicing), методы, split()/join() и форматирование f-строками", "объяснить понятия файла, расширения, пути (path) и кодировки (UTF-8), а также разницу между текстовым и бинарным файлом", "различать режимы r, w, a, x функции open() и писать программы записи в файл и чтения из него с помощью оператора with", "выбирать подходящий способ чтения: read(), readline(), readlines() или цикл", "безопасно работать с файлами с помощью os.path.exists(), os.listdir() и модуля csv"], "plan": ["Функции для работы с символами в Python", "Функции для работы с текстами в Python", "Понятие файла", "Работа с файлами в Python", "Использование функций для работы с файлами в языке Python"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Лекция 10</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · работает в браузере</span>
-    <span class="chip">⚡ Текст, символ и память</span>
+    <span class="chip">⚡ Текст, символы и память</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>сможете с помощью ord() и chr() переходить между символом и его кодом Unicode и объяснять, что эмодзи — тоже символ</li><li>сможете делить символы на виды с помощью методов isalpha(), isdigit(), isupper(), isspace()</li><li>сможете применять к строкам len(), срезы (slicing), методы, split()/join() и форматирование f-строками</li><li>сможете объяснить понятия файла, расширения, пути (path) и кодировки (UTF-8), а также разницу между текстовым и бинарным файлом</li><li>сможете различать режимы r, w, a, x функции open() и писать программы записи в файл и чтения из него с помощью оператора with</li><li>сможете выбирать подходящий способ чтения: read(), readline(), readlines() или цикл</li><li>сможете безопасно работать с файлами с помощью os.path.exists(), os.listdir() и модуля csv</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Функции для работы с символами в Python</li><li>Функции для работы с текстами в Python</li><li>Понятие файла</li><li>Работа с файлами в Python</li><li>Использование функций для работы с файлами в языке Python</li></ol></div></div><div class="pyto"><p>Файлы, которые вы пишете на этом занятии, сохраняются на «виртуальном диске» браузера: файл, созданный в одном блоке кода, можно прочитать в другом. Если обновить страницу — диск очищается. А в Python на вашем компьютере файлы появляются в настоящей папке 📁</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>с помощью ord() и chr() переходить между символом и его кодом Unicode и объяснять, что эмодзи — тоже символ</li><li>делить символы на виды с помощью методов isalpha(), isdigit(), isupper(), isspace()</li><li>применять к строкам len(), срезы (slicing), методы, split()/join() и форматирование f-строками</li><li>объяснить понятия файла, расширения, пути (path) и кодировки (UTF-8), а также разницу между текстовым и бинарным файлом</li><li>различать режимы r, w, a, x функции open() и писать программы записи в файл и чтения из него с помощью оператора with</li><li>выбирать подходящий способ чтения: read(), readline(), readlines() или цикл</li><li>безопасно работать с файлами с помощью os.path.exists(), os.listdir() и модуля csv</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Функции для работы с символами в Python</li><li>Функции для работы с текстами в Python</li><li>Понятие файла</li><li>Работа с файлами в Python</li><li>Использование функций для работы с файлами в языке Python</li></ol></div></div><div class="pyto"><p>Файлы, которые вы пишете на этом занятии, сохраняются на «виртуальном диске» браузера: файл, созданный в одном блоке кода, можно прочитать в другом. Если обновить страницу — диск очищается. А в Python на вашем компьютере файлы появляются в настоящей папке 📁</p></div></section>
 <div class="hook"><b class="q">Почему «Салом» иногда выглядит как «РЎР°Р»РѕРј»?</b><p>Видели ли вы «непонятные буквы» в документе, открытом на старом компьютере, или в SMS? Это ошибка <b>кодировки</b>: текст записали по одному правилу, а прочитали по другому. Компьютер не знает букв, он знает только <b>числа</b>. Каждая буква, цифра и эмодзи — это число. Сегодня вы научитесь видеть эти числа, делить строки на части и «запечатывать» данные в файл, чтобы они не пропадали, даже когда программа закрыта.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -736,7 +736,7 @@ print()
       <button type="button" data-v="👍🏽">👍🏽</button>
       <button type="button" data-v="A1 b2!">A1 b2!</button>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>#</th><th>Символ</th><th>ord()</th><th>U+hex</th><th>Байты UTF-8</th><th>Тип</th></tr></thead><tbody id="m10uniBody"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Символ</th><th>ord()</th><th>U+hex</th><th>Байты UTF-8</th><th>Вид</th></tr></thead><tbody id="m10uniBody"></tbody></table></div>
     <p id="m10uniSum" style="margin:10px 0 0;font:600 .95rem var(--f-mono);color:var(--accent)"></p>
   </div>
   <script>
@@ -770,7 +770,7 @@ print()
     draw();
   })();
   </script>
-  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>«👍🏽» на экране один, но для Python это <b>два</b> символа: 👍 (U+1F44D) и модификатор цвета кожи 🏽 (U+1F3FD). Поэтому <code>len("👍🏽")</code> → <code>2</code>. А семейное эмодзи «👨‍👩‍👧» состоит из 5 символов (3 человека + 2 невидимых «соединителя»). Из-за этого лимит символов в комментариях Instagram с эмодзи «быстро заканчивается».</p></div>
+  <div class="callout info"><span class="ct">Знаете ли вы?</span><p>«👍🏽» на экране — один значок, но для Python это <b>два</b> символа: 👍 (U+1F44D) и модификатор цвета кожи 🏽 (U+1F3FD). Поэтому <code>len("👍🏽")</code> → <code>2</code>. А семейный эмодзи «👨‍👩‍👧» состоит из 5 символов (3 человека + 2 невидимых «соединителя»). По этой же причине лимит символов в подписи Instagram с эмодзи «быстро заканчивается».</p></div>
 
   <h3>Методы проверки символов</h3>
   <p>Если пароль должен содержать «хотя бы одну заглавную букву и цифру», приложение проверяет каждый символ. В Python для этого есть готовые методы. Они возвращают <code>True</code> или <code>False</code> и применяются как к одному символу, так и ко всей строке (для строки — <code>True</code>, если условию соответствуют <b>все</b> символы).</p>
@@ -932,7 +932,7 @@ print(s)
         <text x="357" y="60" fill="#FDBA74">.txt</text>
         <path d="M20 72 H276" stroke="#A78BFA" stroke-width="2"/><path d="M282 72 H351" stroke="#39FF88" stroke-width="2"/><path d="M357 72 H396" stroke="#FDBA74" stroke-width="2"/>
         <text x="148" y="95" fill="#A78BFA" font-size="12" text-anchor="middle">путь к папкам (каталогам)</text>
-        <text x="316" y="95" fill="#39FF88" font-size="12" text-anchor="middle">название</text>
+        <text x="316" y="95" fill="#39FF88" font-size="12" text-anchor="middle">имя</text>
         <text x="377" y="95" fill="#FDBA74" font-size="12" text-anchor="middle">расширение</text>
         <text x="20" y="145" fill="#E5E7EB" font-size="14">Полный (абсолютный) путь: начинается от корня диска</text>
         <text x="20" y="172" fill="#E5E7EB" font-size="14">Относительный путь: "baholar.txt" — в папке, где находится программа (текущей)</text>
@@ -945,7 +945,7 @@ print(s)
   <div class="callout tip"><span class="ct">Пути Windows и обратная косая черта</span><p>В строке Python <code>\</code> — специальный символ (<code>\n</code>, <code>\t</code>). Поэтому путь Windows записывайте как <code>"C:\\Users\\Aziz\\baho.txt"</code> (дважды) или как <b>сырую строку</b> <code>r"C:\Users\Aziz\baho.txt"</code>. Обычный <code>/</code> тоже работает в Windows: <code>"C:/Users/Aziz/baho.txt"</code>.</p></div>
 
   <h3>Кодировка: почему UTF-8?</h3>
-  <p>В файл записываются не символы, а <b>байты</b>. Правило преобразования символа в байты — <b>кодировка</b> (encoding). Сегодня более 98% веб-страниц в мире — в <b>UTF-8</b>. Латинскую букву он хранит в 1 байте, кириллическую — в 2 байтах, эмодзи — в 4 байтах.</p>
+  <p>В файл записываются не символы, а <b>байты</b>. Правило преобразования символов в байты называется <b>кодировкой</b> (encoding). Сегодня более 98% веб-страниц в мире используют <b>UTF-8</b>. Латинскую букву она хранит в 1 байте, кириллическую — в 2 байтах, эмодзи — в 4 байтах.</p>
   <div class="table-wrap"><div class="cap">Таблица 10.4. Один и тот же текст — разный размер в байтах (UTF-8)</div>
   <table><thead><tr><th>Текст</th><th><code>len(matn)</code></th><th><code>len(matn.encode("utf-8"))</code></th></tr></thead><tbody>
     <tr><td><code>"Salom"</code></td><td>5</td><td>5</td></tr>
@@ -962,7 +962,7 @@ print("Bayt soni:", len(baytlar))
 print("To‘g‘ri o‘qish:", baytlar.decode("utf-8"))
 print("Noto‘g‘ri o‘qish:", baytlar.decode("cp1251"))
   </script></div>
-  <div class="callout warn"><span class="ct">Золотое правило</span><p>При открытии текстового файла <b>всегда</b> указывайте <code>encoding="utf-8"</code>. В Windows по умолчанию может использоваться другая кодировка (например, cp1251), и узбекские <code>o‘</code>, <code>g‘</code> или кириллические буквы будут испорчены.</p></div>
+  <div class="callout warn"><span class="ct">Золотое правило</span><p>Открывая текстовый файл, <b>всегда</b> указывайте <code>encoding="utf-8"</code>. В Windows по умолчанию может использоваться другая кодировка (например, cp1251), и тогда узбекские <code>o‘</code>, <code>g‘</code> или кириллические буквы искажаются.</p></div>
 
   <div class="w-match" data-title="Файл и его тип"><script type="application/json">
   [["<code>kundalik.txt</code>","текстовый файл — обычный текст"],["<code>guruh.csv</code>","текстовый — таблица, разделённая запятыми"],["<code>dastur.py</code>","текстовый — код Python"],["<code>rasm.jpg</code>","бинарный — изображение"],["<code>qoshiq.mp3</code>","бинарный — аудио"]]
@@ -1044,7 +1044,7 @@ f.close()   <span class="tc"># если забудете — проблема</s
   </div>
 
   <h3>Запись: write() и print(file=…)</h3>
-  <p><code>write()</code> принимает только <b>строку</b> и сам на новую строку не переходит — <code>"\n"</code> вы добавляете сами. Чтобы записать число, сначала используйте <code>str()</code> или f-строку. А <code>print(..., file=f)</code> работает как обычный print, только пишет не на экран, а в файл.</p>
+  <p><code>write()</code> принимает только <b>строку</b> и сам не переходит на новую строку — <code>"\n"</code> вы добавляете сами. Чтобы записать число, сначала используйте <code>str()</code> или f-строку. А <code>print(..., file=f)</code> работает как обычный print, только пишет не на экран, а в файл.</p>
   <div class="w-py" id="py-6" data-title="Дневник: запись и чтение в одной программе" data-desc="Программа записывает в файл 3 строки, затем читает его и выводит на экран. Испытайте часть в режиме «a» с дополнительной строкой.">
   <script type="text/plain" class="kod">
 # 1) Yozish ("w" — fayl yangidan yaratiladi)
@@ -1228,11 +1228,11 @@ with open("xarid.txt", encoding="utf-8") as f:
     <li>Срез <code>s[a:b:q]</code>: b не входит; <code>s[::-1]</code> — в обратном порядке. <code>split()</code> делит, <code>join()</code> склеивает.</li>
     <li>Файл = имя + расширение + путь; для текстового файла — <code>encoding="utf-8"</code>.</li>
     <li><code>with open(nom, rejim, encoding="utf-8") as f:</code> — r чтение, w перезапись, a дозапись, x только новый.</li>
-    <li><code>os.path.exists()</code> — проверка, <code>os.listdir()</code> — список, <code>csv</code> — файлы-таблицы.</li>
+    <li><code>os.path.exists()</code> — проверка, <code>os.listdir()</code> — список, <code>csv</code> — табличные файлы.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">💬</span><b>Telegram</b>История чатов хранится на устройстве в файле/базе данных — старые сообщения видны даже без интернета.</div>
-    <div><span class="e">🎮</span><b>Игры</b>«Save game» — уровень игрока и очки записываются в файл и читаются в следующий раз.</div>
+    <div><span class="e">🎮</span><b>Игры</b>«Save game» — уровень и очки игрока записываются в файл и считываются в следующий раз.</div>
     <div><span class="e">🎓</span><b>Hemis / Excel</b>Оценки экспортируются в формате CSV — с помощью Python мгновенно считается средний балл.</div>
     <div><span class="e">🔐</span><b>Регистрация</b>Состоит ли логин только из букв и цифр? — <code>isalnum()</code>. Есть ли в пароле цифра? — <code>isdigit()</code>.</div>
   </div>
@@ -1344,7 +1344,7 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   <ol class="num-list">
     <li>Запустите программу «Дневник» из этого занятия в Python на своём компьютере. Определите с помощью <code>os.getcwd()</code>, в какой папке появился <code>kundalik.txt</code>, и откройте его в Блокноте.</li>
     <li>Напишите программу, которая выводит в виде таблицы коды <code>ord()</code> каждой буквы вашего имени и фамилии.</li>
-    <li>Напишите программу по следующему индивидуальному варианту: она должна <b>записать данные в файл</b>, а затем <b>прочитать их из файла</b> и обработать.</li>
+    <li>Напишите программу по своему индивидуальному варианту: она должна <b>записать данные в файл</b>, а затем <b>прочитать их из файла</b> и обработать.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
   ["Телефонная книга: запишите в файл 5 строк «Ism;telefon» и выведите номера, начинающиеся с +99890.","Журнал оценок: запишите оценки 6 студентов в виде «ism,baho» в CSV-файл; выведите среднюю оценку и отличников.","Шифровальщик: зашифруйте текст методом Цезаря (код каждой буквы +3), запишите в файл, затем прочитайте из файла и расшифруйте.","Дневник: при каждом запуске в файл должна добавляться новая строка (режим \"a\"); выведите общее число записей.","Частота слов: запишите текст в файл, затем с помощью словаря подсчитайте, сколько раз встречается каждое слово.","Расходы: запишите расходы за 7 дней в файл, выведите день с наибольшими расходами и общую сумму.","Проверка паролей: запишите в файл 5 паролей и для каждого выведите оценку «сильный/слабый» (заглавная буква, цифра, длина ≥ 8).","Кириллица → латиница: запишите в файл 5 слов на кириллице, с помощью словаря переведите их в латиницу и сохраните в новый файл.","Библиотека: сохраните список книг в CSV-файле в виде «nom,muallif,yil» и выведите изданные после 2000 года.","Палиндромы: запишите в файл 8 слов и сохраните из них палиндромы (s == s[::-1]) в отдельный файл.","Очистка текста: запишите в файл строки с лишними пробелами; очистите каждую строку с помощью strip() и split()/join() и запишите в новый файл.","Статистика символов: подсчитайте число букв, цифр, пробелов и других символов в тексте, записанном в файл."]

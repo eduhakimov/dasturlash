@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>explain the difference between GUI and CLI interfaces, and the advantages and main elements (widgets) of a GUI</li><li>describe, with examples, the concepts of event-driven programming, the event loop (mainloop) and the callback function</li><li>create the Tk window and the Label, Button, Entry, Checkbutton, Radiobutton and Spinbox widgets in Tkinter, and connect functions to them through command</li><li>arrange widgets neatly using the pack() and grid() layout managers</li><li>write a simple application that interacts with the user using StringVar/IntVar and messagebox</li><li>explain the structure of a PyQt5 program (QApplication, QWidget, layout, signal–slot, exec_) and compare it with Tkinter</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept and importance of GUI</li><li>Creating a GUI with the Tkinter library</li><li>Using the PyQt5 library</li></ol></div></div><div class="pyto"><p>When you press ▶ in today's code blocks, a <b>real window</b> appears below: press its buttons and type into its fields! This is a simplified Tkinter in the browser: on your computer, the same code opens a separate window.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the difference between GUI and CLI interfaces, and the advantages and main elements (widgets) of a GUI</li><li>describe, with examples, the concepts of event-driven programming, the event loop (mainloop) and the callback function</li><li>create the Tk window and the Label, Button, Entry, Checkbutton, Radiobutton and Spinbox widgets in Tkinter, and connect functions to them through command</li><li>arrange widgets neatly using the pack() and grid() layout managers</li><li>write a simple application that interacts with the user using StringVar/IntVar and messagebox</li><li>explain the structure of a PyQt5 program (QApplication, QWidget, layout, signal–slot, exec_) and compare it with Tkinter</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept and importance of GUI</li><li>Creating a GUI with the Tkinter library</li><li>Using the PyQt5 library</li></ol></div></div><div class="pyto"><p>When you press ▶ in today's code blocks, a <b>real window</b> appears below: press its buttons and type into its fields! This is a simplified Tkinter in the browser: on your computer, the same code opens a separate window.</p></div></section>
 <div class="hook"><b class="q">What if you had to type a command to pay with Payme?</b><p>Imagine: <code>pay --to 8600123412341234 --amount 50000 --confirm</code>. You would have to type a line like that for every payment. 99 percent of people would not use such an app! In the 1980s, this is exactly why computers were "only for specialists". <b>The window, the button and the mouse</b> changed everything. Today we build that "magic" interface ourselves.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -716,7 +716,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
           <span style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" id="m12evs" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">Greet</button>
             <button type="button" id="m12evp" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">+1 like</button>
-            <button type="button" id="m12evt" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">Clear</button>
+            <button type="button" id="m12evt" style="padding:5px 12px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer">Clearing</button>
           </span>
           <b id="m12evl" style="min-height:1.5em">Result: —</b>
         </div>
@@ -750,9 +750,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   })();
   </script>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Console program (CLI)</h4><pre class="code" style="margin:0">ism = input(<span class="ts">"Name: "</span>)      <span class="tc"># the program waits</span>
-yosh = <span class="tb">int</span>(input(<span class="ts">"Age: "</span>))
-<span class="tb">print</span>(ism, yosh)           <span class="tc"># done</span></pre><p style="margin:.6em 0 0">The <b>program</b> sets the order, and it runs through once from start to finish.</p></div>
+    <div class="card"><h4 style="margin-top:0">Console program (CLI)</h4><pre class="code" style="margin:0">ism = input(<span class="ts">"Ism: "</span>)      <span class="tc"># the program waits</span>
+yosh = <span class="tb">int</span>(input(<span class="ts">"Yosh: "</span>))
+<span class="tb">print</span>(ism, yosh)           <span class="tc"># done</span></pre><p style="margin:.6em 0 0">The <b>program</b> sets the order and runs through once from start to end.</p></div>
     <div class="card"><h4 style="margin-top:0">GUI program</h4><pre class="code" style="margin:0"><span class="tk">def</span> <span class="tb">salomlash</span>():           <span class="tc"># callback</span>
     yozuv.config(text=<span class="ts">"Hello!"</span>)
 Button(oyna, command=salomlash)
@@ -769,7 +769,7 @@ oyna.mainloop()             <span class="tc"># waits ↻</span></pre><p style="m
     <tr><td>Text area</td><td><code>Text</code></td><td>multi-line text</td><td>a message-writing window</td></tr>
     <tr><td>Checkbox</td><td><code>Checkbutton</code></td><td>a yes/no choice (several allowed)</td><td>"Remember me"</td></tr>
     <tr><td>Radio button</td><td><code>Radiobutton</code></td><td>choosing <b>one</b> out of several</td><td>payment type: Click / Payme / cash</td></tr>
-    <tr><td>List</td><td><code>Listbox</code></td><td>choosing from a list of items</td><td>contacts, tasks</td></tr>
+    <tr><td>Listing</td><td><code>Listbox</code></td><td>choosing from a list of items</td><td>contacts, tasks</td></tr>
     <tr><td>Number picker / slider</td><td><code>Spinbox</code> / <code>Scale</code></td><td>choosing a numeric value</td><td>number of products, volume</td></tr>
     <tr><td>Frame</td><td><code>Frame</code></td><td>a container for grouping widgets</td><td>sections of a form</td></tr>
     <tr><td>Canvas</td><td><code>Canvas</code></td><td>a drawing area</td><td>a chart, a game field</td></tr>
@@ -1152,7 +1152,7 @@ sys.exit(app.exec_())</pre>
     <tr><td>Visual editor</td><td>no official one</td><td>Qt Designer</td></tr>
     <tr><td>Event</td><td><code>command=</code>, <code>bind()</code></td><td>signal and slot: <code>clicked.connect()</code></td></tr>
     <tr><td>Event loop</td><td><code>oyna.mainloop()</code></td><td><code>app.exec_()</code></td></tr>
-    <tr><td>License</td><td>free (the Python license)</td><td>GPL v3 or a commercial license (PySide6 — LGPL)</td></tr>
+    <tr><td>Licence</td><td>free (the Python license)</td><td>GPL v3 or a commercial license (PySide6 — LGPL)</td></tr>
     <tr><td>For whom</td><td>learning projects, small tools, quick prototypes</td><td>large, professional, commercial desktop applications</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Match: Tkinter ↔ PyQt5"><script type="application/json">
@@ -1167,7 +1167,7 @@ sys.exit(app.exec_())</pre>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
-  <div class="table-wrap"><table><thead><tr><th>Error</th><th>Result</th><th>Fixing errors</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>Error</th><th>Result</th><th>Fix</th></tr></thead><tbody>
     <tr><td><code>command=hisobla()</code></td><td>the function is called immediately, and the button does not work</td><td><code>command=hisobla</code></td></tr>
     <tr><td><code>oyna.mainloop</code> (without parentheses) or missing altogether</td><td>on a computer, the window opens and closes immediately</td><td><code>oyna.mainloop()</code> is the last line</td></tr>
     <tr><td>A widget without <code>pack()</code>/<code>grid()</code></td><td>the widget is not visible</td><td>place every widget</td></tr>
@@ -1373,7 +1373,7 @@ oyna.mainloop()
     <details class="qa"><summary>Write the minimal structure of a Tkinter program.</summary><p><code>import tkinter as tk</code>; <code>oyna = tk.Tk()</code>; create the widgets and <code>pack()/grid()</code>; <code>oyna.mainloop()</code>.</p></details>
     <details class="qa"><summary>The purpose and main parameters of the Label, Button and Entry widgets.</summary><p>Label shows text (text, font, fg, bg); Button calls the command function when pressed; Entry is single-line input (get, insert, delete, show="*").</p></details>
     <details class="qa"><summary>The difference between pack() and grid(). Can they be mixed?</summary><p>pack stacks one after another (side, padx, pady); grid is a table (row, column, sticky, columnspan). They cannot be mixed in one container.</p></details>
-    <details class="qa"><summary>Why is <code>command=f()</code> an error?</summary><p>The function is called immediately, and its result (usually None) is given to command. The correct form is <code>command=f</code> or <code>command=lambda: f(arg)</code>.</p></details>
+    <details class="qa"><summary>Why is <code>command=f()</code> wrong?</summary><p>The function is called immediately, and its result (usually None) is given to command. The correct form is <code>command=f</code> or <code>command=lambda: f(arg)</code>.</p></details>
     <details class="qa"><summary>Why is StringVar needed?</summary><p>A variable linked to a widget (textvariable): when its value changes, the widget updates automatically; changes can be observed with trace_add.</p></details>
     <details class="qa"><summary>How is a PyQt5 program built? What are a signal and a slot?</summary><p>QApplication → QWidget (window) → widgets → layout → show() → app.exec_(). A signal is the "event" message sent by a widget (clicked); a slot is the function connected to it with connect().</p></details>
     <details class="qa"><summary>When do you choose Tkinter and when PyQt5?</summary><p>Tkinter is for learning, small tools and quick prototypes (no installation needed). PyQt5 is for modern-looking, complex, professional applications (Qt Designer, rich widgets); the license must be taken into account.</p></details>

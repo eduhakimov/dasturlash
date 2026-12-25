@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "py", "title": "用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序", "lead": "今天你是<b>应用开发者</b>。从问候窗口开始，你要做出计算器、体重指数（BMI）计算器、货币换算器、任务清单和登录表单，最后还要创建你自己的<b>问答应用</b>。每个窗口都在本页内直接打开：点击按钮，在输入框中输入内容，并对照检查清单给自己打分。", "duration": "2 个学时（80 分钟）", "goals": ["你能够运用应用规划算法：草图 → 控件 → 布局 → callback → 检验", "你能够根据目的恰当地选择并设置 Label、Button、Entry、Frame、Radiobutton、Checkbutton、Listbox 控件", "你能够用 grid() 和 pack() 把表单和按钮栏排列整齐", "你能够在 callback 函数中读取（get）输入的数据，检验（try/except）并把结果显示到控件中（config、messagebox）", "你能够用 Listbox 维护列表（添加、删除、获取选中项），并保存状态（尝试次数、得分）", "你能够把应用逻辑拆分成独立的函数，先在控制台中测试，再接入界面"], "plan": ["用 GUI 元素创建图形界面", "借助 Tkinter 库开发带简单图形界面的程序"], "file": "21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "py", "title": "用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序", "lead": "今天你是<b>应用开发者</b>。从问候窗口开始，你将做出计算器、体重指数（BMI）计算器、货币换算器、待办清单和登录表单，最后创建自己的<b>知识竞答应用</b>。每个窗口都直接在本页面打开：点击按钮、填写输入框，并对照检查清单给自己评分。", "duration": "2 个学时（80 分钟）", "goals": ["运用应用规划算法：草图 → 控件 → 布局 → callback → 检验", "根据目的恰当地选择并设置 Label、Button、Entry、Frame、Radiobutton、Checkbutton、Listbox 控件", "用 grid() 和 pack() 把表单和按钮栏排列整齐", "在 callback 函数中读取（get）输入的数据，检验（try/except）并把结果显示到控件中（config、messagebox）", "用 Listbox 维护列表（添加、删除、获取选中项），并保存状态（尝试次数、得分）", "把应用逻辑拆分成独立的函数，先在控制台中测试，再接入界面"], "plan": ["用 GUI 元素创建图形界面", "借助 Tkinter 库开发带简单图形界面的程序"], "file": "21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -626,7 +626,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <header class="hero">
   <span class="kicker">实践课 · Python</span>
   <h1 class="uzun">用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序</h1>
-  <p class="lead">今天你是<b>应用开发者</b>。从问候窗口开始，你要做出计算器、体重指数（BMI）计算器、货币换算器、任务清单和登录表单，最后还要创建你自己的<b>问答应用</b>。每个窗口都在本页内直接打开：点击按钮，在输入框中输入内容，并对照检查清单给自己打分。</p>
+  <p class="lead">今天你是<b>应用开发者</b>。从问候窗口开始，你将做出计算器、体重指数（BMI）计算器、货币换算器、待办清单和登录表单，最后创建自己的<b>知识竞答应用</b>。每个窗口都直接在本页面打开：点击按钮、填写输入框，并对照检查清单给自己评分。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 21</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
@@ -635,12 +635,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">21</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够运用应用规划算法：草图 → 控件 → 布局 → callback → 检验</li><li>你能够根据目的恰当地选择并设置 Label、Button、Entry、Frame、Radiobutton、Checkbutton、Listbox 控件</li><li>你能够用 grid() 和 pack() 把表单和按钮栏排列整齐</li><li>你能够在 callback 函数中读取（get）输入的数据，检验（try/except）并把结果显示到控件中（config、messagebox）</li><li>你能够用 Listbox 维护列表（添加、删除、获取选中项），并保存状态（尝试次数、得分）</li><li>你能够把应用逻辑拆分成独立的函数，先在控制台中测试，再接入界面</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 GUI 元素创建图形界面</li><li>借助 Tkinter 库开发带简单图形界面的程序</li></ol></div></div><div class="pyto"><p>我的建议：每个应用都要<b>先画在纸上</b>（哪里放文字、哪里放输入框、哪里放按钮）。然后一步一步地写代码，每一步之后都点击 ▶。浏览器中的 Tkinter 是简化版——做好的应用也请在 IDLE 里运行一下。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>运用应用规划算法：草图 → 控件 → 布局 → callback → 检验</li><li>根据目的恰当地选择并设置 Label、Button、Entry、Frame、Radiobutton、Checkbutton、Listbox 控件</li><li>用 grid() 和 pack() 把表单和按钮栏排列整齐</li><li>在 callback 函数中读取（get）输入的数据，检验（try/except）并把结果显示到控件中（config、messagebox）</li><li>用 Listbox 维护列表（添加、删除、获取选中项），并保存状态（尝试次数、得分）</li><li>把应用逻辑拆分成独立的函数，先在控制台中测试，再接入界面</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>用 GUI 元素创建图形界面</li><li>借助 Tkinter 库开发带简单图形界面的程序</li></ol></div></div><div class="pyto"><p>我的建议：每个应用都要<b>先画在纸上</b>（哪里放文字、哪里放输入框、哪里放按钮）。然后一步一步地写代码，每一步之后都点击 ▶。浏览器中的 Tkinter 是简化版——做好的应用也请在 IDLE 里运行一下。</p></div></section>
 <div class="hook"><b class="q">你什么时候会把第一个应用拿给朋友看？</b><p>Telegram、Click 或 HEMIS——它们都曾是某个人的“第一个窗口”。它们的内部也是由你今天要写的东西组成的：文字、输入框、按钮，以及按下按钮时运行的函数。课程结束时，你将拥有 7 个能运行的 GUI 应用——这是充实作品集的良好开端！</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"草图（原型）","d":"应用窗口在纸上或 Figma 中的大致示意图：哪个控件放在哪里。"},
    {"t":"Callback","d":"按下按钮或按键时被调用的函数：<code>command=hisobla</code>、<code>bind(\"&lt;Return&gt;\", f)</code>。"},
@@ -855,7 +855,7 @@ natija = tk.Label(oyna, text="Natija: —", font=("Arial", 13))
 natija.grid(row=3, column=0, columnspan=2, pady=(4, 10))
 oyna.mainloop()
   </script></div>
-  <div class="callout info"><span class="ct">为什么要写 <code>lambda b=belgi:</code>？</span><p>如果在循环中写 <code>lambda: hisobla(belgi)</code>，所有按钮都会使用<b>最后一个</b>符号（“÷”）：lambda 在按下按钮时才读取变量 <code>belgi</code> 的值，而那时循环早已结束。而默认值 <code>b=belgi</code> 则会为每个按钮“冻结”当时的值。</p></div>
+  <div class="callout info"><span class="ct">为什么要写 <code>lambda b=belgi:</code>？</span><p>如果在循环中写 <code>lambda: hisobla(belgi)</code>，所有按钮都会使用<b>最后一个</b>符号（“÷”）：lambda 是在按钮被点击时才读取变量 <code>belgi</code> 的值，而那时循环早已结束。默认值 <code>b=belgi</code> 则为每个按钮“冻结”了当时的值。</p></div>
   <ul class="checklist">
     <li data-pts="1">四种运算都正确（例如 7 和 2：9、5、14、3.5）</li>
     <li data-pts="1">输入空内容或字母时程序不会“崩溃”，而是显示红色提示</li>
@@ -1234,9 +1234,9 @@ oyna.mainloop()
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>症状</th><th>纠正方法</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>症状</th><th>改正方法</th></tr></thead><tbody>
     <tr><td><code>natija = tk.Label(...).grid(...)</code></td><td><code>natija.config</code> → AttributeError: 'NoneType'</td><td>先创建，再单独用一行写 <code>natija.grid(...)</code></td></tr>
-    <tr><td>在循环中使用 <code>command=lambda: f(x)</code></td><td>所有按钮都使用最后一个值</td><td><code>command=lambda x=x: f(x)</code></td></tr>
+    <tr><td>在循环中写 <code>command=lambda: f(x)</code></td><td>所有按钮都使用最后一个值</td><td><code>command=lambda x=x: f(x)</code></td></tr>
     <tr><td>状态在 callback 内部声明</td><td>计数器每次都从 0 开始</td><td>全局变量（<code>global</code>）或 IntVar</td></tr>
     <tr><td>没有检查就使用 <code>curselection()[0]</code></td><td>如果什么都没选中，就会 IndexError</td><td><code>if not tanlangan: …</code></td></tr>
     <tr><td>验证之后没有 <code>return</code></td><td>错误提示立刻被其他文字覆盖</td><td>一发现错误——<code>return</code></td></tr>
@@ -1450,7 +1450,7 @@ oyna.mainloop()
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在循环中用 <code>command=lambda: f(i)</code> 创建了三个按钮（i = 0, 1, 2）。点击第一个按钮时，传给 f 的是哪个值？","o":["2","0","1","出现错误"],"a":0,"e":"lambda 在按下时才读取 i——循环已经结束，i = 2。解决办法：<code>lambda i=i: f(i)</code>。"},
    {"q":"哪个方法返回 Listbox 中选中项的索引？","o":["curselection()","get()","index()","selected()"],"a":0,"e":"curselection() — 选中项索引组成的元组。"},
    {"q":"要用星号隐藏密码，应给 Entry 传哪个参数？","o":["show=\"*\"","hide=True","password=True","mask=\"*\""],"a":0,"e":"show——用来代替每个字符显示的符号。"},
@@ -1480,7 +1480,7 @@ oyna.mainloop()
   ["“咖啡馆菜单”：用 Checkbutton 选菜品，用 Spinbox 选数量，“Hisob”（结账）按钮——总金额和 10% 服务费。","“学生名单”：输入姓名添加到 Listbox，删除，以及按字母顺序排序的按钮。","“货币换算器 2.0”：5 种货币，双向换算，在 Listbox 中保存最近 5 次换算的历史。","“考试评分器”：输入 5 门课的分数——平均分、GPA 和最好的一门课。","“打车订单”：里程、费率（Radiobutton）、附加项（空调、儿童座椅）——价格。","“公用事业费”：电、燃气、水的读数——每一项和总费用，用 messagebox 显示账单。","“词典”：输入英语单词——从词典中给出乌兹别克语翻译；找不到时提示添加。","“电话簿”：添加姓名和号码，在 Listbox 中显示，按姓名搜索。","“数学训练器”：随机算式（a + b），输入答案，得分，做完 10 道题后显示结果。","“贷款计算器”：金额、利率、期限——月供和总共多付的金额。","“运动日记”：运动类型（Radiobutton）、分钟数——消耗的卡路里和每周总计（Listbox）。","“乌龟控制面板”：Canvas 上的一个点，用 ↑ ↓ ← → 按钮移动它，并在 Label 中显示坐标。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>应用运行正常，结果正确</td><td>2</td></tr>
     <tr><td>界面整齐：grid/pack、Frame、文字清晰，至少 4 种控件</td><td>1</td></tr>
     <tr><td>验证：输入为空/不正确时程序不会崩溃，而是给出提示</td><td>1</td></tr>
@@ -1496,7 +1496,7 @@ oyna.mainloop()
     <div><b>验证</b>strip()、try/except、范围，发现错误就 return。</div>
     <div><b>选择</b>Radiobutton——单选（StringVar），Checkbutton——多选（IntVar）。</div>
     <div><b>Listbox</b>insert、delete、get、curselection、size——用于列表类应用。</div>
-    <div><b>状态</b>尝试次数、得分、当前题目——放在函数外部，用全局变量或 IntVar。</div>
+    <div><b>状态</b>尝试次数、得分、当前题目要保存在函数外部：用 global 或 IntVar。</div>
     <div><b>lambda</b>带参数的 callback；在循环中用 <code>lambda x=x:</code>。</div>
     <div><b>逻辑 ≠ 界面</b>把计算写在单独的函数里并加以测试。</div>
   </div>

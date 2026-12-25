@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "在 Python 中创建并使用图形对象", "lead": "Instagram上的每一张图片、Telegram的每一个贴纸、PUBG里的每一帧画面，都是由数百万个彩色小点构成的<b>图形对象</b>。这节课你将了解屏幕是如何“画”出来的：弄清像素、坐标和RGB颜色是什么，用<b>turtle</b>小海龟画出各种图形、星星、花朵和乌兹别克斯坦国旗，然后认识编写真正游戏所用的<b>pygame</b>库及其“游戏循环”。turtle的代码就在本页面中运行。", "duration": "4学时（160分钟）", "goals": ["能够结合例子解释图形对象、像素、屏幕尺寸（分辨率）、RGB颜色和HEX码的概念", "能够区分turtle坐标系（中心为(0, 0)，y轴向上）与屏幕坐标系（左上角为(0, 0)，y轴向下），并把一个点从一种坐标系换算到另一种", "能够说出矢量图形与位图图形的区别及其优缺点", "能够使用turtle命令（forward、left、goto、circle、color、begin_fill、write）和for循环画出多边形、星星、螺旋线、花朵和国旗", "能够借助多个Turtle()对象和函数，把复杂的图画拆分成若干部分来绘制", "能够解释pygame程序的结构（init、set_mode、游戏循环：事件 → 更新 → 绘制 → flip，以及FPS），并在自己的电脑上运行"], "plan": ["图形对象的概念", "在turtle库中绘制图形对象", "通过Pygame创建图形对象"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M11", "kind": "maruza", "num": 11, "prog": "py", "title": "在 Python 中创建并使用图形对象", "lead": "Instagram上的每一张图片、Telegram的每一个贴纸、PUBG里的每一帧画面，都是由数百万个彩色小点构成的<b>图形对象</b>。这节课你将了解屏幕是如何“画”出来的：弄清像素、坐标和RGB颜色是什么，用<b>turtle</b>小海龟画出各种图形、星星、花朵和乌兹别克斯坦国旗，然后认识编写真正游戏所用的<b>pygame</b>库及其“游戏循环”。turtle的代码就在本页面中运行。", "duration": "4学时（160分钟）", "goals": ["结合例子解释图形对象、像素、屏幕尺寸（分辨率）、RGB颜色和HEX码的概念", "区分turtle坐标系（中心为(0, 0)，y轴向上）与屏幕坐标系（左上角为(0, 0)，y轴向下），并把一个点从一种坐标系换算到另一种", "说出矢量图形与位图图形的区别及其优缺点", "使用turtle命令（forward、left、goto、circle、color、begin_fill、write）和for循环画出多边形、星星、螺旋线、花朵和国旗", "借助多个Turtle()对象和函数，把复杂的图画拆分成若干部分来绘制", "解释pygame程序的结构（init、set_mode、游戏循环：事件 → 更新 → 绘制 → flip，以及FPS），并在自己的电脑上运行"], "plan": ["图形对象的概念", "在turtle库中绘制图形对象", "通过Pygame创建图形对象"], "file": "11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -628,14 +628,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1>在 Python 中创建并使用图形对象</h1>
   <p class="lead">Instagram上的每一张图片、Telegram的每一个贴纸、PUBG里的每一帧画面，都是由数百万个彩色小点构成的<b>图形对象</b>。这节课你将了解屏幕是如何“画”出来的：弄清像素、坐标和RGB颜色是什么，用<b>turtle</b>小海龟画出各种图形、星星、花朵和乌兹别克斯坦国旗，然后认识编写真正游戏所用的<b>pygame</b>库及其“游戏循环”。turtle的代码就在本页面中运行。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第11讲</b></span>
-    <span class="chip">⏱ <b>4学时（160分钟）</b></span>
+    <span class="chip">📘 <b>讲座 11</b></span>
+    <span class="chip">⏱ <b>4 学时（160 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 用代码来画画</span>
+    <span class="chip">⚡ 用代码画图</span>
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够结合例子解释图形对象、像素、屏幕尺寸（分辨率）、RGB颜色和HEX码的概念</li><li>能够区分turtle坐标系（中心为(0, 0)，y轴向上）与屏幕坐标系（左上角为(0, 0)，y轴向下），并把一个点从一种坐标系换算到另一种</li><li>能够说出矢量图形与位图图形的区别及其优缺点</li><li>能够使用turtle命令（forward、left、goto、circle、color、begin_fill、write）和for循环画出多边形、星星、螺旋线、花朵和国旗</li><li>能够借助多个Turtle()对象和函数，把复杂的图画拆分成若干部分来绘制</li><li>能够解释pygame程序的结构（init、set_mode、游戏循环：事件 → 更新 → 绘制 → flip，以及FPS），并在自己的电脑上运行</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>图形对象的概念</li><li>在turtle库中绘制图形对象</li><li>通过Pygame创建图形对象</li></ol></div></div><div class="pyto"><p>今天我要变成一只小海龟 🐢。在Turtle代码块中点击 ▶，图画就会画在代码下方。改一改数字（角度、长度、颜色）再点一次：学习图形的最快方法就是<b>动手试验</b>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>结合例子解释图形对象、像素、屏幕尺寸（分辨率）、RGB颜色和HEX码的概念</li><li>区分turtle坐标系（中心为(0, 0)，y轴向上）与屏幕坐标系（左上角为(0, 0)，y轴向下），并把一个点从一种坐标系换算到另一种</li><li>说出矢量图形与位图图形的区别及其优缺点</li><li>使用turtle命令（forward、left、goto、circle、color、begin_fill、write）和for循环画出多边形、星星、螺旋线、花朵和国旗</li><li>借助多个Turtle()对象和函数，把复杂的图画拆分成若干部分来绘制</li><li>解释pygame程序的结构（init、set_mode、游戏循环：事件 → 更新 → 绘制 → flip，以及FPS），并在自己的电脑上运行</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>图形对象的概念</li><li>在turtle库中绘制图形对象</li><li>通过Pygame创建图形对象</li></ol></div></div><div class="pyto"><p>今天我要变成一只小海龟 🐢。在Turtle代码块中点击 ▶，图画就会画在代码下方。改一改数字（角度、长度、颜色）再点一次：学习图形的最快方法就是<b>动手试验</b>。</p></div></section>
 <div class="hook"><b class="q">你的手机屏幕上有多少个“点”？</b><p>普通智能手机的屏幕分辨率是1080 × 2400，也就是<b>超过250万个</b>彩色小点（像素）。每一帧画面，每秒60次，处理器都要对其中的每一个点下达命令：“你要亮成什么颜色？”你刷Instagram动态时、游戏角色奔跑时，发生的正是这个过程。今天我们就来掌握这个魔法的钥匙：在Python中<b>亲手来画</b>。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -662,7 +662,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <section class="sec" data-toc="图形对象的概念" data-sub="第11.1节">
   <h2>图形对象的概念</h2>
   <p class="lead-p">计算机图形学（computer graphics）是利用计算机创建、存储和修改图像的领域。其中最小的“砖块”就是<b>图形对象</b>。</p>
-  <div class="callout def"><span class="ct">定义</span><p><strong>图形对象</strong>是指在屏幕上显示、并具有自身<b>属性</b>（坐标、大小、颜色、线条粗细、可见性）的元素。点、线、矩形、圆、多边形、文字、图片以及游戏中的角色，都是图形对象。程序负责<b>创建</b>它们、<b>修改</b>它们的属性（移动、上色、旋转），并把它们<b>绘制</b>出来。</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>图形对象</strong>是显示在屏幕上、拥有自身<b>属性</b>（坐标、大小、颜色、线宽、是否可见）的元素。点、线、矩形、圆、多边形、文本、图片和游戏角色都是图形对象。程序<b>创建</b>它们，<b>修改</b>它们的属性（移动、上色、旋转），并把它们<b>绘制</b>出来。</p></div>
   <div class="grid c3">
     <div class="feature"><div class="ic">📍</div><h4>在哪里？</h4><p>坐标：<code>(x, y)</code>。例如，圆心在<code>(120, 80)</code>。</p></div>
     <div class="feature"><div class="ic">📏</div><h4>有多大？</h4><p>尺寸：半径、宽、高、线条粗细（<code>pensize</code>）。</p></div>
@@ -732,7 +732,7 @@ print("60 FPS da 1 sekundda:", round(bayt * 60 / 1024 / 1024), "MB")
     <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px">
       <button class="btn sm" type="button" id="m11kyop">⭘ 闭合图形</button>
       <button class="btn sm" type="button" id="m11korq">↶ 删除最后一个点</button>
-      <button class="btn sm" type="button" id="m11ktoz">🗑 清空</button>
+      <button class="btn sm" type="button" id="m11ktoz">🗑 清除</button>
       <button class="btn sm primary" type="button" id="m11knus">📋 复制代码</button>
     </p>
     <pre class="code" id="m11kkod" style="max-height:220px;overflow:auto"># 还没有点——请点击绘图区</pre>
@@ -879,15 +879,15 @@ print("Qaytadan HEX:", "#%02X%02X%02X" % (r, g, b))
   })();
   </script>
   <div class="table-wrap"><div class="cap">表11.4 位图与矢量图形的对比</div>
-  <table><thead><tr><th>标准</th><th>位图</th><th>矢量图</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>位图</th><th>矢量图</th></tr></thead><tbody>
     <tr><td>存储什么</td><td>每个像素的颜色</td><td>图形的公式及其属性</td></tr>
     <tr><td>放大时</td><td>出现“小方格”，变模糊</td><td>放多大都清晰</td></tr>
     <tr><td>适合什么</td><td>照片、复杂的色彩渐变</td><td>标志、图标、图纸、字体、地图</td></tr>
     <tr><td>文件格式</td><td>PNG、JPG、GIF、BMP、WEBP</td><td>SVG、PDF、AI、EPS</td></tr>
     <tr><td>软件</td><td>Photoshop、GIMP、手机相机</td><td>Illustrator、Figma、Inkscape、CorelDRAW</td></tr>
-    <tr><td>在Python中</td><td>pygame（Surface——像素网格）、Pillow</td><td>turtle命令、matplotlib（导出SVG）</td></tr>
+    <tr><td>Python 中</td><td>pygame（Surface——像素网格）、Pillow</td><td>turtle命令、matplotlib（导出SVG）</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">有趣的事实</span><p>你给turtle下达的命令（<code>forward(100)</code>、<code>circle(50)</code>）其实是一种<b>矢量</b>描述。但输出到屏幕时，结果终究会变成像素——这个过程叫做<b>光栅化</b>。任何图形最终都是通过像素显示出来的。</p></div>
+  <div class="callout tip"><span class="ct">趣味知识</span><p>你给turtle下达的命令（<code>forward(100)</code>、<code>circle(50)</code>）其实是一种<b>矢量</b>描述。但输出到屏幕时，结果终究会变成像素——这个过程叫做<b>光栅化</b>。任何图形最终都是通过像素显示出来的。</p></div>
 
   <div class="w-tf" data-title="快速检测：第11.1节"><script type="application/json">
   [{"s":"在turtle中，(0, 0)点位于绘图区的左上角。","a":false,"e":"在turtle中，(0, 0)位于中心。左上角为(0, 0)的是pygame和tkinter Canvas。"},
@@ -944,7 +944,7 @@ t.forward(100)
 
 turtle.done()           # oynani ochiq qoldirish
   </script></div>
-  <p>请注意：<code>t = turtle.Turtle()</code>是在<b>创建对象</b>。<code>t</code>是一个图形对象，它有属性（位置、方向、颜色、粗细），也有方法（<code>forward</code>、<code>left</code>等）。这是面向对象编程（OOP）最简单的体现。</p>
+  <p>请注意：<code>t = turtle.Turtle()</code> 就是<b>创建对象</b>。<code>t</code> 是一个图形对象，它有属性（位置、方向、颜色、线宽）和方法（<code>forward</code>、<code>left</code> 等）。这是面向对象编程（OOP）最简单的形式。</p>
 
   <h3>基本命令</h3>
   <div class="table-wrap"><div class="cap">表11.5 turtle库最常用的命令</div>
@@ -996,7 +996,7 @@ turtle.done()
 
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
   [{"t":"三角形的转角","task":"<p>要画正三角形，在<code>for i in range(3):</code>中需要写入<code>t.forward(100)</code>和<code>t.left(?)</code>。</p>","predict":{"q":"?处应填哪个数？","o":["60","120","180","90"],"a":1},"result":"<code>t.left(120)</code>","why":"小海龟转的不是内角（60°），而是<b>外</b>角：360 / 3 = 120°。在“正多边形”代码块中令n = 3来验证。"},
-   {"t":"星星的秘密","task":"<p>代码：<code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"会画出什么？","o":["Beshburchak","五角星","不闭合的折线","圆"],"a":1},"result":"五角星 ⭐","why":"5 × 144° = 720°——小海龟整整转了2圈，每隔一个顶点连一次线。要画正五边形则需要转72°（5 × 72 = 360）。"},
+   {"t":"星星的秘密","task":"<p>代码：<code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"会画出什么？","o":["Beshburchak","五角星","不闭合的折线","圆形"],"a":1},"result":"五角星 ⭐","why":"5 × 144° = 720°——小海龟整整转了2圈，每隔一个顶点连一次线。要画正五边形则需要转72°（5 × 72 = 360）。"},
    {"t":"circle的圆心在哪里？","task":"<p>小海龟在(0, 0)，面朝右。命令：<code>t.circle(50)</code></p>","predict":{"q":"圆的圆心在哪一点？","o":["(0, 0)","(0, 50)","(50, 0)","(0, −50)"],"a":1},"result":"圆心——<code>(0, 50)</code>","why":"圆心在小海龟的<b>左</b>侧、距离为半径处。面朝右时，左侧就是上方。因此要把圆画在以某点为圆心的位置，需要先执行<code>goto(x, y − r)</code>。"},
    {"t":"penup unutilsa","task":"<p>小海龟在(0, 0)。<code>t.goto(100, 100)</code>，然后<code>t.circle(30)</code>。</p>","predict":{"q":"屏幕上会看到什么？","o":["只有圆","斜线和圆","什么也没有","只有线"],"a":1},"result":"从(0, 0)到(100, 100)的线 + 圆","why":"在画笔落下（pendown）的状态下，<code>goto</code>同样会留下痕迹。要“跳跃”，需要按<code>penup() → goto() → pendown()</code>的顺序操作。"}]
   </script></div>
@@ -1335,7 +1335,7 @@ pygame.quit()                                  <span class="tc"># 4. 结束</spa
   <h3>游戏循环（game loop）</h3>
   <p>turtle程序画完就停了。而游戏却<b>不会停</b>：它每秒30–60次地重复同样的4个步骤。这就是电脑游戏的心脏。在下面的模拟器中，把pygame游戏循环“放慢”来观察：</p>
   <div class="widget" id="m11loop">
-    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">游戏循环内部发生了什么？</span></div>
+    <div class="w-head"><span class="w-badge">模拟器</span><span class="w-title">游戏循环里发生了什么？</span></div>
     <p class="w-desc">把FPS降到1–2：右侧代码中当前正在执行的步骤会高亮。点击绘图区——触发MOUSEBUTTONDOWN事件；← → 方向键（或按钮）——触发KEYDOWN事件。坐标采用pygame坐标系（0, 0在左上角）。</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start">
       <div>
@@ -1420,7 +1420,7 @@ pygame.quit()                                  <span class="tc"># 4. 结束</spa
   <div class="table-wrap"><div class="cap">表11.6 pygame.draw模块的主要函数</div>
   <table><thead><tr><th>函数</th><th>绘制什么</th><th>示例</th></tr></thead><tbody>
     <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>矩形；(x, y)为左上角</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
-    <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>圆；(x, y)为<b>圆心</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
+    <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>圆；(x, y) 是<b>圆心</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
     <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>线段</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
     <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>多边形</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
     <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>内切于矩形的椭圆</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
@@ -1549,7 +1549,7 @@ pygame.quit()</pre>
 
   <h3>该选哪个库？</h3>
   <div class="table-wrap"><div class="cap">表11.8 Python图形库对比</div>
-  <table><thead><tr><th>标准</th><th>turtle</th><th>pygame</th><th>tkinter Canvas</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>turtle</th><th>pygame</th><th>tkinter Canvas</th></tr></thead><tbody>
     <tr><td>安装</td><td>标准库（无需安装）</td><td><code>pip install pygame</code></td><td>标准</td></tr>
     <tr><td>坐标</td><td>(0, 0)在中心，y ↑</td><td>(0, 0)在左上角，y ↓</td><td>(0, 0)在左上角，y ↓</td></tr>
     <tr><td>速度</td><td>慢</td><td>快（每秒60+帧）</td><td>中等</td></tr>
@@ -1563,8 +1563,8 @@ pygame.quit()</pre>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>结果</th><th>纠错</th></tr></thead><tbody>
-    <tr><td>把文件命名为<code>turtle.py</code>或<code>pygame.py</code></td><td>AttributeError: module has no attribute …</td><td>给文件换个名字，并删除旁边的<code>turtle.pyc</code>/<code>__pycache__</code></td></tr>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>结果</th><th>改正方法</th></tr></thead><tbody>
+    <tr><td>把文件命名为 <code>turtle.py</code> 或 <code>pygame.py</code></td><td>AttributeError: module has no attribute …</td><td>给文件换个名字，并删除旁边的<code>turtle.pyc</code>/<code>__pycache__</code></td></tr>
     <tr><td><code>t.begin_fill</code>（没写括号）</td><td>不会报错，但图形不会被填色</td><td><code>t.begin_fill()</code>——调用函数必须带括号</td></tr>
     <tr><td>忘了写<code>end_fill()</code></td><td>图形不会被填色</td><td>封闭图形画完后写<code>end_fill()</code></td></tr>
     <tr><td>画多边形时按内角转弯：正六边形写<code>left(120)</code></td><td>画出来的是三角形</td><td>转角 = <code>360 / n</code> = 60</td></tr>
@@ -1619,7 +1619,7 @@ turtle.done()
     <li>Pygame游戏循环：事件 → 更新 → 绘制 → <code>flip()</code> → <code>tick(FPS)</code>。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">🎮</span><b>游戏</b>每个角色、子弹、金币，都是有坐标、尺寸和图像的图形对象；游戏循环每秒把它们重新绘制60次。</div>
+    <div><span class="e">🎮</span><b>游戏</b>每个角色、子弹、金币都是带有坐标、大小和图像的图形对象；游戏循环每秒把它们重绘 60 次。</div>
     <div><span class="e">🗺️</span><b>Yandex地图、Google Maps</b>道路和建筑以矢量形式提供——所以放大后依然清晰。</div>
     <div><span class="e">📊</span><b>报表</b>银行应用中的支出图表，就是我们在turtle中画的柱状图的“放大版”。</div>
     <div><span class="e">🏭</span><b>生产</b>在自动化系统的操作员屏幕（SCADA）上，管道、传感器、储罐都被绘制成图形对象，颜色会随状态而变化。</div>
@@ -1738,7 +1738,7 @@ turtle.done()
     <details class="qa"><summary>位图与矢量图形的区别及应用。</summary><p>位图存储像素（照片、PNG/JPG），放大会变模糊。矢量图存储公式（标志、字体、SVG/PDF），放多大都清晰。</p></details>
     <details class="qa"><summary>在turtle中如何画正n边形？为什么转角是360 / n？</summary><p><code>for i in range(n): t.forward(a); t.left(360 / n)</code>。绕图形走一圈，小海龟总共要转360°，平均分配到n个顶点上（即外角）。</p></details>
     <details class="qa"><summary>penup()、pendown()、goto()如何配合使用？</summary><p>要不留痕迹地移到别处：<code>penup()</code> → <code>goto(x, y)</code> → <code>pendown()</code>。否则goto也会画出线来。</p></details>
-    <details class="qa"><summary>如何给图形填色？颜色如何指定？</summary><p><code>color(chiziq, ichki)</code>或<code>fillcolor()</code>，然后<code>begin_fill()</code> … 封闭图形 … <code>end_fill()</code>。颜色可用颜色名、HEX或(r, g, b)元组给出（取值0–255时需要<code>colormode(255)</code>）。</p></details>
+    <details class="qa"><summary>如何给图形填色？颜色如何指定？</summary><p>先用 <code>color(chiziq, ichki)</code> 或 <code>fillcolor()</code> 设置颜色，然后 <code>begin_fill()</code> … 画封闭图形 … <code>end_fill()</code>。颜色可以用名称、HEX 值或 (r, g, b) 元组指定（使用 0–255 时调用 <code>colormode(255)</code>）。</p></details>
     <details class="qa"><summary>请说出pygame程序的基本结构（骨架）。</summary><p><code>pygame.init()</code> → <code>set_mode()</code> → 游戏循环：读取事件（<code>event.get()</code>、QUIT）、更新状态、<code>fill()</code>与绘制、<code>display.flip()</code>、<code>clock.tick(FPS)</code> → <code>pygame.quit()</code>。</p></details>
     <details class="qa"><summary>什么是FPS？在pygame中如何控制它？</summary><p>每秒的帧数。<code>soat = pygame.time.Clock()</code>，并在循环中调用<code>soat.tick(60)</code>——不会超过60 FPS；游戏速度也就不再取决于电脑。</p></details>
   </div>
@@ -1756,7 +1756,7 @@ turtle.done()
   ["小房子：方形的墙、三角形的屋顶、窗户和门（各用自己的颜色）。函数：tortburchak(x, y, eni, boyi, rang)。","红绿灯：在黑色矩形里画红、黄、绿三个圆。函数：doira(x, y, r, rang)。","8 × 8国际象棋棋盘：方格黑白交替（嵌套循环）。","太阳：中心是黄色的圆，周围有12条光线（每条转30°）。","雪花：6根“枝”，每根枝上有3个小分支（用函数实现）。","奥运五环：5个彩色圆环，位置要正确。","树：棕色的树干和3层绿色三角形树叶，旁边有2个苹果。","汽车：车身（矩形）、2个车轮（圆）、车窗。","柱状图：你6个月的助学金支出（从列表读取），每根柱子上方标出数值。","蝴蝶图案：用circle(r, 180)的圆弧画出对称的翅膀。","多边形塔：从同一个点出发，画出3到10边的图形，每个用不同的颜色。","夜空：黑色背景，20颗大小不同的星星（用random.seed(7)），再加一弯新月。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>图画完全符合任务要求，程序运行无误</td><td>2</td></tr>
     <tr><td>重复的部分用循环和函数来写（至少2个函数）</td><td>1</td></tr>
     <tr><td>坐标选取得当：图形不超出绘图区，用到了颜色和填充</td><td>1</td></tr>

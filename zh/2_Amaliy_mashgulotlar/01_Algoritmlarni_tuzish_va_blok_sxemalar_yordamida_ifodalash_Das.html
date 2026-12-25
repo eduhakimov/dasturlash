@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "py", "title": "编制算法并用流程图表示。比较编程语言，并为解决具体问题选择编程语言", "lead": "今天我们从理论走向实践：你将分析问题、绘制它的<b>流程图</b>、写出伪代码，并把它变成<b>Python</b>中能运行的程序。第二部分里你将像工程师一样做事：借助<b>决策矩阵</b>，为真实项目有理有据地选出最合适的编程语言。", "duration": "2 个学时（80 分钟）", "goals": ["你能按“输入 → 处理 → 输出”来分析问题，并设计出顺序、分支和循环算法", "你能用标准图形把算法表示成流程图", "你能参照示例把伪代码改写成 Python 程序，并用测试加以检验", "你能“手工”执行算法（跟踪执行），并提前预测结果", "你能从速度、易学程度、库和平台等方面比较编程语言", "你能依据评价标准，为具体项目有理有据地选择编程语言"], "plan": ["算法的设计与用流程图表示", "比较编程语言并为具体问题选择编程语言"], "file": "01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "py", "title": "编制算法并用流程图表示。比较编程语言，并为解决具体问题选择编程语言", "lead": "今天我们从理论走向实践：你将分析问题、绘制它的<b>流程图</b>、写出伪代码，并把它变成<b>Python</b>中能运行的程序。第二部分里你将像工程师一样做事：借助<b>决策矩阵</b>，为真实项目有理有据地选出最合适的编程语言。", "duration": "2 个学时（80 分钟）", "goals": ["按“输入 → 处理 → 输出”来分析问题，并设计出顺序、分支和循环算法", "用标准图形把算法表示成流程图", "参照示例把伪代码改写成 Python 程序，并用测试加以检验", "你能“手工”执行算法（跟踪执行），并提前预测结果", "从速度、易学程度、库和平台等方面比较编程语言", "依据评价标准，为具体项目有理有据地选择编程语言"], "plan": ["算法的设计与用流程图表示", "比较编程语言并为具体问题选择编程语言"], "file": "01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -629,13 +629,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead">今天我们从理论走向实践：你将分析问题、绘制它的<b>流程图</b>、写出伪代码，并把它变成<b>Python</b>中能运行的程序。第二部分里你将像工程师一样做事：借助<b>决策矩阵</b>，为真实项目有理有据地选出最合适的编程语言。</p>
   <div class="meta">
     <span class="chip">📘 <b>实践课 1</b></span>
-    <span class="chip">⏱ <b>2 个学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
     <span class="chip">⚡ 从流程图到代码</span>
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能按“输入 → 处理 → 输出”来分析问题，并设计出顺序、分支和循环算法</li><li>你能用标准图形把算法表示成流程图</li><li>你能参照示例把伪代码改写成 Python 程序，并用测试加以检验</li><li>你能“手工”执行算法（跟踪执行），并提前预测结果</li><li>你能从速度、易学程度、库和平台等方面比较编程语言</li><li>你能依据评价标准，为具体项目有理有据地选择编程语言</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>算法的设计与用流程图表示</li><li>比较编程语言并为具体问题选择编程语言</li></ol></div></div><div class="pyto"><p>今天你将第一次编写真正的 Python 程序！别担心：每道题都有现成的“模板”，你只需要填空。出错了——我会告诉你错在哪里 🐍。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按“输入 → 处理 → 输出”来分析问题，并设计出顺序、分支和循环算法</li><li>用标准图形把算法表示成流程图</li><li>参照示例把伪代码改写成 Python 程序，并用测试加以检验</li><li>你能“手工”执行算法（跟踪执行），并提前预测结果</li><li>从速度、易学程度、库和平台等方面比较编程语言</li><li>依据评价标准，为具体项目有理有据地选择编程语言</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>算法的设计与用流程图表示</li><li>比较编程语言并为具体问题选择编程语言</li></ol></div></div><div class="pyto"><p>今天你将第一次编写真正的 Python 程序！别担心：每道题都有现成的“模板”，你只需要填空。出错了——我会告诉你错在哪里 🐍。</p></div></section>
 <style>
 .a01-fcw{border:1px solid var(--line-2);border-radius:16px;padding:16px;background:var(--surface);margin:20px 0}
 .a01-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -810,7 +810,7 @@ print(max_son)
       var kind=nd[0], v=nd[1], box=el("span","a01-n a01-"+kind), inner;
       if(typeof v==="string"){ inner=el("span","",v); }
       else {
-        inner=el("select","a01-sel"); var o0=el("option","","— 请选择 —"); o0.value=""; inner.appendChild(o0);
+        inner=el("select","a01-sel"); var o0=el("option","","——请选择——"); o0.value=""; inner.appendChild(o0);
         order.forEach(function(k){ var o=el("option","",pool[k]); o.value=String(k); inner.appendChild(o); });
         inner.setAttribute("data-a",String(v)); inner.setAttribute("aria-label","空块"); inner.onchange=function(){ this.classList.remove("ok","no"); }; sels.push(inner);
       }
@@ -856,7 +856,7 @@ print(max_son)
    {"t":"初始值错误","task":"<p>同样的求积，但从 <code>P ← 0</code> 开始。</p>","predict":{"q":"结果如何？","o":["24","0","1","错误"],"a":1},"result":"<code>0</code>","why":"任何数乘以 0 都得 0。求积的累乘变量要从 1 开始，求和的累加变量则从 0 开始。"},
    {"t":"取余与整除","task":"<p>输入：<b>t = 135</b> 秒。<code>m ← t // 60</code>；<code>s ← t % 60</code>；<code>CHIQAR m, s</code>。</p>","predict":{"q":"结果如何？","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2（整分钟数），135 % 60 = 15（剩下的秒数）。"}]
   </script></div>
-  <div class="w-py" id="py-1" data-title="实验室" data-desc="在这里检验测试练习中的计算。" data-rows="6">
+  <div class="w-py" id="py-1" data-title="实验" data-desc="在这里检验测试练习中的计算。" data-rows="6">
   <script type="text/plain" class="kod">
 print(12 % 3 == 0)
 print(sum(range(1, 5)))
@@ -968,7 +968,7 @@ print(f)
   <h2>比较编程语言并为具体问题选择编程语言</h2>
   <p class="lead-p">“哪种语言最好？”这个问题本身就问错了。正确的问题是：“<b>对这个问题</b>，哪种语言最好？”工程师选语言不凭感觉，而是依据<b>评价标准</b>。</p>
   <div class="table-wrap"><div class="cap">表 3。语言选择的评价标准</div>
-  <table><thead><tr><th>标准</th><th>问题</th><th>示例</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>问题</th><th>示例</th></tr></thead><tbody>
     <tr><td><b>平台</b></td><td>程序在哪里运行？</td><td>浏览器 → JavaScript；iPhone → Swift；微控制器 → C</td></tr>
     <tr><td><b>速度</b></td><td>需要毫秒级的结果吗？</td><td>游戏引擎、信号处理 → C++、Rust</td></tr>
     <tr><td><b>生态系统</b></td><td>有现成的库吗？</td><td>神经网络 → Python（PyTorch、TensorFlow）</td></tr>
@@ -979,11 +979,11 @@ print(f)
   <div class="table-wrap"><div class="cap">表 4。常用语言简要比较</div>
   <table><thead><tr><th>语言</th><th>执行方式</th><th>速度</th><th>学习难度</th><th>优势</th></tr></thead><tbody>
     <tr><td>Python</td><td>解释执行</td><td>中等</td><td>非常容易</td><td>人工智能、数据、自动化、脚本</td></tr>
-    <tr><td>C</td><td>编译执行</td><td>非常快</td><td>困难</td><td>微控制器、操作系统内核</td></tr>
-    <tr><td>C++</td><td>编译执行</td><td>非常快</td><td>困难</td><td>游戏、机器人技术、高性能系统</td></tr>
+    <tr><td>C</td><td>编译</td><td>非常快</td><td>困难</td><td>微控制器、操作系统内核</td></tr>
+    <tr><td>C++</td><td>编译</td><td>非常快</td><td>困难</td><td>游戏、机器人技术、高性能系统</td></tr>
     <tr><td>Java</td><td>字节码（JVM）</td><td>高</td><td>中等</td><td>企业系统、Android（旧项目）</td></tr>
     <tr><td>JavaScript</td><td>解释执行（JIT）</td><td>高</td><td>容易</td><td>网站、Web 应用</td></tr>
-    <tr><td>Kotlin / Swift</td><td>编译执行</td><td>高</td><td>中等</td><td>Android / iOS 应用</td></tr>
+    <tr><td>Kotlin / Swift</td><td>编译</td><td>高</td><td>中等</td><td>Android / iOS 应用</td></tr>
     <tr><td>C#</td><td>字节码（.NET）</td><td>高</td><td>中等</td><td>Unity 游戏、Windows 程序</td></tr>
   </tbody></table></div>
 
@@ -1028,7 +1028,7 @@ print(f)
 
   <h3>测试练习：案例分析</h3>
   <div class="w-trials" data-title="你会选哪种语言？"><script type="application/json">
-  [{"t":"移动应用","task":"<p>一家从安集延市场为家庭配送商品的初创公司，想开发一款只面向 <b>Android</b> 的应用。</p>","predict":{"q":"最合适的语言是？","o":["Kotlin","Fortran","SQL","Assembler"],"a":0},"result":"<b>Kotlin</b>","why":"自 2019 年起，Google 首推 Kotlin 用于 Android 开发；Android Studio 对它提供完整支持。","more":"如果需要一套代码同时用于 Android 和 iOS——可以选 Flutter (Dart) 或 Kotlin Multiplatform。"},
+  [{"t":"手机应用","task":"<p>一家从安集延市场为家庭配送商品的初创公司，想开发一款只面向 <b>Android</b> 的应用。</p>","predict":{"q":"最合适的语言是？","o":["Kotlin","Fortran","SQL","Assembler"],"a":0},"result":"<b>Kotlin</b>","why":"自 2019 年起，Google 首推 Kotlin 用于 Android 开发；Android Studio 对它提供完整支持。","more":"如果需要一套代码同时用于 Android 和 iOS——可以选 Flutter (Dart) 或 Kotlin Multiplatform。"},
    {"t":"网站","task":"<p>一个大学院系的<b>网站</b>，包含新闻、课程表和提交申请的栏目。</p>","predict":{"q":"浏览器中的交互部分（前端）用哪种语言编写？","o":["JavaScript / TypeScript","C","Swift","COBOL"],"a":0},"result":"<b>JavaScript</b>（+ HTML, CSS）","why":"浏览器直接执行 JavaScript。服务器端可以选择 Python (Django)、PHP 或 Node.js。"},
    {"t":"游戏","task":"<p>一个学生团队想为手机开发一款<b> 3D 赛车游戏</b>。</p>","predict":{"q":"哪一组搭配合适？","o":["Unity + C#","Excel + VBA","Django + Python","Arduino + C"],"a":0},"result":"<b>Unity + C#</b>","why":"Unity 是手机游戏中应用广泛的引擎；脚本用 C# 编写。若追求高画质，还有 Unreal Engine + C++。"},
    {"t":"人工智能","task":"<p>根据棉花叶片的图片判断病害的<b>神经网络</b>。</p>","predict":{"q":"最合适的语言是？","o":["Python","PHP","Swift","Assembler"],"a":0},"result":"<b>Python</b>","why":"PyTorch、TensorFlow、Keras、OpenCV——AI 生态系统的主体都围绕 Python 构建。"},
@@ -1159,7 +1159,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在流程图中，<code>S = S + i</code> 应写在哪种图形里？","o":["矩形","Parallelogramm","Romb","椭圆"],"a":0,"e":"这是计算（处理）——用矩形。"},
    {"q":"伪代码中的<code>KIRIT N</code> 在 Python 中怎么写（整数）？","o":["<code>n = int(input())</code>","<code>print(n)</code>","<code>input = n</code>","<code>n == input()</code>"],"a":0,"e":"input() 返回文本，int() 把它转换成整数。"},
    {"q":"求和与求积的累积变量分别从什么值开始？","o":["求和从 0 开始，求积从 1 开始","都从 0 开始","都从 1 开始","求和从 1 开始，求积从 0 开始"],"a":0,"e":"加 0 和乘以 1 都不会改变结果。"},
@@ -1190,7 +1190,7 @@ else:
   ["A：已知三角形的三条边——求周长。B：图书馆的图书检索网站。","A：把摄氏度换算成华氏度（F = C·9/5 + 32）。B：显示城市公交车运行情况的 Android 应用。","A：判断一个数是正数、负数还是零。B：测量温室湿度的 Arduino 设备。","A：判断某年是否为闰年。B：通过人脸图像识别学生出勤的系统（AI）。","A：输出两个数中的较大数和较小数。B：iPhone 上的饮食日记应用。","A：根据评分输出成绩（86 分以上——5，71 分以上——4，56 分以上——3，否则——2）。B：工厂仓库的商品管理系统（服务器）。","A：1 到 N 的偶数之和。B：面向学生的 2D 平台跳跃游戏。","A：计算 N!。B：采集电表读数的 IoT 设备。","A：1 到 N 的各数平方和。B：大学在线测试系统（Web）。","A：求所输入数的位数（用循环和 // 10）。B：面向农民的天气预报分析（数据分析）。","A：求 N 个数中的最大值（数逐个输入）。B：汽车泊车传感器（微控制器）。","A：存款：已知本金和年利率，用循环计算 3 年后的金额。B：银行手机应用（Android 和 iOS）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>A：流程图使用标准图形，绘制正确</td><td>1</td></tr>
     <tr><td>A：伪代码和 Python 程序与流程图一致，运行无误</td><td>1.5</td></tr>
     <tr><td>A：至少用 3 个测试用例（含边界情况）进行了检验</td><td>0.5</td></tr>
@@ -1208,7 +1208,7 @@ else:
     <div><b>range(1, n + 1)</b>末端边界不包含在内——要加上 N，就要 +1。</div>
     <div><b>跟踪执行</b>在运行之前手工预测结果——一项强大的本领。</div>
     <div><b>语言选择</b>评价标准：平台、速度、生态系统、易学程度、资源、团队。</div>
-    <div><b>决策矩阵</b>得分 × 权重——把主观选择变成有依据的决策。</div>
+    <div><b>决策矩阵</b>分值 × 权重，把主观选择变成有依据的决定。</div>
     <div><b>多语言系统</b>真实项目往往把多种语言结合在一起。</div>
   </div>
 </section>

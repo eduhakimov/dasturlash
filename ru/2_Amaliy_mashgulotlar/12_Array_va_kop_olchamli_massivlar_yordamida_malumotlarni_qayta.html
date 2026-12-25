@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "Обработка данных с помощью array и многомерных массивов. Работа с двумерными массивами", "lead": "Места в зале кинотеатра, таблица Excel, электронный журнал, каждое фото в вашем телефоне — всё это <b>двумерные массивы</b>: таблицы из строк и столбцов. На этом занятии вы научитесь считывать табличные данные, считать по строкам и столбцам, транспонировать и выполнять матричные операции с помощью NumPy.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете хранить и обрабатывать данные с помощью модуля array и вложенных списков", "вы сможете считать двумерный массив с клавиатуры и обратиться к любому элементу через a[i][j]", "вы сможете с помощью вложенных циклов находить суммы по строкам и столбцам, диагональ, наибольший элемент и его позицию", "вы сможете вручную транспонировать матрицу и сложить две матрицы", "вы сможете объяснить ошибку [[0] * m] * n и правильно создать двумерный список", "вы сможете применять в NumPy shape, reshape, transpose, сумму по axis, сложение, вычитание и умножение матриц (np.dot)"], "plan": ["Обработка данных с помощью array и многомерных массивов", "Работа с двумерными массивами"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "Обработка данных с помощью array и многомерных массивов. Работа с двумерными массивами", "lead": "Места в зале кинотеатра, таблица Excel, электронный журнал, каждое фото в вашем телефоне — всё это <b>двумерные массивы</b>: таблицы из строк и столбцов. На этом занятии вы научитесь считывать табличные данные, считать по строкам и столбцам, транспонировать и выполнять матричные операции с помощью NumPy.", "duration": "2 академических часа (80 минут)", "goals": ["хранить и обрабатывать данные с помощью модуля array и вложенных списков", "считать двумерный массив с клавиатуры и обратиться к любому элементу через a[i][j]", "с помощью вложенных циклов находить суммы по строкам и столбцам, диагональ, наибольший элемент и его позицию", "вручную транспонировать матрицу и сложить две матрицы", "объяснить ошибку [[0] * m] * n и правильно создать двумерный список", "применять в NumPy shape, reshape, transpose, сумму по axis, сложение, вычитание и умножение матриц (np.dot)"], "plan": ["Обработка данных с помощью array и многомерных массивов", "Работа с двумерными массивами"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Основы программирования</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>Практическое занятие 12</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">🐍 <b>Python 3</b> · работает в браузере</span>
-    <span class="chip">⚡ Таблица — список списков</span>
+    <span class="chip">⚡ Таблица — это список списков</span>
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете хранить и обрабатывать данные с помощью модуля array и вложенных списков</li><li>вы сможете считать двумерный массив с клавиатуры и обратиться к любому элементу через a[i][j]</li><li>вы сможете с помощью вложенных циклов находить суммы по строкам и столбцам, диагональ, наибольший элемент и его позицию</li><li>вы сможете вручную транспонировать матрицу и сложить две матрицы</li><li>вы сможете объяснить ошибку [[0] * m] * n и правильно создать двумерный список</li><li>вы сможете применять в NumPy shape, reshape, transpose, сумму по axis, сложение, вычитание и умножение матриц (np.dot)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Обработка данных с помощью array и многомерных массивов</li><li>Работа с двумерными массивами</li></ol></div></div><div class="pyto"><p>Для двумерного массива всегда задавайте два вопроса: <b>какая строка?</b> (i) и <b>какой столбец?</b> (j). <code>a[i][j]</code> — сначала строка, потом столбец. Запомните это как билет в кино: «ряд 3, место 7».</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>хранить и обрабатывать данные с помощью модуля array и вложенных списков</li><li>считать двумерный массив с клавиатуры и обратиться к любому элементу через a[i][j]</li><li>с помощью вложенных циклов находить суммы по строкам и столбцам, диагональ, наибольший элемент и его позицию</li><li>вручную транспонировать матрицу и сложить две матрицы</li><li>объяснить ошибку [[0] * m] * n и правильно создать двумерный список</li><li>применять в NumPy shape, reshape, transpose, сумму по axis, сложение, вычитание и умножение матриц (np.dot)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Обработка данных с помощью array и многомерных массивов</li><li>Работа с двумерными массивами</li></ol></div></div><div class="pyto"><p>Для двумерного массива всегда задавайте два вопроса: <b>какая строка?</b> (i) и <b>какой столбец?</b> (j). <code>a[i][j]</code> — сначала строка, потом столбец. Запомните это как билет в кино: «ряд 3, место 7».</p></div></section>
 <div class="hook"><b class="q">Как приложение кинотеатра узнаёт, какое место занято?</b><p>При покупке билета на экране появляется схема зала: серые места заняты, зелёные свободны. Для программы эта схема — просто <b>таблица чисел</b>: 0 — свободно, 1 — занято. Когда вы нажимаете «ряд 5, место 8», программа записывает <code>zal[4][7] = 1</code>. Сегодня мы научимся работать именно с такими таблицами.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
@@ -701,7 +701,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">Сначала короткое упражнение с одномерным <code>array</code>, затем главный герой — таблица. В реальной жизни данные часто приходят таблицами: дни × смены, студенты × предметы, магазины × месяцы.</p>
 
   <h3>Модуль array: однотипные измерения</h3>
-  <p>Датчик температуры на заводе присылает измерение каждый час. Для таких однотипных чисел удобен <code>array('d')</code>: он экономит память, и работают все привычные операции list. Но <code>array</code> — только <b>одномерный</b>: для таблицы нужны вложенные списки или NumPy.</p>
+  <p>Датчик температуры на заводе каждый час присылает измерение. Для таких однотипных чисел удобен <code>array('d')</code>: экономится память и работают все знакомые операции list. Но <code>array</code> только <b>одномерный</b> — для таблицы нужен вложенный список или NumPy.</p>
   <div class="w-py" id="py-1" data-title="Измерения датчика (array)" data-desc="Определяются измерения, превысившие норму (75°C), и час, в который они были сделаны.">
   <script type="text/plain" class="kod">
 from array import array
@@ -799,7 +799,7 @@ print("Har bir filial tushumi:", np.dot(dona, narx))
    {"t":"Отрицательный индекс в 2D","task":"<p>Напишите: <code>print([[1, 2, 3], [4, 5, 6]][-1][-1])</code></p>","predict":{"q":"Результат?","o":["6","3","4","IndexError"],"a":0},"result":"<code>6</code>","why":"[-1] — oxirgi qator, keyingi [-1] — undagi oxirgi element."},
    {"t":"* и @","task":"<p>Напишите: <code>import numpy as np</code>, <code>A = np.array([[1, 0], [0, 1]])</code>, <code>B = np.array([[2, 3], [4, 5]])</code>, <code>print(A * B)</code></p>","predict":{"q":"Что будет выведено?","o":["[[2 3] [4 5]]","[[2 0] [0 5]]","[[2 3 4 5]]","Ошибка"],"a":1},"result":"<code>[[2 0]<br> [0 5]]</code>","why":"<code>*</code> — поэлементно: нули дают ноль. А <code>A @ B</code> (A — единичная матрица) вернуло бы именно B."}]
   </script></div>
-  <div class="w-py" id="py-5" data-title="Лаборатория" data-rows="6" data-desc="Выполняйте проверки здесь.">
+  <div class="w-py" id="py-5" data-title="Лабораторная" data-rows="6" data-desc="Выполняйте проверки здесь.">
   <script type="text/plain" class="kod">
 a = [[1, 2, 3], [4, 5, 6]]
 print(a[1])
@@ -1003,7 +1003,7 @@ print(t)
    {"t":"Сумма по строке","task":"<p>Напишите: <code>a = [[1, 2], [3, 4]]</code>, <code>print(sum(a[1]))</code></p>","predict":{"q":"Результат?","o":["7","3","10","6"],"a":0},"result":"<code>7</code>","why":"a[1] = [3, 4] — строка является списком, поэтому sum() складывает её напрямую."},
    {"t":"Сумма всей таблицы","task":"<p>Напишите: <code>print(sum([[1, 2], [3, 4]]))</code></p>","predict":{"q":"Что произойдёт?","o":["10","[4, 6]","TypeError","[1, 2, 3, 4]"],"a":2},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'int' and 'list'","why":"sum() пытается прибавить к 0 списки. Правильный путь: сложить суммы всех строк — циклом или <code>sum(sum(q) for q in a)</code>."}]
   </script></div>
-  <div class="w-py" id="py-9" data-title="Лаборатория" data-rows="6" data-desc="Выполняйте проверки здесь.">
+  <div class="w-py" id="py-9" data-title="Лабораторная" data-rows="6" data-desc="Выполняйте проверки здесь.">
   <script type="text/plain" class="kod">
 k = 0
 for i in range(3):
@@ -1234,7 +1234,7 @@ print("Bo‘sh joylar:", bosh)
     <details class="qa"><summary>Как представляется двумерный массив в Python?</summary><p>В виде списка списков: каждый элемент внешнего списка — одна строка (внутренний список). В NumPy — <code>np.array([[…], […]])</code>.</p></details>
     <details class="qa"><summary>В чём разница между <code>a[i]</code> и <code>a[i][j]</code>?</summary><p><code>a[i]</code> — сама i-я строка (список), <code>a[i][j]</code> — элемент j-го столбца этой строки.</p></details>
     <details class="qa"><summary>Как определить число строк и столбцов?</summary><p><code>len(a)</code> — число строк, <code>len(a[0])</code> — число столбцов. В NumPy — <code>a.shape</code>.</p></details>
-    <details class="qa"><summary>Почему <code>[[0] * m] * n</code> неверно?</summary><p>Оно создаёт один внутренний список и ставит на него n ссылок; если изменить один элемент, он изменится во всех строках. Правильно: <code>[[0] * m for _ in range(n)]</code>.</p></details>
+    <details class="qa"><summary>Почему <code>[[0] * m] * n</code> — неправильно?</summary><p>Оно создаёт один внутренний список и ставит на него n ссылок; если изменить один элемент, он изменится во всех строках. Правильно: <code>[[0] * m for _ in range(n)]</code>.</p></details>
     <details class="qa"><summary>Как вычислить сумму столбца?</summary><p>Внешний цикл по столбцам (j), внутренний по строкам (i): <code>s += a[i][j]</code>. В NumPy — <code>a.sum(axis=0)</code>.</p></details>
     <details class="qa"><summary>Что такое транспонирование матрицы и как оно выполняется?</summary><p>Обмен местами строк и столбцов: <code>t[j][i] = a[i][j]</code>. Матрица n×m превращается в m×n. В NumPy — <code>a.T</code> или <code>a.transpose()</code>.</p></details>
     <details class="qa"><summary>Что делает reshape и какое есть условие?</summary><p>Меняет форму массива, не меняя элементов. Число элементов должно сохраняться: 12 элементов могут иметь форму (3, 4), (2, 6), (12, 1), но не (5, 3).</p></details>
@@ -1261,7 +1261,7 @@ print("Bo‘sh joylar:", bosh)
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>array</b>Компактный массив для одномерных однотипных чисел; не для таблиц.</div>
+    <div><b>array</b>Компактный одномерный массив для чисел одного типа; не для таблиц.</div>
     <div><b>2D-список</b>Список списков: a[i] — строка, a[i][j] — элемент (сначала строка!).</div>
     <div><b>Ввод</b>n, m = map(int, input().split()) и n раз list(map(int, input().split())).</div>
     <div><b>Создание</b>[[0] * m for _ in range(n)]; [[0] * m] * n — ловушка.</div>

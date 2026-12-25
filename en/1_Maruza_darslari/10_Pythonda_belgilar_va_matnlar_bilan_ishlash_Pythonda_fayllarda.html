@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Working with characters and text (strings) in Python. Reading and writing data from files in Python", "lead": "Every message in Telegram, every comment on Instagram, even the 😂 emoji — for a computer they are a <b>sequence of characters</b>. Even if you close the app, your chats, contacts and settings are not lost — because they are stored in <b>files</b>. In this lesson you will look inside characters and strings with an «X-ray», and then learn to work with files, which give your program a memory: creating, writing, reading and appending.", "duration": "2 academic hours (80 minutes)", "goals": ["you can move between a character and its Unicode code with ord() and chr(), and explain that an emoji is also a character", "you can classify characters by type with methods such as isalpha(), isdigit(), isupper() and isspace()", "you can apply len(), slicing, methods, split()/join() and f-string formatting to strings", "you can explain the concepts of file, extension, path and encoding (UTF-8), and the difference between text and binary files", "you can tell apart the r, w, a and x modes of open(), and write programs that write to and read from a file with the with statement", "you can choose the right reading method among read(), readline(), readlines() and reading in a loop", "you can work with files safely using os.path.exists(), os.listdir() and the csv module"], "plan": ["Functions for working with characters in Python", "Functions for working with text (strings) in Python", "The concept of a file", "Working with files in Python", "Using file-handling functions in the Python language"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Working with characters and text (strings) in Python. Reading and writing data from files in Python", "lead": "Every message in Telegram, every comment on Instagram, even the 😂 emoji — for a computer they are a <b>sequence of characters</b>. Even if you close the app, your chats, contacts and settings are not lost — because they are stored in <b>files</b>. In this lesson you will look inside characters and strings with an «X-ray», and then learn to work with files, which give your program a memory: creating, writing, reading and appending.", "duration": "2 academic hours (80 minutes)", "goals": ["move between a character and its Unicode code with ord() and chr(), and explain that an emoji is also a character", "classify characters by type with methods such as isalpha(), isdigit(), isupper() and isspace()", "apply len(), slicing, methods, split()/join() and f-string formatting to strings", "explain the concepts of file, extension, path and encoding (UTF-8), and the difference between text and binary files", "tell apart the r, w, a and x modes of open(), and write programs that write to and read from a file with the with statement", "choose the right reading method among read(), readline(), readlines() and reading in a loop", "work with files safely using os.path.exists(), os.listdir() and the csv module"], "plan": ["Functions for working with characters in Python", "Functions for working with text (strings) in Python", "The concept of a file", "Working with files in Python", "Using file-handling functions in the Python language"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can move between a character and its Unicode code with ord() and chr(), and explain that an emoji is also a character</li><li>you can classify characters by type with methods such as isalpha(), isdigit(), isupper() and isspace()</li><li>you can apply len(), slicing, methods, split()/join() and f-string formatting to strings</li><li>you can explain the concepts of file, extension, path and encoding (UTF-8), and the difference between text and binary files</li><li>you can tell apart the r, w, a and x modes of open(), and write programs that write to and read from a file with the with statement</li><li>you can choose the right reading method among read(), readline(), readlines() and reading in a loop</li><li>you can work with files safely using os.path.exists(), os.listdir() and the csv module</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Functions for working with characters in Python</li><li>Functions for working with text (strings) in Python</li><li>The concept of a file</li><li>Working with files in Python</li><li>Using file-handling functions in the Python language</li></ol></div></div><div class="pyto"><p>In this lesson, the files you write are stored on the browser’s «virtual disk»: a file you create in one code block can be read in another block. If you refresh the page, the disk is cleared. In Python on your own computer, the files appear in a real folder 📁</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>move between a character and its Unicode code with ord() and chr(), and explain that an emoji is also a character</li><li>classify characters by type with methods such as isalpha(), isdigit(), isupper() and isspace()</li><li>apply len(), slicing, methods, split()/join() and f-string formatting to strings</li><li>explain the concepts of file, extension, path and encoding (UTF-8), and the difference between text and binary files</li><li>tell apart the r, w, a and x modes of open(), and write programs that write to and read from a file with the with statement</li><li>choose the right reading method among read(), readline(), readlines() and reading in a loop</li><li>work with files safely using os.path.exists(), os.listdir() and the csv module</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Functions for working with characters in Python</li><li>Functions for working with text (strings) in Python</li><li>The concept of a file</li><li>Working with files in Python</li><li>Using file-handling functions in the Python language</li></ol></div></div><div class="pyto"><p>In this lesson, the files you write are stored on the browser’s «virtual disk»: a file you create in one code block can be read in another block. If you refresh the page, the disk is cleared. In Python on your own computer, the files appear in a real folder 📁</p></div></section>
 <div class="hook"><b class="q">Why does «Салом» sometimes look like «РЎР°Р»РѕРј»?</b><p>Have you ever seen «unreadable letters» in a document opened on an old computer, or in an SMS? This is an <b>encoding</b> error: the text was written with one rule and read with another. A computer does not know letters, it only knows <b>numbers</b>. Every letter, digit and emoji is a number. Today you will learn to see these numbers, to cut strings into pieces, and to «seal» data into a file so that it is not lost when the program closes.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -711,7 +711,7 @@ print()
   </script></div>
 
   <div class="table-wrap"><div class="cap">Table 10.1. Important Unicode ranges (no need to memorize — understand the logic)</div>
-  <table><thead><tr><th>Characters</th><th>Codes</th><th>Interesting fact</th></tr></thead><tbody>
+  <table><thead><tr><th>Characters</th><th>Codes</th><th>Fun fact</th></tr></thead><tbody>
     <tr><td><code>"0"</code> … <code>"9"</code></td><td>48 … 57</td><td><code>ord(r) - 48</code> converts a digit character into a number</td></tr>
     <tr><td><code>"A"</code> … <code>"Z"</code></td><td>65 … 90</td><td>the difference between uppercase and lowercase is exactly 32</td></tr>
     <tr><td><code>"a"</code> … <code>"z"</code></td><td>97 … 122</td><td><code>chr(ord("a") - 32)</code> → <code>"A"</code></td></tr>
@@ -770,7 +770,7 @@ print()
     draw();
   })();
   </script>
-  <div class="callout info"><span class="ct">Did you know?</span><p>«👍🏽» is one on the screen, but for Python it is <b>two</b> characters: 👍 (U+1F44D) and the skin tone modifier 🏽 (U+1F3FD). That is why <code>len("👍🏽")</code> → <code>2</code>. The family emoji «👨‍👩‍👧» consists of 5 characters (3 people + 2 invisible «joiner» characters). That is also why the character limit in an Instagram comment «runs out quickly» with emojis.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>“👍🏽” is a single symbol on screen, but for Python it is <b>two</b> characters: 👍 (U+1F44D) and the skin tone modifier 🏽 (U+1F3FD). That is why <code>len("👍🏽")</code> → <code>2</code>. The family emoji “👨‍👩‍👧” consists of 5 characters (3 people + 2 invisible “joiner” characters). This is also why the character limit of an Instagram caption “runs out quickly” with emoji.</p></div>
 
   <h3>Methods that check characters</h3>
   <p>If a password requires «at least one capital letter and a digit», the app checks every character. Python has ready-made methods for this. They return <code>True</code> or <code>False</code> and work on a single character or a whole string (for a string, <code>True</code> is returned if <b>all</b> the characters meet the condition).</p>
@@ -876,7 +876,7 @@ qismlar = qator.split(<span class="ts">";"</span>)   <span class="tc"># ['Aziz',
   <h3>Formatting with f-strings</h3>
   <p>When you print a receipt, a table or a report, the columns must line up. In an f-string you can give «instructions» in the form <code>{qiymat:format}</code>:</p>
   <div class="table-wrap"><div class="cap">Table 10.3. f-string format instructions</div>
-  <table><thead><tr><th>Notation</th><th>Result</th><th>Meaning</th></tr></thead><tbody>
+  <table><thead><tr><th>Record</th><th>Result</th><th>Meaning</th></tr></thead><tbody>
     <tr><td><code>f"{3.14159:.2f}"</code></td><td><code>3.14</code></td><td>2 digits after the decimal point</td></tr>
     <tr><td><code>f"{1234567:,}"</code></td><td><code>1,234,567</code></td><td>thousands separator</td></tr>
     <tr><td><code>f"{'ab':&gt;6}|"</code></td><td><code>&nbsp;&nbsp;&nbsp;&nbsp;ab|</code></td><td>right-aligned in 6 positions</td></tr>
@@ -945,7 +945,7 @@ print(s)
   <div class="callout tip"><span class="ct">Windows paths and the backslash</span><p>In a Python string, <code>\</code> is a special character (<code>\n</code>, <code>\t</code>). So write a Windows path as <code>"C:\\Users\\Aziz\\baho.txt"</code> (doubled) or as a <b>raw string</b> <code>r"C:\Users\Aziz\baho.txt"</code>. An ordinary <code>/</code> also works on Windows: <code>"C:/Users/Aziz/baho.txt"</code>.</p></div>
 
   <h3>Encoding: why UTF-8?</h3>
-  <p>What is written to a file is not characters but <b>bytes</b>. The rule for converting a character into bytes is the <b>encoding</b>. Today more than 98% of web pages in the world use <b>UTF-8</b>. It stores a Latin letter in 1 byte, a Cyrillic letter in 2 bytes and an emoji in 4 bytes.</p>
+  <p>What gets written to a file is not characters but <b>bytes</b>. The rule for turning characters into bytes is called an <b>encoding</b>. Today more than 98% of the world's web pages use <b>UTF-8</b>. It stores a Latin letter in 1 byte, a Cyrillic letter in 2 bytes and an emoji in 4 bytes.</p>
   <div class="table-wrap"><div class="cap">Table 10.4. The same text — different sizes in bytes (UTF-8)</div>
   <table><thead><tr><th>Text</th><th><code>len(matn)</code></th><th><code>len(matn.encode("utf-8"))</code></th></tr></thead><tbody>
     <tr><td><code>"Salom"</code></td><td>5</td><td>5</td></tr>
@@ -962,14 +962,14 @@ print("Bayt soni:", len(baytlar))
 print("To‘g‘ri o‘qish:", baytlar.decode("utf-8"))
 print("Noto‘g‘ri o‘qish:", baytlar.decode("cp1251"))
   </script></div>
-  <div class="callout warn"><span class="ct">The golden rule</span><p>When you open a text file, <b>always</b> write <code>encoding="utf-8"</code>. On Windows another encoding (for example, cp1251) may be used by default, and Uzbek <code>o‘</code>, <code>g‘</code> or Cyrillic letters get corrupted.</p></div>
+  <div class="callout warn"><span class="ct">The golden rule</span><p>When you open a text file, <b>always</b> write <code>encoding="utf-8"</code>. On Windows a different default encoding (for example cp1251) may be used, and the Uzbek <code>o‘</code>, <code>g‘</code> or Cyrillic letters get garbled.</p></div>
 
   <div class="w-match" data-title="A file and its type"><script type="application/json">
   [["<code>kundalik.txt</code>","text file — plain text"],["<code>guruh.csv</code>","text — a table separated by commas"],["<code>dastur.py</code>","text — Python code"],["<code>rasm.jpg</code>","binary — an image"],["<code>qoshiq.mp3</code>","binary — audio"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Working with files" data-sub="Topic 10.4">
+<section class="sec" data-toc="File operations" data-sub="Topic 10.4">
   <h2>Working with files in Python</h2>
   <p class="lead-p">Working with a file is like borrowing a book from a library: you <b>open</b> it (open), <b>read or write</b> (read/write), then <b>close</b> it (close). If you leave it unclosed, what you wrote may not reach the disk.</p>
   <div class="callout def"><span class="ct">Definition</span><p><code>open(fayl_nomi, rejim, encoding="utf-8")</code> — opens a file and returns a <strong>file object</strong>. Methods such as <code>read()</code> and <code>write()</code> are called on this object; when the work is done, it is closed with <code>close()</code>.</p></div>
@@ -978,7 +978,7 @@ print("Noto‘g‘ri o‘qish:", baytlar.decode("cp1251"))
   <table><thead><tr><th>Mode</th><th>Meaning</th><th>If the file does not exist</th><th>If the file exists</th></tr></thead><tbody>
     <tr><td><code>"r"</code></td><td>read — the default</td><td><b>FileNotFoundError</b></td><td>reads from the beginning</td></tr>
     <tr><td><code>"w"</code></td><td>write</td><td>creates a new one</td><td><b>erases the contents</b> and writes again ⚠</td></tr>
-    <tr><td><code>"a"</code></td><td>append</td><td>creates a new one</td><td>adds <b>to the end</b></td></tr>
+    <tr><td><code>"a"</code></td><td>append</td><td>creates a new one</td><td>appends <b>to the end</b></td></tr>
     <tr><td><code>"x"</code></td><td>create a new file only (exclusive)</td><td>creates a new one</td><td><b>FileExistsError</b></td></tr>
     <tr><td><code>"r+"</code></td><td>read and write</td><td>FileNotFoundError</td><td>overwrites from the beginning</td></tr>
     <tr><td><code>"rb"</code>, <code>"wb"</code></td><td>binary mode (images, audio)</td><td colspan="2">works with bytes, <code>encoding</code> is not given</td></tr>
@@ -1044,7 +1044,7 @@ f.close()   <span class="tc"># if you forget — trouble</span></pre><p style="m
   </div>
 
   <h3>Writing: write() and print(file=…)</h3>
-  <p><code>write()</code> accepts only a <b>string</b> and does not move to a new line by itself — you add <code>"\n"</code> yourself. To write a number, first use <code>str()</code> or an f-string. <code>print(..., file=f)</code> works like an ordinary print, only it writes to the file instead of the screen.</p>
+  <p><code>write()</code> accepts only a <b>string</b> and does not start a new line by itself: you add <code>"\n"</code> yourself. To write a number, first use <code>str()</code> or an f-string. <code>print(..., file=f)</code> works like an ordinary print, except that it writes to a file instead of the screen.</p>
   <div class="w-py" id="py-6" data-title="Diary: writing and reading in one program" data-desc="The program writes 3 lines to a file, then reads it and prints it to the screen. Try the «a» mode part with an extra line.">
   <script type="text/plain" class="kod">
 # 1) Yozish ("w" — fayl yangidan yaratiladi)
@@ -1228,11 +1228,11 @@ with open("xarid.txt", encoding="utf-8") as f:
     <li>Slicing <code>s[a:b:q]</code>: b is not included; <code>s[::-1]</code> — reversed. <code>split()</code> splits, <code>join()</code> joins.</li>
     <li>A file = name + extension + path; for a text file use <code>encoding="utf-8"</code>.</li>
     <li><code>with open(nom, rejim, encoding="utf-8") as f:</code> — r reads, w rewrites, a appends, x creates new only.</li>
-    <li><code>os.path.exists()</code> — checking, <code>os.listdir()</code> — listing, <code>csv</code> — table files.</li>
+    <li><code>os.path.exists()</code>: check existence; <code>os.listdir()</code>: list a folder; <code>csv</code>: table files.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">💬</span><b>Telegram</b>The chat history is stored on the device in a file or database — you can see old messages even without internet.</div>
-    <div><span class="e">🎮</span><b>Games</b>«Save game» — the player’s level and points are written to a file and read next time.</div>
+    <div><span class="e">🎮</span><b>Games</b>“Save game”: the player's level and score are written to a file and read back next time.</div>
     <div><span class="e">🎓</span><b>Hemis / Excel</b>Grades are exported in CSV format — with Python the average score is calculated in an instant.</div>
     <div><span class="e">🔐</span><b>Sign-up</b>Does the login consist of only letters and digits? — <code>isalnum()</code>. Does the password contain a digit? — <code>isdigit()</code>.</div>
   </div>
@@ -1331,7 +1331,7 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
     <details class="qa"><summary>Why is a string called «immutable»? What does this mean in practice?</summary><p>Once a string is created, its character cannot be replaced by index (<code>s[0] = "A"</code> — TypeError). Methods return a new string, and the result must be assigned back to a variable.</p></details>
     <details class="qa"><summary>How do split() and join() work?</summary><p><code>split(ajratuvchi)</code> splits a string into a list; <code>ajratuvchi.join(ro‘yxat)</code> joins the list elements into a single string.</p></details>
     <details class="qa"><summary>What is a file? What is the difference between text and binary files?</summary><p>Data stored on disk under a name. A text file consists of characters and lines (txt, csv, py); a binary file consists of arbitrary bytes and requires a special program (jpg, mp3, pdf).</p></details>
-    <details class="qa"><summary>What are an absolute and a relative path?</summary><p>An absolute path starts from the root of the disk (<code>C:\Users\Aziz\a.txt</code>); a relative path is given relative to the current folder (<code>a.txt</code>).</p></details>
+    <details class="qa"><summary>What are absolute and relative paths?</summary><p>An absolute path starts from the root of the disk (<code>C:\Users\Aziz\a.txt</code>); a relative path is given relative to the current folder (<code>a.txt</code>).</p></details>
     <details class="qa"><summary>What is encoding, and why do we write encoding="utf-8"?</summary><p>The rule for converting characters into bytes. If the encoding is not the same when writing and reading, the text gets corrupted; UTF-8 supports all languages.</p></details>
     <details class="qa"><summary>Explain the difference between the "r", "w", "a" and "x" modes.</summary><p>r — read (the file must exist); w — write (the old contents are erased); a — append to the end; x — new file only (FileExistsError if it exists).</p></details>
     <details class="qa"><summary>What is the difference between read(), readline() and readlines()?</summary><p>read() — the whole file as one string; readline() — one line; readlines() — a list of lines. For large files, <code>for qator in f</code> is convenient.</p></details>
@@ -1344,7 +1344,7 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   <ol class="num-list">
     <li>Run the «Kundalik» [Diary] program from this lesson in Python on your computer. Find out with <code>os.getcwd()</code> in which folder <code>kundalik.txt</code> appeared, and open it in Notepad.</li>
     <li>Write a program that prints the <code>ord()</code> code of every letter of your first and last name in the form of a table.</li>
-    <li>Write a program for the individual variant below: it should <b>write data to a file</b>, then <b>read it from the file</b> and process it.</li>
+    <li>Write a program for your individual variant below: it should <b>write data to a file</b> and then <b>read it back from the file</b> and process it.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Phone book: write 5 lines in the format «Ism;telefon» [Name;phone] to a file, then print the numbers that start with +99890.","Grade book: write the grades of 6 students to a CSV file in the form «ism,baho» [name,grade]; print the average grade and the top students.","Encryptor: encrypt a text with the Caesar cipher (each letter’s code +3) and write it to a file, then read it from the file and decrypt it.","Journal: each time the program runs, a new line is added to the file (\"a\" mode); print the total number of entries.","Word frequency: write a text to a file, then count with a dictionary how many times each word occurs.","Expenses: write 7 days of expenses to a file; print the day with the highest expense and the total sum.","Password checker: write 5 passwords to a file and print a «kuchli/zaif» [strong/weak] rating for each (capital letter, digit, length ≥ 8).","Cyrillic → Latin: write 5 Cyrillic words to a file, convert them to Latin script with a dictionary, and save them to a new file.","Library: save a list of books in a CSV file as «nom,muallif,yil» [title,author,year] and print those published after the year 2000.","Palindromes: write 8 words to a file and save the palindromes among them (s == s[::-1]) to a separate file.","Text cleaner: write lines with extra spaces to a file; clean each line with strip() and split()/join() and write it to a new file.","Character statistics: count the letters, digits, spaces and other characters in a text written to a file."]
@@ -1352,7 +1352,7 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
     <tr><td>The program runs without errors, the file is created and read correctly</td><td>2</td></tr>
-    <tr><td><code>with open(..., encoding="utf-8")</code> and the appropriate mode (r/w/a) are used</td><td>1</td></tr>
+    <tr><td><code>with open(..., encoding="utf-8")</code> and a suitable mode (r/w/a) are used</td><td>1</td></tr>
     <tr><td>String methods (strip, split, join, f-string…) are used appropriately</td><td>1</td></tr>
     <tr><td>The code is commented and the result is formatted clearly</td><td>1</td></tr>
   </tbody></table></div>

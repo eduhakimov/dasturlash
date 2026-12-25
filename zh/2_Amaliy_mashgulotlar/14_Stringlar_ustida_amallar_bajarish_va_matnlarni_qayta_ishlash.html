@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词", "lead": "你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。", "duration": "2 个学时（80 分钟）", "goals": ["你能够通过索引和切片访问字符串的字符，并牢记字符串是不可变的", "你能够用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类", "你能够正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法", "你能够解决在文本中查找和替换单词与字符的问题", "你能够编写回文、密码强度、用户名检查之类的实用检查程序", "你能够借助 ord() 和 chr() 实现凯撒密码，并把它“破解”"], "plan": ["对字符串进行操作并处理文本", "字符串方法、字符，以及单词的查找与替换"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词", "lead": "你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。", "duration": "2 个学时（80 分钟）", "goals": ["通过索引和切片访问字符串的字符，并牢记字符串是不可变的", "用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类", "正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法", "解决在文本中查找和替换单词与字符的问题", "编写回文、密码强度、用户名检查之类的实用检查程序", "借助 ord() 和 chr() 实现凯撒密码，并把它“破解”"], "plan": ["对字符串进行操作并处理文本", "字符串方法、字符，以及单词的查找与替换"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -631,11 +631,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <span class="chip">📘 <b>实践课 14</b></span>
     <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 文本——数据最多的地方</span>
+    <span class="chip">⚡ 文本是最常见的数据</span>
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能够通过索引和切片访问字符串的字符，并牢记字符串是不可变的</li><li>你能够用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类</li><li>你能够正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法</li><li>你能够解决在文本中查找和替换单词与字符的问题</li><li>你能够编写回文、密码强度、用户名检查之类的实用检查程序</li><li>你能够借助 ord() 和 chr() 实现凯撒密码，并把它“破解”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>对字符串进行操作并处理文本</li><li>字符串方法、字符，以及单词的查找与替换</li></ol></div></div><div class="pyto"><p>字符串是<b>不可变的</b>！没有任何方法会改变字符串本身——它们都会<b>返回一个新字符串</b>。所以不要只写 <code>s.upper()</code>，而要写 <code>s = s.upper()</code>。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>通过索引和切片访问字符串的字符，并牢记字符串是不可变的</li><li>用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类</li><li>正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法</li><li>解决在文本中查找和替换单词与字符的问题</li><li>编写回文、密码强度、用户名检查之类的实用检查程序</li><li>借助 ord() 和 chr() 实现凯撒密码，并把它“破解”</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>对字符串进行操作并处理文本</li><li>字符串方法、字符，以及单词的查找与替换</li></ol></div></div><div class="pyto"><p>字符串是<b>不可变的</b>！没有任何方法会改变字符串本身——它们都会<b>返回一个新字符串</b>。所以不要只写 <code>s.upper()</code>，而要写 <code>s = s.upper()</code>。</p></div></section>
 <div class="hook"><b class="q">为什么“@aziz”已被占用，“@aziz_dev”还空着，而“@_aziz”根本不可以？</b><p>当你输入 Telegram 用户名时，程序会瞬间做几十项检查：长度是多少，包含哪些字符，以什么开头、以什么结尾。评估密码强度、从短信里提取验证码、把评论里的违禁词遮住——这一切都是<b>对字符串的操作</b>。今天我们就来编写这样的“文本侦探”。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
@@ -765,7 +765,7 @@ print(sorted(["olma", "Anor", "behi", "Uzum"]))
    {"t":"小写字母与编码","task":"<p>输入：<code>print(\"a\" &gt; \"Z\")</code></p>","predict":{"q":"结果是？","o":["True","False","错误","None"],"a":0},"result":"<code>True</code>","why":"小写字母的编码更大：ord('a') = 97，ord('Z') = 90。"},
    {"t":"反转字符串","task":"<p>输入：<code>s = \"kiyik\"</code>，<code>print(s == s[::-1])</code></p>","predict":{"q":"结果是？","o":["True","False","kiyik","错误"],"a":0},"result":"<code>True</code>","why":"“kiyik”是回文：它倒过来仍是“kiyik”。"}]
   </script></div>
-  <div class="w-py" id="py-4" data-title="实验室" data-rows="5" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-4" data-title="实验" data-rows="5" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 print("Python"[1:4])
 print("a" > "Z")
@@ -979,7 +979,7 @@ print("To‘g‘ri ✅" if togri else "Noto‘g‘ri ❌")
     <p class="w-desc">拖动密钥：上面一行是原字母，下面一行是它的密文。“🔓 破解”会尝试全部 26 个密钥——你会亲眼看到这种密码为什么脆弱。</p>
     <div class="a14-alf" id="a14-alf"></div>
     <div class="a14-r"><label>k = <b id="a14-kv">3</b> <input type="range" id="a14-k" min="0" max="25" value="3"></label><label><input type="checkbox" id="a14-och"> 解密 (−k)</label></div>
-    <div class="a14-r"><span>文本 =</span><input type="text" id="a14-t" value="Salom, Andijon! Python zo‘r" aria-label="文本"></div>
+    <div class="a14-r"><span>matn =</span><input type="text" id="a14-t" value="Salom, Andijon! Python zo‘r" aria-label="文本"></div>
     <pre id="a14-z"></pre>
     <div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="a14-buz">🔓 破解：尝试 26 个密钥</button></div>
   </div>
@@ -1022,7 +1022,7 @@ print("To‘g‘ri ✅" if togri else "Noto‘g‘ri ❌")
    {"t":"split() 与空白","task":"<p>输入：<code>print(\"  bir   ikki  \".split())</code></p>","predict":{"q":"结果是？","o":["['bir', 'ikki']","['', '', 'bir', '', '', 'ikki', '', '']","['  bir   ikki  ']","['bir ikki']"],"a":0},"result":"<code>['bir', 'ikki']</code>","why":"不带参数的 split() 会把任意多个空白当作一个分隔符，并丢掉两端的空白。"},
    {"t":"join() 与数字","task":"<p>输入：<code>print(\"-\".join([1, 2, 3]))</code></p>","predict":{"q":"会发生什么？","o":["1-2-3","TypeError","123","[1-2-3]"],"a":1},"result":"<b>TypeError</b>: sequence item 0: expected str instance, int found","why":"join() 只能合并字符串。请先把数字转换成字符串：<code>\"-\".join(map(str, [1, 2, 3]))</code>。"}]
   </script></div>
-  <div class="w-py" id="py-11" data-title="实验室" data-rows="5" data-desc="请在这里完成测试。">
+  <div class="w-py" id="py-11" data-title="实验" data-rows="5" data-desc="请在这里完成测试。">
   <script type="text/plain" class="kod">
 s = "salom"
 s.upper()
@@ -1230,7 +1230,7 @@ if not topildi:
   ["短信分析器：统计消息中的字母数、数字数、单词数以及短信条数（每 70 个字符算 1 条）。","护照检查器：检查“AB1234567”格式（2 个大写拉丁字母 + 7 个数字），并拆出系列号/号码。","邮箱验证器：检查是否有 @ 和点号、用户名的长度，以及域名是否以 .uz 或 .com 结尾。","Telegram 用户名生成器：根据名和姓生成合规的用户名选项（例如 aziz_karimov、a_karimov2007）。","密码生成器与评估器：把给定单词中的字母换成数字（o→0，a→@，i→1），生成强密码并评估其强度。","文本统计：句子中最长和最短的单词、单词的平均长度、每个元音字母的个数。","西里尔字母 → 拉丁字母：借助字典（dict）把用西里尔字母写的单词转换成拉丁字母书写（ш → sh，ч → ch，ў → o‘）。","审查过滤器：按违禁词列表清理评论（不区分大小写），并输出替换的次数。","Atbash 密码：编写一种把字母表倒过来的密码（a↔z，b↔y）；并展示连续使用两次后会得到原文。","回文猎手：找出句子中所有回文单词（长度 ≥ 3）并输出。","电话号码：从文本中找出所有以“+998”开头的号码，并统一成相同的格式。","日期格式化器：把“2026-11-27”形式的日期转换成“27-noyabr, 2026-yil”的形式（月份名称放在列表中；即“2026 年 11 月 27 日”的乌兹别克语写法）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>程序运行无误，在各种输入下（空字符串、多余的空格、大写字母）都能给出正确的结果</td><td>2</td></tr>
     <tr><td>恰当地使用了字符串方法，并保存了结果（考虑到了不可变性）</td><td>1</td></tr>
     <tr><td>用循环分析了字符（isdigit、isalpha、ord/chr 等）</td><td>1</td></tr>
@@ -1245,7 +1245,7 @@ if not topildi:
     <div><b>不可变性</b>s[0] = … 不允许；方法会返回新字符串：s = s.upper()。</div>
     <div><b>分类</b>isalpha、isdigit、isalnum、isupper、islower、isspace——用于分析字符。</div>
     <div><b>大小写</b>upper、lower、capitalize、title（注意乌兹别克语的 ‘ ！）、swapcase。</div>
-    <div><b>查找</b>in、find（−1）、index（报错）、count、startswith、endswith。</div>
+    <div><b>查找</b>in、find（返回 −1）、index（报错）、count、startswith、endswith。</div>
     <div><b>替换</b>replace(eski, yangi)——替换所有出现处；strip——去掉两端的空白。</div>
     <div><b>split / join</b>把文本拆成单词并重新合并；join 只接受字符串。</div>
     <div><b>ord / chr</b>字符 ↔ 码；凯撒密码：(位置 + k) % 26。</div>

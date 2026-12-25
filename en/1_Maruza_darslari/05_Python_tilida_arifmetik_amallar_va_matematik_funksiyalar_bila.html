@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>state exactly what the operations +, -, *, /, //, %, ** do and the type of their result (int or float)</li><li>know operator precedence and evaluate a complex expression step by step</li><li>correctly use abs(), round(), pow(), divmod() and the main functions of the math module (sqrt, pi, ceil, floor, factorial, gcd, sin, cos)</li><li>program real-life calculations such as a loan payment, body mass index, a discount and time measures</li><li>comparison operators (==, !=, <, >, <=, >=), chained comparison and the rules for comparing strings</li><li>use the truth table and the precedence of the and, or, not operators and their short-circuit feature</li><li>turn a real-life condition (a leap year, granting a loan, a login) into a logical expression</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Working with arithmetic operations in Python</li><li>Working with mathematical functions in Python</li><li>Applying arithmetic operations and mathematical functions through examples</li><li>Comparison operators and how they work</li><li>Logical operators in Python</li><li>Analysis based on practical examples</li></ol></div></div><div class="pyto"><p>Today’s lesson is long — 4 hours. But there is an interactive block every 10–15 minutes. Try playing especially with the <b>“step-by-step evaluation”</b> and <b>“truth table”</b> widgets: write an expression yourself and watch how Python “thinks” 🐍</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>state exactly what the operations +, -, *, /, //, %, ** do and the type of their result (int or float)</li><li>know operator precedence and evaluate a complex expression step by step</li><li>correctly use abs(), round(), pow(), divmod() and the main functions of the math module (sqrt, pi, ceil, floor, factorial, gcd, sin, cos)</li><li>program real-life calculations such as a loan payment, body mass index, a discount and time measures</li><li>comparison operators (==, !=, <, >, <=, >=), chained comparison and the rules for comparing strings</li><li>use the truth table and the precedence of the and, or, not operators and their short-circuit feature</li><li>turn a real-life condition (a leap year, granting a loan, a login) into a logical expression</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Working with arithmetic operations in Python</li><li>Working with mathematical functions in Python</li><li>Applying arithmetic operations and mathematical functions through examples</li><li>Comparison operators and how they work</li><li>Logical operators in Python</li><li>Analysis based on practical examples</li></ol></div></div><div class="pyto"><p>Today’s lesson is long — 4 hours. But there is an interactive block every 10–15 minutes. Try playing especially with the <b>“step-by-step evaluation”</b> and <b>“truth table”</b> widgets: write an expression yourself and watch how Python “thinks” 🐍</p></div></section>
 <style>
 .m05-hl{background:rgba(var(--accent-rgb),.28);border-radius:6px;padding:1px 4px;color:var(--text);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.6)}
 .m05-st{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
@@ -689,10 +689,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td><code>**</code></td><td>degree</td><td><code>2 ** 10</code></td><td><code>1024</code></td><td>int (negative power → float)</td><td>compound interest, area</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">Type rule</span><p>If <b>at least one of the operands is a float</b>, the result is also a float: <code>5 + 2.0</code> → <code>7.0</code>. And <code>/</code> always returns a float. So <code>10 / 2</code> → <code>5.0</code>, but <code>10 // 2</code> → <code>5</code>.</p></div>
+  <div class="callout info"><span class="ct">Type rule</span><p>If <b>at least one of the operands is a float</b>, the result is a float too: <code>5 + 2.0</code> → <code>7.0</code>. And <code>/</code> always returns a float. That is why <code>10 / 2</code> → <code>5.0</code>, but <code>10 // 2</code> → <code>5</code>.</p></div>
 
   <h3>/ and // : two kinds of division</h3>
-  <p>You and your friends ordered 17 samsas, and each box holds 5. How many full boxes do you get and how many samsas are left over? Ordinary division <code>17 / 5 = 3.4</code> does not answer this question. We need <b>floor division</b> and the <b>remainder</b>.</p>
+  <p>You and your friends ordered 17 samsa, packed 5 to a box. How many full boxes will there be, and how many samsa will be left over? Ordinary division, <code>17 / 5 = 3.4</code>, does not answer this. We need <b>integer division</b> and the <b>remainder</b>.</p>
   <figure class="fig">
     <svg viewBox="0 0 640 150" role="img" aria-label="Dividing 17 by 5: 3 full groups and a remainder of 2">
       <g font-family="JetBrains Mono, monospace" font-size="13">
@@ -724,7 +724,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td>Is it divisible?</td><td><code>a % b == 0</code></td><td><code>2028 % 4 == 0</code> → True</td></tr>
   </tbody></table></div>
 
-  <div class="callout warn"><span class="ct">Be careful with negative numbers</span><p>In Python, <code>//</code> always rounds <b>down</b> (toward minus infinity): <code>-7 // 2</code> → <code>-4</code> (not −3!). The remainder always takes the sign of the divisor: <code>-7 % 3</code> → <code>2</code>. Here <code>(-7 // 3) * 3 + (-7 % 3)</code> = <code>-9 + 2</code> = <code>-7</code> — the equality holds. In C++ and Java the results differ, so keep this in mind.</p></div>
+  <div class="callout warn"><span class="ct">Be careful with negative numbers</span><p>In Python <code>//</code> always rounds <b>down</b> (towards minus infinity): <code>-7 // 2</code> → <code>-4</code> (not −3!). The remainder always takes the sign of the divisor: <code>-7 % 3</code> → <code>2</code>. Here <code>(-7 // 3) * 3 + (-7 % 3)</code> = <code>-9 + 2</code> = <code>-7</code>, so the identity holds. C++ and Java give different results; remember this.</p></div>
 
   <h3>** — power and “unlimited” integers</h3>
   <p>In Python the size of integers is not limited: <code>2 ** 100</code> → <code>1267650600228229401496703205376</code>. In many languages this gives an overflow error. A fractional power takes a root: <code>16 ** 0.5</code> → <code>4.0</code>, <code>27 ** (1/3)</code> → <code>3.0</code>. A negative power gives a fraction: <code>2 ** -1</code> → <code>0.5</code>.</p>
@@ -744,9 +744,9 @@ print("-7 // 2 =", -7 // 2, "  -7 % 3 =", -7 % 3)
   </script></div>
 
   <h3>Operator precedence</h3>
-  <p>When an expression has several operations, Python performs them in the same order as in school mathematics. Operations of the same precedence are performed <b>from left to right</b>. The only exception is <code>**</code>: it is performed <b>from right to left</b>.</p>
+  <p>When an expression contains several operations, Python performs them in the same order as in school mathematics. Operations of equal precedence are performed <b>from left to right</b>. The only exception is <code>**</code>: it is performed <b>from right to left</b>.</p>
   <div class="table-wrap"><div class="cap">Table 5.3. Precedence of arithmetic operations (decreasing from top to bottom)</div>
-  <table><thead><tr><th>Degree</th><th>Operations</th><th>Field of study</th><th>Example</th></tr></thead><tbody>
+  <table><thead><tr><th>Degree</th><th>Operations</th><th>Area</th><th>Example</th></tr></thead><tbody>
     <tr><td>1</td><td><code>( )</code> parentheses</td><td>from the inside out</td><td><code>(2 + 3) * 4</code> → 20</td></tr>
     <tr><td>2</td><td><code>**</code> power</td><td>from right to left</td><td><code>2 ** 3 ** 2</code> → <code>2 ** 9</code> → 512</td></tr>
     <tr><td>3</td><td><code>-x</code>, <code>+x</code> unary minus/plus</td><td>—</td><td><code>-2 ** 2</code> → <code>-(2 ** 2)</code> → -4</td></tr>
@@ -1065,11 +1065,11 @@ print()
 print("BMI =", round(bmi, 1))
 print("Me’yordami?", 18.5 <= bmi < 25)
   </script></div>
-  <div class="callout warn"><span class="ct">The precedence trap</span><p>If you write <code>massa / boy * boy</code> — it is wrong! It is <code>(massa / boy) * boy = massa</code>. The correct way: <code>massa / boy ** 2</code> or <code>massa / (boy * boy)</code>. In the last line, <code>18.5 &lt;= bmi &lt; 25</code> is a comparison; we will study it in Topic 5.4.</p></div>
+  <div class="callout warn"><span class="ct">The precedence trap</span><p>If you write <code>massa / boy * boy</code>, it is wrong! That is <code>(massa / boy) * boy = massa</code>. The correct form is <code>massa / boy ** 2</code> or <code>massa / (boy * boy)</code>. The <code>18.5 &lt;= bmi &lt; 25</code> in the last line is a comparison; we will study it in topic 5.4.</p></div>
 
   <h3>Example 4. Monthly loan payment (annuity)</h3>
   <p>Banks often use the <b>annuity</b> scheme — the same amount is paid every month. The formula:</p>
-  <div class="callout def"><span class="ct">The annuity formula</span><p><code>oylik = S × r / (1 − (1 + r)<sup>−n</sup>)</code> (monthly payment), where <b>S</b> is the loan amount, <b>r</b> is the monthly interest rate (annual percent / 12 / 100), and <b>n</b> is the number of months. In Python: <code>S * r / (1 - (1 + r) ** -n)</code>.</p></div>
+  <div class="callout def"><span class="ct">The annuity formula</span><p><code>oylik = S × r / (1 − (1 + r)<sup>−n</sup>)</code>, where <b>S</b> is the loan amount, <b>r</b> is the monthly interest rate (annual rate / 12 / 100) and <b>n</b> is the number of months. In Python: <code>S * r / (1 - (1 + r) ** -n)</code>.</p></div>
   <div class="widget" id="m05-kr">
     <div class="w-head"><span class="w-badge">Calculator</span><span class="w-title">Loan simulator</span></div>
     <p class="w-desc">Move the sliders — the monthly payment and the overpayment are recalculated instantly. Below is the logical decision of the bank’s “brain”: <code>daromad * 0.5 &gt;= oylik</code> (the payment must not exceed half of the income — a condition taken as an example).</p>
@@ -1128,7 +1128,7 @@ print("Oxirgi avtobusda bo‘sh o‘rin:", (orin - talaba % orin) % orin)
   </script></div>
 
   <h3>Example 6. Distance between two points</h3>
-  <p>Yandex Go or maps calculate the straight-line distance between two points with the Pythagorean theorem: <code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code>. In Python: <code>math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)</code> or, shorter, <code>math.hypot(x2 - x1, y2 - y1)</code>.</p>
+  <p>Yandex Go or a map app calculates the straight-line distance between two points with the Pythagorean theorem: <code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code>. In Python: <code>math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)</code>, or, shorter, <code>math.hypot(x2 - x1, y2 - y1)</code>.</p>
   <pre class="code"><span class="code-cap">distance</span><span class="tk">import</span> math
 x1, y1 = <span class="tn">1</span>, <span class="tn">2</span>
 x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
@@ -1155,7 +1155,7 @@ x2, y2 = <span class="tn">4</span>, <span class="tn">6</span>
   </tbody></table></div>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Mixing up = and ==</h4><pre class="code">yosh = <span class="tn">18</span>     <span class="tc"># assignment: put 18 into the box</span>
-yosh == <span class="tn">18</span>    <span class="tc"># question: is yosh equal to 18? → True</span></pre><p style="margin:0">One <code>=</code> is a command, two <code>==</code> is a question.</p></div>
+yosh == <span class="tn">18</span>    <span class="tc"># question: is yosh equal to 18? → True</span></pre><p style="margin:0">A single <code>=</code> is a command; a double <code>==</code> is a question.</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Saving the result in a variable</h4><pre class="code">voyaga_yetgan = yosh >= <span class="tn">18</span>
 <span class="tb">print</span>(voyaga_yetgan)        <span class="tc"># True</span>
 <span class="tb">print</span>(<span class="tb">type</span>(voyaga_yetgan))  <span class="tc"># &lt;class 'bool'&gt;</span></pre><p style="margin:0">The result of a comparison is an ordinary bool value.</p></div>
@@ -1169,9 +1169,9 @@ yosh == <span class="tn">18</span>    <span class="tc"># question: is yosh equal
 <span class="tb">print</span>(<span class="tn">1</span> &lt; <span class="tn">3</span> &gt; <span class="tn">2</span>)            <span class="tc"># True: 1 &lt; 3 and 3 &gt; 2 (but don’t write it like this!)</span></pre>
 
   <h3>Comparing strings</h3>
-  <p>Strings are compared letter by letter in <b>dictionary order</b> (lexicographic): the first letter that differs decides the result. Every character has a Unicode code (<code>ord("A")</code> → 65, <code>ord("a")</code> → 97), and the comparison is made by exactly these codes.</p>
+  <p>Strings are compared letter by letter in <b>dictionary order</b> (lexicographically): the first letter that differs decides the result. Every character has a Unicode code (<code>ord("A")</code> → 65, <code>ord("a")</code> → 97), and the comparison is made precisely by these codes.</p>
   <div class="table-wrap"><div class="cap">Table 5.8. Comparing strings and different types</div>
-  <table><thead><tr><th>Expression</th><th>Result</th><th>Reason</th></tr></thead><tbody>
+  <table><thead><tr><th>Expression</th><th>Result</th><th>Cause</th></tr></thead><tbody>
     <tr><td><code>"anor" &lt; "olma"</code></td><td><code>True</code></td><td>"a" (97) &lt; "o" (111)</td></tr>
     <tr><td><code>"Zebra" &lt; "anor"</code></td><td><code>True</code></td><td>all uppercase letters come before lowercase ones: "Z" (90) &lt; "a" (97)</td></tr>
     <tr><td><code>"Aziz" == "aziz"</code></td><td><code>False</code></td><td>case matters; to check: <code>s.lower() == "aziz"</code></td></tr>
@@ -1297,7 +1297,7 @@ print(ord("A"), ord("a"))
     <tr><td>8</td><td><code>and</code></td><td><code>a and b</code></td></tr>
     <tr><td>9</td><td><code>or</code></td><td><code>a or b</code></td></tr>
   </tbody></table></div>
-  <p>That is why <code>yosh &gt;= 18 and ball + bonus &gt; 80</code> needs no parentheses: first <code>ball + bonus</code>, then the two comparisons, and finally <code>and</code>. But <code>a or b and c</code> is <code>a or (b and c)</code>! If in doubt — <b>add parentheses</b>; this also makes the code easier to read.</p>
+  <p>So in <code>yosh &gt;= 18 and ball + bonus &gt; 80</code> no parentheses are needed: first <code>ball + bonus</code>, then the two comparisons, and <code>and</code> last. But <code>a or b and c</code> means <code>a or (b and c)</code>! If in doubt, <b>add parentheses</b>; it also makes the code easier to read.</p>
 
   <h3>Short-circuit</h3>
   <p>Python evaluates a logical expression from left to right and <b>stops</b> as soon as the result is certain:</p>
@@ -1400,7 +1400,7 @@ print("Kredit tasdiqlandi:", tasdiq)
     <tr><td><code>o‘rtacha = a + b + c / 3</code></td><td>only c is divided</td><td><code>(a + b + c) / 3</code></td></tr>
     <tr><td><code>if x = 5</code>, <code>print(x = 5)</code></td><td>= is assignment, not a question</td><td><code>x == 5</code></td></tr>
     <tr><td><code>x == 1 or 2</code></td><td>always “true” (<code>2</code> is returned)</td><td><code>x == 1 or x == 2</code></td></tr>
-    <tr><td><code>math.sqrt(16)</code> (no import)</td><td>NameError: name 'math' is not defined</td><td><code>import math</code> at the start</td></tr>
+    <tr><td><code>math.sqrt(16)</code> (no import)</td><td>NameError: name 'math' is not defined</td><td><code>import math</code> at the top</td></tr>
     <tr><td><code>math.sin(30)</code></td><td>30 radians, not 30°</td><td><code>math.sin(math.radians(30))</code></td></tr>
     <tr><td><code>input() &gt; "9"</code></td><td>strings are compared letter by letter</td><td><code>int(input()) &gt; 9</code></td></tr>
     <tr><td><code>0.1 + 0.2 == 0.3</code></td><td>False — float precision</td><td><code>math.isclose(0.1 + 0.2, 0.3)</code></td></tr>
@@ -1436,10 +1436,10 @@ print("Stipendiya:", ortacha >= 86 and a >= 60 and b >= 60 and c >= 60)
     <li><code>and</code> — all, <code>or</code> — at least one, <code>not</code> — the opposite; evaluation stops as soon as the result is certain.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">🏦</span><b>Bank scoring</b>The annuity formula + <code>yosh_mos and yuk_mos and not qarz_bor</code>.</div>
+    <div><span class="e">🏦</span><b>Bank scoring</b>Annuity formula + <code>yosh_mos and yuk_mos and not qarz_bor</code>.</div>
     <div><span class="e">🛒</span><b>Uzum, Click</b>Discount percentage, commission, the <code>balans &gt;= summa</code> check.</div>
-    <div><span class="e">🎮</span><b>Games</b><code>hp &lt;= 0 or vaqt == 0</code> — game over; <code>%</code> — periodic events (a bonus every 5th round).</div>
-    <div><span class="e">🗺</span><b>Maps</b><code>math.hypot</code>, <code>math.sin/cos</code> — distance and direction.</div>
+    <div><span class="e">🎮</span><b>Games</b><code>hp &lt;= 0 or vaqt == 0</code>: game over; <code>%</code>: periodic events (a bonus every 5th round).</div>
+    <div><span class="e">🗺</span><b>Maps</b><code>math.hypot</code>, <code>math.sin/cos</code>: distance and direction.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"The result of <code>math.ceil(7 / 2)</code> is 4.","a":true,"e":"3.5 is rounded up → 4."},

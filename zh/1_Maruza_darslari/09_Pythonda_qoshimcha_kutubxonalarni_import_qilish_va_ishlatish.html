@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "在 Python 中导入和使用附加库", "lead": "你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的<b>模块</b>，另外还有60多万个<b>库</b>，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、<code>import</code> 的四种方式，以及如何用 <code>pip</code> 安装外部库。", "duration": "2 个学时（80 分钟）", "goals": ["你能区分模块、包、库和标准库的概念，并能举例说明", "你能根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）", "你能运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点", "你能借助 dir() 和 help() 独立学习陌生的模块", "你能创建自己的模块，并把它引入到另一个文件中", "你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法"], "plan": ["库与模块的概念", "导入模块的方式", "安装外部库"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "在 Python 中导入和使用附加库", "lead": "你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的<b>模块</b>，另外还有60多万个<b>库</b>，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、<code>import</code> 的四种方式，以及如何用 <code>pip</code> 安装外部库。", "duration": "2 个学时（80 分钟）", "goals": ["区分模块、包、库和标准库的概念，并能举例说明", "根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）", "运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点", "借助 dir() 和 help() 独立学习陌生的模块", "创建自己的模块，并把它引入到另一个文件中", "你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法"], "plan": ["库与模块的概念", "导入模块的方式", "安装外部库"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -628,20 +628,20 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h1>在 Python 中导入和使用附加库</h1>
   <p class="lead">你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的<b>模块</b>，另外还有60多万个<b>库</b>，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、<code>import</code> 的四种方式，以及如何用 <code>pip</code> 安装外部库。</p>
   <div class="meta">
-    <span class="chip">📘 <b>第9讲</b></span>
-    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">📘 <b>讲座 9</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
     <span class="chip">🐍 <b>Python 3</b> · 在浏览器中运行</span>
-    <span class="chip">⚡ 电池已内置 🔋</span>
+    <span class="chip">⚡ 自带电池 🔋</span>
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>你能区分模块、包、库和标准库的概念，并能举例说明</li><li>你能根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）</li><li>你能运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点</li><li>你能借助 dir() 和 help() 独立学习陌生的模块</li><li>你能创建自己的模块，并把它引入到另一个文件中</li><li>你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>库与模块的概念</li><li>导入模块的方式</li><li>安装外部库</li></ol></div></div><div class="pyto"><p>程序员的黄金法则：<b>「不要重复造轮子」</b>。在从零开始写某个功能之前，先看看有没有现成的模块能完成它。通常是有的！这节课我们就来打开这座「现成轮子」的仓库。</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分模块、包、库和标准库的概念，并能举例说明</li><li>根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）</li><li>运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点</li><li>借助 dir() 和 help() 独立学习陌生的模块</li><li>创建自己的模块，并把它引入到另一个文件中</li><li>你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>库与模块的概念</li><li>导入模块的方式</li><li>安装外部库</li></ol></div></div><div class="pyto"><p>程序员的黄金法则：<b>「不要重复造轮子」</b>。在从零开始写某个功能之前，先看看有没有现成的模块能完成它。通常是有的！这节课我们就来打开这座「现成轮子」的仓库。</p></div></section>
 <div class="hook"><b class="q">平方根是自己算，还是直接用现成的？</b><p>编写计算√2的算法需要好几个小时。而 <code>math.sqrt(2)</code> 一秒钟就能给出经过数百万次检验的精确答案。想写Telegram机器人？有 <code>aiogram</code>。需要读取Excel表格？有 <code>openpyxl</code>。人工智能？有 <code>scikit-learn</code>、<code>PyTorch</code>。Python最大的力量不在语言本身，而在它周围庞大的<b>库生态系统</b>。今天我们就来打开通往这个生态系统的大门。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">先自己回忆一下术语的含义，然后点击卡片核对。</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"模块（module）","d":"写有Python代码的一个 <code>.py</code> 文件。里面包含函数、变量和类：<code>math</code>、<code>random</code>。"},
    {"t":"包（package）","d":"汇集了多个模块的文件夹。例如，<code>tkinter</code> 包中有 <code>tkinter.messagebox</code> 模块。"},
@@ -659,7 +659,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="库与模块" data-sub="主题9.1">
   <h2>库与模块的概念</h2>
-  <p class="lead-p">大型程序不可能写在一个文件里——在一个1万行的文件中找某个函数简直是噩梦。因此代码被分成逻辑清晰的部分——<b>模块</b>。想象一个书架：<b>图书馆</b> → <b>书架</b>（包）→ <b>书</b>（模块）→ <b>章节</b>（函数）。</p>
+  <p class="lead-p">大型程序不能全写在一个文件里：在上万行的文件中找一个函数简直是噩梦。因此要把代码划分成逻辑单元，也就是<b>模块</b>。可以想象一个书架体系：<b>图书馆</b> → <b>书架</b>（包）→ <b>书</b>（模块）→ <b>章节</b>（函数）。</p>
 
   <div class="callout def"><span class="ct">定义</span><p><strong>模块</strong>是保存Python代码的单独文件（<code>.py</code>），其他程序可以通过 <code>import</code> 来使用它。<strong>包</strong>是汇集模块的文件夹。<strong>库</strong>是为特定任务设计的模块和包的集合。随Python一起提供的库叫做<strong>标准库</strong>。</p></div>
 
@@ -692,7 +692,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <h3>为什么需要模块？</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>条理清晰</h4><p>代码按主题分到不同文件：计算归计算，界面归界面。要找的内容很容易找到。</p></div>
+    <div class="feature"><div class="ic">1</div><h4>操作步骤</h4><p>代码按主题分到不同文件：计算归计算，界面归界面。要找的内容很容易找到。</p></div>
     <div class="feature"><div class="ic">2</div><h4>重复使用</h4><p>写一次的模块可以用在几十个项目中。第8讲的DRY原则——现在上升到了文件层面。</p></div>
     <div class="feature"><div class="ic">3</div><h4>名称不冲突</h4><p><code>math.log()</code> 和 <code>logging</code>——每个模块都有自己的命名空间，相同的名称不会混淆。</p></div>
   </div>
@@ -880,7 +880,7 @@ KAFEDRA = <span class="ts">"Kompyuter injiniringi"</span>
 <span class="tb">print</span>(baho(<span class="tn">77</span>))          <span class="tc"># 4</span></pre>
     <p style="margin:0">文件名 = 模块名（不带 <code>.py</code>）。两个文件必须在同一文件夹中。</p></div>
   </div>
-  <div class="callout info"><span class="ct">__name__ == "__main__" 是什么？</span><p>每个模块都有一个特殊变量 <code>__name__</code>。如果文件是<b>直接</b>运行的，它等于 <code>"__main__"</code>；如果是被 <b>import</b> 导入的——它等于模块名（<code>"talaba_utils"</code>）。这个条件下的代码（测试、示例）在导入时不会执行。</p></div>
+  <div class="callout info"><span class="ct">__name__ == "__main__" 是什么？</span><p>每个模块都有一个特殊变量 <code>__name__</code>。如果文件被<b>直接</b>运行，它等于 <code>"__main__"</code>；如果被 <b>import</b> 导入，它等于模块名（<code>"talaba_utils"</code>）。放在这个条件下的代码（测试、示例）在导入时不会执行。</p></div>
   <p>浏览器中的编辑器只处理一个文件，但它带有虚拟文件系统。因此在下面的实验中，我们先用代码<b>创建</b>模块文件，再导入它——在你的电脑上，则需要在编辑器中另外新建一个文件来完成这一步。</p>
   <div class="w-py" id="py-7" data-title="实验：创建自己的模块并导入" data-desc="修改模块文本中 KAFEDRA 的值，然后重新运行。" data-rows="18">
   <script type="text/plain" class="kod">
@@ -941,13 +941,13 @@ Name: requests
 Version: 2.32.3
 Summary: Python HTTP for Humans.
 Requires: certifi, charset-normalizer, idna, urllib3</pre></div>
-  <p>请注意：<code>requests</code> 要运行还需要另外4个包——pip 也自动安装了它们。这些叫做<b>依赖项</b>（dependencies）。</p>
+  <p>请注意：要让 <code>requests</code> 运行，还需要另外 4 个包，pip 也把它们自动装好了。这些包称为<b>依赖项</b>（dependencies）。</p>
   <div class="table-wrap"><div class="cap">表9.3。最常用的 pip 命令</div>
   <table><thead><tr><th>命令</th><th>用途</th></tr></thead><tbody>
     <tr><td><code>pip install numpy</code></td><td>安装库（最新版本）</td></tr>
     <tr><td><code>pip install numpy==2.1.3</code></td><td>安装指定版本</td></tr>
     <tr><td><code>pip install --upgrade numpy</code></td><td>更新到新版本</td></tr>
-    <tr><td><code>pip uninstall numpy</code></td><td>卸载</td></tr>
+    <tr><td><code>pip uninstall numpy</code></td><td>删除</td></tr>
     <tr><td><code>pip list</code></td><td>已安装的所有包的列表</td></tr>
     <tr><td><code>pip show numpy</code></td><td>包的信息（版本、依赖项）</td></tr>
     <tr><td><code>pip freeze &gt; requirements.txt</code></td><td>把项目的包列表保存到文件</td></tr>
@@ -1010,7 +1010,7 @@ print("Kilometrda (0.75 m qadam):", (qadamlar * 0.75 / 1000).round(1))
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>修正</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>错误</th><th>原因</th><th>改正方法</th></tr></thead><tbody>
     <tr><td><code>ModuleNotFoundError: No module named 'numpy'</code></td><td>库没有安装，或安装到了别的 Python/venv 中</td><td><code>python -m pip install numpy</code>，并检查当前激活的是不是正确的 venv</td></tr>
     <tr><td><code>ModuleNotFoundError: No module named 'maths'</code></td><td>模块名写错</td><td><code>import math</code></td></tr>
     <tr><td><code>ImportError: cannot import name 'sqroot' from 'math'</code></td><td>模块中没有这个名称</td><td>用 <code>dir(math)</code> 检查：<code>sqrt</code></td></tr>
@@ -1135,7 +1135,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
    {"q":"<code>ModuleNotFoundError: No module named 'pandas'</code> 表示什么？","o":["库没有安装（或装到了别的环境中）","代码中有语法错误","pandas 内部没有这个函数","没有网络"],"a":0,"e":"先执行 <code>pip install pandas</code>。"},
    {"q":"为什么需要虚拟环境（venv）？","o":["为了把每个项目的库分开保存","为了让代码运行得更快","为了连接互联网","为了加密文件"],"a":0,"e":"各项目的版本不会冲突。"},
    {"q":"哪个函数给出模块内的名称列表？","o":["<code>dir()</code>","<code>list()</code>","<code>help()</code>","<code>type()</code>"],"a":0,"e":"而 help() 显示的是文档。"},
-   {"q":"<code>if __name__ == \"__main__\":</code> 下面的代码何时执行？","o":["文件被直接运行时","文件被导入时","永远不会","始终"],"a":0,"e":"导入时 __name__ 等于模块名。"}]
+   {"q":"<code>if __name__ == \"__main__\":</code> 下面的代码何时执行？","o":["文件被直接运行时","文件被导入时","永远不会","总是执行"],"a":0,"e":"导入时 __name__ 等于模块名。"}]
   </script></div>
 </section>
 
@@ -1145,7 +1145,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <details class="qa"><summary>请区分模块、包和库这几个概念。</summary><p>模块——一个 .py 文件；包——汇集模块的文件夹；库——为某个领域编写的模块和包的集合（例如 numpy）。</p></details>
     <details class="qa"><summary>什么是标准库？请说出5个模块及其用途。</summary><p>随Python一起安装的模块：math（数学）、random（随机数）、datetime（日期时间）、statistics（统计）、os（文件系统）、json（JSON数据）。</p></details>
     <details class="qa"><summary>请举例说明导入的四种方式。</summary><p><code>import math</code> → <code>math.sqrt()</code>；<code>from math import sqrt</code> → <code>sqrt()</code>；<code>import math as m</code> → <code>m.sqrt()</code>；<code>from math import *</code> → 所有名称直接可用。</p></details>
-    <details class="qa"><summary>为什么要避免使用 <code>from modul import *</code>？</summary><p>分不清名称来自哪个模块，可能覆盖已有的名称（例如内置的 pow），错误也更难查找。</p></details>
+    <details class="qa"><summary>为什么应该避免使用 <code>from modul import *</code>？</summary><p>分不清名称来自哪个模块，可能覆盖已有的名称（例如内置的 pow），错误也更难查找。</p></details>
     <details class="qa"><summary>如何创建并导入自己的模块？</summary><p>把函数写进某个文件，例如 <code>utils.py</code>；在同一文件夹的另一个文件中写 <code>import utils</code> 或 <code>from utils import funksiya</code>。</p></details>
     <details class="qa"><summary><code>__name__ == "__main__"</code> 这个条件有什么用？</summary><p>用来把导入模块时不应执行的代码（测试、示例）隔离开。</p></details>
     <details class="qa"><summary>PyPI 和 pip 是什么？</summary><p>PyPI 是外部Python包的在线仓库；pip 是通过终端安装、更新和卸载这些包的程序。</p></details>
@@ -1159,14 +1159,14 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   <p>自主学习主题（库部分）：<b>「Python标准库的模块。导入模块的方式。借助 pip、PyPI 和虚拟环境安装外部库」</b>。</p>
   <ol class="num-list">
     <li>在你的电脑上创建一个虚拟环境，在其中安装 <code>requests</code> 或 <code>numpy</code>，并对 <code>pip list</code> 和 <code>pip freeze</code> 的结果截图。</li>
-    <li>创建你自己的模块（至少3个函数和1个常量，带有 <code>if __name__ == "__main__":</code> 代码块），并在另一个文件中用两种不同的方式导入它。</li>
+    <li>创建你自己的模块（至少包含 3 个函数和 1 个常量，并带有 <code>if __name__ == "__main__":</code> 代码块），然后在另一个文件中用两种不同方式导入它。</li>
     <li>按下面的选题学习标准库的一个模块：用 <code>dir()</code> 和 <code>help()</code> 找出它的5个函数，并为每个函数写一个例子。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["<code>math</code>：三角函数（sin、cos、radians）——根据斜坡倾角计算高度的程序。","<code>random</code>：choice、shuffle、sample——把小组随机分成4个队的程序（带 seed）。","<code>datetime</code>：date、timedelta——计算距离考试日期还有多少天的程序。","<code>statistics</code>：mean、median、mode、stdev——小组成绩分析。","<code>calendar</code>：month、isleap、weekday——查出你生日是星期几的程序。","<code>string</code>：ascii_letters、digits、punctuation——随机密码生成器（配合 random）。","<code>os</code>：getcwd、listdir、path.exists——输出文件夹中文件列表的程序。","<code>json</code>：dumps、loads——把学生名单转换成JSON文本并转换回来。","<code>time</code>：time、perf_counter——比较两种算法（循环和 sum）的速度。","<code>collections</code>：Counter——找出文本中出现最多的5个单词。","<code>fractions</code>：Fraction——普通分数计算器（1/3 + 1/6）。","<code>decimal</code>：Decimal——0.1 + 0.2 问题以及货币计算中的精度。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
     <tr><td>模块至少5个函数得到了正确的讲解并配有示例</td><td>2</td></tr>
     <tr><td>至少恰当地运用了两种不同的导入方式</td><td>1</td></tr>
     <tr><td>程序运行无误，结果以清晰的格式输出</td><td>1</td></tr>
@@ -1183,7 +1183,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <div><b>命名空间</b>每种方式向程序添加的名称不同——NameError 就是由此而来。</div>
     <div><b>探索</b><code>dir()</code>、<code>help()</code>、docs.python.org。</div>
     <div><b>自己的模块</b>文件名 = 模块名；<code>__name__ == "__main__"</code>。</div>
-    <div><b>pip 与 PyPI</b>在终端中用 <code>pip install nom</code>；在 Windows 中用 <code>py -m pip</code>。</div>
+    <div><b>pip 与 PyPI</b>在终端中使用 <code>pip install nom</code>；Windows 上使用 <code>py -m pip</code>。</div>
     <div><b>venv</b>每个项目一个单独的环境；通过 <code>requirements.txt</code> 共享。</div>
   </div>
 </section>

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Importing and using additional libraries in Python", "lead": "When you buy a new phone, it already has a camera, a calculator and a clock — you download the rest from Play Market. Python works the same way: hundreds of ready-made <b>modules</b> are available «straight out of the box», and over 600 thousand more <b>libraries</b> can be installed with a single command. In this lecture you will learn what a module and a library are, the four ways to <code>import</code> them, and how to install external libraries with <code>pip</code>.", "duration": "2 academic hours (80 minutes)", "goals": ["you can tell apart the concepts of module, package, library and standard library, and give examples", "you can choose the main modules of the standard library (math, random, datetime, statistics, calendar, os, sys, json) by their purpose", "you can use import, from … import, as and * and explain their advantages and disadvantages", "you can explore an unfamiliar module on your own with dir() and help()", "you can create your own module and connect it to another file", "you know how to install and manage external libraries with pip, PyPI and a virtual environment (venv)"], "plan": ["The concept of a library and a module", "Ways to import modules", "Installing external libraries"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "Importing and using additional libraries in Python", "lead": "When you buy a new phone, it already has a camera, a calculator and a clock — you download the rest from Play Market. Python works the same way: hundreds of ready-made <b>modules</b> are available «straight out of the box», and over 600 thousand more <b>libraries</b> can be installed with a single command. In this lecture you will learn what a module and a library are, the four ways to <code>import</code> them, and how to install external libraries with <code>pip</code>.", "duration": "2 academic hours (80 minutes)", "goals": ["tell apart the concepts of module, package, library and standard library, and give examples", "choose the main modules of the standard library (math, random, datetime, statistics, calendar, os, sys, json) by their purpose", "use import, from … import, as and * and explain their advantages and disadvantages", "explore an unfamiliar module on your own with dir() and help()", "create your own module and connect it to another file", "install and manage external libraries with pip, PyPI and a virtual environment (venv)"], "plan": ["The concept of a library and a module", "Ways to import modules", "Installing external libraries"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -635,7 +635,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can tell apart the concepts of module, package, library and standard library, and give examples</li><li>you can choose the main modules of the standard library (math, random, datetime, statistics, calendar, os, sys, json) by their purpose</li><li>you can use import, from … import, as and * and explain their advantages and disadvantages</li><li>you can explore an unfamiliar module on your own with dir() and help()</li><li>you can create your own module and connect it to another file</li><li>you know how to install and manage external libraries with pip, PyPI and a virtual environment (venv)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a library and a module</li><li>Ways to import modules</li><li>Installing external libraries</li></ol></div></div><div class="pyto"><p>The golden rule of programmers: <b>«Don’t reinvent the wheel»</b>. Before writing something from scratch, check whether a ready-made module already does it. Often there is one! In this lesson we open the warehouse of those «ready-made wheels».</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>tell apart the concepts of module, package, library and standard library, and give examples</li><li>choose the main modules of the standard library (math, random, datetime, statistics, calendar, os, sys, json) by their purpose</li><li>use import, from … import, as and * and explain their advantages and disadvantages</li><li>explore an unfamiliar module on your own with dir() and help()</li><li>create your own module and connect it to another file</li><li>install and manage external libraries with pip, PyPI and a virtual environment (venv)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a library and a module</li><li>Ways to import modules</li><li>Installing external libraries</li></ol></div></div><div class="pyto"><p>The golden rule of programmers: <b>«Don’t reinvent the wheel»</b>. Before writing something from scratch, check whether a ready-made module already does it. Often there is one! In this lesson we open the warehouse of those «ready-made wheels».</p></div></section>
 <div class="hook"><b class="q">Will you calculate the square root yourself, or take a ready-made one?</b><p>Writing an algorithm to calculate √2 takes several hours. <code>math.sqrt(2)</code> gives an accurate answer in a second, tested millions of times. Want to write a Telegram bot? There is <code>aiogram</code>. Need to read an Excel spreadsheet? There is <code>openpyxl</code>. Artificial intelligence? <code>scikit-learn</code>, <code>PyTorch</code>. Python’s greatest strength is not in the language itself, but in the huge <b>ecosystem of libraries</b> around it. Today we open the door to this ecosystem.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -659,7 +659,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 <section class="sec" data-toc="Library and module" data-sub="Topic 9.1">
   <h2>The concept of a library and a module</h2>
-  <p class="lead-p">A big program cannot be written in a single file — finding the function you need in a 10,000-line file is a nightmare. That is why code is split into logical pieces — <b>modules</b>. Imagine a bookshelf: <b>library</b> → <b>shelf</b> (package) → <b>book</b> (module) → <b>chapter</b> (function).</p>
+  <p class="lead-p">A large program cannot be written in one file: looking for a function in a 10,000-line file is a nightmare. So code is divided into logical parts, <b>modules</b>. Imagine a bookshelf: a <b>library</b> → a <b>shelf</b> (package) → a <b>book</b> (module) → a <b>chapter</b> (function).</p>
 
   <div class="callout def"><span class="ct">Definition</span><p>A <strong>module</strong> is a separate file (<code>.py</code>) that stores Python code and can be used by other programs through <code>import</code>. A <strong>package</strong> is a folder that gathers modules. A <strong>library</strong> is a collection of modules and packages intended for particular tasks. The library that comes with Python is called the <strong>standard library</strong>.</p></div>
 
@@ -692,7 +692,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
   <h3>Why do we need modules?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>Order</h4><p>Code is split into files by topic: calculations separately, interface separately. It is easy to find what you need.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Procedure</h4><p>Code is split into files by topic: calculations separately, interface separately. It is easy to find what you need.</p></div>
     <div class="feature"><div class="ic">2</div><h4>Reuse</h4><p>A module written once is used in dozens of projects. The DRY principle from Lecture 8 — now at the file level.</p></div>
     <div class="feature"><div class="ic">3</div><h4>Names do not collide</h4><p><code>math.log()</code> and <code>logging</code> — every module has its own namespace, so identical names do not get mixed up.</p></div>
   </div>
@@ -880,7 +880,7 @@ KAFEDRA = <span class="ts">"Kompyuter injiniringi"</span>
 <span class="tb">print</span>(baho(<span class="tn">77</span>))          <span class="tc"># 4</span></pre>
     <p style="margin:0">The file name = the module name (without <code>.py</code>). Both files must be in the same folder.</p></div>
   </div>
-  <div class="callout info"><span class="ct">What is __name__ == "__main__"?</span><p>Every module has a special variable <code>__name__</code>. If the file is run <b>directly</b>, it equals <code>"__main__"</code>; if it is <b>imported</b>, it equals the module name (<code>"talaba_utils"</code>). The code under this condition (tests, samples) is not executed at import time.</p></div>
+  <div class="callout info"><span class="ct">What is __name__ == "__main__"?</span><p>Every module has a special variable, <code>__name__</code>. If the file is run <b>directly</b>, it equals <code>"__main__"</code>; if it is <b>import</b>ed, it equals the module name (<code>"talaba_utils"</code>). Code under this condition (tests, examples) is not executed on import.</p></div>
   <p>The editor in the browser works with a single file, but it has a virtual file system. So in the experiment below we first <b>create</b> the module file with code, and then import it — on your own computer you would do this by opening a separate file in the editor.</p>
   <div class="w-py" id="py-7" data-title="Experiment: we create our own module and import it" data-desc="Change the KAFEDRA value in the module text and run again." data-rows="18">
   <script type="text/plain" class="kod">
@@ -909,7 +909,7 @@ print(talaba_utils.baho(77), talaba_utils.baho(93))
 
   <div class="w-quiz" data-title="Quick check: Topic 9.2"><script type="application/json">
   [{"q":"After <code>from random import randint</code>, which call is correct?","o":["<code>randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>random(1, 6)</code>","<code>import randint</code>"],"a":0,"e":"Only the name <code>randint</code> was added to the program."},
-   {"q":"In <code>import numpy as np</code>, what is <code>np</code>?","o":["Module alias","A new module","A function","A package name"],"a":0,"e":"np is the short name of the numpy module."},
+   {"q":"In <code>import numpy as np</code>, what is <code>np</code>?","o":["Module alias","A new module","Function","A package name"],"a":0,"e":"np is the short name of the numpy module."},
    {"q":"Why is <code>from modul import *</code> not recommended?","o":["It is unclear where names come from, and existing names can be overwritten","It does not work","It is slow","It exists only in Python 2"],"a":0,"e":"For example, the built-in pow() gets replaced by math.pow()."},
    {"q":"What do you write to use the function <code>qosh()</code> from the file <code>calc.py</code> in another file?","o":["<code>from calc import qosh</code>","<code>import calc.py</code>","<code>include calc</code>","<code>from qosh import calc</code>"],"a":0,"e":"The module name is the file name without the .py extension."}]
   </script></div>
@@ -941,13 +941,13 @@ Name: requests
 Version: 2.32.3
 Summary: Python HTTP for Humans.
 Requires: certifi, charset-normalizer, idna, urllib3</pre></div>
-  <p>Note: <code>requests</code> turned out to need 4 more packages to work — pip installed them automatically too. These are called <b>dependencies</b>.</p>
+  <p>Note that <code>requests</code> needed 4 more packages in order to work, and pip installed them automatically too. These are called <b>dependencies</b>.</p>
   <div class="table-wrap"><div class="cap">Table 9.3. The most useful pip commands</div>
   <table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
     <tr><td><code>pip install numpy</code></td><td>Install a library (the latest version)</td></tr>
     <tr><td><code>pip install numpy==2.1.3</code></td><td>Install an exact version</td></tr>
     <tr><td><code>pip install --upgrade numpy</code></td><td>Upgrade to a new version</td></tr>
-    <tr><td><code>pip uninstall numpy</code></td><td>Remove</td></tr>
+    <tr><td><code>pip uninstall numpy</code></td><td>Delete</td></tr>
     <tr><td><code>pip list</code></td><td>List of all installed packages</td></tr>
     <tr><td><code>pip show numpy</code></td><td>Information about a package (version, dependencies)</td></tr>
     <tr><td><code>pip freeze &gt; requirements.txt</code></td><td>Save the list of the project’s packages to a file</td></tr>
@@ -1126,7 +1126,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"What is a module in Python?","o":["A .py file in which Python code is stored","Only a function","A folder","A terminal command"],"a":0,"e":"Every .py file can be a module."},
+  [{"q":"What is a module in Python?","o":["A .py file in which Python code is stored","Only a function","Folder","Terminal command"],"a":0,"e":"Every .py file can be a module."},
    {"q":"How are standard library modules obtained?","o":["They are installed with Python, you only import them","Installed with pip","Downloaded manually from the internet","Paid"],"a":0,"e":"«Batteries included» — everything is ready."},
    {"q":"After <code>from math import sqrt</code>, which of these raises an error?","o":["<code>math.sqrt(4)</code>","<code>sqrt(4)</code>","<code>print(sqrt(9))</code>","<code>x = sqrt(2)</code>"],"a":0,"e":"The name math was not imported — NameError."},
    {"q":"After <code>import random as r</code>, how do you write rolling a die?","o":["<code>r.randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>randint(1, 6)</code>","<code>r(1, 6)</code>"],"a":0,"e":"The module is used through the alias r."},
@@ -1145,7 +1145,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <details class="qa"><summary>Distinguish the concepts of module, package and library.</summary><p>A module is a single .py file; a package is a folder that gathers modules; a library is a collection of modules and packages for a particular field (for example, numpy).</p></details>
     <details class="qa"><summary>What is the standard library? Name 5 of its modules and their purposes.</summary><p>Modules installed together with Python: math (mathematics), random (random numbers), datetime (date and time), statistics (statistics), os (file system), json (JSON data).</p></details>
     <details class="qa"><summary>Explain the four ways to import with examples.</summary><p><code>import math</code> → <code>math.sqrt()</code>; <code>from math import sqrt</code> → <code>sqrt()</code>; <code>import math as m</code> → <code>m.sqrt()</code>; <code>from math import *</code> → all names directly.</p></details>
-    <details class="qa"><summary>Why should <code>from modul import *</code> be avoided?</summary><p>It becomes unclear which module the names come from, existing names (for example, the built-in pow) can be overwritten, and bugs become harder to find.</p></details>
+    <details class="qa"><summary>Why should you avoid <code>from modul import *</code>?</summary><p>It becomes unclear which module the names come from, existing names (for example, the built-in pow) can be overwritten, and bugs become harder to find.</p></details>
     <details class="qa"><summary>How do you create your own module and import it?</summary><p>You write the functions in a file such as <code>utils.py</code>; in another file in the same folder you write <code>import utils</code> or <code>from utils import funksiya</code>.</p></details>
     <details class="qa"><summary>Why is the <code>__name__ == "__main__"</code> condition used?</summary><p>To separate code (tests, samples) that should not be executed when the module is imported.</p></details>
     <details class="qa"><summary>What are PyPI and pip?</summary><p>PyPI is the online repository of external Python packages; pip is the program that installs, updates and removes them through the terminal.</p></details>
@@ -1159,7 +1159,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   <p>Independent work topic (libraries block): <b>«Modules of the Python standard library. Ways to import modules. Installing external libraries with pip, PyPI and a virtual environment»</b>.</p>
   <ol class="num-list">
     <li>Create a virtual environment on your computer, install <code>requests</code> or <code>numpy</code> into it, and take a screenshot of the results of <code>pip list</code> and <code>pip freeze</code>.</li>
-    <li>Create your own module (at least 3 functions and 1 constant, with an <code>if __name__ == "__main__":</code> block) and import it in another file in two different ways.</li>
+    <li>Create your own module (at least 3 functions and 1 constant, with an <code>if __name__ == "__main__":</code> block) and import it into another file in two different ways.</li>
     <li>Study a standard library module according to the variant below: find 5 of its functions with <code>dir()</code> and <code>help()</code> and write an example for each.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
@@ -1183,7 +1183,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
     <div><b>Namespace</b>Each method adds a different name to the program — that is where NameError comes from.</div>
     <div><b>Exploring</b><code>dir()</code>, <code>help()</code>, docs.python.org.</div>
     <div><b>Your own module</b>File name = module name; <code>__name__ == "__main__"</code>.</div>
-    <div><b>pip and PyPI</b>In the terminal <code>pip install nom</code>; on Windows <code>py -m pip</code>.</div>
+    <div><b>pip and PyPI</b>In a terminal, <code>pip install nom</code>; on Windows, <code>py -m pip</code>.</div>
     <div><b>venv</b>A separate environment for each project; shared with <code>requirements.txt</code>.</div>
   </div>
 </section>
