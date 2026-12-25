@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"分辨率（尺寸）","d":"图像中的像素数量：宽 × 高。Full HD为1920 × 1080 = 2 073 600个像素。"},
    {"t":"坐标系","d":"用一对数(x, y)表示点的位置的规则。在turtle中(0, 0)位于中心，在pygame中则位于左上角。"},
    {"t":"RGB","d":"Red、Green、Blue——用红、绿、蓝三种光的亮度（各为0–255）来表示颜色的模型。"},
-   {"t":"HEX rang","d":"RGB的十六进制写法：<code>#FF0000</code> 表示红色。每两个字符对应一个通道：FF = 255。"},
+   {"t":"HEX 颜色","d":"RGB的十六进制写法：<code>#FF0000</code> 表示红色。每两个字符对应一个通道：FF = 255。"},
    {"t":"位图（栅格）图形","d":"图像以像素网格的形式存储（PNG、JPG）。放大后会看到一个个“小方格”。"},
    {"t":"矢量图形","d":"图像用几何公式（线、曲线、圆）存储（SVG、PDF）。无论放大多少倍都依然清晰。"},
    {"t":"turtle","d":"Python的标准库：屏幕上的“小海龟”按命令行走，留下痕迹，从而画出图形。"},
@@ -996,9 +996,9 @@ turtle.done()
 
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
   [{"t":"三角形的转角","task":"<p>要画正三角形，在<code>for i in range(3):</code>中需要写入<code>t.forward(100)</code>和<code>t.left(?)</code>。</p>","predict":{"q":"?处应填哪个数？","o":["60","120","180","90"],"a":1},"result":"<code>t.left(120)</code>","why":"小海龟转的不是内角（60°），而是<b>外</b>角：360 / 3 = 120°。在“正多边形”代码块中令n = 3来验证。"},
-   {"t":"星星的秘密","task":"<p>代码：<code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"会画出什么？","o":["Beshburchak","五角星","不闭合的折线","圆形"],"a":1},"result":"五角星 ⭐","why":"5 × 144° = 720°——小海龟整整转了2圈，每隔一个顶点连一次线。要画正五边形则需要转72°（5 × 72 = 360）。"},
+   {"t":"星星的秘密","task":"<p>代码：<code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"会画出什么？","o":["五边形","五角星","不闭合的折线","圆形"],"a":1},"result":"五角星 ⭐","why":"5 × 144° = 720°——小海龟整整转了2圈，每隔一个顶点连一次线。要画正五边形则需要转72°（5 × 72 = 360）。"},
    {"t":"circle的圆心在哪里？","task":"<p>小海龟在(0, 0)，面朝右。命令：<code>t.circle(50)</code></p>","predict":{"q":"圆的圆心在哪一点？","o":["(0, 0)","(0, 50)","(50, 0)","(0, −50)"],"a":1},"result":"圆心——<code>(0, 50)</code>","why":"圆心在小海龟的<b>左</b>侧、距离为半径处。面朝右时，左侧就是上方。因此要把圆画在以某点为圆心的位置，需要先执行<code>goto(x, y − r)</code>。"},
-   {"t":"penup unutilsa","task":"<p>小海龟在(0, 0)。<code>t.goto(100, 100)</code>，然后<code>t.circle(30)</code>。</p>","predict":{"q":"屏幕上会看到什么？","o":["只有圆","斜线和圆","什么也没有","只有线"],"a":1},"result":"从(0, 0)到(100, 100)的线 + 圆","why":"在画笔落下（pendown）的状态下，<code>goto</code>同样会留下痕迹。要“跳跃”，需要按<code>penup() → goto() → pendown()</code>的顺序操作。"}]
+   {"t":"如果忘了 penup","task":"<p>海龟位于 (0, 0)。<code>t.goto(100, 100)</code>，然后 <code>t.circle(30)</code>。</p>","predict":{"q":"屏幕上会看到什么？","o":["只有圆","斜线和圆","什么也没有","只有线"],"a":1},"result":"从(0, 0)到(100, 100)的线 + 圆","why":"在画笔落下（pendown）的状态下，<code>goto</code>同样会留下痕迹。要“跳跃”，需要按<code>penup() → goto() → pendown()</code>的顺序操作。"}]
   </script></div>
 
   <h3>颜色与填充</h3>
@@ -1421,7 +1421,7 @@ pygame.quit()                                  <span class="tc"># 4. 结束</spa
   <table><thead><tr><th>函数</th><th>绘制什么</th><th>示例</th></tr></thead><tbody>
     <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>矩形；(x, y)为左上角</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
     <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>圆；(x, y) 是<b>圆心</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
-    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>线段</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
+    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>切片</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
     <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>多边形</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
     <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>内切于矩形的椭圆</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
   </tbody></table></div>
@@ -1590,7 +1590,7 @@ t.end_fill()
 print("Tashqi burchak:", 360 * n)
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"oltiburchak"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"beshburchak"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"六边形"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"五边形"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -1643,7 +1643,7 @@ x = int(input())
 y = int(input())
 # ekran_x = ?, ekran_y = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"markaz"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"chap yuqori burchak"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"中心"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"左上角"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
   <script type="text/plain" class="yechim">
 x = int(input())
 y = int(input())
@@ -1656,7 +1656,7 @@ print(ekran_x, ekran_y)
 rang = input()
 # int(…, 16) dan foydalaning
   </script>
-  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"bayroq yashili"},{"in":"#FF0000","out":"255 0 0","nom":"qizil"},{"in":"#ffffff","out":"255 255 255","nom":"oq (kichik harf)"},{"in":"#0099B5","out":"0 153 181","nom":"bayroq ko‘ki"}]</script>
+  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"国旗绿"},{"in":"#FF0000","out":"255 0 0","nom":"红色"},{"in":"#ffffff","out":"255 255 255","nom":"oq（小写字母）"},{"in":"#0099B5","out":"0 153 181","nom":"国旗蓝"}]</script>
   <script type="text/plain" class="yechim">
 rang = input()
 r = int(rang[1:3], 16)
@@ -1672,7 +1672,7 @@ a = int(input())
 # Ichki burchak: 108.0
 # Perimetr: 250
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"beshburchak"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"oltiburchak"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"uchburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"五边形"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"六边形"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"三角形"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 a = int(input())
@@ -1693,7 +1693,7 @@ t.penup(); t.goto(-100, 30); t.pendown()
 
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"5 uchli"},{"in":"7","out":"Burilish: 154.3","nom":"7 uchli"},{"in":"9","out":"Burilish: 160.0","nom":"9 uchli"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"五角星"},{"in":"7","out":"Burilish: 154.3","nom":"七角星"},{"in":"9","out":"Burilish: 160.0","nom":"九角星"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -1716,7 +1716,7 @@ turtle.done()
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第11讲结业测试"><script type="application/json">
   [{"q":"什么叫图形对象？","o":["在屏幕上显示、并具有位置、尺寸、颜色等属性的元素","仅仅是一个照片文件","Python中的任何变量","显示器本身"],"a":0,"e":"点、线、圆、文字、游戏角色——都是有属性的图形元素。"},
-   {"q":"Full HD（1920 × 1080）屏幕上有多少个像素？","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2 073 600。8 294 400是4K。"},
+   {"q":"Full HD（1920 × 1080）屏幕上有多少个像素？","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2 073 600. 8 294 400 — 4K."},
    {"q":"在RGB模型中，<code>(0, 0, 0)</code>是什么颜色？","o":["黑色","Oq","灰色","蓝色"],"a":0,"e":"所有光都关闭——就是黑色。"},
    {"q":"<code>#00FF00</code>是什么颜色？","o":["绿色","红色","蓝色","黄色"],"a":0,"e":"R = 00，G = FF，B = 00。"},
    {"q":"哪种格式属于矢量图形？","o":["SVG","PNG","JPG","BMP"],"a":0,"e":"SVG——Scalable Vector Graphics（可缩放矢量图形）。"},
@@ -1951,7 +1951,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1965,7 +1965,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -2092,7 +2092,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

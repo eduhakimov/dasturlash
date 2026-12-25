@@ -735,7 +735,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   </tbody></table></div>
 
   <div class="w-match" data-title="Match the way of thinking with the example"><script type="application/json">
-  [["Dekompozitsiya","Splitting an \"online shop\" project into catalog, cart, payment and delivery parts"],["Pattern recognition","Noticing that there is a traffic jam every morning at 8:00"],["Abstraksiya","Drawing a football tactic on the board with only dots and arrows"],["Algoritmlash","Writing a guide for saving phone battery in the order step 1, step 2…"]]
+  [["Decomposition","Splitting an \"online shop\" project into catalog, cart, payment and delivery parts"],["Pattern recognition","Noticing that there is a traffic jam every morning at 8:00"],["Abstraction","Drawing a football tactic on the board with only dots and arrows"],["Algorithm design","Writing a guide for saving phone battery in the order step 1, step 2…"]]
   </script></div>
 
   <div class="callout info"><span class="ct">How does this textbook work?</span><p>Every topic has <b>interactive widgets</b>: cards, quizzes, matching, ordering and, most importantly, a <b>Python editor</b> that runs right in the browser. You do not need to install anything. When you complete the tasks, the results panel at the end of the page counts your points.</p></div>
@@ -852,7 +852,7 @@ print("Choy tayyor! 🍵")
   </script></div>
 
   <div class="w-match" data-title="Which type does the situation belong to?"><script type="application/json">
-  [["Adding two numbers on a calculator: input → add → result","Chiziqli"],["Uzum Market: if the amount exceeds 200 000 soums, delivery is free","Tarmoqlanuvchi"],["\"Repeat\" on Spotify: the song plays again and again","Repeating"],["ATM: if the PIN is correct — the menu, otherwise — an error message","Tarmoqlanuvchi"],["A smartwatch saves the step count every 1 hour","Repeating"]]
+  [["Adding two numbers on a calculator: input → add → result","Linear"],["Uzum Market: if the amount exceeds 200 000 soums, delivery is free","Branching"],["\"Repeat\" on Spotify: the song plays again and again","Repeating"],["ATM: if the PIN is correct — the menu, otherwise — an error message","Branching"],["A smartwatch saves the step count every 1 hour","Repeating"]]
   </script></div>
 
   <h3>Game: lead the robot out of the maze 🤖</h3>
@@ -971,11 +971,11 @@ print("Choy tayyor! 🍵")
   <div class="pyto"><p>A memory aid: <b>D-D-C-E-G</b> — <b>D</b>iscreteness, <b>D</b>efiniteness, <b>C</b>larity, <b>E</b>ffectiveness, <b>G</b>enerality. Remember "<b>DDCEG</b>" like a robot's name 🤖.</p></div>
 
   <div class="w-quiz" data-title="Which property is broken?"><script type="application/json">
-  [{"q":"The recipe says: \"Add enough flour.\" Which property is broken?","o":["Definiteness","Diskretlik","Ommaviylik","Natijaviylik"],"a":0,"e":"\"Enough\" is a vague word: different people understand it differently. A command must have one meaning."},
-   {"q":"Navigator: \"Keep driving along the ring road until you reach the destination\" — but the ring road does not lead to the destination. Which property is broken?","o":["Natijaviylik","Tushunarlilik","Diskretlik","Ommaviylik"],"a":0,"e":"The algorithm goes on forever and gives no result."},
-   {"q":"A washing machine was given the command \"Iron the shirt\". Which property is broken?","o":["Tushunarlilik","Definiteness","Ommaviylik","Diskretlik"],"a":0,"e":"This command is not in the machine's command system — the executor cannot carry it out."},
-   {"q":"An algorithm for solving a quadratic equation was written only for x² − 5x + 6 = 0. Which property is missing?","o":["Ommaviylik","Definiteness","Natijaviylik","Tushunarlilik"],"a":0,"e":"A good algorithm must work for any equation of the form ax² + bx + c = 0."},
-   {"q":"The instruction is a single long sentence: \"Set up the phone, connect to the internet, install the app and register.\" Which property is poorly expressed?","o":["Diskretlik","Ommaviylik","Natijaviylik","Tushunarlilik"],"a":0,"e":"The steps are not separated. They should be split into steps 1, 2, 3, 4."}]
+  [{"q":"The recipe says: \"Add enough flour.\" Which property is broken?","o":["Definiteness","Discreteness","Generality","Effectiveness"],"a":0,"e":"\"Enough\" is a vague word: different people understand it differently. A command must have one meaning."},
+   {"q":"Navigator: \"Keep driving along the ring road until you reach the destination\" — but the ring road does not lead to the destination. Which property is broken?","o":["Effectiveness","Interpretability","Discreteness","Generality"],"a":0,"e":"The algorithm goes on forever and gives no result."},
+   {"q":"A washing machine was given the command \"Iron the shirt\". Which property is broken?","o":["Interpretability","Definiteness","Generality","Discreteness"],"a":0,"e":"This command is not in the machine's command system — the executor cannot carry it out."},
+   {"q":"An algorithm for solving a quadratic equation was written only for x² − 5x + 6 = 0. Which property is missing?","o":["Generality","Definiteness","Effectiveness","Interpretability"],"a":0,"e":"A good algorithm must work for any equation of the form ax² + bx + c = 0."},
+   {"q":"The instruction is a single long sentence: \"Set up the phone, connect to the internet, install the app and register.\" Which property is poorly expressed?","o":["Discreteness","Generality","Effectiveness","Interpretability"],"a":0,"e":"The steps are not separated. They should be split into steps 1, 2, 3, 4."}]
   </script></div>
 
   <h3>Ways of representing an algorithm</h3>
@@ -994,7 +994,7 @@ print("Choy tayyor! 🍵")
   <figure class="fig">
     <svg viewBox="0 0 720 160" role="img" aria-label="Standard flowchart shapes">
       <rect x="10" y="30" width="100" height="40" rx="20" class="m01-s"/><text x="60" y="55" class="m01-tx">Start</text>
-      <text x="60" y="100" class="m01-lb">Start /</text><text x="60" y="117" class="m01-lb">end</text>
+      <text x="60" y="100" class="m01-lb">Start /</text><text x="60" y="117" class="m01-lb">termination</text>
       <polygon points="145,30 240,30 225,70 130,70" class="m01-s2"/><text x="185" y="55" class="m01-tx">a, b</text>
       <text x="185" y="100" class="m01-lb">Input /</text><text x="185" y="117" class="m01-lb">output</text>
       <rect x="260" y="30" width="100" height="40" class="m01-s"/><text x="310" y="55" class="m01-tx">S = a · b</text>
@@ -1009,7 +1009,7 @@ print("Choy tayyor! 🍵")
     <figcaption><b>Figure 1.2.</b> The basic flowchart shapes (ISO 5807): oval, parallelogram, rectangle, diamond, hexagon and rectangle with side bars</figcaption>
   </figure>
   <div class="w-match" data-title="Match the shape with its function"><script type="application/json">
-  [["Oval (elongated)","The start or end of an algorithm"],["Parallelogramm","Entering or outputting data"],["Rectangle","Calculation, assigning a value (process)"],["Romb","Checking a condition: \"Yes\" and \"No\" outputs"],["Oltiburchak","Counted repetition (start of a loop)"],["Rectangle with side bars","Predefined process (function)"]]
+  [["Oval (elongated)","The start or end of an algorithm"],["Parallelogram","Entering or outputting data"],["Rectangle","Calculation, assigning a value (process)"],["Rhombus","Checking a condition: \"Yes\" and \"No\" outputs"],["Hexagon","Counted repetition (start of a loop)"],["Rectangle with side bars","Predefined process (function)"]]
   </script></div>
   <div class="callout warn"><span class="ct">Attention</span><p>A diamond <b>always has two</b> exits, labelled “Yes”/“No” (or “+”/“−”). Only <b>one</b> arrow leaves the “Start” oval, and the “End” oval only has an arrow coming in. It is recommended that every flowchart has exactly <b>one</b> “Start” and one “End”.</p></div>
 
@@ -1065,7 +1065,7 @@ print("Kattasi:", max_son)
   </script></div>
 
   <div class="w-order" data-title="Put the pseudocode lines in order" data-desc="The algorithm calculates the sum of the numbers from 1 to N. Put the lines in the right order."><script type="application/json">
-  ["<code>BOSHLASH</code>","<code>KIRIT N</code>","<code>s ← 0</code>","<code>i ← 1 DAN N GACHA TAKRORLA:</code>","<code>    s ← s + i</code>","<code>CHIQAR s</code>","<code>TUGASH</code>"]
+  ["<code>START</code>","<code>KIRIT N</code>","<code>s ← 0</code>","<code>REPEAT FOR i ← 1 TO N:</code>","<code>    s ← s + i</code>","<code>CHIQAR s</code>","<code>END</code>"]
   </script></div>
 </section>
 
@@ -1087,7 +1087,7 @@ print("2. Choynakka qaynoq suv quying")
 print("3. Choynakka choy soling")
 Print("4. 5 daqiqa damlang")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"1. Suvni qaynating\n2. Choynakka choy soling\n3. Choynakka qaynoq suv quying\n4. 5 daqiqa damlang","nom":"To‘g‘ri tartib"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"1. Suvni qaynating\n2. Choynakka choy soling\n3. Choynakka qaynoq suv quying\n4. 5 daqiqa damlang","nom":"The correct order"}]</script>
   <script type="text/plain" class="yechim">
 print("1. Suvni qaynating")
 print("2. Choynakka choy soling")
@@ -1129,7 +1129,7 @@ print("4. 5 daqiqa damlang")
 print("1. Ilovani ochish")
 # qolgan 3 qatorni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"1. Ilovani ochish\n2. Manzilni kiritish\n3. Tarifni tanlash\n4. Buyurtma berish","nom":"4 qadam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"1. Ilovani ochish\n2. Manzilni kiritish\n3. Tarifni tanlash\n4. Buyurtma berish","nom":"4 steps"}]</script>
   <script type="text/plain" class="yechim">
 print("1. Ilovani ochish")
 print("2. Manzilni kiritish")
@@ -1140,7 +1140,7 @@ print("4. Buyurtma berish")
   <script type="text/plain" class="kod">
 print("Oldinga 2")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Oldinga 2\nO‘ngga\nOldinga 2\nChapga\nOldinga 2\nO‘ngga\nOldinga 2","nom":"1-bosqich yechimi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Oldinga 2\nO‘ngga\nOldinga 2\nChapga\nOldinga 2\nO‘ngga\nOldinga 2","nom":"stage 1 solution"}]</script>
   <script type="text/plain" class="yechim">
 print("Oldinga 2")
 print("O‘ngga")
@@ -1154,7 +1154,7 @@ print("Oldinga 2")
   <script type="text/plain" class="kod">
 # shu yerga yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Choy qaytarildi\nChoy qaytarildi\nChoy qaytarildi\nChoy tayyor!","nom":"3 + 1 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Choy qaytarildi\nChoy qaytarildi\nChoy qaytarildi\nChoy tayyor!","nom":"3 + 1 lines"}]</script>
   <script type="text/plain" class="yechim">
 for i in range(3):
     print("Choy qaytarildi")
@@ -1167,13 +1167,13 @@ print("Choy tayyor!")
   <div class="w-quiz" data-title="Final test on Lecture 1"><script type="application/json">
   [{"q":"An algorithm is …","o":["a finite sequence of precise commands that an executor must carry out","any text","only a computer program","a mathematical formula"],"a":0,"e":"An algorithm exists outside the computer too; a program is the form of an algorithm in a programming language."},
    {"q":"Whose name is the term \"algorithm\" connected with?","o":["Muhammad al-Khwarizmi","Abu Rayhon Beruniy","Mirzo Ulugbek","Ibn Sino"],"a":0,"e":"The Latin translation of al-Khwarizmi's work was called \"Algoritmi de numero Indorum\"."},
-   {"q":"What is an algorithm called in which one of several paths is chosen depending on a condition?","o":["Tarmoqlanuvchi","Chiziqli","Repeating","Discrete"],"a":0,"e":"\"If … then …, otherwise …\" is branching."},
-   {"q":"Which property says that an algorithm certainly gives a result after a finite number of steps?","o":["Natijaviylik","Ommaviylik","Diskretlik","Tushunarlilik"],"a":0,"e":"Effectiveness (finiteness) — the algorithm does not go on forever."},
-   {"q":"Which property says that an algorithm is suitable for all problems of this kind?","o":["Ommaviylik","Definiteness","Natijaviylik","Diskretlik"],"a":0,"e":"For example, an algorithm for calculating an area works for any a and b."},
-   {"q":"Which shape shows data input in a flowchart?","o":["Parallelogramm","Romb","Oval","Rectangle"],"a":0,"e":"Input and output — a parallelogram."},
+   {"q":"What is an algorithm called in which one of several paths is chosen depending on a condition?","o":["Branching","Linear","Repeating","Discrete"],"a":0,"e":"\"If … then …, otherwise …\" is branching."},
+   {"q":"Which property says that an algorithm certainly gives a result after a finite number of steps?","o":["Effectiveness","Generality","Discreteness","Interpretability"],"a":0,"e":"Effectiveness (finiteness) — the algorithm does not go on forever."},
+   {"q":"Which property says that an algorithm is suitable for all problems of this kind?","o":["Generality","Definiteness","Effectiveness","Discreteness"],"a":0,"e":"For example, an algorithm for calculating an area works for any a and b."},
+   {"q":"Which shape shows data input in a flowchart?","o":["Parallelogram","Rhombus","Oval","Rectangle"],"a":0,"e":"Input and output — a parallelogram."},
    {"q":"How many exits does a diamond in a flowchart have?","o":["2 (\"Yes\" and \"No\")","1","3","No exits"],"a":0,"e":"The condition is true or false — two paths."},
-   {"q":"Which property is broken when a command is given that is not in the executor's command system?","o":["Tushunarlilik","Ommaviylik","Diskretlik","Natijaviylik"],"a":0,"e":"An executor can carry out only the commands it understands."},
-   {"q":"A phone keeps asking for the password until it is entered correctly. Which type of algorithm is this?","o":["Repeating (with a condition)","Chiziqli","Repeating (with a counter)","There is no such algorithm"],"a":0,"e":"The number of repetitions is not known in advance — it repeats until the condition is met."},
+   {"q":"Which property is broken when a command is given that is not in the executor's command system?","o":["Interpretability","Generality","Discreteness","Effectiveness"],"a":0,"e":"An executor can carry out only the commands it understands."},
+   {"q":"A phone keeps asking for the password until it is entered correctly. Which type of algorithm is this?","o":["Repeating (with a condition)","Linear","Repeating (with a counter)","There is no such algorithm"],"a":0,"e":"The number of repetitions is not known in advance — it repeats until the condition is met."},
    {"q":"What is pseudocode?","o":["A way of writing an algorithm in plain language and short phrases resembling a programming language","Machine code that a computer executes directly","One of the shapes of a flowchart","Code that works only in Python"],"a":0,"e":"Pseudocode is written for people and then translated into any language."}]
   </script></div>
 </section>
@@ -1542,7 +1542,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

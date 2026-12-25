@@ -969,7 +969,7 @@ _sys.modules["tkinter.ttk"] = ttk
     function xatoKorsat(x) {
       if (!x) { hint.hidden = true; return; }
       var tur = x[0], msg = x[1], q = x[2];
-      var sp = el("span", "pe-err", "\n⚠ " + esc(tur) + (q ? " (" + q + "-qator)" : "") + ": " + esc(msg));
+      var sp = el("span", "pe-err", "\n⚠ " + esc(tur) + (q ? " (" + q + " — line number)" : "") + ": " + esc(msg));
       out.appendChild(sp);
       hint.hidden = false;
       hint.innerHTML = "<b>🤖 Pyto’s tip:</b> " + esc(IZOH[tur] || "Read the error message carefully: the last line shows the error type and its cause.") + (q ? " <span class='pe-q'>See: " + q + " (line).</span>" : "");

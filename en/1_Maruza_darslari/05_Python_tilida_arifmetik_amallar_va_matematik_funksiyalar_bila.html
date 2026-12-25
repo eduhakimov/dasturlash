@@ -926,7 +926,7 @@ print("Qoldiq (yaxlitlangan):", round(balans))
   <div class="w-tf" data-title="Quick check: topic 5.1"><script type="application/json">
   [{"s":"The result of <code>8 / 2</code> is <code>4</code> (int).","a":false,"e":"<code>/</code> always returns a float: <code>4.0</code>."},
    {"s":"<code>2026 % 10</code> gives the last digit of the number.","a":true,"e":"The remainder when dividing by 10 is the last digit: 6."},
-   {"s":"<code>2 ** 3 ** 2</code> = <code>64</code>.","a":false,"e":"** goes from right to left: <code>3 ** 2 = 9</code>, then <code>2 ** 9 = 512</code>."},
+   {"s":"<code>2 ** 3 ** 2</code> = <code>64</code>.","a":false,"e":"** works from right to left: <code>3 ** 2 = 9</code>, then <code>2 ** 9 = 512</code>."},
    {"s":"The result of <code>-7 // 2</code> is <code>-4</code>.","a":true,"e":"// rounds down: −3.5 → −4."},
    {"s":"<code>10 - 4 - 3</code> = <code>9</code>.","a":false,"e":"From left to right: (10 − 4) − 3 = 3."}]
   </script></div>
@@ -1096,8 +1096,8 @@ print("Me’yordami?", 18.5 <= bmi < 25)
     function run(){
       var s=+S.value*1e6, p=+P.value, n=+Nn.value, d=+D.value*1e6, r=p/12/100;
       var oy=r?s*r/(1-Math.pow(1+r,-n)):s/n, jami=Math.round(oy)*n, ok=d*0.5>=oy;
-      q('.m05-o1').textContent=f(s)+' soums'; q('.m05-o2').textContent=p+' %'; q('.m05-o3').textContent=n+' oy'; q('.m05-o4').textContent=f(d)+' soums';
-      res.innerHTML=cell('Monthly payment',f(oy)+' soums',true)+cell('Total payment',f(jami)+' soums')+cell('Overpayment (interest)',f(jami-s)+' soums')+cell('daromad * 0.5 >= oylik','<span style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?'True ✅ approved':'False ❌ rejected')+'</span>',true);
+      q('.m05-o1').textContent=f(s)+' soum'; q('.m05-o2').textContent=p+' %'; q('.m05-o3').textContent=n+' oy'; q('.m05-o4').textContent=f(d)+' soum';
+      res.innerHTML=cell('Monthly payment',f(oy)+' soum',true)+cell('Total payment',f(jami)+' soum')+cell('Overpayment (interest)',f(jami-s)+' soum')+cell('daromad * 0.5 >= oylik','<span style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?'True ✅ approved':'False ❌ rejected')+'</span>',true);
       code.innerHTML='S, yillik, n = '+s+', '+p+', '+n+'\nr = yillik / 12 / 100\noylik = '+(r?'S * r / (1 - (1 + r) ** -n)':'S / n   <span class="tc"># interest-free loan</span>')+'\nprint(round(oylik))   <span class="tc"># '+Math.round(oy)+'</span>';
     }
     [S,P,Nn,D].forEach(function(x){x.addEventListener('input',run);}); run();
@@ -1183,11 +1183,11 @@ yosh == <span class="tn">18</span>    <span class="tc"># question: is yosh equal
     <tr><td><code>0.1 + 0.2 == 0.3</code></td><td><code>False</code></td><td>float precision; <code>math.isclose(0.1 + 0.2, 0.3)</code> → True</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Comparison: 5 tests"><script type="application/json">
-  [{"t":"input and comparison","task":"<p>In the input values field write <code>10</code>: <code>x = input()</code>, <code>print(x > \"9\")</code></p>","predict":{"q":"The result?","o":["True","False","TypeError","10"],"a":1},"result":"<code>False</code>","why":"x is the string \"10\". Strings are compared letter by letter: \"1\" &lt; \"9\", so \"10\" &lt; \"9\". Before comparing numbers, apply <code>int()</code>!"},
-   {"t":"Comparing a string and a number","task":"<p>Write: <code>print(\"5\" == 5, \"5\" != 5)</code></p>","predict":{"q":"The result?","o":["True False","False True","TypeError","True True"],"a":1},"result":"<code>False True</code>","why":"== and != also work across different types and give no error — they simply say “not equal”. This is a common hidden bug when working with input()."},
-   {"t":"Chain","task":"<p>Write: <code>print(3 > 2 > 1, 3 > 2 == True)</code></p>","predict":{"q":"The result?","o":["True True","True False","False True","Error"],"a":1},"result":"<code>True False</code>","why":"The second is not read as <code>(3 &gt; 2) == True</code>, but as <code>3 &gt; 2 and 2 == True</code>. 2 == True → False (True = 1). Use chains only for comparisons in the same direction."},
-   {"t":"Upper and lower case","task":"<p>Write: <code>print(\"Andijon\" &lt; \"andijon\", \"B\" &lt; \"a\")</code></p>","predict":{"q":"The result?","o":["True True","False False","True False","False True"],"a":0},"result":"<code>True True</code>","why":"In Unicode, uppercase Latin letters (65–90) come before lowercase ones (97–122)."},
-   {"t":"Float equality","task":"<p>Write: <code>print(0.1 * 3 == 0.3)</code></p>","predict":{"q":"The result?","o":["True","False","0.3","Error"],"a":1},"result":"<code>False</code>","why":"<code>0.1 * 3</code> = 0.30000000000000004. Don’t compare floats with ==: use <code>abs(a - b) &lt; 1e-9</code> or <code>math.isclose(a, b)</code>."}]
+  [{"t":"input and comparison","task":"<p>Type <code>10</code> as the input value: <code>x = input()</code>, <code>print(x > \"9\")</code></p>","predict":{"q":"Result?","o":["True","False","TypeError","10"],"a":1},"result":"<code>False</code>","why":"x is the string \"10\". Strings are compared letter by letter: \"1\" &lt; \"9\", so \"10\" &lt; \"9\". Before comparing numbers, apply <code>int()</code>!"},
+   {"t":"Comparing a string and a number","task":"<p>Write: <code>print(\"5\" == 5, \"5\" != 5)</code></p>","predict":{"q":"Result?","o":["True False","False True","TypeError","True True"],"a":1},"result":"<code>False True</code>","why":"== and != also work across different types and give no error — they simply say “not equal”. This is a common hidden bug when working with input()."},
+   {"t":"Chain","task":"<p>Write: <code>print(3 > 2 > 1, 3 > 2 == True)</code></p>","predict":{"q":"Result?","o":["True True","True False","False True","Error"],"a":1},"result":"<code>True False</code>","why":"The second is not read as <code>(3 &gt; 2) == True</code>, but as <code>3 &gt; 2 and 2 == True</code>. 2 == True → False (True = 1). Use chains only for comparisons in the same direction."},
+   {"t":"Upper and lower case","task":"<p>Write: <code>print(\"Andijon\" &lt; \"andijon\", \"B\" &lt; \"a\")</code></p>","predict":{"q":"Result?","o":["True True","False False","True False","False True"],"a":0},"result":"<code>True True</code>","why":"In Unicode, uppercase Latin letters (65–90) come before lowercase ones (97–122)."},
+   {"t":"Float equality","task":"<p>Write: <code>print(0.1 * 3 == 0.3)</code></p>","predict":{"q":"Result?","o":["True","False","0.3","Error"],"a":1},"result":"<code>False</code>","why":"<code>0.1 * 3</code> = 0.30000000000000004. Don’t compare floats with ==: use <code>abs(a - b) &lt; 1e-9</code> or <code>math.isclose(a, b)</code>."}]
   </script></div>
   <div class="w-py" id="py-10" data-title="Lab" data-desc="Do the experiments here." data-rows="5">
   <script type="text/plain" class="kod">
@@ -1415,7 +1415,7 @@ ortacha = a + b + c / 3
 print("O‘rtacha:", round(ortacha))
 print("Stipendiya:", ortacha >= 86 and a or b or c >= 60)
   </script>
-  <script type="application/json" class="testlar">[{"in":"90\n85\n88","out":"O‘rtacha: 87.7\nStipendiya: True","nom":"90, 85, 88"},{"in":"100\n100\n59","out":"O‘rtacha: 86.3\nStipendiya: False","nom":"bitta 59"},{"in":"80\n85\n90","out":"O‘rtacha: 85.0\nStipendiya: False","nom":"o‘rtacha 85"}]</script>
+  <script type="application/json" class="testlar">[{"in":"90\n85\n88","out":"O‘rtacha: 87.7\nStipendiya: True","nom":"90, 85, 88"},{"in":"100\n100\n59","out":"O‘rtacha: 86.3\nStipendiya: False","nom":"a single 59"},{"in":"80\n85\n90","out":"O‘rtacha: 85.0\nStipendiya: False","nom":"average 85"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1496,7 +1496,7 @@ S = int(input())
 yillik = float(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10000000\n24\n12","out":"Oylik: 945596 so‘m\nOrtiqcha: 1347152 so‘m","nom":"10 mln, 24%, 12 oy"},{"in":"5000000\n18\n6","out":"Oylik: 877626 so‘m\nOrtiqcha: 265756 so‘m","nom":"5 mln, 18%, 6 oy"},{"in":"30000000\n28.5\n36","out":"Oylik: 1249026 so‘m\nOrtiqcha: 14964936 so‘m","nom":"30 mln, 28.5%, 36 oy"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10000000\n24\n12","out":"Oylik: 945596 so‘m\nOrtiqcha: 1347152 so‘m","nom":"10 million, 24%, 12 months"},{"in":"5000000\n18\n6","out":"Oylik: 877626 so‘m\nOrtiqcha: 265756 so‘m","nom":"5 million, 18%, 6 months"},{"in":"30000000\n28.5\n36","out":"Oylik: 1249026 so‘m\nOrtiqcha: 14964936 so‘m","nom":"30 million, 28.5%, 36 months"}]</script>
   <script type="text/plain" class="yechim">
 S = int(input())
 yillik = float(input())
@@ -1550,7 +1550,7 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
     <li>Write a program for the individual variant below: print the result both as a number and as a logical value (True/False).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Mobile plan: enter the number of minutes and the plan price, and calculate the monthly payment; print True/False to answer the question “did the payment exceed 50 000 soums?”.","Taxi: the distance (km) and time (minutes) are entered; fare = 5000 + km × 2500 + minutes × 300. Print the condition “the fare is less than 30 000 and the distance is more than 10 km”.","Triangle: 3 sides are entered; print whether the triangle exists, its perimeter, and its area by Heron's formula (math.sqrt).","Time: minutes are entered; print them in the form “X days Y hours Z minutes” and check the condition “is it more than a week?”.","Loan: enter the amount, annual interest rate and term, and print the annuity payment; check “does the payment not exceed 40% of income?”.","Deposit: the amount, annual interest rate and number of years; print the final amount by compound interest S × (1 + p/100)ⁿ and the condition “has it more than doubled?”.","Aylana: radius kiritiladi; yuzi, uzunligi (math.pi) va «yuzi 100 dan kattami va radius butun sonmi (r % 1 == 0)?» shartini chiqaring.","Exam: scores in 3 subjects; print the average, the highest and lowest scores (max, min) and the condition “all subjects above 55 or average above 90”.","BMI: mass and height are entered; print the BMI to 1 decimal place and whether it belongs to each of the 4 categories (True/False).","Floor: a building has 9 floors with 4 apartments on each. When an apartment number is entered, find the floor and entrance using // and %; print “is it the first floor?”.","Trigonometriya: burchak (gradus) kiritiladi; sin, cos, tan ni 3 xona aniqlikda va «burchak o‘tkirmi (0 < a < 90)?» shartini chiqaring.","Fraction: the numerators and denominators of two fractions are entered; print their sum reduced with math.gcd and check the condition “is the result greater than 1?”."]
+  ["Mobile plan: enter the number of minutes and the plan price, and calculate the monthly payment; print True/False to answer the question “did the payment exceed 50 000 soums?”.","Taxi: the distance (km) and time (minutes) are entered; fare = 5000 + km × 2500 + minutes × 300. Print the condition “the fare is less than 30 000 and the distance is more than 10 km”.","Triangle: 3 sides are entered; print whether the triangle exists, its perimeter, and its area by Heron's formula (math.sqrt).","Time: minutes are entered; print them in the form “X days Y hours Z minutes” and check the condition “is it more than a week?”.","Loan: enter the amount, annual interest rate and term, and print the annuity payment; check “does the payment not exceed 40% of income?”.","Deposit: the amount, annual interest rate and number of years; print the final amount by compound interest S × (1 + p/100)ⁿ and the condition “has it more than doubled?”.","Circle: the radius is entered; print the area, the circumference (math.pi) and the condition “is the area greater than 100 and is the radius an integer (r % 1 == 0)?”.","Exam: scores in 3 subjects; print the average, the highest and lowest scores (max, min) and the condition “all subjects above 55 or average above 90”.","BMI: mass and height are entered; print the BMI to 1 decimal place and whether it belongs to each of the 4 categories (True/False).","Floor: a building has 9 floors with 4 apartments on each. When an apartment number is entered, find the floor and entrance using // and %; print “is it the first floor?”.","Trigonometry: an angle (in degrees) is entered; print sin, cos, tan to 3 decimal places and the condition “is the angle acute (0 < a < 90)?”.","Fraction: the numerators and denominators of two fractions are entered; print their sum reduced with math.gcd and check the condition “is the result greater than 1?”."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1889,7 +1889,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

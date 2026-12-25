@@ -693,13 +693,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 основных терминов"><script type="application/json">
   [
    {"t":"Блок-схема","d":"Графическое представление алгоритма стандартными фигурами (овал, параллелограмм, прямоугольник, ромб) и стрелками."},
-   {"t":"Psevdokod","d":"Способ кратко записать алгоритм с помощью ключевых слов вроде «ВВЕДИ», «ЕСЛИ», «ВЫВЕДИ»."},
-   {"t":"Trassirovka","d":"Пошаговое выполнение алгоритма «вручную» на бумаге с наблюдением за значениями переменных в таблице."},
+   {"t":"Псевдокод","d":"Способ кратко записать алгоритм с помощью ключевых слов вроде «ВВЕДИ», «ЕСЛИ», «ВЫВЕДИ»."},
+   {"t":"Трассировка","d":"Пошаговое выполнение алгоритма «вручную» на бумаге с наблюдением за значениями переменных в таблице."},
    {"t":"Тестовый пример","d":"Входные значения и соответствующий им ожидаемый результат. Например: a = 3, b = 4 → S = 12."},
    {"t":"Счётчик (переменная цикла)","d":"Переменная, считающая число повторений: i = 1, 2, 3, …"},
    {"t":"Накапливающая переменная","d":"Переменная, накапливающая значения в цикле; обычно начинается с 0: s = s + i."},
    {"t":"Матрица решений","d":"Способ сравнения вариантов: оценка по нескольким критериям с умножением на веса критериев."},
-   {"t":"Ekotizim","d":"Библиотеки, фреймворки, инструменты и сообщество вокруг языка. Очень важны при выборе языка."}
+   {"t":"Экосистема","d":"Библиотеки, фреймворки, инструменты и сообщество вокруг языка. Очень важны при выборе языка."}
   ]
   </script></div>
 </section>
@@ -850,9 +850,9 @@ print(max_son)
   <h3>Пробные работы: что выдаст алгоритм?</h3>
   <p>Сначала предскажите результат <b>вручную</b> (с помощью трассировки), затем проверьте в лаборатории ниже. Это важнейший навык программиста — «видеть» код, не запуская его.</p>
   <div class="w-trials" data-title="Предскажите, затем проверьте"><script type="application/json">
-  [{"t":"Tarmoqlanish","task":"<p>Алгоритм: <code>KIRIT x</code>; <code>AGAR x % 3 == 0 BO‘LSA CHIQAR \"ha\" AKS HOLDA CHIQAR \"yo‘q\"</code>. Ввод: <b>x = 12</b>. («ha» — «да», «yo‘q» — «нет».)</p>","predict":{"q":"Каков результат?","o":["ha","yo‘q","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0 (число 12 делится на 3 без остатка), условие истинно — выполняется ветвь «ha» («да»)."},
-   {"t":"Цикл суммы","task":"<p>Алгоритм: <code>S ← 0</code>; <code>i ← 1 DAN 4 GACHA: S ← S + i</code>; <code>CHIQAR S</code>.</p>","predict":{"q":"Чему равно S?","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"Проверьте в лаборатории: <code>print(sum(range(1, 5)))</code>"},
-   {"t":"Цикл произведения","task":"<p>Алгоритм: <code>P ← 1</code>; <code>i ← 1 DAN 4 GACHA: P ← P · i</code>; <code>CHIQAR P</code>.</p>","predict":{"q":"Чему равно P?","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24. Это 4! (факториал)."},
+  [{"t":"Ветвление","task":"<p>Алгоритм: <code>ВВОД x</code>; <code>ЕСЛИ x % 3 == 0 ТО ВЫВОД \"ha\" ИНАЧЕ ВЫВОД \"yo‘q\"</code>. Входные данные: <b>x = 12</b>.</p>","predict":{"q":"Каков результат?","o":["ha","нет","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0 (число 12 делится на 3 без остатка), условие истинно — выполняется ветвь «ha» («да»)."},
+   {"t":"Цикл суммы","task":"<p>Алгоритм: <code>S ← 0</code>; <code>ДЛЯ i ← 1 ДО 4: S ← S + i</code>; <code>ВЫВОД S</code>.</p>","predict":{"q":"Чему равно S?","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"Проверьте в лаборатории: <code>print(sum(range(1, 5)))</code>"},
+   {"t":"Цикл произведения","task":"<p>Алгоритм: <code>P ← 1</code>; <code>ДЛЯ i ← 1 ДО 4: P ← P · i</code>; <code>ВЫВОД P</code>.</p>","predict":{"q":"Чему равно P?","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24. Это 4! (факториал)."},
    {"t":"Ошибка начального значения","task":"<p>То же самое произведение, но начатое с <code>P ← 0</code>.</p>","predict":{"q":"Каков результат?","o":["24","0","1","Ошибка"],"a":1},"result":"<code>0</code>","why":"Сколько ни умножай на 0, будет 0. Для произведения накапливающая переменная начинается с 1, для суммы — с 0."},
    {"t":"Остаток и целочисленное деление","task":"<p>Ввод: <b>t = 135</b> секунд. <code>m ← t // 60</code>; <code>s ← t % 60</code>; <code>CHIQAR m, s</code>.</p>","predict":{"q":"Каков результат?","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2 (полные минуты), 135 % 60 = 15 (оставшиеся секунды)."}]
   </script></div>
@@ -874,7 +874,7 @@ P = 2 * (a + b)
 # S ni hisoblang, keyin P va S ni chiqaring:
 print("P =", P)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"P = 14\nS = 12","nom":"3 va 4"},{"in":"10\n5","out":"P = 30\nS = 50","nom":"10 va 5"},{"in":"1\n1","out":"P = 4\nS = 1","nom":"1 va 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"P = 14\nS = 12","nom":"3 и 4"},{"in":"10\n5","out":"P = 30\nS = 50","nom":"10 va 5"},{"in":"1\n1","out":"P = 4\nS = 1","nom":"1 и 1"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -906,7 +906,7 @@ if a > b:
     print(a)
 # else: ni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n7","out":"7","nom":"3 va 7"},{"in":"9\n2","out":"9","nom":"9 va 2"},{"in":"5\n5","out":"5","nom":"teng sonlar"},{"in":"-4\n-10","out":"-4","nom":"manfiy sonlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n7","out":"7","nom":"3 va 7"},{"in":"9\n2","out":"9","nom":"9 va 2"},{"in":"5\n5","out":"5","nom":"равные числа"},{"in":"-4\n-10","out":"-4","nom":"отрицательные числа"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -921,7 +921,7 @@ else:
 n = int(input())
 # if … else yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"4","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft","nom":"nol"},{"in":"-3","out":"toq","nom":"manfiy toq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft","nom":"ноль"},{"in":"-3","out":"toq","nom":"отрицательное нечётное"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 if n % 2 == 0:
@@ -938,7 +938,7 @@ for i in range(1, n + 1):
     pass  # shu qatorni S = S + i ga almashtiring
 print(S)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"100","out":"5050","nom":"Gauss masalasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"100","out":"5050","nom":"задача Гаусса"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 S = 0
@@ -1028,11 +1028,11 @@ print(f)
 
   <h3>Пробные работы: кейсы</h3>
   <div class="w-trials" data-title="Какой язык вы выберете?"><script type="application/json">
-  [{"t":"Мобильное приложение","task":"<p>Стартап, доставляющий продукты с андижанского рынка на дом, хочет создать приложение только для <b>Android</b>.</p>","predict":{"q":"Самый подходящий язык?","o":["Kotlin","Fortran","SQL","Assembler"],"a":0},"result":"<b>Kotlin</b>","why":"С 2019 года Google рекомендует для Android в первую очередь Kotlin; Android Studio полностью его поддерживает.","more":"Если нужен один код для Android и iOS — Flutter (Dart) или Kotlin Multiplatform."},
+  [{"t":"Мобильное приложение","task":"<p>Стартап, доставляющий продукты с андижанского рынка на дом, хочет создать приложение только для <b>Android</b>.</p>","predict":{"q":"Самый подходящий язык?","o":["Kotlin","Fortran","SQL","Ассемблер"],"a":0},"result":"<b>Kotlin</b>","why":"С 2019 года Google рекомендует для Android в первую очередь Kotlin; Android Studio полностью его поддерживает.","more":"Если нужен один код для Android и iOS — Flutter (Dart) или Kotlin Multiplatform."},
    {"t":"Веб-сайт","task":"<p><b>Веб-сайт</b> факультета университета с разделами новостей, расписания и подачи заявлений.</p>","predict":{"q":"На каком языке пишется интерактивная часть в браузере (frontend)?","o":["JavaScript / TypeScript","C","Swift","COBOL"],"a":0},"result":"<b>JavaScript</b> (+ HTML, CSS)","why":"Браузеры выполняют JavaScript напрямую. Для серверной части можно выбрать Python (Django), PHP или Node.js."},
    {"t":"Игра","task":"<p>Команда студентов хочет создать для телефона <b>3D-гонки</b>.</p>","predict":{"q":"Какая пара подходит?","o":["Unity + C#","Excel + VBA","Django + Python","Arduino + C"],"a":0},"result":"<b>Unity + C#</b>","why":"Unity — широко распространённый движок для мобильных игр; скрипты пишутся на C#. Для графики высокого качества есть также Unreal Engine + C++."},
-   {"t":"Искусственный интеллект","task":"<p><b>Нейронная сеть</b>, определяющая болезнь по фотографии листа хлопчатника.</p>","predict":{"q":"Самый подходящий язык?","o":["Python","PHP","Swift","Assembler"],"a":0},"result":"<b>Python</b>","why":"PyTorch, TensorFlow, Keras, OpenCV — основная часть экосистемы ИИ построена вокруг Python."},
-   {"t":"Mikrokontroller","task":"<p>Устройство на <b>Arduino</b> с 32 КБ памяти, следящее за температурой холодильника на молочной ферме.</p>","predict":{"q":"Самый подходящий язык?","o":["C / C++","JavaScript","Java","Python (полная версия)"],"a":0},"result":"<b>C / C++</b> (Arduino IDE)","why":"При малом объёме памяти и требованиях реального времени нужен компилируемый, компактный код. На более мощных платах, таких как ESP32 или Raspberry Pi Pico, применяется и MicroPython."}]
+   {"t":"Искусственный интеллект","task":"<p><b>Нейронная сеть</b>, определяющая болезнь по фотографии листа хлопчатника.</p>","predict":{"q":"Самый подходящий язык?","o":["Python","PHP","Swift","Ассемблер"],"a":0},"result":"<b>Python</b>","why":"PyTorch, TensorFlow, Keras, OpenCV — основная часть экосистемы ИИ построена вокруг Python."},
+   {"t":"Микроконтроллер","task":"<p>Устройство на <b>Arduino</b> с 32 КБ памяти, следящее за температурой холодильника на молочной ферме.</p>","predict":{"q":"Самый подходящий язык?","o":["C / C++","JavaScript","Java","Python (полная версия)"],"a":0},"result":"<b>C / C++</b> (Arduino IDE)","why":"При малом объёме памяти и требованиях реального времени нужен компилируемый, компактный код. На более мощных платах, таких как ESP32 или Raspberry Pi Pico, применяется и MicroPython."}]
   </script></div>
 
   <h3>Самостоятельные задания</h3>
@@ -1048,7 +1048,7 @@ elif soha == "android":
 else:
     print("Python")
   </script>
-  <script type="application/json" class="testlar">[{"in":"veb","out":"JavaScript"},{"in":"ios","out":"Swift"},{"in":"oyin","out":"C#"},{"in":"ai","out":"Python"},{"in":"mikrokontroller","out":"C"},{"in":"android","out":"Kotlin"},{"in":"robot","out":"Python","nom":"noma’lum soha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"veb","out":"JavaScript"},{"in":"ios","out":"Swift"},{"in":"oyin","out":"C#"},{"in":"ai","out":"Python"},{"in":"mikrokontroller","out":"C"},{"in":"android","out":"Kotlin"},{"in":"robot","out":"Python","nom":"неизвестная область"}]</script>
   <script type="text/plain" class="yechim">
 soha = input()
 if soha == "veb":
@@ -1136,7 +1136,7 @@ D = b ** 2 - 4 * a * c
 print("D =", D)
 # D < 0, D == 0 va D > 0 holatlarini if / elif / else bilan yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"1\n-5\n6","out":"D = 1\nx1 = 3.0\nx2 = 2.0","nom":"ikki ildiz"},{"in":"1\n2\n1","out":"D = 0\nx = -1.0","nom":"bitta ildiz"},{"in":"1\n1\n5","out":"D = -19\nHaqiqiy ildiz yo‘q","nom":"ildiz yo‘q"},{"in":"2\n-4\n-6","out":"D = 64\nx1 = 3.0\nx2 = -1.0","nom":"a = 2"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1\n-5\n6","out":"D = 1\nx1 = 3.0\nx2 = 2.0","nom":"два корня"},{"in":"1\n2\n1","out":"D = 0\nx = -1.0","nom":"один корень"},{"in":"1\n1\n5","out":"D = -19\nHaqiqiy ildiz yo‘q","nom":"корней нет"},{"in":"2\n-4\n-6","out":"D = 64\nx1 = 3.0\nx2 = -1.0","nom":"a = 2"}]</script>
     <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1160,7 +1160,7 @@ else:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"В какую фигуру блок-схемы записывается <code>S = S + i</code>?","o":["Прямоугольник","Parallelogramm","Romb","Овал"],"a":0,"e":"Это вычисление (процесс) — прямоугольник."},
+  [{"q":"В какую фигуру блок-схемы записывается <code>S = S + i</code>?","o":["Прямоугольник","Параллелограмм","Ромб","Овал"],"a":0,"e":"Это вычисление (процесс) — прямоугольник."},
    {"q":"Как в Python записывается <code>KIRIT N</code> из псевдокода (для целого числа)?","o":["<code>n = int(input())</code>","<code>print(n)</code>","<code>input = n</code>","<code>n == input()</code>"],"a":0,"e":"input() возвращает текст, а int() преобразует его в целое число."},
    {"q":"С какого значения начинаются накапливающие переменные для суммы и для произведения?","o":["Сумма — 0, произведение — 1","Обе — 0","Обе — 1","Сумма — 1, произведение — 0"],"a":0,"e":"Прибавление 0 и умножение на 1 не меняют результат."},
    {"q":"Какие значения принимает i в цикле <code>for i in range(1, 4):</code>?","o":["1, 2, 3","1, 2, 3, 4","0, 1, 2, 3","4"],"a":0,"e":"Правая граница range не включается."},
@@ -1409,7 +1409,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' — открыта';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1527,7 +1527,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

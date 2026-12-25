@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "py", "title": "Python 编程语言功能的实践入门。安装 Python 开发环境并创建第一个程序", "lead": "今天你将与 Python“亲密接触”：把它当作超大计算器、文字处理高手、画家，甚至带窗口的应用程序制作者来试用。第二部分里你要检查 Python 是否已安装到电脑上，在 IDLE 和 VS Code 中工作，并用 <b>input()</b> 和 <b>print()</b> 写出第一批能与用户“对话”的程序。", "duration": "2 个学时（80 分钟）", "goals": ["把 Python 当作计算器使用，进行大数、乘方和除法运算", "通过文本（字符串）、math 和 random 模块、turtle 绘图和 tkinter 窗口来展示 Python 的功能", "在终端中用 python --version、pip --version、where python 命令检查 Python 是否已安装", "在 IDLE 和 VS Code 中创建、保存并运行 .py 文件", "用 input() 和 print() 编写与用户交互的初级程序", "读懂并修正 SyntaxError、NameError 和 IndentationError 错误"], "plan": ["Python 编程语言功能的实践入门", "安装 Python 开发环境并创建第一个程序"], "file": "02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "py", "title": "Python 编程语言功能的实践入门。安装 Python 开发环境并创建第一个程序", "lead": "今天你将与 Python“亲密接触”：把它当作超大计算器、文字处理高手、画家，甚至带窗口的应用程序制作者来试用。第二部分里你要检查 Python 是否已安装到电脑上，在 IDLE 和 VS Code 中工作，并用 <b>input()</b> 和 <b>print()</b> 写出第一批能与用户“对话”的程序。", "duration": "2课时（80分钟）", "goals": ["把 Python 当作计算器使用，进行大数、乘方和除法运算", "通过文本（字符串）、math 和 random 模块、turtle 绘图和 tkinter 窗口来展示 Python 的功能", "在终端中用 python --version、pip --version、where python 命令检查 Python 是否已安装", "在 IDLE 和 VS Code 中创建、保存并运行 .py 文件", "用 input() 和 print() 编写与用户交互的初级程序", "读懂并修正 SyntaxError、NameError 和 IndentationError 错误"], "plan": ["Python 编程语言功能的实践入门", "安装 Python 开发环境并创建第一个程序"], "file": "02_Python_dasturlash_tilining_imkoniyatlari_bilan_amaliy_tanishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -647,7 +647,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"int() / float()","d":"把文本转换成整数或实数：<code>int(\"18\")</code> → 18。"},
    {"t":"模块（module）","d":"现成函数的集合。<code>import math</code>——引入数学函数。"},
    {"t":"终端 (cmd, PowerShell)","d":"以文本形式输入命令的窗口：<code>python --version</code>，<code>python salom.py</code>。"},
-   {"t":".py fayl","d":"保存 Python 程序的文本文件。例如 <code>salom.py</code>。"},
+   {"t":".py 文件","d":"保存 Python 程序的文本文件。例如 <code>salom.py</code>。"},
    {"t":"SyntaxError","d":"违反了代码书写规则：括号或引号没有闭合、缺少冒号等。"},
    {"t":"NameError","d":"使用了 Python 不认识的名称：<code>prnt</code>，或未创建的变量。"}
   ]
@@ -769,7 +769,7 @@ print(3 ** 40)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"Kvadrat: 25\nKub: 125"},{"in":"12","out":"Kvadrat: 144\nKub: 1728"},{"in":"-3","out":"Kvadrat: 9\nKub: -27","nom":"manfiy son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Kvadrat: 25\nKub: 125"},{"in":"12","out":"Kvadrat: 144\nKub: 1728"},{"in":"-3","out":"Kvadrat: 9\nKub: -27","nom":"负数"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 print("Kvadrat:", n ** 2)
@@ -781,7 +781,7 @@ print("Kub:", n ** 3)
 soz = input()
 print(soz.upper())
   </script>
-  <script type="application/json" class="testlar">[{"in":"python","out":"PYTHON\n6\nnohtyp"},{"in":"Andijon","out":"ANDIJON\n7\nnojidnA"},{"in":"kiyik","out":"KIYIK\n5\nkiyik","nom":"palindrom"}]</script>
+  <script type="application/json" class="testlar">[{"in":"python","out":"PYTHON\n6\nnohtyp"},{"in":"Andijon","out":"ANDIJON\n7\nnojidnA"},{"in":"kiyik","out":"KIYIK\n5\nkiyik","nom":"回文"}]</script>
   <script type="text/plain" class="yechim">
 soz = input()
 print(soz.upper())
@@ -870,7 +870,7 @@ Python’ga xush kelibsiz 🐍
 
   <h3>测试练习：终端和 IDLE 的提示信息</h3>
   <div class="w-trials" data-title="会发生什么？"><script type="application/json">
-  [{"t":"文件夹不对","task":"<p>学生在 <code>C:\\Users\\Talaba&gt;</code> 下输入了 <code>python salom.py</code>，但文件在 <code>Documents\\python_darslar</code> 里。</p>","predict":{"q":"结果如何？","o":["程序正常运行","出现“can't open file … No such file or directory”错误","提示 Python 没有安装","IDLE 已打开"],"a":1},"result":"<code>[Errno 2] No such file or directory</code>","why":"终端在当前文件夹中查找文件。请先用 <code>cd Documents\\python_darslar</code> 切换到该文件夹。"},
+  [{"t":"文件夹不对","task":"<p>学生在 <code>C:\\Users\\Talaba&gt;</code> 下输入了 <code>python salom.py</code>，但文件在 <code>Documents\\python_darslar</code> 里。</p>","predict":{"q":"结果是什么？","o":["程序正常运行","出现“can't open file … No such file or directory”错误","提示 Python 没有安装","IDLE 已打开"],"a":1},"result":"<code>[Errno 2] No such file or directory</code>","why":"终端在当前文件夹中查找文件。请先用 <code>cd Documents\\python_darslar</code> 切换到该文件夹。"},
    {"t":"文件没有保存","task":"<p>在 IDLE 中写了一个新文件，没保存就按了 F5。</p>","predict":{"q":"会发生什么？","o":["程序正常运行","IDLE 会先要求保存","代码会消失","会报错"],"a":1},"result":"弹出“Source Must Be Saved”窗口","why":"IDLE 只有在脚本保存为文件之后才会运行它。点击 OK，并给文件起个名字。"},
    {"t":"在 Shell 中输入终端命令","task":"<p>在 IDLE Shell 中输入了：<code>&gt;&gt;&gt; python --version</code></p>","predict":{"q":"结果？","o":["Python 3.x.x","NameError: name 'python' is not defined","什么都没有","IDLE 已关闭"],"a":1},"result":"<code>NameError</code>","why":"<code>&gt;&gt;&gt;</code> ——这是 Python 内部；那里没有名为“python”的变量。要查看版本，请在 Shell 中输入：<code>import sys; print(sys.version)</code>。"}]
   </script></div>
@@ -894,7 +894,7 @@ a = int(input())
 b = int(input())
 print(a, "+", b, "=", a + b)
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n2","out":"7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5"},{"in":"10\n4","out":"10 + 4 = 14\n10 - 4 = 6\n10 * 4 = 40\n10 / 4 = 2.5"},{"in":"9\n3","out":"9 + 3 = 12\n9 - 3 = 6\n9 * 3 = 27\n9 / 3 = 3.0","nom":"qoldiqsiz bo‘lish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n2","out":"7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5"},{"in":"10\n4","out":"10 + 4 = 14\n10 - 4 = 6\n10 * 4 = 40\n10 / 4 = 2.5"},{"in":"9\n3","out":"9 + 3 = 12\n9 - 3 = 6\n9 * 3 = 27\n9 / 3 = 3.0","nom":"整除无余数"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1233,7 +1233,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1247,7 +1247,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

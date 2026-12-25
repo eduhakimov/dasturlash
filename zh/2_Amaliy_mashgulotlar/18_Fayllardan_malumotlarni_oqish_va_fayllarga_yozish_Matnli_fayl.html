@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "py", "title": "从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件", "lead": "游戏里的“Save”、Telegram 里的聊天记录、Hemis 里的成绩表——这些都是<b>写入文件的</b>数据。今天你要给自己的程序加上“记忆”：把数据写入文件，再读出来，编辑后保存。每道题里，程序都会自己创建并读取文件——你可以马上检查结果。", "duration": "2 个学时（80 分钟）", "goals": ["你能够使用 with open(..., encoding=\"utf-8\") 独立编写向文件写入和从文件读取的程序", "根据情况正确选择 w、a 和 r 模式", "读取文件中的数值数据（成绩、价格）并计算其统计量", "用 split() 处理“姓名;分数”这类带分隔符（类似 CSV）的行", "运用编辑文件的固定模式：读取 → 在内存中修改 → 重新写入", "编写程序，统计写入文件的单词、替换单词并删除行"], "plan": ["从文件读取数据与向文件写入数据", "创建、读取、编辑和保存文本文件"], "file": "18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A18", "kind": "amaliy", "num": 18, "prog": "py", "title": "从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件", "lead": "游戏里的“Save”、Telegram 里的聊天记录、Hemis 里的成绩表——这些都是<b>写入文件的</b>数据。今天你要给自己的程序加上“记忆”：把数据写入文件，再读出来，编辑后保存。每道题里，程序都会自己创建并读取文件——你可以马上检查结果。", "duration": "2课时（80分钟）", "goals": ["你能够使用 with open(..., encoding=\"utf-8\") 独立编写向文件写入和从文件读取的程序", "根据情况正确选择 w、a 和 r 模式", "读取文件中的数值数据（成绩、价格）并计算其统计量", "用 split() 处理“姓名;分数”这类带分隔符（类似 CSV）的行", "运用编辑文件的固定模式：读取 → 在内存中修改 → 重新写入", "编写程序，统计写入文件的单词、替换单词并删除行"], "plan": ["从文件读取数据与向文件写入数据", "创建、读取、编辑和保存文本文件"], "file": "18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -721,9 +721,9 @@ print("Jami:", jami)
 
   <h3>测试用例：先预测</h3>
   <div class="w-trials" data-title="关于文件的 4 个测试"><script type="application/json">
-  [{"t":"两次 \"w\"","task":"<p>在实验环境中写：</p><pre>with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"bir\\n\")\nwith open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"ikki\\n\")\nprint(open(\"t.txt\", encoding=\"utf-8\").read())</pre>","predict":{"q":"会输出什么？","o":["bir ikki","只有 ikki","只有 bir","错误"],"a":1},"result":"<code>ikki</code>","why":"第二个 <code>\"w\"</code> 把文件清空后重新写入，“bir”丢失了。要想保留它，需要用 <code>\"a\"</code>。"},
+  [{"t":"两次 \"w\"","task":"<p>在实验环境中写：</p><pre>with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"bir\\n\")\nwith open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"ikki\\n\")\nprint(open(\"t.txt\", encoding=\"utf-8\").read())</pre>","predict":{"q":"会输出什么？","o":["bir ikki","只有 ikki","只有 bir","错误"],"a":1},"result":"<code>ikki</code>","why":"第二次 <code>\"w\"</code> 清空了文件并重新写入，“bir”丢失了。要保留它应使用 <code>\"a\"</code>。"},
    {"t":"不加 \\n 的写入","task":"<p>请这样写：<code>with open(\"t.txt\", \"w\", encoding=\"utf-8\") as f:</code> 里面写 <code>f.write(\"a\")</code> 和 <code>f.write(\"b\")</code>，然后用 <code>readlines()</code> 读取文件并输出其长度。</p>","predict":{"q":"len(readlines()) 等于多少？","o":["2","1","0","错误"],"a":1},"result":"<code>1</code> — 文件内容是 <code>ab</code>","why":"<code>write()</code> 不会换行。请在每条写入的末尾加上 <code>\"\\n\"</code>。"},
-   {"t":"print 与空行","task":"<p>文件内容是 <code>olma\\nanor\\n</code>。使用 <code>for q in f: print(q)</code>。</p>","predict":{"q":"屏幕上有几行（包括空行）？","o":["2","4","3","1"],"a":1},"result":"olma、空行、anor、空行","why":"每一行自带的 <code>\\n</code> + print 的 <code>\\n</code> = 两次换行。解决办法：<code>print(q.strip())</code> 或 <code>print(q, end=\"\")</code>。"},
+   {"t":"print 与空行","task":"<p>文件内容为 <code>olma\\nanor\\n</code>。使用 <code>for q in f: print(q)</code> 读取。</p>","predict":{"q":"屏幕上有几行（包括空行）？","o":["2","4","3","1"],"a":1},"result":"olma、空行、anor、空行","why":"每一行自带的 <code>\\n</code> + print 的 <code>\\n</code> = 两次换行。解决办法：<code>print(q.strip())</code> 或 <code>print(q, end=\"\")</code>。"},
    {"t":"写入数字","task":"<p>请这样写：<code>f.write(2026)</code>（文件以 \"w\" 模式打开）。</p>","predict":{"q":"会发生什么？","o":["文件中写入 2026","TypeError","文件保持为空，也不报错","ValueError"],"a":1},"result":"<b>TypeError</b>: write() argument must be str, not int","why":"<code>write()</code> 只接受字符串：<code>f.write(str(2026))</code> 或 <code>f.write(f\"{2026}\\n\")</code>。"}]
   </script></div>
   <div class="w-py" id="py-2" data-title="实验" data-rows="7" data-desc="请在这里完成测试。">
@@ -1004,7 +1004,7 @@ with open("ombor.txt", "w", encoding="utf-8") as f:
 # 3) faylga saqlang
 # 4) fayldan o‘qib hisobot chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nsotish non 5\nkeltirish sut 4\nsotish tuxum 40\nkeltirish choy 3","out":"Sotildi: non 5 ta\nKeltirildi: sut 4 ta\nYetarli emas: tuxum\nTopilmadi: choy\nnon: 15 ta, 60000 so‘m\nsut: 14 ta, 175000 so‘m\ntuxum: 30 ta, 45000 so‘m\nOmbor qiymati: 280000 so‘m","nom":"namunaviy"},{"in":"2\nsotish non 20\nsotish sut 10","out":"Sotildi: non 20 ta\nSotildi: sut 10 ta\nnon: 0 ta, 0 so‘m\nsut: 0 ta, 0 so‘m\ntuxum: 30 ta, 45000 so‘m\nOmbor qiymati: 45000 so‘m","nom":"hammasi sotildi"},{"in":"0","out":"non: 20 ta, 80000 so‘m\nsut: 10 ta, 125000 so‘m\ntuxum: 30 ta, 45000 so‘m\nOmbor qiymati: 250000 so‘m","nom":"buyruqsiz"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nsotish non 5\nkeltirish sut 4\nsotish tuxum 40\nkeltirish choy 3","out":"Sotildi: non 5 ta\nKeltirildi: sut 4 ta\nYetarli emas: tuxum\nTopilmadi: choy\nnon: 15 ta, 60000 so‘m\nsut: 14 ta, 175000 so‘m\ntuxum: 30 ta, 45000 so‘m\nOmbor qiymati: 280000 so‘m","nom":"示例数据"},{"in":"2\nsotish non 20\nsotish sut 10","out":"Sotildi: non 20 ta\nSotildi: sut 10 ta\nnon: 0 ta, 0 so‘m\nsut: 0 ta, 0 so‘m\ntuxum: 30 ta, 45000 so‘m\nOmbor qiymati: 45000 so‘m","nom":"全部售出"},{"in":"0","out":"non: 20 ta, 80000 so‘m\nsut: 10 ta, 125000 so‘m\ntuxum: 30 ta, 45000 so‘m\nOmbor qiymati: 250000 so‘m","nom":"buyruqsiz"}]</script>
     <script type="text/plain" class="yechim">
 with open("ombor.txt", "w", encoding="utf-8") as f:
     f.write("non;20;4000\nsut;10;12500\ntuxum;30;1500\n")
@@ -1273,7 +1273,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1287,7 +1287,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

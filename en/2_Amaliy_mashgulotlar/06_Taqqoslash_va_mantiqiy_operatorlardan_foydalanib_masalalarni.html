@@ -643,7 +643,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 key phrases"><script type="application/json">
   [
    {"t":"Logical expression","d":"An expression whose result is <code>True</code> or <code>False</code>: <code>yosh &gt;= 18</code>, <code>a and not b</code>."},
-   {"t":"Chained comparison","d":"<code>18 &lt;= t &lt;= 25</code> is a short way to write <code>18 &lt;= t and t &lt;= 25</code>."},
+   {"t":"Chained comparison","d":"<code>18 &lt;= t &lt;= 25</code> is a short form of <code>18 &lt;= t and t &lt;= 25</code>."},
    {"t":"Boundary value","d":"The point where a condition changes: for “18 and above” you must check 17, 18 and 19."},
    {"t":"Short-circuit evaluation","d":"In <code>False and …</code> and <code>True or …</code> the second part is not evaluated."},
    {"t":"De Morgan’s laws","d":"<code>not (a and b)</code> = <code>not a or not b</code>; <code>not (a or b)</code> = <code>not a and not b</code>."},
@@ -728,7 +728,7 @@ print(f"{n} juftmi? {n % 2 == 0}")
   <script type="text/plain" class="kod">
 t = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"22.5","out":"Qulay harorat: True","nom":"22.5"},{"in":"25","out":"Qulay harorat: True","nom":"chegara 25"},{"in":"17.9","out":"Qulay harorat: False","nom":"17.9"},{"in":"30","out":"Qulay harorat: False","nom":"30"}]</script>
+  <script type="application/json" class="testlar">[{"in":"22.5","out":"Qulay harorat: True","nom":"22.5"},{"in":"25","out":"Qulay harorat: True","nom":"boundary 25"},{"in":"17.9","out":"Qulay harorat: False","nom":"17.9"},{"in":"30","out":"Qulay harorat: False","nom":"30"}]</script>
   <script type="text/plain" class="yechim">
 t = float(input())
 print("Qulay harorat:", 18 <= t <= 25)
@@ -755,7 +755,7 @@ a = float(input())
 b = float(input())
 c = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.1\n0.2\n0.3","out":"a + b == c: False\nDeyarli teng: True","nom":"0.1 + 0.2"},{"in":"1.5\n2.5\n4","out":"a + b == c: True\nDeyarli teng: True","nom":"1.5 + 2.5"},{"in":"0.1\n0.2\n0.31","out":"a + b == c: False\nDeyarli teng: False","nom":"teng emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.1\n0.2\n0.3","out":"a + b == c: False\nDeyarli teng: True","nom":"0.1 + 0.2"},{"in":"1.5\n2.5\n4","out":"a + b == c: True\nDeyarli teng: True","nom":"1.5 + 2.5"},{"in":"0.1\n0.2\n0.31","out":"a + b == c: False\nDeyarli teng: False","nom":"not equal"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = float(input())
@@ -770,7 +770,7 @@ print("Deyarli teng:", math.isclose(a + b, c))
 login = input()
 parol = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz2007\nQwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: True\nKirish: True","nom":"to‘g‘ri"},{"in":"aziz2007\nqwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: False\nKirish: False","nom":"parol registri"},{"in":"ali\nQwerty!23","out":"Login to‘g‘ri: False\nParol to‘g‘ri: True\nKirish: False","nom":"boshqa login"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz2007\nQwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: True\nKirish: True","nom":"correct"},{"in":"aziz2007\nqwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: False\nKirish: False","nom":"password letter case"},{"in":"ali\nQwerty!23","out":"Login to‘g‘ri: False\nParol to‘g‘ri: True\nKirish: False","nom":"another login"}]</script>
   <script type="text/plain" class="yechim">
 login = input()
 parol = input()
@@ -855,7 +855,7 @@ print("Kirish:", login_ok and parol_ok)
 balans = int(input())
 narx = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: True","nom":"balans yetadi"},{"in":"1000\n2000\nyo‘q\nha","out":"O‘tadi: True","nom":"imtiyozli"},{"in":"100000\n2000\nha\nyo‘q","out":"O‘tadi: False","nom":"bloklangan, puli ko‘p"},{"in":"1000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: False","nom":"pul yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: True","nom":"balance is sufficient"},{"in":"1000\n2000\nyo‘q\nha","out":"O‘tadi: True","nom":"privileged"},{"in":"100000\n2000\nha\nyo‘q","out":"O‘tadi: False","nom":"blocked, has a lot of money"},{"in":"1000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: False","nom":"not enough money"}]</script>
   <script type="text/plain" class="yechim">
 balans = int(input())
 narx = int(input())
@@ -868,7 +868,7 @@ print("O‘tadi:", not bloklangan and (imtiyoz or balans >= narx))
   <div class="w-trials" data-title="Logic: 4 tests"><script type="application/json">
   [{"t":"or and comparison","task":"<p>Write: <code>kun = \"juma\"</code>, <code>print(kun == \"shanba\" or \"yakshanba\")</code></p>","predict":{"q":"Result?","o":["False","yakshanba","True","Error"],"a":1},"result":"<code>yakshanba</code>","why":"This is <code>(kun == \"shanba\") or \"yakshanba\"</code>. The first part is False, so or returns the second operand — a non-empty string, which counts as “true”. Friday has become a day off too! The correct way: <code>kun == \"shanba\" or kun == \"yakshanba\"</code>."},
    {"t":"Short-circuit evaluation protects you","task":"<p>Write: <code>n = 0</code>, <code>print(n != 0 and 100 / n &gt; 10)</code></p>","predict":{"q":"Result?","o":["ZeroDivisionError","False","True","0"],"a":1},"result":"<code>False</code>","why":"The first part is False — the result of and is already certain, and the division is never executed. If you swap the order of the conditions, you get an error."},
-   {"t":"Mehmon","task":"<p>Leave the input empty (just press Enter): <code>ism = input() or \"Mehmon\"</code>, <code>print(ism)</code></p>","predict":{"q":"Result?","o":["(empty line)","Mehmon","False","Error"],"a":1},"result":"<code>Mehmon</code>","why":"An empty string is “false”, so or returns the second operand. A short way to give a default value."},
+   {"t":"Guest","task":"<p>Leave the input empty (just press Enter): <code>ism = input() or \"Mehmon\"</code>, <code>print(ism)</code></p>","predict":{"q":"Result?","o":["(empty line)","Guest","False","Error"],"a":1},"result":"<code>Mehmon</code>","why":"An empty string is “false”, so or returns the second operand. A short way to give a default value."},
    {"t":"Counting bools","task":"<p>Write: <code>print((5 &gt; 3) + (2 &gt; 9) + (1 == 1))</code></p>","predict":{"q":"Result?","o":["2","True","3","Error"],"a":0},"result":"<code>2</code>","why":"True = 1, False = 0: 1 + 0 + 1 = 2. This is how you answer the question “how many conditions were met?” — you will need it in the boss task."}]
   </script></div>
   <div class="w-py" id="py-9" data-title="Lab" data-desc="Do the experiments here." data-rows="5">
@@ -881,7 +881,7 @@ print(kun == "shanba" or "yakshanba")
   <script type="text/plain" class="kod">
 ism = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz","out":"Salom, Aziz!","nom":"Aziz"},{"in":"\n","out":"Salom, Mehmon!","nom":"bo‘sh kiritish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz","out":"Salom, Aziz!","nom":"Aziz"},{"in":"\n","out":"Salom, Mehmon!","nom":"empty input"}]</script>
   <script type="text/plain" class="yechim">
 ism = input() or "Mehmon"
 print(f"Salom, {ism}!")
@@ -893,7 +893,7 @@ a = int(input())
 b = int(input())
 c = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: True","nom":"3-4-5"},{"in":"5\n5\n5","out":"Mavjud: True\nTeng tomonli: True\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-5"},{"in":"1\n2\n3","out":"Mavjud: False\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: False","nom":"1-2-3 (yassi)"},{"in":"5\n5\n8","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-8"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: True","nom":"3-4-5"},{"in":"5\n5\n5","out":"Mavjud: True\nTeng tomonli: True\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-5"},{"in":"1\n2\n3","out":"Mavjud: False\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: False","nom":"1-2-3 (scalene)"},{"in":"5\n5\n8","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-8"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -909,7 +909,7 @@ print("To‘g‘ri burchakli:", a**2 + b**2 == c**2 or a**2 + c**2 == b**2 or b*
 x = float(input())
 y = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n3\n0\n0\n5\n5","out":"Ichida: True","nom":"ichida"},{"in":"5\n5\n0\n0\n5\n5","out":"Ichida: True","nom":"burchakda"},{"in":"-1\n2\n0\n0\n5\n5","out":"Ichida: False","nom":"chapda"},{"in":"2.5\n7\n1\n1\n4\n6","out":"Ichida: False","nom":"yuqorida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\n0\n0\n5\n5","out":"Ichida: True","nom":"inside"},{"in":"5\n5\n0\n0\n5\n5","out":"Ichida: True","nom":"in the corner"},{"in":"-1\n2\n0\n0\n5\n5","out":"Ichida: False","nom":"on the left"},{"in":"2.5\n7\n1\n1\n4\n6","out":"Ichida: False","nom":"at the top"}]</script>
   <script type="text/plain" class="yechim">
 x = float(input())
 y = float(input())
@@ -925,7 +925,7 @@ print("Ichida:", x1 <= x <= x2 and y1 <= y <= y2)
 kun = int(input())
 soat = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Dam olish kuni: True\nChegirma: True","nom":"shanba"},{"in":"3\n19","out":"Dam olish kuni: False\nChegirma: True","nom":"chorshanba 19:00"},{"in":"3\n22","out":"Dam olish kuni: False\nChegirma: False","nom":"chorshanba 22:00"},{"in":"1\n20","out":"Dam olish kuni: False\nChegirma: False","nom":"dushanba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Dam olish kuni: True\nChegirma: True","nom":"Saturday"},{"in":"3\n19","out":"Dam olish kuni: False\nChegirma: True","nom":"Wednesday 19:00"},{"in":"3\n22","out":"Dam olish kuni: False\nChegirma: False","nom":"Wednesday 22:00"},{"in":"1\n20","out":"Dam olish kuni: False\nChegirma: False","nom":"Monday"}]</script>
   <script type="text/plain" class="yechim">
 kun = int(input())
 soat = int(input())
@@ -939,7 +939,7 @@ print("Chegirma:", dam_olish or kechki_aksiya)
   <script type="text/plain" class="kod">
 a = input() == "ha"
   </script>
-  <script type="application/json" class="testlar">[{"in":"ha\nyo‘q","out":"Faqat bittasi: True","nom":"ha / yo‘q"},{"in":"ha\nha","out":"Faqat bittasi: False","nom":"ikkalasi"},{"in":"yo‘q\nyo‘q","out":"Faqat bittasi: False","nom":"hech biri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"ha\nyo‘q","out":"Faqat bittasi: True","nom":"yes / no"},{"in":"ha\nha","out":"Faqat bittasi: False","nom":"both"},{"in":"yo‘q\nyo‘q","out":"Faqat bittasi: False","nom":"neither"}]</script>
   <script type="text/plain" class="yechim">
 a = input() == "ha"
 b = input() == "ha"
@@ -975,7 +975,7 @@ bayram = bool(input())
 dam = kun == "shanba" or "yakshanba"
 print("Ishlamaymiz:", dam and bayram)
   </script>
-  <script type="application/json" class="testlar">[{"in":"juma\nyo‘q","out":"Ishlamaymiz: False","nom":"oddiy juma"},{"in":"yakshanba\nyo‘q","out":"Ishlamaymiz: True","nom":"yakshanba"},{"in":"seshanba\nha","out":"Ishlamaymiz: True","nom":"bayram kuni"},{"in":"shanba\nha","out":"Ishlamaymiz: True","nom":"shanba + bayram"}]</script>
+  <script type="application/json" class="testlar">[{"in":"juma\nyo‘q","out":"Ishlamaymiz: False","nom":"ordinary Friday"},{"in":"yakshanba\nyo‘q","out":"Ishlamaymiz: True","nom":"yakshanba"},{"in":"seshanba\nha","out":"Ishlamaymiz: True","nom":"public holiday"},{"in":"shanba\nha","out":"Ishlamaymiz: True","nom":"Saturday + holiday"}]</script>
   <script type="text/plain" class="yechim">
 kun = input()
 bayram = input() == "ha"
@@ -1000,7 +1000,7 @@ Nasiya tasdiqlandi: True</pre></div>
 yosh = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"25\n6000000\n2500000\n12\nyo‘q","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 4/4\nNasiya tasdiqlandi: True","nom":"ideal mijoz"},{"in":"17\n3000000\n2000000\n3\nyo‘q","out":"Yosh mos: False\nDaromad yetarli: False\nStaj yetarli: False\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 1/4\nNasiya tasdiqlandi: False","nom":"yosh talaba"},{"in":"40\n10000000\n3000000\n24\nha","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: False\nBajarilgan shartlar: 3/4\nNasiya tasdiqlandi: False","nom":"qora ro‘yxatda"}]</script>
+    <script type="application/json" class="testlar">[{"in":"25\n6000000\n2500000\n12\nyo‘q","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 4/4\nNasiya tasdiqlandi: True","nom":"ideal customer"},{"in":"17\n3000000\n2000000\n3\nyo‘q","out":"Yosh mos: False\nDaromad yetarli: False\nStaj yetarli: False\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 1/4\nNasiya tasdiqlandi: False","nom":"young student"},{"in":"40\n10000000\n3000000\n24\nha","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: False\nBajarilgan shartlar: 3/4\nNasiya tasdiqlandi: False","nom":"on the blacklist"}]</script>
     <script type="text/plain" class="yechim">
 yosh = int(input())
 daromad = int(input())
@@ -1402,7 +1402,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "py", "title": "在函数中使用局部变量和全局变量。基于递归函数解决简单问题", "lead": "为什么在函数内部创建的变量在外面看不到？为什么在函数内部修改全局变量会报错？函数调用自身又会怎样？本节课你将揭开<b>作用域（scope）</b>的奥秘，并用<b>递归</b>（编程中最“神奇”的思想之一）解决阶乘、斐波那契数列、汉诺塔等问题。", "duration": "2 个学时（80 分钟）", "goals": ["区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的", "正确使用 global 关键字，并解释 UnboundLocalError 错误的原因", "编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数", "分辨递归函数的基准情形和递归步骤", "用递归解决阶乘、数字之和、幂、斐波那契之类的问题", "通过观察调用栈和递归树，解释 RecursionError 的原因"], "plan": ["在函数中使用局部变量和全局变量", "基于递归函数解决简单问题"], "file": "16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "py", "title": "在函数中使用局部变量和全局变量。基于递归函数解决简单问题", "lead": "为什么在函数内部创建的变量在外面看不到？为什么在函数内部修改全局变量会报错？函数调用自身又会怎样？本节课你将揭开<b>作用域（scope）</b>的奥秘，并用<b>递归</b>（编程中最“神奇”的思想之一）解决阶乘、斐波那契数列、汉诺塔等问题。", "duration": "2课时（80分钟）", "goals": ["区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的", "正确使用 global 关键字，并解释 UnboundLocalError 错误的原因", "编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数", "分辨递归函数的基准情形和递归步骤", "用递归解决阶乘、数字之和、幂、斐波那契之类的问题", "通过观察调用栈和递归树，解释 RecursionError 的原因"], "plan": ["在函数中使用局部变量和全局变量", "基于递归函数解决简单问题"], "file": "16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -762,7 +762,7 @@ for _ in range(n):
     # amalga qarab funksiyani chaqiring
 print(f"Balans: {balans} so‘m")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n+ 50000\n- 120000\n- 70000","out":"Rad etildi: 70000\nBalans: 30000 so‘m","nom":"namuna"},{"in":"2\n- 100000\n+ 5000","out":"Balans: 5000 so‘m","nom":"hammasini yechish"},{"in":"1\n- 100001","out":"Rad etildi: 100001\nBalans: 100000 so‘m","nom":"1 so‘m yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n+ 50000\n- 120000\n- 70000","out":"Rad etildi: 70000\nBalans: 30000 so‘m","nom":"示例"},{"in":"2\n- 100000\n+ 5000","out":"Balans: 5000 so‘m","nom":"全部取出"},{"in":"1\n- 100001","out":"Rad etildi: 100001\nBalans: 100000 so‘m","nom":"差 1 苏姆"}]</script>
   <script type="text/plain" class="yechim">
 balans = 100000
 
@@ -798,7 +798,7 @@ for h in input().split():
     ochko = yangila(ochko, h)
 print("Ochko:", ochko)
   </script>
-  <script type="application/json" class="testlar">[{"in":"tanga yulduz dushman tanga","out":"Ochko: 40"},{"in":"dushman dushman tanga","out":"Ochko: 10","nom":"0 dan pastga tushmaydi"},{"in":"yulduz yulduz yulduz","out":"Ochko: 150"},{"in":"tanga dushman","out":"Ochko: 0","nom":"10 − 30 → 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"tanga yulduz dushman tanga","out":"Ochko: 40"},{"in":"dushman dushman tanga","out":"Ochko: 10","nom":"不会低于 0"},{"in":"yulduz yulduz yulduz","out":"Ochko: 150"},{"in":"tanga dushman","out":"Ochko: 0","nom":"10 − 30 → 0"}]</script>
   <script type="text/plain" class="yechim">
 def yangila(ochko, hodisa):
     if hodisa == "tanga":
@@ -1002,7 +1002,7 @@ def faktorial(n):
 n = int(input())
 print(faktorial(n))
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"120"},{"in":"0","out":"1","nom":"0! = 1"},{"in":"1","out":"1"},{"in":"20","out":"2432902008176640000","nom":"katta son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"120"},{"in":"0","out":"1","nom":"0! = 1"},{"in":"1","out":"1"},{"in":"20","out":"2432902008176640000","nom":"大数"}]</script>
   <script type="text/plain" class="yechim">
 def faktorial(n):
     if n == 0:
@@ -1021,7 +1021,7 @@ def raqam_yigindi(n):
 n = int(input())
 print(raqam_yigindi(n))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026","out":"10"},{"in":"7","out":"7","nom":"bir xonali"},{"in":"99999","out":"45"},{"in":"1000001","out":"2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026","out":"10"},{"in":"7","out":"7","nom":"一位数"},{"in":"99999","out":"45"},{"in":"1000001","out":"2"}]</script>
   <script type="text/plain" class="yechim">
 def raqam_yigindi(n):
     if n < 10:
@@ -1041,7 +1041,7 @@ a = int(input())
 n = int(input())
 print(daraja(a, n))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n10","out":"1024"},{"in":"5\n0","out":"1","nom":"daraja 0"},{"in":"-3\n3","out":"-27","nom":"manfiy asos"},{"in":"7\n1","out":"7"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n10","out":"1024"},{"in":"5\n0","out":"1","nom":"指数为 0"},{"in":"-3\n3","out":"-27","nom":"负底数"},{"in":"7\n1","out":"7"}]</script>
   <script type="text/plain" class="yechim">
 def daraja(a, n):
     if n == 0:
@@ -1123,7 +1123,7 @@ for q in input().split():
 print("Jami:", jami)
 print("Raqamlar:", raqamlar_soni(jami))
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000 3500 5000","out":"Jami: 12500\nRaqamlar: 5"},{"in":"7","out":"Jami: 7\nRaqamlar: 1","nom":"bitta kun"},{"in":"99 1","out":"Jami: 100\nRaqamlar: 3"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000 3500 5000","out":"Jami: 12500\nRaqamlar: 5"},{"in":"7","out":"Jami: 7\nRaqamlar: 1","nom":"一天"},{"in":"99 1","out":"Jami: 100\nRaqamlar: 3"}]</script>
   <script type="text/plain" class="yechim">
 jami = 0
 
@@ -1161,7 +1161,7 @@ n = int(input())
 hanoy(n, "A", "C", "B")
 print(f"Jami: {yurishlar} ta yurish")
     </script>
-    <script type="application/json" class="testlar">[{"in":"1","out":"1-disk: A → C\nJami: 1 ta yurish","nom":"1 disk"},{"in":"2","out":"1-disk: A → B\n2-disk: A → C\n1-disk: B → C\nJami: 3 ta yurish","nom":"2 disk"},{"in":"3","out":"1-disk: A → C\n2-disk: A → B\n1-disk: C → B\n3-disk: A → C\n1-disk: B → A\n2-disk: B → C\n1-disk: A → C\nJami: 7 ta yurish","nom":"3 disk"},{"in":"5","bor":["5-disk: A → C","Jami: 31 ta yurish"],"nom":"5 disk (31 yurish)"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1","out":"1-disk: A → C\nJami: 1 ta yurish","nom":"1 disk"},{"in":"2","out":"1-disk: A → B\n2-disk: A → C\n1-disk: B → C\nJami: 3 ta yurish","nom":"2 disk"},{"in":"3","out":"1-disk: A → C\n2-disk: A → B\n1-disk: C → B\n3-disk: A → C\n1-disk: B → A\n2-disk: B → C\n1-disk: A → C\nJami: 7 ta yurish","nom":"3 disk"},{"in":"5","bor":["5-disk: A → C","Jami: 31 ta yurish"],"nom":"5 个圆盘（31 步）"}]</script>
     <script type="text/plain" class="yechim">
 yurishlar = 0
 
@@ -1185,7 +1185,7 @@ print(f"Jami: {yurishlar} ta yurish")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="包含 5 道题的巩固测试"><script type="application/json">
-  [{"q":"在函数内部创建、且没有声明为 <code>global</code> 的变量叫什么？","o":["lokal","global","built-in","konstanta"],"a":0,"e":"它只存在于函数内部，只在调用期间存活。"},
+  [{"q":"在函数内部创建、且没有声明为 <code>global</code> 的变量叫什么？","o":["局部","global","built-in","常量"],"a":0,"e":"它只存在于函数内部，只在调用期间存活。"},
    {"q":"<code>x = 5</code><br><code>def f(): x += 1</code><br><code>f()</code>——结果是？","o":["UnboundLocalError","x = 6","x = 5","NameError"],"a":0,"e":"<code>x += 1</code> 是赋值——x 被标记为局部变量，但它还没有值。"},
    {"q":"Python 按什么顺序查找名称？","o":["Local → Enclosing → Global → Built-in","Global → Local → Built-in","Built-in → Global → Local","随机"],"a":0,"e":"LEGB 规则——由最里层向外。"},
    {"q":"递归函数为什么需要基准情形？","o":["为了停止递归","为了加速","为了创建全局变量","不是必须的"],"a":0,"e":"没有它，函数会无限地调用自己，并出现 RecursionError。"},
@@ -1211,7 +1211,7 @@ print(f"Jami: {yurishlar} ta yurish")
   <h2>自主学习</h2>
   <p>自主学习主题（函数部分）：<b>“变量的作用域（局部、全局）。递归函数：基准情形、递归步骤，递归与迭代的比较”</b>。每个选题都要<b>用两种方式</b>来解答：用递归和用循环，然后比较结果。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["最大公约数：按欧几里得算法写 <code>ekub(a, b)</code>（基准：b == 0），并利用它写 <code>ekuk(a, b)</code>（最小公倍数）。","二进制：<code>ikkilik(n)</code> 把十进制数转换成二进制字符串（基准：n &lt; 2）。","列表求和：<code>yigindi(royxat)</code>——基准：空列表；否则 = 第一个元素 + 其余部分之和。","Maksimum: <code>eng_katta(royxat)</code> rekursiv; max() ishlatmang.","位数与反转数：<code>raqamlar_soni(n)</code> 和 <code>teskari_son(n)</code>（1234 → 4321）。","快速幂：<code>tez_daraja(a, n)</code>——n 为偶数时 (a^(n/2))²，为奇数时 a × a^(n−1)。","Sanoq: <code>sanoq(n)</code> n dan 1 gacha va <code>teskari_sanoq(n)</code> 1 dan n gacha chiqarsin; farqini tushuntiring.","回文：<code>palindrommi(s)</code>——如果第一个和最后一个字符相等，就检查中间部分。","组合：用杨辉三角（帕斯卡三角形）的公式 C(n, k) = C(n−1, k−1) + C(n−1, k)，输出 n ≤ 10 的三角形。","全局计数器：在 <code>fib(n)</code> 内部用全局变量统计调用次数；为 n = 5…20 制作表格。","银行：全局的 balans 和 3 个函数（<code>toldir</code>、<code>yech</code>、<code>otkazma</code>）；然后同样的内容不用 global（用 return）再写一遍。","数根：<code>raqamli_ildiz(n)</code>——递归地计算各位数字之和，直到只剩一位数（9875 → 29 → 11 → 2）。"]
+  ["最大公约数：按欧几里得算法写 <code>ekub(a, b)</code>（基准：b == 0），并利用它写 <code>ekuk(a, b)</code>（最小公倍数）。","二进制：<code>ikkilik(n)</code> 把十进制数转换成二进制字符串（基准：n &lt; 2）。","列表求和：<code>yigindi(royxat)</code>——基准：空列表；否则 = 第一个元素 + 其余部分之和。","最大值：递归实现 <code>eng_katta(royxat)</code>；不要使用 max()。","位数与反转数：<code>raqamlar_soni(n)</code> 和 <code>teskari_son(n)</code>（1234 → 4321）。","快速幂：<code>tez_daraja(a, n)</code>——n 为偶数时 (a^(n/2))²，为奇数时 a × a^(n−1)。","计数：<code>sanoq(n)</code> 从 n 输出到 1，<code>teskari_sanoq(n)</code> 从 1 输出到 n；说明两者区别。","回文：<code>palindrommi(s)</code>——如果第一个和最后一个字符相等，就检查中间部分。","组合：用杨辉三角（帕斯卡三角形）的公式 C(n, k) = C(n−1, k−1) + C(n−1, k)，输出 n ≤ 10 的三角形。","全局计数器：在 <code>fib(n)</code> 内部用全局变量统计调用次数；为 n = 5…20 制作表格。","银行：全局的 balans 和 3 个函数（<code>toldir</code>、<code>yech</code>、<code>otkazma</code>）；然后同样的内容不用 global（用 return）再写一遍。","数根：<code>raqamli_ildiz(n)</code>——递归地计算各位数字之和，直到只剩一位数（9875 → 29 → 11 → 2）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1409,7 +1409,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1423,7 +1423,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1550,7 +1550,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

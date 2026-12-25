@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数编写程序。使用数学运算符和 math 模块", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2 个学时（80 分钟）", "goals": ["从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "// , % va divmod() yordamida raqamlar, vaqt va pul birliklari bilan ishlay olasiz", "恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "把复利、海伦公式、一元二次方程之类的公式编成程序", "用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数编写程序。使用数学运算符和 math 模块", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2课时（80分钟）", "goals": ["从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "用 //、% 和 divmod() 处理数字位、时间和货币单位", "恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "把复利、海伦公式、一元二次方程之类的公式编成程序", "用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -646,7 +646,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"整除 (//)","d":"商的整数部分（向下取整）：<code>870000 // 200000</code> → 4。"},
    {"t":"取余 (%)","d":"除法之后剩下的部分：<code>870000 % 200000</code> → 70000。"},
    {"t":"divmod(a, b)","d":"一次返回两个结果：<code>divmod(3725, 3600)</code> → <code>(1, 125)</code>。"},
-   {"t":"math moduli","d":"数学函数集合；用 <code>import math</code> 引入：sqrt、pi、ceil、floor、gcd、sin、tan…"},
+   {"t":"math 模块","d":"数学函数集合；用 <code>import math</code> 引入：sqrt、pi、ceil、floor、gcd、sin、tan…"},
    {"t":"math.ceil","d":"向上取整：<code>math.ceil(2.1)</code> → 3。用于“不能不够”的问题（大巴、桶、箱子）。"},
    {"t":"复利","d":"利息每年都按新的本金计算：<code>S * (1 + p / 100) ** n</code>。"},
    {"t":"格式 :.2f","d":"在 f-字符串中把数按 2 位小数输出：<code>f\"{3.14159:.2f}\"</code> → <code>3.14</code>。"}
@@ -776,7 +776,7 @@ S = int(input())
 p = float(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10000000\n10\n3","out":"3 yildan keyin: 13310000 so‘m\nFoyda: 3310000 so‘m","nom":"10%, 3 yil"},{"in":"5000000\n22.5\n2","out":"2 yildan keyin: 7503125 so‘m\nFoyda: 2503125 so‘m","nom":"22.5%, 2 yil"},{"in":"1000000\n0\n5","out":"5 yildan keyin: 1000000 so‘m\nFoyda: 0 so‘m","nom":"0%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10000000\n10\n3","out":"3 yildan keyin: 13310000 so‘m\nFoyda: 3310000 so‘m","nom":"10%，3 年"},{"in":"5000000\n22.5\n2","out":"2 yildan keyin: 7503125 so‘m\nFoyda: 2503125 so‘m","nom":"22.5%，2 年"},{"in":"1000000\n0\n5","out":"5 yildan keyin: 1000000 so‘m\nFoyda: 0 so‘m","nom":"0%"}]</script>
   <script type="text/plain" class="yechim">
 S = int(input())
 p = float(input())
@@ -884,7 +884,7 @@ import math
 h = float(input())
 burchak = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n45","out":"Soya uzunligi: 10.00 m","nom":"45°"},{"in":"1.8\n30","out":"Soya uzunligi: 3.12 m","nom":"odam, 30°"},{"in":"25\n60","out":"Soya uzunligi: 14.43 m","nom":"25 m, 60°"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n45","out":"Soya uzunligi: 10.00 m","nom":"45°"},{"in":"1.8\n30","out":"Soya uzunligi: 3.12 m","nom":"人，30°"},{"in":"25\n60","out":"Soya uzunligi: 14.43 m","nom":"25 m, 60°"}]</script>
   <script type="text/plain" class="yechim">
 import math
 h = float(input())
@@ -912,7 +912,7 @@ import math
 talaba = int(input())
 orin = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"125\n45","out":"Avtobuslar: 3\nBo‘sh o‘rinlar: 10","nom":"125 / 45"},{"in":"90\n45","out":"Avtobuslar: 2\nBo‘sh o‘rinlar: 0","nom":"roppa-rosa"},{"in":"7\n12","out":"Avtobuslar: 1\nBo‘sh o‘rinlar: 5","nom":"kam talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"125\n45","out":"Avtobuslar: 3\nBo‘sh o‘rinlar: 10","nom":"125 / 45"},{"in":"90\n45","out":"Avtobuslar: 2\nBo‘sh o‘rinlar: 0","nom":"恰好"},{"in":"7\n12","out":"Avtobuslar: 1\nBo‘sh o‘rinlar: 5","nom":"学生人数少"}]</script>
   <script type="text/plain" class="yechim">
 import math
 talaba = int(input())
@@ -928,7 +928,7 @@ import math
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n18","out":"12/18 = 2/3","nom":"12/18"},{"in":"45\n60","out":"45/60 = 3/4","nom":"45/60"},{"in":"7\n13","out":"7/13 = 7/13","nom":"qisqarmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n18","out":"12/18 = 2/3","nom":"12/18"},{"in":"45\n60","out":"45/60 = 3/4","nom":"45/60"},{"in":"7\n13","out":"7/13 = 7/13","nom":"无法约分"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = int(input())
@@ -944,7 +944,7 @@ a = float(input())
 b = float(input())
 c = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"P = 12.0\nS = 6.0","nom":"3-4-5"},{"in":"5\n5\n5","out":"P = 15.0\nS = 10.83","nom":"teng tomonli"},{"in":"6.5\n7.2\n9","out":"P = 22.7\nS = 23.17","nom":"kasr tomonlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"P = 12.0\nS = 6.0","nom":"3-4-5"},{"in":"5\n5\n5","out":"P = 15.0\nS = 10.83","nom":"等边"},{"in":"6.5\n7.2\n9","out":"P = 22.7\nS = 23.17","nom":"小数边长"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = float(input())
@@ -1010,7 +1010,7 @@ import math
 uzun = float(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\n4\n2.8\n4.5\n185000","out":"Devor yuzasi: 45.90 m²\nBo‘yoq: 11.47 l\nBankalar: 5 ta\nNarxi: 925000 so‘m","nom":"yotoqxona"},{"in":"3.5\n3\n2.6\n3.2\n150000","out":"Devor yuzasi: 30.60 m²\nBo‘yoq: 7.65 l\nBankalar: 4 ta\nNarxi: 600000 so‘m","nom":"kichik xona"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\n4\n2.8\n4.5\n185000","out":"Devor yuzasi: 45.90 m²\nBo‘yoq: 11.47 l\nBankalar: 5 ta\nNarxi: 925000 so‘m","nom":"宿舍"},{"in":"3.5\n3\n2.6\n3.2\n150000","out":"Devor yuzasi: 30.60 m²\nBo‘yoq: 7.65 l\nBankalar: 4 ta\nNarxi: 600000 so‘m","nom":"小房间"}]</script>
     <script type="text/plain" class="yechim">
 import math
 uzun = float(input())
@@ -1268,7 +1268,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1282,7 +1282,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

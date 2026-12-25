@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "py", "title": "编制算法并用流程图表示。比较编程语言，并为解决具体问题选择编程语言", "lead": "今天我们从理论走向实践：你将分析问题、绘制它的<b>流程图</b>、写出伪代码，并把它变成<b>Python</b>中能运行的程序。第二部分里你将像工程师一样做事：借助<b>决策矩阵</b>，为真实项目有理有据地选出最合适的编程语言。", "duration": "2 个学时（80 分钟）", "goals": ["按“输入 → 处理 → 输出”来分析问题，并设计出顺序、分支和循环算法", "用标准图形把算法表示成流程图", "参照示例把伪代码改写成 Python 程序，并用测试加以检验", "你能“手工”执行算法（跟踪执行），并提前预测结果", "从速度、易学程度、库和平台等方面比较编程语言", "依据评价标准，为具体项目有理有据地选择编程语言"], "plan": ["算法的设计与用流程图表示", "比较编程语言并为具体问题选择编程语言"], "file": "01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "py", "title": "编制算法并用流程图表示。比较编程语言，并为解决具体问题选择编程语言", "lead": "今天我们从理论走向实践：你将分析问题、绘制它的<b>流程图</b>、写出伪代码，并把它变成<b>Python</b>中能运行的程序。第二部分里你将像工程师一样做事：借助<b>决策矩阵</b>，为真实项目有理有据地选出最合适的编程语言。", "duration": "2课时（80分钟）", "goals": ["按“输入 → 处理 → 输出”来分析问题，并设计出顺序、分支和循环算法", "用标准图形把算法表示成流程图", "参照示例把伪代码改写成 Python 程序，并用测试加以检验", "你能“手工”执行算法（跟踪执行），并提前预测结果", "从速度、易学程度、库和平台等方面比较编程语言", "依据评价标准，为具体项目有理有据地选择编程语言"], "plan": ["算法的设计与用流程图表示", "比较编程语言并为具体问题选择编程语言"], "file": "01_Algoritmlarni_tuzish_va_blok_sxemalar_yordamida_ifodalash_Das.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -693,13 +693,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 个基本术语"><script type="application/json">
   [
    {"t":"流程图","d":"用标准图形（椭圆、平行四边形、矩形、菱形）和箭头绘制的算法图形表示。"},
-   {"t":"Psevdokod","d":"用“输入”“如果”“输出”等关键字简要书写算法的方法。"},
-   {"t":"Trassirovka","d":"在纸上“手工”逐步执行算法，并在表格中观察变量值的变化。"},
+   {"t":"伪代码","d":"用“输入”“如果”“输出”等关键字简要书写算法的方法。"},
+   {"t":"执行跟踪","d":"在纸上“手工”逐步执行算法，并在表格中观察变量值的变化。"},
    {"t":"测试用例","d":"输入值及其对应的预期结果。例如：a = 3, b = 4 → S = 12。"},
    {"t":"计数器（循环变量）","d":"统计重复次数的变量：i = 1, 2, 3, …"},
    {"t":"累加变量","d":"在循环中不断累积数值的变量；通常从 0 开始：s = s + i。"},
    {"t":"决策矩阵","d":"按多个评价标准给各个方案打分，再乘以标准权重进行比较的方法。"},
-   {"t":"Ekotizim","d":"围绕一门语言的库、框架、工具和社区。选择语言时非常重要。"}
+   {"t":"生态系统","d":"围绕一门语言的库、框架、工具和社区。选择语言时非常重要。"}
   ]
   </script></div>
 </section>
@@ -850,11 +850,11 @@ print(max_son)
   <h3>测试练习：算法会得出什么？</h3>
   <p>先<b>手工</b>（跟踪执行）预测结果，再到下面的实验区检验。这是程序员最重要的本领——不运行代码就能“看出”结果。</p>
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
-  [{"t":"Tarmoqlanish","task":"<p>算法：<code>KIRIT x</code>；<code>AGAR x % 3 == 0 BO‘LSA CHIQAR \"ha\" AKS HOLDA CHIQAR \"yo‘q\"</code>。输入：<b>x = 12</b>。</p>","predict":{"q":"结果是什么？","o":["ha","yo‘q","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0（12 能被 3 整除，没有余数），条件为真——执行“ha”（即“是”）分支。"},
-   {"t":"求和循环","task":"<p>算法：<code>S ← 0</code>；<code>i ← 1 DAN 4 GACHA: S ← S + i</code>；<code>CHIQAR S</code>。</p>","predict":{"q":"S 等于多少？","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"在实验区试一试：<code>print(sum(range(1, 5)))</code>"},
-   {"t":"求积循环","task":"<p>算法：<code>P ← 1</code>；<code>i ← 1 DAN 4 GACHA: P ← P · i</code>；<code>CHIQAR P</code>。</p>","predict":{"q":"P 等于多少？","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24。这就是 4!（阶乘）。"},
-   {"t":"初始值错误","task":"<p>同样的求积，但从 <code>P ← 0</code> 开始。</p>","predict":{"q":"结果如何？","o":["24","0","1","错误"],"a":1},"result":"<code>0</code>","why":"任何数乘以 0 都得 0。求积的累乘变量要从 1 开始，求和的累加变量则从 0 开始。"},
-   {"t":"取余与整除","task":"<p>输入：<b>t = 135</b> 秒。<code>m ← t // 60</code>；<code>s ← t % 60</code>；<code>CHIQAR m, s</code>。</p>","predict":{"q":"结果如何？","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2（整分钟数），135 % 60 = 15（剩下的秒数）。"}]
+  [{"t":"分支","task":"<p>算法：<code>输入 x</code>；<code>如果 x % 3 == 0 则 输出 \"ha\" 否则 输出 \"yo‘q\"</code>。输入值：<b>x = 12</b>。</p>","predict":{"q":"结果是什么？","o":["ha","否","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0（12 能被 3 整除，没有余数），条件为真——执行“ha”（即“是”）分支。"},
+   {"t":"求和循环","task":"<p>算法：<code>S ← 0</code>；<code>对 i ← 1 到 4：S ← S + i</code>；<code>输出 S</code>。</p>","predict":{"q":"S 等于多少？","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"在实验区试一试：<code>print(sum(range(1, 5)))</code>"},
+   {"t":"求积循环","task":"<p>算法：<code>P ← 1</code>；<code>对 i ← 1 到 4：P ← P · i</code>；<code>输出 P</code>。</p>","predict":{"q":"P 等于多少？","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24。这就是 4!（阶乘）。"},
+   {"t":"初始值错误","task":"<p>同样的求积，但从 <code>P ← 0</code> 开始。</p>","predict":{"q":"结果是什么？","o":["24","0","1","错误"],"a":1},"result":"<code>0</code>","why":"任何数乘以 0 都得 0。求积的累乘变量要从 1 开始，求和的累加变量则从 0 开始。"},
+   {"t":"取余与整除","task":"<p>输入：<b>t = 135</b> 秒。<code>m ← t // 60</code>；<code>s ← t % 60</code>；<code>CHIQAR m, s</code>。</p>","predict":{"q":"结果是什么？","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2（整分钟数），135 % 60 = 15（剩下的秒数）。"}]
   </script></div>
   <div class="w-py" id="py-1" data-title="实验" data-desc="在这里检验测试练习中的计算。" data-rows="6">
   <script type="text/plain" class="kod">
@@ -874,7 +874,7 @@ P = 2 * (a + b)
 # S ni hisoblang, keyin P va S ni chiqaring:
 print("P =", P)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"P = 14\nS = 12","nom":"3 va 4"},{"in":"10\n5","out":"P = 30\nS = 50","nom":"10 va 5"},{"in":"1\n1","out":"P = 4\nS = 1","nom":"1 va 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"P = 14\nS = 12","nom":"3 和 4"},{"in":"10\n5","out":"P = 30\nS = 50","nom":"10 va 5"},{"in":"1\n1","out":"P = 4\nS = 1","nom":"1 和 1"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -906,7 +906,7 @@ if a > b:
     print(a)
 # else: ni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n7","out":"7","nom":"3 va 7"},{"in":"9\n2","out":"9","nom":"9 va 2"},{"in":"5\n5","out":"5","nom":"teng sonlar"},{"in":"-4\n-10","out":"-4","nom":"manfiy sonlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n7","out":"7","nom":"3 va 7"},{"in":"9\n2","out":"9","nom":"9 va 2"},{"in":"5\n5","out":"5","nom":"相等的数"},{"in":"-4\n-10","out":"-4","nom":"负数"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -921,7 +921,7 @@ else:
 n = int(input())
 # if … else yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"4","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft","nom":"nol"},{"in":"-3","out":"toq","nom":"manfiy toq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft","nom":"零"},{"in":"-3","out":"toq","nom":"负奇数"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 if n % 2 == 0:
@@ -938,7 +938,7 @@ for i in range(1, n + 1):
     pass  # shu qatorni S = S + i ga almashtiring
 print(S)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"100","out":"5050","nom":"Gauss masalasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"100","out":"5050","nom":"高斯求和问题"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 S = 0
@@ -1028,11 +1028,11 @@ print(f)
 
   <h3>测试练习：案例分析</h3>
   <div class="w-trials" data-title="你会选哪种语言？"><script type="application/json">
-  [{"t":"手机应用","task":"<p>一家从安集延市场为家庭配送商品的初创公司，想开发一款只面向 <b>Android</b> 的应用。</p>","predict":{"q":"最合适的语言是？","o":["Kotlin","Fortran","SQL","Assembler"],"a":0},"result":"<b>Kotlin</b>","why":"自 2019 年起，Google 首推 Kotlin 用于 Android 开发；Android Studio 对它提供完整支持。","more":"如果需要一套代码同时用于 Android 和 iOS——可以选 Flutter (Dart) 或 Kotlin Multiplatform。"},
+  [{"t":"手机应用","task":"<p>一家从安集延市场为家庭配送商品的初创公司，想开发一款只面向 <b>Android</b> 的应用。</p>","predict":{"q":"最合适的语言是？","o":["Kotlin","Fortran","SQL","汇编语言"],"a":0},"result":"<b>Kotlin</b>","why":"自 2019 年起，Google 首推 Kotlin 用于 Android 开发；Android Studio 对它提供完整支持。","more":"如果需要一套代码同时用于 Android 和 iOS——可以选 Flutter (Dart) 或 Kotlin Multiplatform。"},
    {"t":"网站","task":"<p>一个大学院系的<b>网站</b>，包含新闻、课程表和提交申请的栏目。</p>","predict":{"q":"浏览器中的交互部分（前端）用哪种语言编写？","o":["JavaScript / TypeScript","C","Swift","COBOL"],"a":0},"result":"<b>JavaScript</b>（+ HTML, CSS）","why":"浏览器直接执行 JavaScript。服务器端可以选择 Python (Django)、PHP 或 Node.js。"},
    {"t":"游戏","task":"<p>一个学生团队想为手机开发一款<b> 3D 赛车游戏</b>。</p>","predict":{"q":"哪一组搭配合适？","o":["Unity + C#","Excel + VBA","Django + Python","Arduino + C"],"a":0},"result":"<b>Unity + C#</b>","why":"Unity 是手机游戏中应用广泛的引擎；脚本用 C# 编写。若追求高画质，还有 Unreal Engine + C++。"},
-   {"t":"人工智能","task":"<p>根据棉花叶片的图片判断病害的<b>神经网络</b>。</p>","predict":{"q":"最合适的语言是？","o":["Python","PHP","Swift","Assembler"],"a":0},"result":"<b>Python</b>","why":"PyTorch、TensorFlow、Keras、OpenCV——AI 生态系统的主体都围绕 Python 构建。"},
-   {"t":"Mikrokontroller","task":"<p>监测奶牛场冰柜温度、仅有 32 KB 内存的 <b>Arduino</b> 设备。</p>","predict":{"q":"最合适的语言是？","o":["C / C++","JavaScript","Java","Python（完整版）"],"a":0},"result":"<b>C / C++</b>（Arduino IDE）","why":"内存很小又有实时性要求，需要编译型的精简代码。在 ESP32 或 Raspberry Pi Pico 这类性能更强的板子上，也会使用 MicroPython。"}]
+   {"t":"人工智能","task":"<p>根据棉花叶片的图片判断病害的<b>神经网络</b>。</p>","predict":{"q":"最合适的语言是？","o":["Python","PHP","Swift","汇编语言"],"a":0},"result":"<b>Python</b>","why":"PyTorch、TensorFlow、Keras、OpenCV——AI 生态系统的主体都围绕 Python 构建。"},
+   {"t":"微控制器","task":"<p>监测奶牛场冰柜温度、仅有 32 KB 内存的 <b>Arduino</b> 设备。</p>","predict":{"q":"最合适的语言是？","o":["C / C++","JavaScript","Java","Python（完整版）"],"a":0},"result":"<b>C / C++</b>（Arduino IDE）","why":"内存很小又有实时性要求，需要编译型的精简代码。在 ESP32 或 Raspberry Pi Pico 这类性能更强的板子上，也会使用 MicroPython。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -1048,7 +1048,7 @@ elif soha == "android":
 else:
     print("Python")
   </script>
-  <script type="application/json" class="testlar">[{"in":"veb","out":"JavaScript"},{"in":"ios","out":"Swift"},{"in":"oyin","out":"C#"},{"in":"ai","out":"Python"},{"in":"mikrokontroller","out":"C"},{"in":"android","out":"Kotlin"},{"in":"robot","out":"Python","nom":"noma’lum soha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"veb","out":"JavaScript"},{"in":"ios","out":"Swift"},{"in":"oyin","out":"C#"},{"in":"ai","out":"Python"},{"in":"mikrokontroller","out":"C"},{"in":"android","out":"Kotlin"},{"in":"robot","out":"Python","nom":"未知领域"}]</script>
   <script type="text/plain" class="yechim">
 soha = input()
 if soha == "veb":
@@ -1136,7 +1136,7 @@ D = b ** 2 - 4 * a * c
 print("D =", D)
 # D < 0, D == 0 va D > 0 holatlarini if / elif / else bilan yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"1\n-5\n6","out":"D = 1\nx1 = 3.0\nx2 = 2.0","nom":"ikki ildiz"},{"in":"1\n2\n1","out":"D = 0\nx = -1.0","nom":"bitta ildiz"},{"in":"1\n1\n5","out":"D = -19\nHaqiqiy ildiz yo‘q","nom":"ildiz yo‘q"},{"in":"2\n-4\n-6","out":"D = 64\nx1 = 3.0\nx2 = -1.0","nom":"a = 2"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1\n-5\n6","out":"D = 1\nx1 = 3.0\nx2 = 2.0","nom":"两个根"},{"in":"1\n2\n1","out":"D = 0\nx = -1.0","nom":"一个根"},{"in":"1\n1\n5","out":"D = -19\nHaqiqiy ildiz yo‘q","nom":"无实根"},{"in":"2\n-4\n-6","out":"D = 64\nx1 = 3.0\nx2 = -1.0","nom":"a = 2"}]</script>
     <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1160,7 +1160,7 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在流程图中，<code>S = S + i</code> 应写在哪种图形里？","o":["矩形","Parallelogramm","Romb","椭圆"],"a":0,"e":"这是计算（处理）——用矩形。"},
+  [{"q":"在流程图中，<code>S = S + i</code> 应写在哪种图形里？","o":["矩形","平行四边形","菱形","椭圆"],"a":0,"e":"这是计算（处理）——用矩形。"},
    {"q":"伪代码中的<code>KIRIT N</code> 在 Python 中怎么写（整数）？","o":["<code>n = int(input())</code>","<code>print(n)</code>","<code>input = n</code>","<code>n == input()</code>"],"a":0,"e":"input() 返回文本，int() 把它转换成整数。"},
    {"q":"求和与求积的累积变量分别从什么值开始？","o":["求和从 0 开始，求积从 1 开始","都从 0 开始","都从 1 开始","求和从 1 开始，求积从 0 开始"],"a":0,"e":"加 0 和乘以 1 都不会改变结果。"},
    {"q":"在循环 <code>for i in range(1, 4):</code> 中，i 取哪些值？","o":["1, 2, 3","1, 2, 3, 4","0, 1, 2, 3","4"],"a":0,"e":"range 的末端边界不包含在内。"},
@@ -1386,7 +1386,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1400,7 +1400,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1527,7 +1527,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

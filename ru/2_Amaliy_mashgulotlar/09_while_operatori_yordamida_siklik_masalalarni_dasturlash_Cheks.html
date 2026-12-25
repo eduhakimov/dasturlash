@@ -643,7 +643,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"while","d":"«Пока …». Пока условие остаётся True, снова и снова выполняет тело цикла. Условие проверяется заранее."},
-   {"t":"Условный цикл","d":"Число итераций заранее неизвестно, цикл управляется условием. В Python — while."},
+   {"t":"Цикл с условием","d":"Число итераций заранее неизвестно, цикл управляется условием. В Python — while."},
    {"t":"Бесконечный цикл (infinite loop)","d":"Цикл, условие которого никогда не становится False. Бывает из-за ошибки или намеренно (<code>while True</code>)."},
    {"t":"break","d":"Немедленно и полностью останавливает цикл и переходит к строке после цикла."},
    {"t":"continue","d":"Пропускает остаток текущей итерации и сразу переходит к следующей итерации (к проверке условия)."},
@@ -834,7 +834,7 @@ while i <= 10:
     s += i
 print(s)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"55","nom":"1..10 yig‘indisi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"55","nom":"сумма 1..10"}]</script>
   <script type="text/plain" class="yechim">
 i = 1
 s = 0
@@ -956,7 +956,7 @@ while True:
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026","out":"4"},{"in":"7","out":"1"},{"in":"0","out":"1","nom":"nol"},{"in":"1000000","out":"7"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026","out":"4"},{"in":"7","out":"1"},{"in":"0","out":"1","nom":"ноль"},{"in":"1000000","out":"7"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 k = 1
@@ -970,7 +970,7 @@ print(k)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12345","out":"54321"},{"in":"1230","out":"321","nom":"oxiri 0"},{"in":"9","out":"9"},{"in":"1001","out":"1001"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12345","out":"54321"},{"in":"1230","out":"321","nom":"конец 0"},{"in":"9","out":"9"},{"in":"1001","out":"1001"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 t = 0
@@ -984,7 +984,7 @@ print(t)
   <script type="text/plain" class="kod">
 x = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n-3\n12\n7\n0","out":"Soni: 4\nYig‘indi: 21\nEng katta: 12"},{"in":"0","out":"Ma’lumot yo‘q"},{"in":"-8\n-2\n-5\n0","out":"Soni: 3\nYig‘indi: -15\nEng katta: -2","nom":"faqat manfiylar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n-3\n12\n7\n0","out":"Soni: 4\nYig‘indi: 21\nEng katta: 12"},{"in":"0","out":"Ma’lumot yo‘q"},{"in":"-8\n-2\n-5\n0","out":"Soni: 3\nYig‘indi: -15\nEng katta: -2","nom":"только отрицательные"}]</script>
   <script type="text/plain" class="yechim">
 x = int(input())
 if x == 0:
@@ -1009,7 +1009,7 @@ else:
 parol = "python2026"
 urinish = 3
   </script>
-  <script type="application/json" class="testlar">[{"in":"admin\npython2026","out":"Xato parol. Qoldi: 2 urinish\nXush kelibsiz!"},{"in":"python2026","out":"Xush kelibsiz!","nom":"birinchi urinishda"},{"in":"a\nb\nc","out":"Xato parol. Qoldi: 2 urinish\nXato parol. Qoldi: 1 urinish\nAkkaunt bloklandi","nom":"3 ta xato"},{"in":"1\n2\npython2026","out":"Xato parol. Qoldi: 2 urinish\nXato parol. Qoldi: 1 urinish\nXush kelibsiz!","nom":"oxirgi urinishda"}]</script>
+  <script type="application/json" class="testlar">[{"in":"admin\npython2026","out":"Xato parol. Qoldi: 2 urinish\nXush kelibsiz!"},{"in":"python2026","out":"Xush kelibsiz!","nom":"с первой попытки"},{"in":"a\nb\nc","out":"Xato parol. Qoldi: 2 urinish\nXato parol. Qoldi: 1 urinish\nAkkaunt bloklandi","nom":"3 ошибки"},{"in":"1\n2\npython2026","out":"Xato parol. Qoldi: 2 urinish\nXato parol. Qoldi: 1 urinish\nXush kelibsiz!","nom":"с последней попытки"}]</script>
   <script type="text/plain" class="yechim">
 parol = "python2026"
 urinish = 3
@@ -1072,7 +1072,7 @@ soni = 0
 jami = 0
 rad = 0
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n4\n9\n3\n0\n5\n-1","out":"Hisoblandi: 4 ta\nO‘rtacha: 4.25\nRad etildi: 2 ta"},{"in":"-1","out":"Hisoblandi: 0 ta\nO‘rtacha: yo‘q\nRad etildi: 0 ta","nom":"bo‘sh"},{"in":"7\n8\n-1","out":"Hisoblandi: 0 ta\nO‘rtacha: yo‘q\nRad etildi: 2 ta","nom":"hammasi rad"},{"in":"2\n3\n-1","out":"Hisoblandi: 2 ta\nO‘rtacha: 2.50\nRad etildi: 0 ta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n4\n9\n3\n0\n5\n-1","out":"Hisoblandi: 4 ta\nO‘rtacha: 4.25\nRad etildi: 2 ta"},{"in":"-1","out":"Hisoblandi: 0 ta\nO‘rtacha: yo‘q\nRad etildi: 0 ta","nom":"пусто"},{"in":"7\n8\n-1","out":"Hisoblandi: 0 ta\nO‘rtacha: yo‘q\nRad etildi: 2 ta","nom":"все отклонены"},{"in":"2\n3\n-1","out":"Hisoblandi: 2 ta\nO‘rtacha: 2.50\nRad etildi: 0 ta"}]</script>
   <script type="text/plain" class="yechim">
 soni = 0
 jami = 0
@@ -1133,7 +1133,7 @@ while x != 0:
         s += x
 print(s)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n7\n10\n0","out":"14"},{"in":"0","out":"0"},{"in":"1\n3\n5\n0","out":"0"},{"in":"-2\n6\n0","out":"4","nom":"manfiy juft"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n7\n10\n0","out":"14"},{"in":"0","out":"0"},{"in":"1\n3\n5\n0","out":"0"},{"in":"-2\n6\n0","out":"4","nom":"отрицательное чётное"}]</script>
   <script type="text/plain" class="yechim">
 s = 0
 x = int(input())
@@ -1155,7 +1155,7 @@ print(s)
       <tr><td><code>2</code></td><td>на следующей строке считывается сумма; если сумма ≤ 0 — <code>Noto‘g‘ri summa</code> («Неверная сумма»), иначе она прибавляется к балансу и выводится <code>To‘ldirildi</code> («Пополнено»)</td></tr>
       <tr><td><code>3</code></td><td>в следующей строке считывается сумма; сумма ≤ 0 — <code>Noto‘g‘ri summa</code>; больше баланса — <code>Mablag‘ yetarli emas</code>; иначе она вычитается и выводится <code>Pulni oling</code></td></tr>
       <tr><td><code>0</code></td><td><code>Xayr!</code> («До свидания!») и программа завершается</td></tr>
-      <tr><td>другая</td><td><code>Noma’lum buyruq</code></td></tr>
+      <tr><td>другая</td><td><code>Неизвестная команда</code></td></tr>
     </tbody></table></div>
     <p><b>Подсказка:</b> при неверной сумме используйте <code>continue</code> — он возвращает к ожиданию следующей команды.</p>
     <div class="w-py" id="py-17" data-title="Банкомат" data-stdin="1\n3\n30000\n1\n0" data-rows="18">
@@ -1168,7 +1168,7 @@ while True:
         break
     # 1, 2, 3 va noma’lum buyruqlarni shu yerga yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"1\n3\n30000\n1\n0","out":"Balans: 100000\nPulni oling\nBalans: 70000\nXayr!"},{"in":"2\n50000\n3\n200000\n1\n0","out":"To‘ldirildi\nMablag‘ yetarli emas\nBalans: 150000\nXayr!"},{"in":"3\n-500\n2\n0\n5\n0","out":"Noto‘g‘ri summa\nNoto‘g‘ri summa\nNoma’lum buyruq\nXayr!","nom":"noto‘g‘ri kiritishlar"},{"in":"3\n100000\n1\n0","out":"Pulni oling\nBalans: 0\nXayr!","nom":"hammasini yechish"},{"in":"0","out":"Xayr!"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1\n3\n30000\n1\n0","out":"Balans: 100000\nPulni oling\nBalans: 70000\nXayr!"},{"in":"2\n50000\n3\n200000\n1\n0","out":"To‘ldirildi\nMablag‘ yetarli emas\nBalans: 150000\nXayr!"},{"in":"3\n-500\n2\n0\n5\n0","out":"Noto‘g‘ri summa\nNoto‘g‘ri summa\nNoma’lum buyruq\nXayr!","nom":"неверные вводы"},{"in":"3\n100000\n1\n0","out":"Pulni oling\nBalans: 0\nXayr!","nom":"снять всё"},{"in":"0","out":"Xayr!"}]</script>
     <script type="text/plain" class="yechim">
 balans = 100000
 while True:
@@ -1200,7 +1200,7 @@ while True:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"<code>i = 5</code>; <code>while i &gt; 0: i -= 2</code>. Сколько раз выполнится цикл?","o":["3","2","5","Cheksiz"],"a":0,"e":"i: 5 → 3 → 1 → −1. После трёх итераций условие False."},
+  [{"q":"<code>i = 5</code>; <code>while i &gt; 0: i -= 2</code>. Сколько раз выполнится цикл?","o":["3","2","5","Бесконечно"],"a":0,"e":"i: 5 → 3 → 1 → −1. После трёх итераций условие False."},
    {"q":"Что делает <code>break</code>?","o":["Полностью останавливает цикл","Пропускает текущую итерацию","Останавливает программу","Заново проверяет условие"],"a":0,"e":"break — выход из цикла; continue — переход к следующей итерации."},
    {"q":"Каков результат <code>for i in range(5): if i == 2: continue</code> / <code>print(i, end=\"\")</code>?","o":["0134","01","234","01234"],"a":0,"e":"Пропускается только i = 2."},
    {"q":"Какой цикл бесконечный?","o":["<code>x = 1</code>; <code>while x != 8: x += 2</code>","<code>x = 0</code>; <code>while x &lt; 8: x += 2</code>","<code>x = 10</code>; <code>while x &gt; 0: x //= 2</code>","<code>x = 2</code>; <code>while x != 8: x += 2</code>"],"a":0,"e":"1, 3, 5, 7, 9, … — нечётные числа, никогда не равны 8."},
@@ -1576,7 +1576,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

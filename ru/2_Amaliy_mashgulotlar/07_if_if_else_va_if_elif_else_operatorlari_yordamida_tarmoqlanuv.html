@@ -793,10 +793,10 @@ else:
 
   <h3>Пробные работы: сначала предсказание, потом проверка</h3>
   <div class="w-trials" data-title="Назовите результат заранее"><script type="application/json">
-  [{"t":"Приоритет логических операторов","task":"<pre class=\"code\">a, b = 5, 0\nif a &gt; 3 or b &gt; 3 and b != 0:\n    print(\"Ha\")\nelse:\n    print(\"Yo‘q\")</pre>","predict":{"q":"Что будет выведено?","o":["Ha","Yo‘q","Ошибка","Ничего"],"a":0},"result":"<code>Ha</code>","why":"Приоритет <code>and</code> выше, чем у <code>or</code>: <code>a &gt; 3 or (b &gt; 3 and b != 0)</code> → <code>True or False</code> → True.","more":"Сомневаетесь — ставьте скобки: код станет и понятнее."},
-   {"t":"Сравнение строк","task":"<pre class=\"code\">javob = \"Ha\"\nif javob == \"ha\":\n    print(\"Qabul\")\nelse:\n    print(\"Rad\")</pre>","predict":{"q":"Результат?","o":["Qabul","Rad","Ошибка","Ha"],"a":1},"result":"<code>Rad</code>","why":"Сравнение строк чувствительно к регистру: <code>\"Ha\" != \"ha\"</code>.","more":"Решение: <code>javob.lower() == \"ha\"</code> — привести введённый текст к нижнему регистру и сравнить."},
+  [{"t":"Приоритет логических операторов","task":"<pre class=\"code\">a, b = 5, 0\nif a &gt; 3 or b &gt; 3 and b != 0:\n    print(\"Ha\")\nelse:\n    print(\"Yo‘q\")</pre>","predict":{"q":"Что будет выведено?","o":["Ha","Нет","Ошибка","Ничего"],"a":0},"result":"<code>Ha</code>","why":"Приоритет <code>and</code> выше, чем у <code>or</code>: <code>a &gt; 3 or (b &gt; 3 and b != 0)</code> → <code>True or False</code> → True.","more":"Сомневаетесь — ставьте скобки: код станет и понятнее."},
+   {"t":"Сравнение строк","task":"<pre class=\"code\">javob = \"Ha\"\nif javob == \"ha\":\n    print(\"Qabul\")\nelse:\n    print(\"Rad\")</pre>","predict":{"q":"Результат?","o":["Приёмочное","Отказ","Ошибка","Ha"],"a":1},"result":"<code>Rad</code>","why":"Сравнение строк чувствительно к регистру: <code>\"Ha\" != \"ha\"</code>.","more":"Решение: <code>javob.lower() == \"ha\"</code> — сравнивать, переведя введённый текст в нижний регистр."},
    {"t":"Вложенный if и else","task":"<pre class=\"code\">x = 7\nif x &gt; 0:\n    if x % 2 == 0:\n        print(\"musbat juft\")\nelse:\n    print(\"musbat emas\")</pre>","predict":{"q":"Что будет выведено?","o":["musbat juft","musbat emas","Ничего","Ошибка"],"a":2},"result":"<i>ничего не выводится</i>","why":"<code>else</code> относится к внешнему <code>if</code> (отступ одинаковый). x &gt; 0 — True, внутреннее условие False, а у внутреннего if нет else.","more":"К какому if относится else, определяет только отступ."},
-   {"t":"Сравнение строки с числом","task":"<pre class=\"code\">yosh = input()   # введено 20\nif yosh &gt;= 18:\n    print(\"Katta\")</pre>","predict":{"q":"Что произойдёт?","o":["Katta","Ничего","TypeError","20"],"a":2},"result":"<b>TypeError</b>: '&gt;=' not supported between instances of 'str' and 'int'","why":"<code>input()</code> возвращает строку; строку нельзя сравнивать с числом через &lt;, &gt;.","more":"<code>yosh = int(input())</code>."}]
+   {"t":"Сравнение строки с числом","task":"<pre class=\"code\">yosh = input()   # введено 20\nif yosh &gt;= 18:\n    print(\"Katta\")</pre>","predict":{"q":"Что произойдёт?","o":["Большое","Ничего","TypeError","20"],"a":2},"result":"<b>TypeError</b>: '&gt;=' not supported between instances of 'str' and 'int'","why":"<code>input()</code> возвращает строку; строку нельзя сравнивать с числом через &lt;, &gt;.","more":"<code>yosh = int(input())</code>."}]
   </script></div>
 </section>
 
@@ -809,7 +809,7 @@ else:
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n27","out":"Katta: 27","nom":"b katta"},{"in":"40\n-3","out":"Katta: 40","nom":"a katta"},{"in":"5\n5","out":"Teng","nom":"teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n27","out":"Katta: 27","nom":"b больше"},{"in":"40\n-3","out":"Katta: 40","nom":"a больше"},{"in":"5\n5","out":"Teng","nom":"teng"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -826,7 +826,7 @@ else:
 jami = int(input())
 qoldirgan = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"60\n15","out":"Ruxsat berildi","nom":"aynan 25%"},{"in":"60\n16","out":"Ruxsat yo‘q","nom":"25% dan ko‘p"},{"in":"40\n0","out":"Ruxsat berildi","nom":"qoldirmagan"},{"in":"80\n30","out":"Ruxsat yo‘q","nom":"37.5%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"60\n15","out":"Ruxsat berildi","nom":"ровно 25%"},{"in":"60\n16","out":"Ruxsat yo‘q","nom":"больше 25%"},{"in":"40\n0","out":"Ruxsat berildi","nom":"qoldirmagan"},{"in":"80\n30","out":"Ruxsat yo‘q","nom":"37.5%"}]</script>
   <script type="text/plain" class="yechim">
 jami = int(input())
 qoldirgan = int(input())
@@ -925,7 +925,7 @@ soat = int(input())
 daqiqa = int(input())
 # maslahat: f"{daqiqa:02d}" — 5 ni 05 qilib chiqaradi
   </script>
-  <script type="application/json" class="testlar">[{"in":"13\n5","out":"1:05 PM"},{"in":"0\n0","out":"12:00 AM","nom":"yarim tun"},{"in":"12\n30","out":"12:30 PM","nom":"tush"},{"in":"9\n45","out":"9:45 AM"},{"in":"23\n59","out":"11:59 PM"},{"in":"11\n7","out":"11:07 AM"}]</script>
+  <script type="application/json" class="testlar">[{"in":"13\n5","out":"1:05 PM"},{"in":"0\n0","out":"12:00 AM","nom":"полночь"},{"in":"12\n30","out":"12:30 PM","nom":"полдень"},{"in":"9\n45","out":"9:45 AM"},{"in":"23\n59","out":"11:59 PM"},{"in":"11\n7","out":"11:07 AM"}]</script>
   <script type="text/plain" class="yechim">
 soat = int(input())
 daqiqa = int(input())
@@ -960,7 +960,7 @@ if t =< 28:
 else
     print("Shamollatish yoqildi")
   </script>
-  <script type="application/json" class="testlar">[{"in":"30","out":"Shamollatish yoqildi"},{"in":"10","out":"Isitish yoqildi","nom":"10 (faqat bitta xabar!)"},{"in":"15","out":"Me’yor","nom":"chegara 15"},{"in":"28","out":"Me’yor","nom":"chegara 28"},{"in":"29","out":"Shamollatish yoqildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30","out":"Shamollatish yoqildi"},{"in":"10","out":"Isitish yoqildi","nom":"10 (только одно сообщение!)"},{"in":"15","out":"Me’yor","nom":"граница 15"},{"in":"28","out":"Me’yor","nom":"граница 28"},{"in":"29","out":"Shamollatish yoqildi"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input())
 if t < 15:
@@ -984,7 +984,7 @@ a = input().lower()
 b = input().lower()
 # hakam mantiqini yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"tosh\nqaychi","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\ntosh","out":"2-o‘yinchi g‘olib"},{"in":"qog‘oz\ntosh","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\nqog‘oz","out":"1-o‘yinchi g‘olib"},{"in":"qog‘oz\nqaychi","out":"2-o‘yinchi g‘olib"},{"in":"tosh\nTosh","out":"Durang","nom":"katta harf bilan durang"},{"in":"tosh\nqalam","out":"Noto‘g‘ri yurish"},{"in":"suv\nsuv","out":"Noto‘g‘ri yurish","nom":"ikkalasi noto‘g‘ri (durang emas!)"}]</script>
+    <script type="application/json" class="testlar">[{"in":"tosh\nqaychi","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\ntosh","out":"2-o‘yinchi g‘olib"},{"in":"qog‘oz\ntosh","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\nqog‘oz","out":"1-o‘yinchi g‘olib"},{"in":"qog‘oz\nqaychi","out":"2-o‘yinchi g‘olib"},{"in":"tosh\nTosh","out":"Durang","nom":"ничья с заглавной буквой"},{"in":"tosh\nqalam","out":"Noto‘g‘ri yurish"},{"in":"suv\nsuv","out":"Noto‘g‘ri yurish","nom":"оба неверны (это не ничья!)"}]</script>
     <script type="text/plain" class="yechim">
 a = input().lower()
 b = input().lower()
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

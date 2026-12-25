@@ -756,7 +756,7 @@ b = int(input())
 c = int(input())
 print(eng_katta(a, b, c))
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n19\n12","out":"19","nom":"o‘rtadagi katta"},{"in":"30\n2\n5","out":"30","nom":"birinchisi katta"},{"in":"-4\n-9\n-1","out":"-1","nom":"manfiy sonlar"},{"in":"8\n8\n8","out":"8","nom":"hammasi teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n19\n12","out":"19","nom":"the largest is in the middle"},{"in":"30\n2\n5","out":"30","nom":"the first is the largest"},{"in":"-4\n-9\n-1","out":"-1","nom":"negative numbers"},{"in":"8\n8\n8","out":"8","nom":"all equal"}]</script>
   <script type="text/plain" class="yechim">
 def eng_katta(a, b, c):
     katta = a
@@ -783,7 +783,7 @@ if tub_mi(n):
 else:
     print("tub emas")
   </script>
-  <script type="application/json" class="testlar">[{"in":"17","out":"tub"},{"in":"21","out":"tub emas"},{"in":"2","out":"tub","nom":"eng kichik tub"},{"in":"1","out":"tub emas","nom":"1 tub emas"},{"in":"97","out":"tub"},{"in":"49","out":"tub emas","nom":"7×7"}]</script>
+  <script type="application/json" class="testlar">[{"in":"17","out":"tub"},{"in":"21","out":"tub emas"},{"in":"2","out":"tub","nom":"smallest prime"},{"in":"1","out":"tub emas","nom":"1 is not prime"},{"in":"97","out":"tub"},{"in":"49","out":"tub emas","nom":"7×7"}]</script>
   <script type="text/plain" class="yechim">
 def tub_mi(n):
     if n < 2:
@@ -810,7 +810,7 @@ def kabisami(yil):
 yil = int(input())
 # shu yerga chiqarish kodini yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"2028","out":"2028 — kabisa yili"},{"in":"2026","out":"2026 — oddiy yil"},{"in":"1900","out":"1900 — oddiy yil","nom":"100 ga bo‘linadi"},{"in":"2000","out":"2000 — kabisa yili","nom":"400 ga bo‘linadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2028","out":"2028 — kabisa yili"},{"in":"2026","out":"2026 — oddiy yil"},{"in":"1900","out":"1900 — oddiy yil","nom":"divisible by 100"},{"in":"2000","out":"2000 — kabisa yili","nom":"divisible by 400"}]</script>
   <script type="text/plain" class="yechim">
 def kabisami(yil):
     return (yil % 4 == 0 and yil % 100 != 0) or yil % 400 == 0
@@ -869,7 +869,7 @@ print(divmod(135, 60))
   <div class="w-trials" data-title="Test cases: arguments and return"><script type="application/json">
   [{"t":"Two values for one parameter","task":"<pre class=\"code\">def f(a, b):\n    return a - b\n\nprint(f(10, a=3))</pre>","predict":{"q":"What will be printed?","o":["-7","7","TypeError: got multiple values for argument 'a'","13"],"a":2},"result":"<b>TypeError</b>: f() got multiple values for argument 'a'","why":"10 went to <code>a</code> as a positional argument, then <code>a=3</code> is given to <code>a</code> again. Each parameter gets only one value."},
    {"t":"Unpacking a tuple incorrectly","task":"<pre class=\"code\">def mm(r):\n    return min(r), max(r)\n\na, b, c = mm([4, 8, 1])</pre>","predict":{"q":"What will happen?","o":["a=1, b=8, c=None","ValueError: not enough values to unpack","a=4, b=8, c=1","Nothing"],"a":1},"result":"<b>ValueError</b>: not enough values to unpack (expected 3, got 2)","why":"The function returns 2 values — there must be exactly 2 variables on the left side too."},
-   {"t":"return forgotten in a condition","task":"<pre class=\"code\">def belgi(n):\n    if n > 0:\n        return \"musbat\"\n    elif n < 0:\n        return \"manfiy\"\n\nprint(belgi(0))</pre>","predict":{"q":"What will be printed?","o":["nol","musbat","None","Error"],"a":2},"result":"<code>None</code>","why":"When n = 0 no <code>return</code> was executed — the function reached its end and returned <code>None</code>. Check that every branch returns something!","more":"Fix: add <code>return \"nol\"</code> at the end."}]
+   {"t":"return forgotten in a condition","task":"<pre class=\"code\">def belgi(n):\n    if n > 0:\n        return \"musbat\"\n    elif n < 0:\n        return \"manfiy\"\n\nprint(belgi(0))</pre>","predict":{"q":"What will be printed?","o":["zero","musbat","None","Error"],"a":2},"result":"<code>None</code>","why":"When n = 0 no <code>return</code> was executed — the function reached its end and returned <code>None</code>. Check that every branch returns something!","more":"Fix: add <code>return \"nol\"</code> at the end."}]
   </script></div>
   <div class="w-py" id="py-8" data-title="Lab 2" data-rows="6">
   <script type="text/plain" class="kod">
@@ -892,7 +892,7 @@ narx = int(input())
 kod = input()
 # promokodga qarab funksiyani chaqiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"200000\nUZUM20","out":"To‘lov: 160000 so‘m","nom":"UZUM20"},{"in":"85000\nTALABA","out":"To‘lov: 76500 so‘m","nom":"TALABA"},{"in":"50000\nXYZ","out":"To‘lov: 50000 so‘m","nom":"noma’lum kod"},{"in":"99999\nUZUM20","out":"To‘lov: 79999 so‘m","nom":"butun qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200000\nUZUM20","out":"To‘lov: 160000 so‘m","nom":"UZUM20"},{"in":"85000\nTALABA","out":"To‘lov: 76500 so‘m","nom":"TALABA"},{"in":"50000\nXYZ","out":"To‘lov: 50000 so‘m","nom":"unknown code"},{"in":"99999\nUZUM20","out":"To‘lov: 79999 so‘m","nom":"integer part"}]</script>
   <script type="text/plain" class="yechim">
 def narx_hisobla(narx, foiz=0):
     return narx * (100 - foiz) // 100
@@ -940,7 +940,7 @@ def gpa(ballar):
 ballar = list(map(int, input().split()))
 print(f"GPA: {gpa(ballar):.2f}")
   </script>
-  <script type="application/json" class="testlar">[{"in":"91 74 88 60","out":"GPA: 4.25"},{"in":"100 95 87","out":"GPA: 5.00","nom":"a’lochi"},{"in":"50 56 70 71","out":"GPA: 3.00","nom":"chegaralar"},{"in":"40","out":"GPA: 2.00","nom":"bitta fan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"91 74 88 60","out":"GPA: 4.25"},{"in":"100 95 87","out":"GPA: 5.00","nom":"top student"},{"in":"50 56 70 71","out":"GPA: 3.00","nom":"boundaries"},{"in":"40","out":"GPA: 2.00","nom":"one subject"}]</script>
   <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
@@ -971,7 +971,7 @@ qism = int(input())
 d = input()
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n-","out":"Marafon: 7 soat 30 daqiqa","nom":"standart 45 daqiqa"},{"in":"8\n52","out":"Marafon: 6 soat 56 daqiqa"},{"in":"3\n20","out":"Marafon: 1 soat 0 daqiqa"},{"in":"1\n-","out":"Marafon: 0 soat 45 daqiqa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n-","out":"Marafon: 7 soat 30 daqiqa","nom":"standard 45 minutes"},{"in":"8\n52","out":"Marafon: 6 soat 56 daqiqa"},{"in":"3\n20","out":"Marafon: 1 soat 0 daqiqa"},{"in":"1\n-","out":"Marafon: 0 soat 45 daqiqa"}]</script>
   <script type="text/plain" class="yechim">
 def jami_vaqt(qism, daqiqa=45):
     return qism * daqiqa
@@ -1012,7 +1012,7 @@ def juft_yigindi(sonlar):
 sonlar = list(map(int, input().split()))
 print("Juftlar yig‘indisi: " + juft_yigindi(sonlar))
   </script>
-  <script type="application/json" class="testlar">[{"in":"1 2 3 4 5 6","out":"Juftlar yig‘indisi: 12"},{"in":"7 9 11","out":"Juftlar yig‘indisi: 0","nom":"juft yo‘q"},{"in":"10 -4 3","out":"Juftlar yig‘indisi: 6","nom":"manfiy juft"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1 2 3 4 5 6","out":"Juftlar yig‘indisi: 12"},{"in":"7 9 11","out":"Juftlar yig‘indisi: 0","nom":"no even numbers"},{"in":"10 -4 3","out":"Juftlar yig‘indisi: 6","nom":"negative even"}]</script>
   <script type="text/plain" class="yechim">
 def juft_yigindi(sonlar):
     jami = 0
@@ -1055,7 +1055,7 @@ for _ in range(n):
     talabalar.append((ism, int(ball)))
 # hisobotni chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"namuna"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"teng ballar"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"bitta talaba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"example"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"equal scores"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"one student"}]</script>
     <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
@@ -1127,7 +1127,7 @@ print(f"Eng yaxshi: {ism} ({ball})")
   <h2>Independent work</h2>
   <p>The independent study topic (the functions block): <b>«Function parameters and arguments: positional, keyword, default-value. Returning several values from a function»</b>. Each option must have at least 3 functions, one of which has a parameter with a default value and one of which returns a tuple.</p>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Quadratic equation: <code>diskriminant(a, b, c)</code>, <code>ildizlar(a, b, c)</code> (both roots in a tuple, or «no roots»), print the result.","Bank deposit: <code>omonat(summa, yil, foiz=18)</code> must return the final amount with compound interest, and <code>foyda(…)</code> the net income.","Triangle: <code>mavjudmi(a, b, c)</code> [does it exist], <code>turi(a, b, c)</code> (equilateral/isosceles/scalene), <code>geron(a, b, c)</code> the area (Heron's formula).","Currency exchange: <code>sotib_olish(summa, kurs, komissiya=1)</code> [buying] and <code>sotish(…)</code> [selling]; calculate the profit/loss from the rate difference.","Car dealership: <code>kredit(narx, boshlangich=30, oy=36)</code> must return the monthly payment and the total payment in a tuple.","Student rating: <code>orta(ballar)</code> [average], <code>daraja(orta)</code> (excellent/good/satisfactory), <code>min_max(ballar)</code>.","Smart home: <code>sarf(vatt, soat, kun=30)</code> kWh, <code>tolov(kvt, tarif=1000)</code> [payment]; a table for 5 devices.","Fitness: <code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code> (running 10, cycling 8, walking 4 kcal/kg/hour) and the weekly total.","Digits: <code>raqamlar(n)</code> must return the number of digits and their sum in a tuple, and <code>palindrommi(n)</code> a bool.","Time: <code>sekund_format(s)</code> must return the tuple (hours, minutes, seconds), and <code>chiroyli(s, ajratuvchi=\":\")</code> the string «01:05:09».","Shop warehouse: <code>qoldiq(kirim, chiqim)</code> [balance], <code>ogohlantirish(qoldiq, chegara=10)</code> [warning] a bool, a report for 5 products.","Road: <code>vaqt(masofa, tezlik=60)</code> must return the tuple (hours, minutes), and <code>yoqilgi(masofa, sarf=8)</code> the litres of fuel; calculate for Andijan–Tashkent (≈ 340 km)."]
+  ["Quadratic equation: <code>diskriminant(a, b, c)</code>, <code>ildizlar(a, b, c)</code> (both roots in a tuple, or «no roots»), print the result.","Bank deposit: <code>omonat(summa, yil, foiz=18)</code> must return the final amount with compound interest, and <code>foyda(…)</code> the net income.","Triangle: <code>mavjudmi(a, b, c)</code> [does it exist], <code>turi(a, b, c)</code> (equilateral/isosceles/scalene), <code>geron(a, b, c)</code> the area (Heron's formula).","Currency exchange: <code>sotib_olish(summa, kurs, komissiya=1)</code> [buying] and <code>sotish(…)</code> [selling]; calculate the profit/loss from the rate difference.","Car dealership: <code>kredit(narx, boshlangich=30, oy=36)</code> must return the monthly payment and the total payment in a tuple.","Student rating: <code>orta(ballar)</code> [average], <code>daraja(orta)</code> (excellent/good/satisfactory), <code>min_max(ballar)</code>.","Smart home: <code>sarf(vatt, soat, kun=30)</code> kWh, <code>tolov(kvt, tarif=1000)</code> [payment]; a table for 5 devices.","Fitness: <code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code> (running 10, cycling 8, walking 4 kcal/kg/hour) and the weekly total.","Digits: <code>raqamlar(n)</code> must return the number of digits and their sum in a tuple, and <code>palindrommi(n)</code> a bool.","Time: <code>sekund_format(s)</code> should return the tuple (hours, minutes, seconds), and <code>chiroyli(s, ajratuvchi=\":\")</code> should return the string “01:05:09”.","Shop warehouse: <code>qoldiq(kirim, chiqim)</code> [balance], <code>ogohlantirish(qoldiq, chegara=10)</code> [warning] a bool, a report for 5 products.","Road: <code>vaqt(masofa, tezlik=60)</code> must return the tuple (hours, minutes), and <code>yoqilgi(masofa, sarf=8)</code> the litres of fuel; calculate for Andijan–Tashkent (≈ 340 km)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1465,7 +1465,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

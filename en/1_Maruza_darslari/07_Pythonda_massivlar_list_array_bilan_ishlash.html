@@ -646,12 +646,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Array","d":"A collection of values stored in order under one name. Each value has its own sequence number."},
    {"t":"List","d":"Python’s main array type: <code>[12, 7, 30]</code>. It is ordered, mutable and can store values of different types."},
    {"t":"Element","d":"A single value inside a list. <code>[\"olma\", \"nok\"]</code> has 2 elements."},
-   {"t":"Index","d":"An element’s sequence number. In Python it starts <b>from 0</b>: the first element is <code>a[0]</code>."},
+   {"t":"Index","d":"The position number of an element. In Python it starts <b>from 0</b>: the first element is <code>a[0]</code>."},
    {"t":"Negative index","d":"Counting from the end: <code>a[-1]</code> is the last element, <code>a[-2]</code> is the second from the end."},
    {"t":"Slice","d":"A part of a list: <code>a[1:4]</code> — the elements at indexes 1, 2, 3 (4 is not included)."},
    {"t":"Method","d":"A function “attached” to an object, called with a dot: <code>a.append(5)</code>, <code>a.sort()</code>."},
    {"t":"Mutable","d":"A type whose contents can be changed after it is created. A list is mutable, a str is immutable."},
-   {"t":"array moduli","d":"A module from the standard library: an array that compactly stores numbers of <b>the same type</b> only."},
+   {"t":"array module","d":"A module from the standard library: an array that compactly stores numbers of <b>the same type</b> only."},
    {"t":"NumPy (ndarray)","d":"A library for scientific computing. Operations on its arrays are applied to the whole array at once: <code>a * 2</code>."}
   ]
   </script></div>
@@ -997,7 +997,7 @@ print(a, b, c)
 
   <div class="w-quiz" data-title="Check the methods"><script type="application/json">
   [{"q":"<code>a = [5, 8]</code>; <code>a.insert(1, 3)</code>. Now a = ?","o":["[5, 3, 8]","[3, 5, 8]","[5, 8, 3]","[5, 1, 3, 8]"],"a":0,"e":"insert(1, 3) puts 3 at index 1, and the rest shift to the right."},
-   {"q":"<code>a = [4, 7, 4, 9]</code>; <code>a.remove(4)</code>. Now a = ?","o":["[7, 4, 9]","[7, 9]","[4, 7, 9]","[4, 7, 4]"],"a":0,"e":"remove deletes only the <b>first</b> value it finds."},
+   {"q":"<code>a = [4, 7, 4, 9]</code>; <code>a.remove(4)</code>. Now a = ?","o":["[7, 4, 9]","[7, 9]","[4, 7, 9]","[4, 7, 4]"],"a":0,"e":"remove deletes only the <b>first</b> occurrence of the value."},
    {"q":"<code>a = [10, 20, 30]</code>; <code>x = a.pop(0)</code>. What are x and a equal to?","o":["x = 10, a = [20, 30]","x = 30, a = [10, 20]","x = 0, a = [10, 20, 30]","x = [10], a = [20, 30]"],"a":0,"e":"pop(i) deletes the element at index i and returns it."},
    {"q":"<code>a = [3, 1, 2]</code>; <code>b = sorted(a)</code>. What is a equal to?","o":["[3, 1, 2]","[1, 2, 3]","None","[]"],"a":0,"e":"sorted() returns a new list; the original list does not change."}]
   </script></div>
@@ -1125,7 +1125,7 @@ print(jurnal.reshape(2, 6))
 
   <div class="w-trials" data-title="Predict: list or NumPy?"><script type="application/json">
   [{"t":"Adding lists","task":"<p>Write: <code>print([1, 2] + [10, 20])</code></p>","predict":{"q":"What will be printed?","o":["[11, 22]","[1, 2, 10, 20]","Error","[1, 2, [10, 20]]"],"a":1},"result":"<code>[1, 2, 10, 20]</code>","why":"For lists, <code>+</code> is joining (concatenation)."},
-   {"t":"Adding with NumPy","task":"<p>Write: <code>import numpy as np</code>, then <code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"What will be printed?","o":["[11 22]","[1 2 10 20]","Error","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"NumPy arrays are added element by element; there is no comma when printed."},
+   {"t":"Adding with NumPy","task":"<p>Type: <code>import numpy as np</code>, then <code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"What will be printed?","o":["[11 22]","[1 2 10 20]","Error","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"NumPy arrays are added element by element; there is no comma when printed."},
    {"t":"shape","task":"<p>Write: <code>print(np.array([[1, 2, 3], [4, 5, 6]]).shape)</code></p>","predict":{"q":"The result?","o":["(3, 2)","(2, 3)","6","(2,)"],"a":1},"result":"<code>(2, 3)</code>","why":"2 rows, each with 3 columns: (rows, columns)."}]
   </script></div>
   <div class="w-py" id="py-8" data-title="Lab" data-desc="Run the tests above here." data-rows="6">
@@ -1154,7 +1154,7 @@ ballar.append(input())
 ballar = ballar.sort()
 print("Eng yuqori:", ballar[len(ballar)])
   </script>
-  <script type="application/json" class="testlar">[{"in":"85 92 78\n99","out":"Eng yuqori: 99","nom":"85 92 78 + 99"},{"in":"100 95 60\n70","out":"Eng yuqori: 100","nom":"100 bor (satr saralash tuzog‘i)"},{"in":"5\n3","out":"Eng yuqori: 5","nom":"bitta ball + 3"}]</script>
+  <script type="application/json" class="testlar">[{"in":"85 92 78\n99","out":"Eng yuqori: 99","nom":"85 92 78 + 99"},{"in":"100 95 60\n70","out":"Eng yuqori: 100","nom":"contains 100 (string sorting trap)"},{"in":"5\n3","out":"Eng yuqori: 5","nom":"one score + 3"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 ballar.append(int(input()))
@@ -1198,7 +1198,7 @@ print("Eng yuqori:", ballar[-1])
 qadamlar = list(map(int, input().split()))
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"8000 12000 6500 9000 15000 4000 11000","out":"Jami: 65500\nEng ko‘p: 15000","nom":"oddiy hafta"},{"in":"1000 1000 1000 1000 1000 1000 1000","out":"Jami: 7000\nEng ko‘p: 1000","nom":"bir xil kunlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8000 12000 6500 9000 15000 4000 11000","out":"Jami: 65500\nEng ko‘p: 15000","nom":"ordinary week"},{"in":"1000 1000 1000 1000 1000 1000 1000","out":"Jami: 7000\nEng ko‘p: 1000","nom":"identical days"}]</script>
   <script type="text/plain" class="yechim">
 qadamlar = list(map(int, input().split()))
 print("Jami:", sum(qadamlar))
@@ -1209,7 +1209,7 @@ print("Eng ko‘p:", max(qadamlar))
   <script type="text/plain" class="kod">
 navbat = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Malika Jasur Dilnoza","out":"Birinchi: Aziz\nOxirgi: Dilnoza\nJami: 4","nom":"4 kishi"},{"in":"Sardor","out":"Birinchi: Sardor\nOxirgi: Sardor\nJami: 1","nom":"1 kishi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Malika Jasur Dilnoza","out":"Birinchi: Aziz\nOxirgi: Dilnoza\nJami: 4","nom":"4 people"},{"in":"Sardor","out":"Birinchi: Sardor\nOxirgi: Sardor\nJami: 1","nom":"1 person"}]</script>
   <script type="text/plain" class="yechim">
 navbat = input().split()
 print("Birinchi:", navbat[0])
@@ -1221,7 +1221,7 @@ print("Jami:", len(navbat))
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10 20 30 40 50","out":"[10, 20, 30]\n[50, 40, 30, 20, 10]\n[10, 30, 50]","nom":"5 ta son"},{"in":"7 8 9","out":"[7, 8, 9]\n[9, 8, 7]\n[7, 9]","nom":"3 ta son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10 20 30 40 50","out":"[10, 20, 30]\n[50, 40, 30, 20, 10]\n[10, 30, 50]","nom":"5 numbers"},{"in":"7 8 9","out":"[7, 8, 9]\n[9, 8, 7]\n[7, 9]","nom":"3 numbers"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 print(a[:3])
@@ -1235,7 +1235,7 @@ playlist = input().split()
 yangi = input()
 ochir = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Ummon Konsta Yulduz\nLola\nKonsta","out":"['Lola', 'Ummon', 'Yulduz']","nom":"o‘chiriladigan bor"},{"in":"Ummon Yulduz\nAli\nSevara","out":"['Ali', 'Ummon', 'Yulduz']","nom":"o‘chiriladigan yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Ummon Konsta Yulduz\nLola\nKonsta","out":"['Lola', 'Ummon', 'Yulduz']","nom":"there is something to delete"},{"in":"Ummon Yulduz\nAli\nSevara","out":"['Ali', 'Ummon', 'Yulduz']","nom":"nothing to delete"}]</script>
   <script type="text/plain" class="yechim">
 playlist = input().split()
 yangi = input()
@@ -1628,7 +1628,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

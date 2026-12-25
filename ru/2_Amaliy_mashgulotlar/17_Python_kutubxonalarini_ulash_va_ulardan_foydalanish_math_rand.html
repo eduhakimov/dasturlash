@@ -723,7 +723,7 @@ print("4 kishilik guruhlar:", ceil(n / 4))
 
   <div class="w-trials" data-title="Проверочные задания: работа с модулями"><script type="application/json">
   [{"t":"Граница randint","task":"<pre class=\"code\">import random\nprint(sorted({random.randint(1, 3) for _ in range(1000)}))</pre>","predict":{"q":"Какое множество будет выведено?","o":["[1, 2]","[1, 2, 3]","[0, 1, 2]","Каждый раз по-разному"],"a":1},"result":"<code>[1, 2, 3]</code>","why":"В <code>randint(a, b)</code> <b>b включается</b> — в отличие от range()! За 1000 попыток все три значения обязательно выпадут."},
-   {"t":"Что возвращает shuffle?","task":"<pre class=\"code\">import random\nr = [1, 2, 3]\nnatija = random.shuffle(r)\nprint(natija)</pre>","predict":{"q":"Что будет выведено?","o":["Перемешанный список","None","[1, 2, 3]","Ошибка"],"a":1},"result":"<code>None</code>","why":"<code>shuffle</code> меняет список <b>на месте</b> и ничего не возвращает (как и <code>sort()</code>). Результат берите из самого <code>r</code>."},
+   {"t":"Что возвращает shuffle?","task":"<pre class=\"code\">import random\nr = [1, 2, 3]\nnatija = random.shuffle(r)\nprint(natija)</pre>","predict":{"q":"Что будет выведено?","o":["Перемешанный список","None","[1, 2, 3]","Ошибка"],"a":1},"result":"<code>None</code>","why":"<code>shuffle</code> изменяет список <b>на месте</b> и ничего не возвращает (как и <code>sort()</code>). Берите результат из самого <code>r</code>."},
    {"t":"Разность дат","task":"<pre class=\"code\">from datetime import date\nfarq = date(2027, 1, 1) - date(2026, 11, 28)\nprint(farq)\nprint(farq.days)</pre>","predict":{"q":"Что будет выведено во второй строке?","o":["34","35","1 месяц 4 дня","Ошибка"],"a":0},"result":"<code>34 days, 0:00:00</code><br><code>34</code>","why":"Разность дат — объект <code>timedelta</code>. Чистое число дней — в его свойстве <code>.days</code>. В ноябре 30 дней: 2 + 31 + 1 = 34."},
    {"t":"Целочисленное деление или ceil?","task":"<pre class=\"code\">import math\nprint(17 // 4, math.ceil(17 / 4))</pre>","predict":{"q":"Результат?","o":["4 4","4 5","5 5","4.25 5"],"a":1},"result":"<code>4 5</code>","why":"Чтобы рассадить 17 человек в такси по 4, нужно 5 такси — тут верно <code>ceil</code>, а <code>//</code> даст на одно меньше."}]
   </script></div>
@@ -743,7 +743,7 @@ b = float(input())
 c = float(input())
 # p = (a + b + c) / 2;  S = √(p(p−a)(p−b)(p−c))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Yuza: 6.0"},{"in":"2\n2\n3","out":"Yuza: 1.98"},{"in":"1\n2\n3","out":"Uchburchak mavjud emas","nom":"cho‘zilgan (1+2=3)"},{"in":"10\n1\n1","out":"Uchburchak mavjud emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Yuza: 6.0"},{"in":"2\n2\n3","out":"Yuza: 1.98"},{"in":"1\n2\n3","out":"Uchburchak mavjud emas","nom":"вырожденный (1+2=3)"},{"in":"10\n1\n1","out":"Uchburchak mavjud emas"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -865,7 +865,7 @@ import random
 seed = int(input())
 ismlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\nAziz Malika Jasur Lola Sardor Nodira","out":"1-jamoa: Jasur, Lola, Nodira\n2-jamoa: Aziz, Sardor, Malika"},{"in":"5\nA B C D","out":"1-jamoa: A, B\n2-jamoa: D, C"},{"in":"10\nAli Vali Gani Sami Kamol","out":"1-jamoa: Sami, Gani, Vali\n2-jamoa: Ali, Kamol","nom":"toq son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\nAziz Malika Jasur Lola Sardor Nodira","out":"1-jamoa: Jasur, Lola, Nodira\n2-jamoa: Aziz, Sardor, Malika"},{"in":"5\nA B C D","out":"1-jamoa: A, B\n2-jamoa: D, C"},{"in":"10\nAli Vali Gani Sami Kamol","out":"1-jamoa: Sami, Gani, Vali\n2-jamoa: Ali, Kamol","nom":"нечётное число"}]</script>
   <script type="text/plain" class="yechim">
 import random
 
@@ -885,7 +885,7 @@ from datetime import date
 tugilgan = date.fromisoformat(input())
 bugun = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2007-05-14\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 7138"},{"in":"2007-11-28\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 6940","nom":"aynan tug‘ilgan kun"},{"in":"2007-11-29\n2026-11-28","out":"Yosh: 18\nYashagan kunlar: 6939","nom":"ertaga tug‘ilgan kun"},{"in":"2008-02-29\n2026-02-28","out":"Yosh: 17\nYashagan kunlar: 6574","nom":"29-fevral"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2007-05-14\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 7138"},{"in":"2007-11-28\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 6940","nom":"ровно день рождения"},{"in":"2007-11-29\n2026-11-28","out":"Yosh: 18\nYashagan kunlar: 6939","nom":"день рождения завтра"},{"in":"2008-02-29\n2026-02-28","out":"Yosh: 17\nYashagan kunlar: 6574","nom":"29 февраля"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -906,7 +906,7 @@ KUNLAR = ["dushanba", "seshanba", "chorshanba", "payshanba",
           "juma", "shanba", "yakshanba"]
 d = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2007-05-14","out":"14.05.2007 — dushanba"},{"in":"2026-03-21","out":"21.03.2026 — shanba","nom":"Navro‘z 2026"},{"in":"1991-09-01","out":"01.09.1991 — yakshanba","nom":"Mustaqillik kuni"},{"in":"2000-01-01","out":"01.01.2000 — shanba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2007-05-14","out":"14.05.2007 — dushanba"},{"in":"2026-03-21","out":"21.03.2026 — shanba","nom":"Navro‘z 2026"},{"in":"1991-09-01","out":"01.09.1991 — yakshanba","nom":"День независимости"},{"in":"2000-01-01","out":"01.01.2000 — shanba"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -922,7 +922,7 @@ from datetime import date
 
 bugun = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026-11-28","out":"Yangi yilgacha 34 kun (4 hafta 6 kun)"},{"in":"2026-12-31","out":"Yangi yilgacha 1 kun (0 hafta 1 kun)"},{"in":"2027-01-01","out":"Yangi yilgacha 365 kun (52 hafta 1 kun)","nom":"1-yanvar"},{"in":"2028-01-01","out":"Yangi yilgacha 366 kun (52 hafta 2 kun)","nom":"kabisa yili"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026-11-28","out":"Yangi yilgacha 34 kun (4 hafta 6 kun)"},{"in":"2026-12-31","out":"Yangi yilgacha 1 kun (0 hafta 1 kun)"},{"in":"2027-01-01","out":"Yangi yilgacha 365 kun (52 hafta 1 kun)","nom":"1 января"},{"in":"2028-01-01","out":"Yangi yilgacha 366 kun (52 hafta 2 kun)","nom":"високосный год"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -956,7 +956,7 @@ qoldi = imtihon - bugun
 print("Imtihongacha", qoldi, "kun")
 print("Imtihon kuni:", KUNLAR[imtihon.weekday])
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026-11-28\n2027-01-15","out":"Imtihongacha 48 kun\nImtihon kuni: juma","nom":"qishki sessiya"},{"in":"2027-05-01\n2027-06-10","out":"Imtihongacha 40 kun\nImtihon kuni: payshanba","nom":"yozgi sessiya"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026-11-28\n2027-01-15","out":"Imtihongacha 48 kun\nImtihon kuni: juma","nom":"зимняя сессия"},{"in":"2027-05-01\n2027-06-10","out":"Imtihongacha 40 kun\nImtihon kuni: payshanba","nom":"летняя сессия"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -991,7 +991,7 @@ n = int(input())
 k = int(input())
 # jadvalni tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"2027-01-05\n4\n4","out":"1-imtihon: 05.01.2027 (seshanba)\n2-imtihon: 09.01.2027 (shanba)\n3-imtihon: 13.01.2027 (chorshanba)\n4-imtihon: 18.01.2027 (dushanba)\nSessiya davomiyligi: 14 kun","nom":"yakshanbadan surish"},{"in":"2027-06-01\n3\n3","out":"1-imtihon: 01.06.2027 (seshanba)\n2-imtihon: 04.06.2027 (juma)\n3-imtihon: 07.06.2027 (dushanba)\nSessiya davomiyligi: 7 kun","nom":"yozgi sessiya"},{"in":"2026-12-27\n2\n2","out":"1-imtihon: 28.12.2026 (dushanba)\n2-imtihon: 30.12.2026 (chorshanba)\nSessiya davomiyligi: 3 kun","nom":"birinchisi yakshanba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2027-01-05\n4\n4","out":"1-imtihon: 05.01.2027 (seshanba)\n2-imtihon: 09.01.2027 (shanba)\n3-imtihon: 13.01.2027 (chorshanba)\n4-imtihon: 18.01.2027 (dushanba)\nSessiya davomiyligi: 14 kun","nom":"перенос с воскресенья"},{"in":"2027-06-01\n3\n3","out":"1-imtihon: 01.06.2027 (seshanba)\n2-imtihon: 04.06.2027 (juma)\n3-imtihon: 07.06.2027 (dushanba)\nSessiya davomiyligi: 7 kun","nom":"летняя сессия"},{"in":"2026-12-27\n2\n2","out":"1-imtihon: 28.12.2026 (dushanba)\n2-imtihon: 30.12.2026 (chorshanba)\nSessiya davomiyligi: 3 kun","nom":"первый день — воскресенье"}]</script>
     <script type="text/plain" class="yechim">
 from datetime import date, timedelta
 
@@ -1023,7 +1023,7 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
   [{"q":"Какие значения может вернуть <code>random.randint(1, 10)</code>?","o":["От 1 до 10 (включая 10)","От 1 до 9","От 0 до 10","От 0 до 9"],"a":0,"e":"randint включает обе границы."},
    {"q":"Для чего используется <code>random.seed(5)</code>?","o":["Чтобы сделать случайные результаты повторяемыми","Чтобы сделать их более случайными","Чтобы создать 5 чисел","Чтобы установить модуль"],"a":0,"e":"Одинаковый seed — одинаковая последовательность."},
    {"q":"<code>(date(2027, 3, 21) - date(2027, 3, 1)).days</code> = ?","o":["20","21","19","Ошибка"],"a":0,"e":"21 − 1 = 20 дней."},
-   {"q":"Если <code>date(2027, 3, 21).weekday()</code> вернул 6, то какой это день?","o":["yakshanba","shanba","dushanba","juma"],"a":0,"e":"0 — понедельник, …, 6 — воскресенье."},
+   {"q":"Если <code>date(2027, 3, 21).weekday()</code> вернул 6, то какой это день?","o":["yakshanba","суббота","понедельник","juma"],"a":0,"e":"0 — понедельник, …, 6 — воскресенье."},
    {"q":"<code>math.comb(4, 2)</code> = ?","o":["6","12","8","2"],"a":0,"e":"Выбор 2 из 4 без учёта порядка: 4·3/2 = 6."}]
   </script></div>
 </section>
@@ -1385,7 +1385,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

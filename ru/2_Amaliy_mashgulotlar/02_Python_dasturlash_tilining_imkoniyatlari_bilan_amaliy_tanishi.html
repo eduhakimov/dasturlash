@@ -647,7 +647,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"int() / float()","d":"Преобразует текст в целое или вещественное число: <code>int(\"18\")</code> → 18."},
    {"t":"Модуль (module)","d":"Набор готовых функций. <code>import math</code> — подключение математических функций."},
    {"t":"Терминал (cmd, PowerShell)","d":"Окно, в котором команды задаются текстом: <code>python --version</code>, <code>python salom.py</code>."},
-   {"t":".py fayl","d":"Текстовый файл, в котором хранится программа на Python. Например, <code>salom.py</code>."},
+   {"t":"Файл .py","d":"Текстовый файл, в котором хранится программа на Python. Например, <code>salom.py</code>."},
    {"t":"SyntaxError","d":"Нарушено правило написания кода: не закрыта скобка или кавычка, нет двоеточия и т. д."},
    {"t":"NameError","d":"Использовано имя, которого Python не знает: <code>prnt</code>, не созданная переменная."}
   ]
@@ -769,7 +769,7 @@ print(3 ** 40)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"Kvadrat: 25\nKub: 125"},{"in":"12","out":"Kvadrat: 144\nKub: 1728"},{"in":"-3","out":"Kvadrat: 9\nKub: -27","nom":"manfiy son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Kvadrat: 25\nKub: 125"},{"in":"12","out":"Kvadrat: 144\nKub: 1728"},{"in":"-3","out":"Kvadrat: 9\nKub: -27","nom":"отрицательное число"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 print("Kvadrat:", n ** 2)
@@ -781,7 +781,7 @@ print("Kub:", n ** 3)
 soz = input()
 print(soz.upper())
   </script>
-  <script type="application/json" class="testlar">[{"in":"python","out":"PYTHON\n6\nnohtyp"},{"in":"Andijon","out":"ANDIJON\n7\nnojidnA"},{"in":"kiyik","out":"KIYIK\n5\nkiyik","nom":"palindrom"}]</script>
+  <script type="application/json" class="testlar">[{"in":"python","out":"PYTHON\n6\nnohtyp"},{"in":"Andijon","out":"ANDIJON\n7\nnojidnA"},{"in":"kiyik","out":"KIYIK\n5\nkiyik","nom":"палиндром"}]</script>
   <script type="text/plain" class="yechim">
 soz = input()
 print(soz.upper())
@@ -894,7 +894,7 @@ a = int(input())
 b = int(input())
 print(a, "+", b, "=", a + b)
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n2","out":"7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5"},{"in":"10\n4","out":"10 + 4 = 14\n10 - 4 = 6\n10 * 4 = 40\n10 / 4 = 2.5"},{"in":"9\n3","out":"9 + 3 = 12\n9 - 3 = 6\n9 * 3 = 27\n9 / 3 = 3.0","nom":"qoldiqsiz bo‘lish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n2","out":"7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5"},{"in":"10\n4","out":"10 + 4 = 14\n10 - 4 = 6\n10 * 4 = 40\n10 / 4 = 2.5"},{"in":"9\n3","out":"9 + 3 = 12\n9 - 3 = 6\n9 * 3 = 27\n9 / 3 = 3.0","nom":"деление без остатка"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1256,7 +1256,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' — открыто';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

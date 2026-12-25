@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "py", "title": "Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据", "lead": "讲座里你已经认识了 <code>print()</code> 和 <code>input()</code>。现在该动手了！这次实践课中，你将练习 Python 的“语法”——<b>语法</b>规则（缩进、注释、大小写、引号、特殊字符），并编写地铁小票、Telegram 问卷、电话号码格式化器这类小而真实的程序。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["运用 Python 语法的基本规则（一行一条语句、缩进、注释、区分大小写）", "读懂 SyntaxError、IndentationError 和 NameError 的提示信息，并自己找出错误", "你能借助不同的引号和特殊字符（\\n, \\t, \\\\, \\\"）正确书写字符串", "用 print() 的 sep 和 end 参数以及 f-字符串，把输出格式化得与样例完全一致", "用 input() 读取多个值，并编写“输入 → 处理 → 输出”结构的程序", "让至少 8 道代码题通过自动测试"], "plan": ["Python 程序的语法与基本结构", "用 print() 和 input() 函数输入和输出数据"], "file": "03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "py", "title": "Python 程序的语法与基本结构。用 print() 和 input() 函数输入和输出数据", "lead": "讲座里你已经认识了 <code>print()</code> 和 <code>input()</code>。现在该动手了！这次实践课中，你将练习 Python 的“语法”——<b>语法</b>规则（缩进、注释、大小写、引号、特殊字符），并编写地铁小票、Telegram 问卷、电话号码格式化器这类小而真实的程序。每道题都由自动测试来检查。", "duration": "2课时（80分钟）", "goals": ["运用 Python 语法的基本规则（一行一条语句、缩进、注释、区分大小写）", "读懂 SyntaxError、IndentationError 和 NameError 的提示信息，并自己找出错误", "你能借助不同的引号和特殊字符（\\n, \\t, \\\\, \\\"）正确书写字符串", "用 print() 的 sep 和 end 参数以及 f-字符串，把输出格式化得与样例完全一致", "用 input() 读取多个值，并编写“输入 → 处理 → 输出”结构的程序", "让至少 8 道代码题通过自动测试"], "plan": ["Python 程序的语法与基本结构", "用 print() 和 input() 函数输入和输出数据"], "file": "03_Python_dasturining_sintaksisi_va_asosiy_konstruksiyalari_prin.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -643,11 +643,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">翻开卡片之前，先自己说说它的含义——这能把记忆巩固得好上一倍。</p>
   <div class="w-flip" data-title="8 个核心概念"><script type="application/json">
   [
-   {"t":"语法 (syntax)","d":"编程语言的书写规则——它的“语法规则”。规则被破坏时，Python 会报 <code>SyntaxError</code>，程序根本无法启动。"},
+   {"t":"语法（syntax）","d":"编程语言的书写规则——它的“语法规则”。规则被破坏时，Python 会报 <code>SyntaxError</code>，程序根本无法启动。"},
    {"t":"语句 (statement)","d":"一条完整的指令：<code>x = 5</code>、<code>print(x)</code>。在 Python 中，通常一行写一条语句。"},
    {"t":"缩进 (indentation)","d":"行首的空格。在 Python 中它们有意义：多余的空格会导致 <code>IndentationError</code>。代码块用 4 个空格缩进。"},
    {"t":"注释 (comment)","d":"从 <code>#</code> 符号到行尾的文字。Python 不会执行它——它是写给人看的。"},
-   {"t":"区分大小写 (case sensitivity)","d":"大写和小写是不同的：<code>print</code> ≠ <code>Print</code>，<code>ism</code> ≠ <code>Ism</code>。"},
+   {"t":"区分大小写 (case sensitivity)","d":"区分大小写：<code>print</code> ≠ <code>Print</code>，<code>ism</code> ≠ <code>Ism</code>。"},
    {"t":"字符串字面量 (string literal)","d":"代码中用引号括起来的文本：<code>\"Salom\"</code>、<code>'Salom'</code>、<code>\"\"\"ko‘p qatorli\"\"\"</code>。"},
    {"t":"转义序列 (escape sequence)","d":"以 <code>\\</code> 开头的字符组合：<code>\\n</code>——换行，<code>\\t</code>——制表符，<code>\\\\</code>——反斜杠，<code>\\\"</code>——双引号。"},
    {"t":"提示 (prompt)","d":"<code>input(\"…\")</code> 括号里的文字——告诉用户该输入什么。它会显示在屏幕上，但不会存入变量。"}
@@ -797,7 +797,7 @@ ism = "Malika"
  print("Salom," ism)
 Print("Darsga xush kelibsiz!)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Salom, Malika\nDarsga xush kelibsiz!","nom":"ikki qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Salom, Malika\nDarsga xush kelibsiz!","nom":"两行"}]</script>
   <script type="text/plain" class="yechim">
 ism = "Malika"
 print("Salom,", ism)
@@ -807,7 +807,7 @@ print("Darsga xush kelibsiz!")
   <h3>测试练习：先预测，再检验</h3>
   <div class="w-trials" data-title="5 个语法测试"><script type="application/json">
   [{"t":"两个字符串并排","task":"<p>在实验区输入：<code>print(\"Salom\" \"dunyo\")</code>（中间没有逗号！）</p>","predict":{"q":"会发生什么？","o":["SyntaxError","Salomdunyo","Salom dunyo","Salom"],"a":1},"result":"<code>Salomdunyo</code>","why":"并排书写的两个字符串字面量在 Python 中会自动连接（implicit concatenation）。这不是错误，但不会加空格。所以忘写逗号有时不会报错——而结果却是错的！"},
-   {"t":"字符串里的 #","task":"<p>输入：<code>print(\"Guruh #3\")  # izoh</code></p>","predict":{"q":"屏幕上会输出什么？","o":["Guruh","Guruh #3","Guruh #3  # izoh","错误"],"a":1},"result":"<code>Guruh #3</code>","why":"引号里的 <code>#</code> 只是普通字符。而引号外的 <code>#</code> 会开始一段注释，直到行尾都被忽略。"},
+   {"t":"字符串里的 #","task":"<p>输入：<code>print(\"Guruh #3\")  # izoh</code></p>","predict":{"q":"屏幕上会输出什么？","o":["类别","Guruh #3","Guruh #3  # izoh","错误"],"a":1},"result":"<code>Guruh #3</code>","why":"引号里的 <code>#</code> 只是普通字符。而引号外的 <code>#</code> 会开始一段注释，直到行尾都被忽略。"},
    {"t":"撇号问题","task":"<p>输入：<code>print('It's my code')</code></p>","predict":{"q":"结果？","o":["It's my code","SyntaxError","Its my code","It"],"a":1},"result":"<b>SyntaxError</b>: unterminated string literal","why":"字符串在 <code>'It'</code> 处就结束了，剩下的 <code>s my code')</code> Python 看不懂。解决办法：<code>\"It's my code\"</code> 或 <code>'It\\'s my code'</code>。"},
    {"t":"Windows 路径","task":"<p>输入：<code>print(\"C:\\new\\test\")</code></p>","predict":{"q":"会输出什么？","o":["C:\\new\\test","分成两行，中间有制表符","错误","C:/new/test"],"a":1},"result":"<code>C:</code>，下一行是 <code>ew&nbsp;&nbsp;&nbsp;&nbsp;est</code>","why":"<code>\\n</code> 变成了换行，<code>\\t</code> 变成了制表符！正确写法：<code>\"C:\\\\new\\\\test\"</code> 或 <code>r\"C:\\new\\test\"</code>（r-字符串）。"},
    {"t":"大写字母","task":"<p>输入：<code>PRINT(\"Salom\")</code></p>","predict":{"q":"结果？","o":["Salom","SALOM","NameError","SyntaxError"],"a":2},"result":"<b>NameError</b>: name 'PRINT' is not defined","why":"从语法上看是正确的（名称 + 括号），所以不是 SyntaxError。但并不存在名为 <code>PRINT</code> 的函数——Python 区分大小写。"}]
@@ -828,7 +828,7 @@ print("Salom" "dunyo")
   <script type="text/plain" class="kod">
 # bitta print yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python\nsintaksisi\noddiy, lekin qat’iy!","nom":"uch qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python\nsintaksisi\noddiy, lekin qat’iy!","nom":"三行"}]</script>
   <script type="text/plain" class="yechim">
 print("Python\nsintaksisi\noddiy, lekin qat’iy!")
   </script></div>
@@ -837,7 +837,7 @@ print("Python\nsintaksisi\noddiy, lekin qat’iy!")
   <script type="text/plain" class="kod">
 print("Ustoz dedi: ...")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Ustoz dedi: \"Kod ham she’r kabi o‘qiladi\".\nTalaba: It's my first code!\nFayl: C:\\new\\test.py","nom":"uch qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Ustoz dedi: \"Kod ham she’r kabi o‘qiladi\".\nTalaba: It's my first code!\nFayl: C:\\new\\test.py","nom":"三行"}]</script>
   <script type="text/plain" class="yechim">
 print("Ustoz dedi: \"Kod ham she’r kabi o‘qiladi\".")
 print("Talaba: It's my first code!")
@@ -848,7 +848,7 @@ print("Fayl: C:\\new\\test.py")
   <script type="text/plain" class="kod">
 print("Kun\tFan\tXona")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Kun\tFan\tXona\nDushanba\tPython\t305\nSeshanba\tFizika\t112","nom":"3 qatorli jadval"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Kun\tFan\tXona\nDushanba\tPython\t305\nSeshanba\tFizika\t112","nom":"3 行的表格"}]</script>
   <script type="text/plain" class="yechim">
 print("Kun\tFan\tXona")
 print("Dushanba", "Python", 305, sep="\t")
@@ -861,7 +861,7 @@ elon = """DIQQAT!
 """
 print(elon)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"DIQQAT!\nErtaga soat 9:00 da\n305-xonada Python olimpiadasi.","nom":"e’lon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"DIQQAT!\nErtaga soat 9:00 da\n305-xonada Python olimpiadasi.","nom":"公告"}]</script>
   <script type="text/plain" class="yechim">
 elon = """DIQQAT!
 Ertaga soat 9:00 da
@@ -973,7 +973,7 @@ a = input()
 b = input()
 c = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"90\n123\n45\n67","out":"+998 (90) 123-45-67","nom":"90 kodi"},{"in":"33\n500\n01\n02","out":"+998 (33) 500-01-02","nom":"33 kodi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"90\n123\n45\n67","out":"+998 (90) 123-45-67","nom":"代码 90"},{"in":"33\n500\n01\n02","out":"+998 (33) 500-01-02","nom":"代码 33"}]</script>
   <script type="text/plain" class="yechim">
 kod = input()
 a = input()
@@ -990,7 +990,7 @@ yil = input()
 soat = input()
 daqiqa = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"27\n11\n2026\n09\n05","out":"27.11.2026 | 09:05","nom":"27-noyabr"},{"in":"01\n09\n1991\n12\n00","out":"01.09.1991 | 12:00","nom":"Mustaqillik kuni"}]</script>
+  <script type="application/json" class="testlar">[{"in":"27\n11\n2026\n09\n05","out":"27.11.2026 | 09:05","nom":"11 月 27 日"},{"in":"01\n09\n1991\n12\n00","out":"01.09.1991 | 12:00","nom":"独立日"}]</script>
   <script type="text/plain" class="yechim">
 kun = input()
 oy = input()
@@ -1034,7 +1034,7 @@ a = input()
 b = input()
 c = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon\nToshkent\nSamarqand","out":"Andijon → Toshkent → Samarqand","nom":"3 shahar"},{"in":"Namangan\nQo‘qon\nBuxoro","out":"Namangan → Qo‘qon → Buxoro","nom":"boshqa shaharlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon\nToshkent\nSamarqand","out":"Andijon → Toshkent → Samarqand","nom":"3 个城市"},{"in":"Namangan\nQo‘qon\nBuxoro","out":"Namangan → Qo‘qon → Buxoro","nom":"其他城市"}]</script>
   <script type="text/plain" class="yechim">
 a = input()
 b = input()
@@ -1354,7 +1354,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1368,7 +1368,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1495,7 +1495,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

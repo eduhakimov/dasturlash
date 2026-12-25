@@ -644,11 +644,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   [
    {"t":"Синтаксическая ошибка (SyntaxError)","d":"Код написан вопреки правилам Python (не закрыта скобка, нет <code>:</code>). Программа <b>вообще не запускается</b>."},
    {"t":"Исключение (exception)","d":"Ошибка, возникшая <b>во время работы</b> программы: деление на ноль, превращение текста в число, отсутствующий файл…"},
-   {"t":"Traceback","d":"Отчёт об ошибке: в каком файле, в какой строке и какая именно ошибка. Важнее всего последняя строка."},
+   {"t":"Трассировка стека (Traceback)","d":"Отчёт об ошибке: в каком файле, в какой строке и какая именно ошибка. Важнее всего последняя строка."},
    {"t":"try","d":"Блок «попробуй»: сюда пишется код, в котором может возникнуть ошибка."},
    {"t":"except","d":"Блок «перехвати»: если внутри try возникло подходящее исключение, выполняется он, и программа не останавливается."},
    {"t":"else","d":"Часть, которая выполняется, если блок try завершился <b>без ошибки</b>."},
-   {"t":"finally","d":"Часть, которая выполняется <b>всегда</b>, была ошибка или нет: закрыть файл, сказать «Спасибо»."},
+   {"t":"finally","d":"Часть, которая выполняется <b>всегда</b>, есть ошибка или нет: закрыть файл, сказать «Спасибо»."},
    {"t":"raise","d":"Намеренно «поднять» исключение самому: <code>raise ValueError(\"Yosh manfiy bo‘lmaydi\")</code>."}
   ]
   </script></div>
@@ -768,7 +768,7 @@ print("Dastur ishlashda davom etmoqda ✅")
         if(n===0){ xato=2; bajar=bajar.concat([3,5,6,9,10]); chiq=['Nolga bo‘lib bo‘lmaydi']; iz='son = 0 → 100 / 0 — ZeroDivisionError. Python проверяет блоки except сверху вниз: ValueError не подходит, ZeroDivisionError подходит.'; }
         else { bajar=bajar.concat([7,8,9,10]); chiq=['Natija: '+pyFloat(100/n)]; iz='Ошибки нет: блоки except пропущены, выполнены else и finally. Результат деления / всегда float.'; }
       }
-      chiq.push('Tekshiruv tugadi');
+      chiq.push('Проверка завершена');
       kod.textContent='';
       L.forEach(function(s,i){ var sp=document.createElement('span'); sp.textContent=s+'\n'; sp.style.display='block'; sp.style.padding='0 6px'; sp.style.borderRadius='6px';
         if(i===xato){ sp.style.background='rgba(248,113,113,.18)'; sp.style.color='var(--bad)'; sp.textContent=s+'   ← ошибка!\n'; }
@@ -983,7 +983,7 @@ print("Qabul qilindi:", yosh)
   <div class="w-trials" data-title="else, finally и raise"><script type="application/json">
   [{"t":"finally и return","task":"<pre>def f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\")\nprint(f())</pre>","predict":{"q":"Порядок вывода?","o":["try, finally","finally, try","только try","только finally"],"a":1},"result":"<code>finally</code>, затем <code>try</code>","why":"finally выполняется ещё до выполнения return — поэтому это надёжное место для закрытия файлов."},
    {"t":"Когда else не выполняется","task":"<pre>try:\n    x = int(\"12\")\nexcept ValueError:\n    print(\"E\")\nelse:\n    print(\"OK\")\nfinally:\n    print(\"F\")</pre>","predict":{"q":"Что будет выведено?","o":["E F","OK F","OK","E OK F"],"a":1},"result":"<code>OK</code>, <code>F</code>","why":"Ошибки нет — except пропущен, выполнены else и finally."},
-   {"t":"raise xabari","task":"<pre>try:\n    raise ValueError(\"PIN 4 xonali bo‘lishi kerak\")\nexcept ValueError as e:\n    print(\"Xato:\", e)</pre>","predict":{"q":"Что будет выведено?","o":["Xato: PIN 4 xonali bo‘lishi kerak","Xato: ValueError","traceback с ValueError","Xato: e"],"a":0},"result":"<code>Xato: PIN 4 xonali bo‘lishi kerak</code>","why":"Если вывести объект исключения через print, выведется сообщение, записанное в raise."}]
+   {"t":"сообщение raise","task":"<pre>try:\n    raise ValueError(\"PIN 4 xonali bo‘lishi kerak\")\nexcept ValueError as e:\n    print(\"Xato:\", e)</pre>","predict":{"q":"Что будет выведено?","o":["Xato: PIN 4 xonali bo‘lishi kerak","Xato: ValueError","traceback с ValueError","Xato: e"],"a":0},"result":"<code>Xato: PIN 4 xonali bo‘lishi kerak</code>","why":"Если вывести объект исключения через print, выведется сообщение, записанное в raise."}]
   </script></div>
 
   <h3>Самостоятельные задания</h3>
@@ -1121,7 +1121,7 @@ else:
 finaly:
     print("Rahmat")
   </script>
-  <script type="application/json" class="testlar">[{"in":"non\n3","out":"Jami: 12000\nRahmat","nom":"non, 3"},{"in":"choy\n2","out":"Bunday mahsulot yo‘q\nRahmat","nom":"choy"},{"in":"sut\nikki","out":"Soni son bo‘lishi kerak\nRahmat","nom":"sut, ikki"}]</script>
+  <script type="application/json" class="testlar">[{"in":"non\n3","out":"Jami: 12000\nRahmat","nom":"non, 3"},{"in":"choy\n2","out":"Bunday mahsulot yo‘q\nRahmat","nom":"choy"},{"in":"sut\nikki","out":"Soni son bo‘lishi kerak\nRahmat","nom":"sut, два"}]</script>
   <script type="text/plain" class="yechim">
 narxlar = {"non": 4000, "sut": 12500}
 try:
@@ -1163,7 +1163,7 @@ balans = 500000
 
 # PIN tekshiruvi, keyin pul yechish
     </script>
-    <script type="application/json" class="testlar">[{"in":"2026\n150000","out":"PIN to‘g‘ri ✅\nBerildi: 150000 so‘m. Qoldiq: 350000 so‘m\nKartangizni olishni unutmang 💳","nom":"birinchi urinishda"},{"in":"abc\n1234\n2026\n600000","out":"Xato: PIN faqat raqamlardan iborat\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nPIN to‘g‘ri ✅\nMablag‘ yetarli emas. Balans: 500000 so‘m\nKartangizni olishni unutmang 💳","nom":"uchinchi urinishda, mablag‘ yetmaydi"},{"in":"12\n0000\n9999","out":"Xato: PIN 4 xonali bo‘lishi kerak\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nNoto‘g‘ri PIN\nKarta bloklandi 🔒\nKartangizni olishni unutmang 💳","nom":"bloklandi"},{"in":"2026\nyuz ming","out":"PIN to‘g‘ri ✅\nXato: summa butun son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"summa matn"},{"in":"2026\n15000","out":"PIN to‘g‘ri ✅\nXato: summa 10 000 ga karrali musbat son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"karrali emas"},{"in":"1111\n2026\n500000","out":"Noto‘g‘ri PIN\nQolgan urinish: 2\nPIN to‘g‘ri ✅\nBerildi: 500000 so‘m. Qoldiq: 0 so‘m\nKartangizni olishni unutmang 💳","nom":"hammasini yechish"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2026\n150000","out":"PIN to‘g‘ri ✅\nBerildi: 150000 so‘m. Qoldiq: 350000 so‘m\nKartangizni olishni unutmang 💳","nom":"с первой попытки"},{"in":"abc\n1234\n2026\n600000","out":"Xato: PIN faqat raqamlardan iborat\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nPIN to‘g‘ri ✅\nMablag‘ yetarli emas. Balans: 500000 so‘m\nKartangizni olishni unutmang 💳","nom":"с третьей попытки, средств не хватает"},{"in":"12\n0000\n9999","out":"Xato: PIN 4 xonali bo‘lishi kerak\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nNoto‘g‘ri PIN\nKarta bloklandi 🔒\nKartangizni olishni unutmang 💳","nom":"bloklandi"},{"in":"2026\nyuz ming","out":"PIN to‘g‘ri ✅\nXato: summa butun son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"сумма — текст"},{"in":"2026\n15000","out":"PIN to‘g‘ri ✅\nXato: summa 10 000 ga karrali musbat son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"не кратно"},{"in":"1111\n2026\n500000","out":"Noto‘g‘ri PIN\nQolgan urinish: 2\nPIN to‘g‘ri ✅\nBerildi: 500000 so‘m. Qoldiq: 0 so‘m\nKartangizni olishni unutmang 💳","nom":"снять всё"}]</script>
     <script type="text/plain" class="yechim">
 class KartaBloklandi(Exception):
     pass
@@ -1591,7 +1591,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

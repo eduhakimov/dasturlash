@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "py", "title": "用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序", "lead": "今天你是<b>应用开发者</b>。从问候窗口开始，你将做出计算器、体重指数（BMI）计算器、货币换算器、待办清单和登录表单，最后创建自己的<b>知识竞答应用</b>。每个窗口都直接在本页面打开：点击按钮、填写输入框，并对照检查清单给自己评分。", "duration": "2 个学时（80 分钟）", "goals": ["运用应用规划算法：草图 → 控件 → 布局 → callback → 检验", "根据目的恰当地选择并设置 Label、Button、Entry、Frame、Radiobutton、Checkbutton、Listbox 控件", "用 grid() 和 pack() 把表单和按钮栏排列整齐", "在 callback 函数中读取（get）输入的数据，检验（try/except）并把结果显示到控件中（config、messagebox）", "用 Listbox 维护列表（添加、删除、获取选中项），并保存状态（尝试次数、得分）", "把应用逻辑拆分成独立的函数，先在控制台中测试，再接入界面"], "plan": ["用 GUI 元素创建图形界面", "借助 Tkinter 库开发带简单图形界面的程序"], "file": "21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A21", "kind": "amaliy", "num": 21, "prog": "py", "title": "用 GUI 元素创建图形界面。借助 Tkinter 库开发带简单图形界面的程序", "lead": "今天你是<b>应用开发者</b>。从问候窗口开始，你将做出计算器、体重指数（BMI）计算器、货币换算器、待办清单和登录表单，最后创建自己的<b>知识竞答应用</b>。每个窗口都直接在本页面打开：点击按钮、填写输入框，并对照检查清单给自己评分。", "duration": "2课时（80分钟）", "goals": ["运用应用规划算法：草图 → 控件 → 布局 → callback → 检验", "根据目的恰当地选择并设置 Label、Button、Entry、Frame、Radiobutton、Checkbutton、Listbox 控件", "用 grid() 和 pack() 把表单和按钮栏排列整齐", "在 callback 函数中读取（get）输入的数据，检验（try/except）并把结果显示到控件中（config、messagebox）", "用 Listbox 维护列表（添加、删除、获取选中项），并保存状态（尝试次数、得分）", "把应用逻辑拆分成独立的函数，先在控制台中测试，再接入界面"], "plan": ["用 GUI 元素创建图形界面", "借助 Tkinter 库开发带简单图形界面的程序"], "file": "21_GUI_elementlari_yordamida_grafik_interfeys_yaratish_Tkinter_k.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -643,11 +643,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"草图（原型）","d":"应用窗口在纸上或 Figma 中的大致示意图：哪个控件放在哪里。"},
-   {"t":"Callback","d":"按下按钮或按键时被调用的函数：<code>command=hisobla</code>、<code>bind(\"&lt;Return&gt;\", f)</code>。"},
+   {"t":"回调函数（Callback）","d":"按下按钮或按键时被调用的函数：<code>command=hisobla</code>、<code>bind(\"&lt;Return&gt;\", f)</code>。"},
    {"t":"config()","d":"事后修改控件的参数：<code>natija.config(text=\"…\", fg=\"red\")</code>。"},
-   {"t":"验证（Validatsiya）","d":"检查输入的数据：是否为空、是不是数、是否在范围内。通常用 <code>try/except</code>。"},
+   {"t":"验证（Validatsiya）","d":"检查输入的数据：是否非空、是否为数字、是否在范围内。通常用 <code>try/except</code> 实现。"},
    {"t":"Frame","d":"用来把控件分组的容器。每个 Frame 内部可以有自己的布局方式。"},
-   {"t":"Listbox","d":"项目列表：<code>insert(tk.END, x)</code>、<code>delete(i)</code>、<code>curselection()</code>、<code>get(i)</code>、<code>size()</code>。"},
+   {"t":"Listbox","d":"元素列表：<code>insert(tk.END, x)</code>、<code>delete(i)</code>、<code>curselection()</code>、<code>get(i)</code>、<code>size()</code>。"},
    {"t":"状态（state）","d":"应用需要记住的数据：尝试次数、当前题号、得分。保存在全局变量或 IntVar 中。"},
    {"t":"分离逻辑与界面","d":"计算放在单独的函数里（便于测试），界面只负责获取和显示数据。"}
   ]
@@ -871,7 +871,7 @@ vazn = float(input())
 boy = float(input())
 # tmi = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"70\n1.75","out":"TMI: 22.9\nNormal","nom":"70 kg, 1.75 m"},{"in":"50\n1.80","out":"TMI: 15.4\nVazn yetishmasligi","nom":"50 kg, 1.80 m"},{"in":"85\n1.70","out":"TMI: 29.4\nOrtiqcha vazn","nom":"85 kg, 1.70 m"},{"in":"110\n1.75","out":"TMI: 35.9\nSemizlik","nom":"110 kg, 1.75 m"},{"in":"60\n1.80","out":"TMI: 18.5\nNormal","nom":"chegaraviy holat: 18.518… ≥ 18.5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"70\n1.75","out":"TMI: 22.9\nNormal","nom":"70 kg, 1.75 m"},{"in":"50\n1.80","out":"TMI: 15.4\nVazn yetishmasligi","nom":"50 kg, 1.80 m"},{"in":"85\n1.70","out":"TMI: 29.4\nOrtiqcha vazn","nom":"85 kg, 1.70 m"},{"in":"110\n1.75","out":"TMI: 35.9\nSemizlik","nom":"110 kg, 1.75 m"},{"in":"60\n1.80","out":"TMI: 18.5\nNormal","nom":"边界情况：18.518… ≥ 18.5"}]</script>
   <script type="text/plain" class="yechim">
 vazn = float(input())
 boy = float(input())
@@ -1002,7 +1002,7 @@ som = int(input())
 kod = input()
 # shu yerdan
   </script>
-  <script type="application/json" class="testlar">[{"in":"1265000\nUSD","out":"1265000 so‘m = 100.0 USD","nom":"USD"},{"in":"500000\nEUR","out":"500000 so‘m = 36.5 EUR","nom":"EUR"},{"in":"7000\nRUB","out":"7000 so‘m = 50.0 RUB","nom":"RUB"},{"in":"100000\nGBP","out":"Bunday valyuta yo‘q","nom":"noma’lum kod"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1265000\nUSD","out":"1265000 so‘m = 100.0 USD","nom":"USD"},{"in":"500000\nEUR","out":"500000 so‘m = 36.5 EUR","nom":"EUR"},{"in":"7000\nRUB","out":"7000 so‘m = 50.0 RUB","nom":"RUB"},{"in":"100000\nGBP","out":"Bunday valyuta yo‘q","nom":"未知代码"}]</script>
   <script type="text/plain" class="yechim">
 KURS = {"USD": 12650, "EUR": 13700, "RUB": 140}
 som = int(input())
@@ -1137,7 +1137,7 @@ for i in range(n):
     # buyruqni bajaring
 # natijani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nqosh Dars tayyorlash\nqosh Non olish\nbajardim 2\nqosh Sport","out":"1. Dars tayyorlash\n2. ✓ Non olish\n3. Sport","nom":"namuna"},{"in":"3\nqosh A\nqosh B\nochir 1","out":"1. B","nom":"o‘chirish"},{"in":"2\nqosh Kitob o‘qish\nochir 1","out":"Ro‘yxat bo‘sh","nom":"bo‘sh qoldi"},{"in":"4\nqosh X\nbajardim 1\nbajardim 1\nochir 5","out":"1. ✓ X","nom":"ikki marta bajardim, noto‘g‘ri raqam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nqosh Dars tayyorlash\nqosh Non olish\nbajardim 2\nqosh Sport","out":"1. Dars tayyorlash\n2. ✓ Non olish\n3. Sport","nom":"示例"},{"in":"3\nqosh A\nqosh B\nochir 1","out":"1. B","nom":"删除"},{"in":"2\nqosh Kitob o‘qish\nochir 1","out":"Ro‘yxat bo‘sh","nom":"留空"},{"in":"4\nqosh X\nbajardim 1\nbajardim 1\nochir 5","out":"1. ✓ X","nom":"重复执行两次，号码错误"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 vazifalar = []
@@ -1298,7 +1298,7 @@ kalit = input()
 javob = input()
 # harflarni bir xil registrga keltiring: .upper()
     </script>
-    <script type="application/json" class="testlar">[{"in":"ABCDA\nabdda","out":"To‘g‘ri: 4 / 5\nFoiz: 80.0\nBaho: 4","nom":"4 / 5"},{"in":"ABCDABCDAB\nABCDABCDAB","out":"To‘g‘ri: 10 / 10\nFoiz: 100.0\nBaho: 5","nom":"a’lo"},{"in":"AAA\nBBB","out":"To‘g‘ri: 0 / 3\nFoiz: 0.0\nBaho: 2","nom":"hammasi xato"},{"in":"ABCDEFG\nABCDXXX","out":"To‘g‘ri: 4 / 7\nFoiz: 57.1\nBaho: 3","nom":"qoniqarli"},{"in":"ABCDEFG\nABCDEXX","out":"To‘g‘ri: 5 / 7\nFoiz: 71.4\nBaho: 4","nom":"chegaraga yaqin"}]</script>
+    <script type="application/json" class="testlar">[{"in":"ABCDA\nabdda","out":"To‘g‘ri: 4 / 5\nFoiz: 80.0\nBaho: 4","nom":"4 / 5"},{"in":"ABCDABCDAB\nABCDABCDAB","out":"To‘g‘ri: 10 / 10\nFoiz: 100.0\nBaho: 5","nom":"优秀"},{"in":"AAA\nBBB","out":"To‘g‘ri: 0 / 3\nFoiz: 0.0\nBaho: 2","nom":"全部错误"},{"in":"ABCDEFG\nABCDXXX","out":"To‘g‘ri: 4 / 7\nFoiz: 57.1\nBaho: 3","nom":"尚可"},{"in":"ABCDEFG\nABCDEXX","out":"To‘g‘ri: 5 / 7\nFoiz: 71.4\nBaho: 4","nom":"接近边界值"}]</script>
     <script type="text/plain" class="yechim">
 kalit = input().upper()
 javob = input().upper()
@@ -1675,7 +1675,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1689,7 +1689,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1816,7 +1816,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

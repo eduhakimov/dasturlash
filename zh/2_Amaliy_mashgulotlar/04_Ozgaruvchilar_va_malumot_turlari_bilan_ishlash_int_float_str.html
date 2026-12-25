@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "使用变量和数据类型。int、float、str、bool 数据类型及其转换", "lead": "你的 Payme 钱包里的余额是 <code>int</code>，你的 GPA 是 <code>float</code>，你的名字是 <code>str</code>，“银行卡被冻结了吗？”这个问题的答案是 <code>bool</code>。每个应用里都有成千上万个变量，就这样与各种类型共处。这次实践课中你要“亲手”操作变量：交换数值、累加、检查类型，以及——最重要的——<b>毫无差错地</b>把一种类型转换成另一种。", "duration": "2 个学时（80 分钟）", "goals": ["创建变量、更新它的值（+=、-=、*=），并交换两个值", "用 type() 和 type(x).__name__ 判断任何值的类型", "事先判断 int()、float()、str()、bool() 函数接受哪些值，以及何时会抛出 ValueError", "说明 int()（截断）与 round()（四舍五入）的区别，以及 float 精度问题", "把用户输入的“4,5”之类的值正确转换成数", "完成至少 8 道带测试的题目"], "plan": ["变量与数据类型的使用", "int、float、str、bool 数据类型及其转换"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "py", "title": "使用变量和数据类型。int、float、str、bool 数据类型及其转换", "lead": "你的 Payme 钱包里的余额是 <code>int</code>，你的 GPA 是 <code>float</code>，你的名字是 <code>str</code>，“银行卡被冻结了吗？”这个问题的答案是 <code>bool</code>。每个应用里都有成千上万个变量，就这样与各种类型共处。这次实践课中你要“亲手”操作变量：交换数值、累加、检查类型，以及——最重要的——<b>毫无差错地</b>把一种类型转换成另一种。", "duration": "2课时（80分钟）", "goals": ["创建变量、更新它的值（+=、-=、*=），并交换两个值", "用 type() 和 type(x).__name__ 判断任何值的类型", "事先判断 int()、float()、str()、bool() 函数接受哪些值，以及何时会抛出 ValueError", "说明 int()（截断）与 round()（四舍五入）的区别，以及 float 精度问题", "把用户输入的“4,5”之类的值正确转换成数", "完成至少 8 道带测试的题目"], "plan": ["变量与数据类型的使用", "int、float、str、bool 数据类型及其转换"], "file": "04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -643,9 +643,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <p class="lead-p">先自己下定义，再翻开卡片核对。</p>
   <div class="w-flip" data-title="8 个核心概念"><script type="application/json">
   [
-   {"t":"变量 (variable)","d":"给内存中的值起的名字。第一次赋值时创建：<code>balans = 50000</code>。"},
+   {"t":"变量（variable）","d":"给内存中的值起的名字。第一次赋值时创建：<code>balans = 50000</code>。"},
    {"t":"复合赋值","d":"<code>x += 5</code> 是 <code>x = x + 5</code> 的简写。类似的还有 <code>-=</code>、<code>*=</code>、<code>/=</code>。"},
-   {"t":"动态类型","d":"在 Python 中，变量的类型不需要事先声明，而且可以随值而变化：<code>x = 5</code>，然后 <code>x = \"besh\"</code>。"},
+   {"t":"动态类型","d":"在 Python 中，变量的类型无需事先声明，并可随值而改变：<code>x = 5</code>，然后 <code>x = \"besh\"</code>。"},
    {"t":"常量","d":"在程序运行期间不变的值。在 Python 中按约定用大写字母书写：<code>NARX = 2000</code>。"},
    {"t":"类型转换 (type casting)","d":"把值转换成另一种类型：<code>int(\"25\")</code>、<code>float(\"3.5\")</code>、<code>str(10)</code>、<code>bool(0)</code>。"},
    {"t":"ValueError","d":"当值无法转换成所需类型时出现的错误：<code>int(\"abc\")</code>、<code>float(\"4,5\")</code>。"},
@@ -711,8 +711,8 @@ ism, yosh = <span class="ts">"Aziz"</span>, <span class="tn">18</span>   <span c
 
   <h3>测试题</h3>
   <div class="w-trials" data-title="关于变量的 4 个测试"><script type="application/json">
-  [{"t":"给一个不存在的变量做增量","task":"<p>在实验区输入：<code>ochko += 10</code>（之前没有创建 <code>ochko</code>）</p>","predict":{"q":"会发生什么？","o":["变成 ochko = 10","NameError","ochko = 0","SyntaxError"],"a":1},"result":"<b>NameError</b>: name 'ochko' is not defined","why":"<code>ochko += 10</code> 实际上是 <code>ochko = ochko + 10</code>。右边读取的是尚不存在的 <code>ochko</code>。应当先用 <code>ochko = 0</code> 给出初始值。"},
-   {"t":"类型的变化","task":"<p>输入：<code>x = 10</code>，<code>x /= 2</code>，<code>print(x)</code></p>","predict":{"q":"结果？","o":["5","5.0","2","错误"],"a":1},"result":"<code>5.0</code>","why":"<code>/</code> 运算总是返回 float——即使能整除也是如此。现在 x 的类型是 float。"},
+  [{"t":"给一个不存在的变量做增量","task":"<p>在实验区输入：<code>ochko += 10</code>（之前没有创建 <code>ochko</code>）</p>","predict":{"q":"会发生什么？","o":["结果为 ochko = 10","NameError","ochko = 0","SyntaxError"],"a":1},"result":"<b>NameError</b>: name 'ochko' is not defined","why":"<code>ochko += 10</code> 实际上是 <code>ochko = ochko + 10</code>。右边读取的是尚不存在的 <code>ochko</code>。应当先用 <code>ochko = 0</code> 给出初始值。"},
+   {"t":"类型改变","task":"<p>输入：<code>x = 10</code>，<code>x /= 2</code>，<code>print(x)</code></p>","predict":{"q":"结果？","o":["5","5.0","2","错误"],"a":1},"result":"<code>5.0</code>","why":"<code>/</code> 运算总是返回 float——即使能整除也是如此。现在 x 的类型是 float。"},
    {"t":"动态类型","task":"<p>输入：<code>x = 5</code>，<code>x = \"besh\"</code>，<code>print(x, type(x))</code></p>","predict":{"q":"Python 会怎么做？","o":["会抛出 TypeError","besh &lt;class 'str'&gt;","5 &lt;class 'int'&gt;","5besh"],"a":1},"result":"<code>besh &lt;class 'str'&gt;</code>","why":"在 Python 中，变量只是一个标签。可以把它“贴”到任意类型的新值上。但实际中不要这样做——代码会变得混乱。"},
    {"t":"追加到字符串","task":"<p>输入：<code>xabar = \"Salom\"</code>，<code>xabar += \"!\" * 3</code>，<code>print(xabar)</code></p>","predict":{"q":"结果？","o":["Salom!!!","Salom!","Salom 3","错误"],"a":0},"result":"<code>Salom!!!</code>","why":"先计算右边：<code>\"!\" * 3</code> → <code>\"!!!\"</code>，然后再接到 xabar 的末尾。"}]
   </script></div>
@@ -742,7 +742,7 @@ print(f"Keyin: a={a}, b={b}")
   <script type="text/plain" class="kod">
 balans = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"50000\n80000\n35000","out":"Boshlang‘ich: 50000\nTo‘ldirilgandan keyin: 130000\nXariddan keyin: 95000","nom":"50 000"},{"in":"0\n200000\n199999","out":"Boshlang‘ich: 0\nTo‘ldirilgandan keyin: 200000\nXariddan keyin: 1","nom":"0 dan boshlab"}]</script>
+  <script type="application/json" class="testlar">[{"in":"50000\n80000\n35000","out":"Boshlang‘ich: 50000\nTo‘ldirilgandan keyin: 130000\nXariddan keyin: 95000","nom":"50 000"},{"in":"0\n200000\n199999","out":"Boshlang‘ich: 0\nTo‘ldirilgandan keyin: 200000\nXariddan keyin: 1","nom":"从 0 开始"}]</script>
   <script type="text/plain" class="yechim">
 balans = int(input())
 toldirish = int(input())
@@ -896,7 +896,7 @@ print(type(s).__name__)
   <script type="text/plain" class="kod">
 a = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4.0\n3.5\n3.5","out":"GPA: 3.67","nom":"4.0, 3.5, 3.5"},{"in":"5\n5\n4","out":"GPA: 4.67","nom":"butun baholar"},{"in":"3.2\n3.3\n3.5","out":"GPA: 3.33","nom":"3.2, 3.3, 3.5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4.0\n3.5\n3.5","out":"GPA: 3.67","nom":"4.0, 3.5, 3.5"},{"in":"5\n5\n4","out":"GPA: 4.67","nom":"整数成绩"},{"in":"3.2\n3.3\n3.5","out":"GPA: 3.33","nom":"3.2, 3.3, 3.5"}]</script>
   <script type="text/plain" class="yechim">
 a = float(input())
 b = float(input())
@@ -909,7 +909,7 @@ print(f"GPA: {gpa:.2f}")
   <script type="text/plain" class="kod">
 s = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4,5","out":"4.5 × 2 = 9.0","nom":"4,5"},{"in":"12.25","out":"12.25 × 2 = 24.5","nom":"nuqta bilan"},{"in":"3","out":"3.0 × 2 = 6.0","nom":"butun son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4,5","out":"4.5 × 2 = 9.0","nom":"4,5"},{"in":"12.25","out":"12.25 × 2 = 24.5","nom":"带小数点"},{"in":"3","out":"3.0 × 2 = 6.0","nom":"整数"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 x = float(s.replace(",", "."))
@@ -921,7 +921,7 @@ print(f"{x} × 2 = {x * 2}")
 matn = input()
 son = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"Salom\n0","out":"Matn bor: True\nSon noldan farqli: False","nom":"Salom, 0"},{"in":"\n-3","out":"Matn bor: False\nSon noldan farqli: True","nom":"bo‘sh matn, -3"},{"in":"0\n5","out":"Matn bor: True\nSon noldan farqli: True","nom":"«0» matni"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Salom\n0","out":"Matn bor: True\nSon noldan farqli: False","nom":"Salom, 0"},{"in":"\n-3","out":"Matn bor: False\nSon noldan farqli: True","nom":"空字符串，-3"},{"in":"0\n5","out":"Matn bor: True\nSon noldan farqli: True","nom":"字符串“0”"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 son = int(input())
@@ -933,7 +933,7 @@ print("Son noldan farqli:", bool(son))
   <script type="text/plain" class="kod">
 x = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"7.65","out":"int: 7\nround: 8\nround(x, 1): 7.7","nom":"7.65"},{"in":"-2.5","out":"int: -2\nround: -2\nround(x, 1): -2.5","nom":"-2.5"},{"in":"3.14159","out":"int: 3\nround: 3\nround(x, 1): 3.1","nom":"pi ga yaqin"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7.65","out":"int: 7\nround: 8\nround(x, 1): 7.7","nom":"7.65"},{"in":"-2.5","out":"int: -2\nround: -2\nround(x, 1): -2.5","nom":"-2.5"},{"in":"3.14159","out":"int: 3\nround: 3\nround(x, 1): 3.1","nom":"接近 pi"}]</script>
   <script type="text/plain" class="yechim">
 x = float(input())
 print("int:", int(x))
@@ -945,7 +945,7 @@ print("round(x, 1):", round(x, 1))
   <script type="text/plain" class="kod">
 narx = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"100000\n3\n15","out":"Chegirmasiz: 300000 so‘m\nChegirma: 15%\nTo‘lov: 255000 so‘m","nom":"15%"},{"in":"49990\n2\n7","out":"Chegirmasiz: 99980 so‘m\nChegirma: 7%\nTo‘lov: 92981 so‘m","nom":"7%"},{"in":"12000\n1\n0","out":"Chegirmasiz: 12000 so‘m\nChegirma: 0%\nTo‘lov: 12000 so‘m","nom":"chegirmasiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100000\n3\n15","out":"Chegirmasiz: 300000 so‘m\nChegirma: 15%\nTo‘lov: 255000 so‘m","nom":"15%"},{"in":"49990\n2\n7","out":"Chegirmasiz: 99980 so‘m\nChegirma: 7%\nTo‘lov: 92981 so‘m","nom":"7%"},{"in":"12000\n1\n0","out":"Chegirmasiz: 12000 so‘m\nChegirma: 0%\nTo‘lov: 12000 so‘m","nom":"无折扣"}]</script>
   <script type="text/plain" class="yechim">
 narx = int(input())
 soni = int(input())
@@ -961,7 +961,7 @@ print(f"To‘lov: {tolov} so‘m")
   <script type="text/plain" class="kod">
 c = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"36.6","out":"36.6 °C = 97.9 °F","nom":"tana harorati"},{"in":"-10","out":"-10.0 °C = 14.0 °F","nom":"qish"},{"in":"100","out":"100.0 °C = 212.0 °F","nom":"qaynash"}]</script>
+  <script type="application/json" class="testlar">[{"in":"36.6","out":"36.6 °C = 97.9 °F","nom":"体温"},{"in":"-10","out":"-10.0 °C = 14.0 °F","nom":"冬天"},{"in":"100","out":"100.0 °C = 212.0 °F","nom":"qaynash"}]</script>
   <script type="text/plain" class="yechim">
 c = float(input())
 f = c * 9 / 5 + 32
@@ -1016,7 +1016,7 @@ GPA x 25: 93.75 ball (float)</pre></div>
 ism = input()
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"Aziz\n600000\n8\n3,75\nha","out":"--- MENING KARTAM ---\nIsm: Aziz (str)\nJami stipendiya: 4800000 so‘m (int)\nGPA: 3.75 (float)\nFaol talaba: True (bool)\nGPA x 25: 93.75 ball (float)","nom":"Aziz, faol"},{"in":"Lola\n750000\n10\n4.0\n\n","out":"--- MENING KARTAM ---\nIsm: Lola (str)\nJami stipendiya: 7500000 so‘m (int)\nGPA: 4.0 (float)\nFaol talaba: False (bool)\nGPA x 25: 100.0 ball (float)","nom":"Lola, faol emas"}]</script>
+    <script type="application/json" class="testlar">[{"in":"Aziz\n600000\n8\n3,75\nha","out":"--- MENING KARTAM ---\nIsm: Aziz (str)\nJami stipendiya: 4800000 so‘m (int)\nGPA: 3.75 (float)\nFaol talaba: True (bool)\nGPA x 25: 93.75 ball (float)","nom":"Aziz，活跃"},{"in":"Lola\n750000\n10\n4.0\n\n","out":"--- MENING KARTAM ---\nIsm: Lola (str)\nJami stipendiya: 7500000 so‘m (int)\nGPA: 4.0 (float)\nFaol talaba: False (bool)\nGPA x 25: 100.0 ball (float)","nom":"Lola，不活跃"}]</script>
     <script type="text/plain" class="yechim">
 ism = input()
 stip = int(input())
@@ -1280,7 +1280,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1294,7 +1294,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1421,7 +1421,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

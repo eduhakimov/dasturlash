@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Resolution (size)","d":"The number of pixels in an image: width × height. Full HD is 1920 × 1080 = 2,073,600 pixels."},
    {"t":"Coordinate system","d":"The rule for specifying a point's position with a pair of numbers (x, y). In turtle, (0, 0) is at the center; in pygame, it is in the top-left corner."},
    {"t":"RGB","d":"Red, Green, Blue: a model that expresses a color through the brightness of red, green and blue light (each from 0 to 255)."},
-   {"t":"HEX rang","d":"The hexadecimal notation of RGB: <code>#FF0000</code> is red. Each pair of characters is one channel: FF = 255."},
+   {"t":"HEX color","d":"The hexadecimal notation of RGB: <code>#FF0000</code> is red. Each pair of characters is one channel: FF = 255."},
    {"t":"Raster graphics","d":"The image is stored as a grid of pixels (PNG, JPG). When enlarged, the \"little squares\" become visible."},
    {"t":"Vector graphics","d":"The image is stored as geometric formulas (lines, curves, circles) (SVG, PDF). It stays sharp however much you enlarge it."},
    {"t":"turtle","d":"Python's standard library: a \"turtle\" on the screen walks according to commands, leaving a trail and drawing."},
@@ -996,9 +996,9 @@ turtle.done()
 
   <div class="w-trials" data-title="Predict, then check"><script type="application/json">
   [{"t":"Triangle turn","task":"<p>To draw a regular triangle, <code>for i in range(3):</code> must contain <code>t.forward(100)</code> and <code>t.left(?)</code>.</p>","predict":{"q":"Which number goes in place of ?","o":["60","120","180","90"],"a":1},"result":"<code>t.left(120)</code>","why":"The turtle turns not by the interior angle (60°) but by the <b>exterior</b> angle: 360 / 3 = 120°. Check it in the \"Regular polygon\" block with n = 3."},
-   {"t":"The secret of the star","task":"<p>Code: <code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"What gets drawn?","o":["Beshburchak","A five-pointed star","An open broken line","A circle"],"a":1},"result":"A five-pointed star ⭐","why":"5 × 144° = 720°: the turtle makes 2 full turns and connects every second vertex. For a pentagon, 72° (5 × 72 = 360) would be needed."},
+   {"t":"The secret of the star","task":"<p>Code: <code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"What gets drawn?","o":["Pentagon","A five-pointed star","An open broken line","A circle"],"a":1},"result":"A five-pointed star ⭐","why":"5 × 144° = 720°: the turtle makes 2 full turns and connects every second vertex. For a pentagon, 72° (5 × 72 = 360) would be needed."},
    {"t":"Where is the center of the circle?","task":"<p>The turtle is at (0, 0), facing right. Command: <code>t.circle(50)</code></p>","predict":{"q":"At which point is the center of the circle?","o":["(0, 0)","(0, 50)","(50, 0)","(0, −50)"],"a":1},"result":"The center is <code>(0, 50)</code>","why":"The center of the circle is on the turtle's <b>left</b> side, at a distance of the radius. When facing right, the left side is up. That is why, to draw a circle centered on a point, you first do <code>goto(x, y − r)</code>."},
-   {"t":"penup unutilsa","task":"<p>The turtle is at (0, 0). <code>t.goto(100, 100)</code>, then <code>t.circle(30)</code>.</p>","predict":{"q":"What is visible on the screen?","o":["Only the circle","A diagonal line and a circle","Nothing","Only the line"],"a":1},"result":"A line from (0, 0) to (100, 100) + a circle","why":"With the pen down (pendown), <code>goto</code> also leaves a trail. To \"jump\", you need the sequence <code>penup() → goto() → pendown()</code>."}]
+   {"t":"if penup is forgotten","task":"<p>The turtle is at (0, 0). <code>t.goto(100, 100)</code>, then <code>t.circle(30)</code>.</p>","predict":{"q":"What is visible on the screen?","o":["Only the circle","A diagonal line and a circle","Nothing","Only the line"],"a":1},"result":"A line from (0, 0) to (100, 100) + a circle","why":"With the pen down (pendown), <code>goto</code> also leaves a trail. To \"jump\", you need the sequence <code>penup() → goto() → pendown()</code>."}]
   </script></div>
 
   <h3>Colors and filling</h3>
@@ -1421,7 +1421,7 @@ pygame.quit()                                  <span class="tc"># 4. Finish</spa
   <table><thead><tr><th>Function</th><th>What it draws</th><th>Example</th></tr></thead><tbody>
     <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>a rectangle; (x, y) is the top-left corner</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
     <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>circle; (x, y) is the <b>centre</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
-    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>a line segment</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
+    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>slice</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
     <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>a polygon</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
     <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>an ellipse inscribed in a rectangle</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
   </tbody></table></div>
@@ -1590,7 +1590,7 @@ t.end_fill()
 print("Tashqi burchak:", 360 * n)
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"oltiburchak"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"beshburchak"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"hexagon"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"pentagon"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -1643,7 +1643,7 @@ x = int(input())
 y = int(input())
 # ekran_x = ?, ekran_y = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"markaz"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"chap yuqori burchak"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"centre"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"top left corner"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
   <script type="text/plain" class="yechim">
 x = int(input())
 y = int(input())
@@ -1656,7 +1656,7 @@ print(ekran_x, ekran_y)
 rang = input()
 # int(…, 16) dan foydalaning
   </script>
-  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"bayroq yashili"},{"in":"#FF0000","out":"255 0 0","nom":"qizil"},{"in":"#ffffff","out":"255 255 255","nom":"oq (kichik harf)"},{"in":"#0099B5","out":"0 153 181","nom":"bayroq ko‘ki"}]</script>
+  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"flag green"},{"in":"#FF0000","out":"255 0 0","nom":"red"},{"in":"#ffffff","out":"255 255 255","nom":"oq (lowercase)"},{"in":"#0099B5","out":"0 153 181","nom":"flag blue"}]</script>
   <script type="text/plain" class="yechim">
 rang = input()
 r = int(rang[1:3], 16)
@@ -1672,7 +1672,7 @@ a = int(input())
 # Ichki burchak: 108.0
 # Perimetr: 250
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"beshburchak"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"oltiburchak"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"uchburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"pentagon"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"hexagon"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"triangle"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 a = int(input())
@@ -1693,7 +1693,7 @@ t.penup(); t.goto(-100, 30); t.pendown()
 
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"5 uchli"},{"in":"7","out":"Burilish: 154.3","nom":"7 uchli"},{"in":"9","out":"Burilish: 160.0","nom":"9 uchli"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"5-pointed"},{"in":"7","out":"Burilish: 154.3","nom":"7-pointed"},{"in":"9","out":"Burilish: 160.0","nom":"9-pointed"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -1716,7 +1716,7 @@ turtle.done()
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 11"><script type="application/json">
   [{"q":"What is called a graphic object?","o":["An element displayed on the screen that has properties such as position, size and color","Only a photo file","Any variable in Python","The monitor itself"],"a":0,"e":"A point, line, circle, text, game character: graphic elements that have properties."},
-   {"q":"How many pixels are on a Full HD (1920 × 1080) screen?","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2,073,600. 8,294,400 is 4K."},
+   {"q":"How many pixels are on a Full HD (1920 × 1080) screen?","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2 073 600. 8 294 400 — 4K."},
    {"q":"Which color is <code>(0, 0, 0)</code> in the RGB model?","o":["Black","Oq","Gray","Blue"],"a":0,"e":"All lights are off: black."},
    {"q":"Which color is <code>#00FF00</code>?","o":["Green","Red","Blue","Yellow"],"a":0,"e":"R = 00, G = FF, B = 00."},
    {"q":"Which format belongs to vector graphics?","o":["SVG","PNG","JPG","BMP"],"a":0,"e":"SVG — Scalable Vector Graphics."},
@@ -2092,7 +2092,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

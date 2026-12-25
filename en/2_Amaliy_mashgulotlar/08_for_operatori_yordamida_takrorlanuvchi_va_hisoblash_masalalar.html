@@ -643,7 +643,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Loop body","d":"The lines written with indentation after the <code>for</code> line, which are executed on every iteration."},
-   {"t":"Loop variable","d":"The <code>i</code> in <code>for i in …</code>. On every iteration it takes the next value of the sequence."},
+   {"t":"Loop variable","d":"The <code>i</code> in <code>for i in …</code>. On each iteration it takes the next value of the sequence."},
    {"t":"Accumulator","d":"A variable in which the result is gathered. It is initialised before the loop: for a sum — 0, for a product — 1."},
    {"t":"Counter","d":"An accumulator that counts the elements matching a condition: <code>soni += 1</code>."},
    {"t":"Flag","d":"A bool variable that remembers whether some event has happened: <code>topildi = False</code>."},
@@ -798,7 +798,7 @@ for yil in range(1, yillar + 1):
   [{"t":"Changing the loop variable","task":"<pre class=\"code\">for i in range(3):\n    print(i)\n    i = 10</pre>","predict":{"q":"What will be printed?","o":["0, 1, 2 (on separate lines)","0 and 10","0 (then the loop ends)","Infinite loop"],"a":0},"result":"<code>0</code><br><code>1</code><br><code>2</code>","why":"On every iteration, for overwrites <code>i</code> with the next value from range. Changing <code>i</code> inside the loop does not affect the number of iterations.","more":"In this respect for differs from while (you will see it in the next class)."},
    {"t":"An accumulator inside the loop","task":"<pre class=\"code\">for i in range(1, 4):\n    s = 0\n    s += i\nprint(s)</pre>","predict":{"q":"Result?","o":["6","3","0","1"],"a":1},"result":"<code>3</code>","why":"On every iteration <code>s</code> drops back to 0; on the last iteration 0 + 3 = 3.","more":"An accumulator is created before the loop."},
    {"t":"Empty range","task":"<pre class=\"code\">s = 100\nfor i in range(5, 2):\n    s += i\nprint(s)</pre>","predict":{"q":"Result?","o":["100","107","112","Error"],"a":0},"result":"<code>100</code>","why":"<code>range(5, 2)</code> is empty (the step is positive, start &gt; stop), so the loop body is never executed.","more":"To count down: <code>range(5, 2, -1)</code> → 5, 4, 3."},
-   {"t":"end parametri","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"Result?","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"At the end of every print, “-” is put instead of a newline, and the final “!” lands on the same line.","more":"To print without the last dash, you need to use sep or a condition."}]
+   {"t":"the end parameter","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"Result?","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"At the end of every print, “-” is put instead of a newline, and the final “!” lands on the same line.","more":"To print without the last dash, you need to use sep or a condition."}]
   </script></div>
 </section>
 
@@ -822,7 +822,7 @@ print("Start!")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4","out":"4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40"},{"in":"9","bor":["9 x 1 = 9","9 x 7 = 63","9 x 10 = 90"],"nom":"9 uchun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4","out":"4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40"},{"in":"9","bor":["9 x 1 = 9","9 x 7 = 63","9 x 10 = 90"],"nom":"for 9"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 for i in range(1, 11):
@@ -834,7 +834,7 @@ for i in range(1, 11):
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\n6","out":"12\n15"},{"in":"4\n4","out":"4\n1","nom":"bitta juft son"},{"in":"3\n9","out":"18\n945"},{"in":"-3\n3","out":"0\n9","nom":"manfiylar bilan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\n6","out":"12\n15"},{"in":"4\n4","out":"4\n1","nom":"one even number"},{"in":"3\n9","out":"18\n945"},{"in":"-3\n3","out":"0\n9","nom":"with negatives"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -853,7 +853,7 @@ print(p)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n-5\n-12\n-3\n-8","out":"O‘rtacha: -7.00\nEng issiq: -3\nEng sovuq: -12","nom":"hammasi manfiy"},{"in":"3\n20\n25\n18","out":"O‘rtacha: 21.00\nEng issiq: 25\nEng sovuq: 18"},{"in":"1\n7","out":"O‘rtacha: 7.00\nEng issiq: 7\nEng sovuq: 7","nom":"bitta kun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n-5\n-12\n-3\n-8","out":"O‘rtacha: -7.00\nEng issiq: -3\nEng sovuq: -12","nom":"all negative"},{"in":"3\n20\n25\n18","out":"O‘rtacha: 21.00\nEng issiq: 25\nEng sovuq: 18"},{"in":"1\n7","out":"O‘rtacha: 7.00\nEng issiq: 7\nEng sovuq: 7","nom":"one day"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 birinchi = int(input())
@@ -985,7 +985,7 @@ s = input()
 # 1) formatni tekshiring
 # 2) Luhn yig‘indisini for bilan hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"4561261212345467","out":"Karta raqami to‘g‘ri"},{"in":"4561261212345464","out":"Karta raqami noto‘g‘ri","nom":"oxirgi raqam xato"},{"in":"8600123412341239","out":"Karta raqami to‘g‘ri"},{"in":"8600123412341293","out":"Karta raqami noto‘g‘ri","nom":"ikki raqam o‘rni almashgan"},{"in":"4561 2612 1234 5467","out":"Format xato","nom":"bo‘sh joylar bilan"},{"in":"12345","out":"Format xato","nom":"qisqa"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4561261212345467","out":"Karta raqami to‘g‘ri"},{"in":"4561261212345464","out":"Karta raqami noto‘g‘ri","nom":"last digit is wrong"},{"in":"8600123412341239","out":"Karta raqami to‘g‘ri"},{"in":"8600123412341293","out":"Karta raqami noto‘g‘ri","nom":"two digits swapped"},{"in":"4561 2612 1234 5467","out":"Format xato","nom":"with spaces"},{"in":"12345","out":"Format xato","nom":"short"}]</script>
     <script type="text/plain" class="yechim">
 s = input()
 if len(s) != 16 or not s.isdigit():
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

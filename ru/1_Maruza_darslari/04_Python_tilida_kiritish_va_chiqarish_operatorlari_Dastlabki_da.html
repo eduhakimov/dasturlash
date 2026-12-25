@@ -772,7 +772,7 @@ print(f"Jami to‘lov: {jami} so‘m")
 yil = input("Tug‘ilgan yilingiz: ")
 # shu yerdan davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"2007","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 19 yoshga to‘lasiz","nom":"2007-yil"},{"in":"2000","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 26 yoshga to‘lasiz","nom":"2000-yil"},{"in":"2010","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 16 yoshga to‘lasiz","nom":"2010-yil"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2007","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 19 yoshga to‘lasiz","nom":"2007 год"},{"in":"2000","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 26 yoshga to‘lasiz","nom":"2000 год"},{"in":"2010","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 16 yoshga to‘lasiz","nom":"2010 год"}]</script>
     <script type="text/plain" class="yechim">
 yil = input("Tug‘ilgan yilingiz: ")
 yosh = 2026 - int(yil)
@@ -1366,7 +1366,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

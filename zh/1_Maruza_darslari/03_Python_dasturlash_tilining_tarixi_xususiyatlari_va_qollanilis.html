@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "py", "title": "Python 编程语言的历史、特点与应用领域。安装 Python 并了解开发环境", "lead": "1989 年 12 月，阿姆斯特丹。荷兰程序员<b>吉多·范罗苏姆</b>在圣诞假期里“为了不无聊”，开始编写一门新语言。如今，当年那个“业余项目”——<b>Python</b>——已经在人工智能、Instagram、科学研究和工厂自动化中发挥作用。在本课中，你将学习 Python 的历史、特点和应用领域，把它<b>正确地安装</b>到你的电脑上（避开 PATH 陷阱！），并比较 IDLE、VS Code、PyCharm、Jupyter 等开发环境。", "duration": "2 个学时（80 分钟）", "goals": ["说出 Python 的诞生历史和主要发展阶段（1991、2000、2008、2020……）", "解释 Python 2 与 Python 3 的区别，以及 Python 的主要特点、优点和缺点", "结合实例列举 Python 的现代应用领域和知名库", "从 python.org 网站下载 Python，在 Windows 上正确配置 PATH 进行安装，并验证安装成功", "区分交互模式（>>>）和脚本模式，并能在 IDLE 中创建、保存和运行程序", "比较 IDLE、Thonny、VS Code、PyCharm、Jupyter 和在线环境，并选出适合任务的那一个"], "plan": ["Python 程序设计语言的诞生历史与发展阶段", "Python 语言的主要特点与优点", "Python 程序设计语言的现代应用领域", "下载并安装 Python", "使用各种开发环境"], "file": "03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "py", "title": "Python 编程语言的历史、特点与应用领域。安装 Python 并了解开发环境", "lead": "1989 年 12 月，阿姆斯特丹。荷兰程序员<b>吉多·范罗苏姆</b>在圣诞假期里“为了不无聊”，开始编写一门新语言。如今，当年那个“业余项目”——<b>Python</b>——已经在人工智能、Instagram、科学研究和工厂自动化中发挥作用。在本课中，你将学习 Python 的历史、特点和应用领域，把它<b>正确地安装</b>到你的电脑上（避开 PATH 陷阱！），并比较 IDLE、VS Code、PyCharm、Jupyter 等开发环境。", "duration": "2课时（80分钟）", "goals": ["说出 Python 的诞生历史和主要发展阶段（1991、2000、2008、2020……）", "解释 Python 2 与 Python 3 的区别，以及 Python 的主要特点、优点和缺点", "结合实例列举 Python 的现代应用领域和知名库", "从 python.org 网站下载 Python，在 Windows 上正确配置 PATH 进行安装，并验证安装成功", "区分交互模式（>>>）和脚本模式，并能在 IDLE 中创建、保存和运行程序", "比较 IDLE、Thonny、VS Code、PyCharm、Jupyter 和在线环境，并选出适合任务的那一个"], "plan": ["Python 程序设计语言的诞生历史与发展阶段", "Python 语言的主要特点与优点", "Python 程序设计语言的现代应用领域", "下载并安装 Python", "使用各种开发环境"], "file": "03_Python_dasturlash_tilining_tarixi_xususiyatlari_va_qollanilis.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -943,7 +943,7 @@ Salom, Python!
       out.textContent="C:\\Users\\Talaba> "+cmd+"\n";
       var s=el("span",ok?"ok":"er",res); out.appendChild(s); out.appendChild(document.createTextNode("\n\nC:\\Users\\Talaba>"));
       var note=document.getElementById("m03-note");
-      if(!ok){ note.innerHTML="❌ <b>Windows 找不到 python 命令</b>，因为 Python 文件夹没有被加入 PATH 列表。有趣的是：<code>py --version</code> 仍然可以运行——<code>py</code> 启动器被安装在了 Windows 文件夹里。<b>解决办法：</b>重新运行安装程序，通过“Modify”勾选“Add Python to environment variables”，或者勾选“Add python.exe to PATH”后重新安装。"; }
+      if(!ok){ note.innerHTML="❌ <b>Windows 找不到 python 命令</b>，因为 Python 文件夹没有添加到 PATH 列表中。有趣的是：<code>py --version</code> 仍然可以运行——<code>py</code> 启动器安装在 Windows 文件夹中。<b>解决办法：</b>重新运行安装程序，通过“Modify”勾选“Add Python to environment variables”，或者勾选“Add python.exe to PATH”后重新安装。"; }
       else if(cmd!=="py --version"){ note.innerHTML="✅ <b>一切正常！</b> Python 在 PATH 中，终端可以在任何文件夹里找到它。"; if(window.KG&&KG.toast) KG.toast("🐍 Python 安装成功！"); }
       else note.innerHTML="ℹ️ <code>py</code> 是 Windows 版的 Python 启动器。它与 PATH 无关也能工作，并且在安装了多个版本时可以选择需要的那个：<code>py -3.12</code>。";
     }
@@ -978,7 +978,7 @@ Salom, Python!
 Salom</pre></div>
   <div class="w-trials" data-title="两种模式的区别：来预测一下"><script type="application/json">
   [{"t":"在交互模式中的表达式","task":"<p>在 IDLE Shell 中输入 <code>&gt;&gt;&gt; 7 * 6</code> 并按下了 Enter。</p>","predict":{"q":"屏幕上会显示什么？","o":["42","什么也不显示","7 * 6","错误"],"a":0},"result":"<code>42</code>","why":"交互模式会自动显示每个表达式的值（Read–Eval–<b>Print</b> Loop）。"},
-   {"t":"脚本中不带 print 的表达式","task":"<p><code>hisob.py</code> 文件中只有一行：<code>7 * 6</code>。用 F5 运行了该文件。</p>","predict":{"q":"结果如何？","o":["42","什么也不会输出","7 * 6","SyntaxError"],"a":1},"result":"什么也不会输出","why":"在脚本中，表达式会被计算，但结果只有通过 <code>print()</code> 才会显示在屏幕上。请在下面的编辑器中试一试——它也是以脚本模式运行的。"},
+   {"t":"脚本中不带 print 的表达式","task":"<p><code>hisob.py</code> 文件中只有一行：<code>7 * 6</code>。用 F5 运行了该文件。</p>","predict":{"q":"结果是什么？","o":["42","什么也不会输出","7 * 6","SyntaxError"],"a":1},"result":"什么也不会输出","why":"在脚本中，表达式会被计算，但结果只有通过 <code>print()</code> 才会显示在屏幕上。请在下面的编辑器中试一试——它也是以脚本模式运行的。"},
    {"t":"在 Shell 中输入 python 命令","task":"<p>学生在 IDLE Shell 中输入了：<code>&gt;&gt;&gt; python salom.py</code></p>","predict":{"q":"会发生什么？","o":["salom.py 开始运行","SyntaxError","Python 重新启动","文件被打开"],"a":1},"result":"<b>SyntaxError</b>","why":"<code>&gt;&gt;&gt;</code> ——这已经是在 Python 内部了。<code>python salom.py</code> 命令要写在操作系统的终端（cmd）里，而不是写在 Python 里面。"}]
   </script></div>
   <div class="w-py" id="py-4" data-title="试试脚本模式" data-desc="这个编辑器以脚本模式运行：第二行的表达式不会输出任何东西。把它放进 print() 里，看看有什么不同。">
@@ -1034,7 +1034,7 @@ print "Python 3 ga xush kelibsiz"
 print 7 / 2
 Print("Tayyor")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python 3 ga xush kelibsiz\n3.5\nTayyor","nom":"3 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python 3 ga xush kelibsiz\n3.5\nTayyor","nom":"3 行"}]</script>
   <script type="text/plain" class="yechim">
 print("Python 3 ga xush kelibsiz")
 print(7 / 2)
@@ -1057,7 +1057,7 @@ print("Tayyor")
    {"s":"Python 3 与 Python 2 完全兼容，旧代码无需修改即可运行。","a":false,"e":"Python 3 是有意做成不兼容的：print、除法、文本等都发生了变化。"},
    {"s":"在 Windows 安装程序中，“Add python.exe to PATH”默认是勾选的。","a":false,"e":"不，需要你自己勾选。"},
    {"s":"在脚本模式下，<code>2 + 3</code> 这一行会在屏幕上输出 5。","a":false,"e":"在脚本中，结果只有通过 print() 才会输出；而在交互模式中则是自动输出。"},
-   {"s":"Jupyter Notebook 把代码、结果和说明合在同一份文档里。","a":true,"e":".ipynb fayllari — ma’lumotlar tahlilining standart vositasi."},
+   {"s":"Jupyter Notebook 把代码、结果和说明合在同一份文档里。","a":true,"e":".ipynb 文件是数据分析的标准工具。"},
    {"s":"IDLE 会随 Python 一同自动安装。","a":true,"e":"Windows 和 macOS 的安装程序都自带 IDLE（在 Linux 上它可能是单独的软件包）。"}]
   </script></div>
 </section>
@@ -1069,7 +1069,7 @@ print("Tayyor")
   <script type="text/plain" class="kod">
 print("Til: Python")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Til: Python\nMuallif: Gvido van Rossum\nBirinchi versiya: 1991\nPython 3: 2008","nom":"4 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Til: Python\nMuallif: Gvido van Rossum\nBirinchi versiya: 1991\nPython 3: 2008","nom":"4 行"}]</script>
   <script type="text/plain" class="yechim">
 print("Til: Python")
 print("Muallif: Gvido van Rossum")
@@ -1090,7 +1090,7 @@ print("*" * 17)
   <script type="text/plain" class="kod">
 print("Python yoshi:", 2026 - 1991)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python yoshi: 35\nPython 3 yoshi: 18","nom":"2 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python yoshi: 35\nPython 3 yoshi: 18","nom":"2 行"}]</script>
   <script type="text/plain" class="yechim">
 print("Python yoshi:", 2026 - 1991)
 print("Python 3 yoshi:", 2026 - 2008)
@@ -1109,7 +1109,7 @@ print("Python 3 yoshi:", 2026 - 2008)
    {"q":"在 Windows 上安装时，勾选哪个选项非常重要？","o":["Add python.exe to PATH","Install for all users","Download debug binaries","Precompile standard library"],"a":0,"e":"否则终端无法识别 python 命令。"},
    {"q":"检查 Python 是否安装成功的命令是？","o":["<code>python --version</code>","<code>python install</code>","<code>run python</code>","<code>pip python</code>"],"a":0,"e":"如果显示出版本号，说明安装成功。"},
    {"q":"交互模式的标志是哪个？","o":["<code>&gt;&gt;&gt;</code>","<code>C:\\&gt;</code>","<code>$</code>","<code>#</code>"],"a":0,"e":"Python Shell（REPL）的提示符。"},
-   {"q":"把代码、结果、图表和文字合在同一份文档里的环境是？","o":["Jupyter Notebook","IDLE","Bloknot","cmd"],"a":0,"e":"广泛用于数据分析和 AI。"}]
+   {"q":"把代码、结果、图表和文字合在同一份文档里的环境是？","o":["Jupyter Notebook","IDLE","记事本","cmd"],"a":0,"e":"广泛用于数据分析和 AI。"}]
   </script></div>
 </section>
 
@@ -1336,7 +1336,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1350,7 +1350,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1477,7 +1477,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

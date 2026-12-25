@@ -693,13 +693,13 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 key terms"><script type="application/json">
   [
    {"t":"Flowchart","d":"A graphical representation of an algorithm drawn with standard shapes (oval, parallelogram, rectangle, diamond) and arrows."},
-   {"t":"Psevdokod","d":"A short way of writing an algorithm with keywords such as \"INPUT\", \"IF\", \"OUTPUT\"."},
-   {"t":"Trassirovka","d":"Executing an algorithm step by step \"by hand\" on paper and watching the values of the variables in a table."},
+   {"t":"Pseudocode","d":"A short way of writing an algorithm with keywords such as \"INPUT\", \"IF\", \"OUTPUT\"."},
+   {"t":"Tracing","d":"Executing an algorithm step by step \"by hand\" on paper and watching the values of the variables in a table."},
    {"t":"Test case","d":"Input values and the expected result for them. For example: a = 3, b = 4 → S = 12."},
    {"t":"Counter (loop variable)","d":"A variable that counts the number of repetitions: i = 1, 2, 3, …"},
    {"t":"Accumulator variable","d":"A variable that collects values in a loop; it usually starts from 0: s = s + i."},
    {"t":"Decision matrix","d":"A method of comparing options by scoring them on several criteria and multiplying by the criteria weights."},
-   {"t":"Ekotizim","d":"The libraries, frameworks, tools and community around a language. Very important when choosing a language."}
+   {"t":"Ecosystem","d":"The libraries, frameworks, tools and community around a language. Very important when choosing a language."}
   ]
   </script></div>
 </section>
@@ -850,9 +850,9 @@ print(max_son)
   <h3>Practice tasks: what does the algorithm produce?</h3>
   <p>First predict the result <b>by hand</b> (by tracing), then check it in the lab below. This is a programmer's most important skill — "seeing" the code without running it.</p>
   <div class="w-trials" data-title="Predict, then check"><script type="application/json">
-  [{"t":"Tarmoqlanish","task":"<p>Algorithm: <code>KIRIT x</code>; <code>AGAR x % 3 == 0 BO‘LSA CHIQAR \"ha\" AKS HOLDA CHIQAR \"yo‘q\"</code>. Input: <b>x = 12</b>.</p>","predict":{"q":"What is the result?","o":["ha","no","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0 (12 is divisible by 3 with no remainder), the condition is true — the \"yes\" branch is executed."},
-   {"t":"Sum loop","task":"<p>Algorithm: <code>S ← 0</code>; <code>i ← 1 DAN 4 GACHA: S ← S + i</code>; <code>CHIQAR S</code>.</p>","predict":{"q":"What is S equal to?","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"Try it in the lab: <code>print(sum(range(1, 5)))</code>"},
-   {"t":"Product loop","task":"<p>Algorithm: <code>P ← 1</code>; <code>i ← 1 DAN 4 GACHA: P ← P · i</code>; <code>CHIQAR P</code>.</p>","predict":{"q":"What is P equal to?","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24. This is 4! (factorial)."},
+  [{"t":"Branching","task":"<p>Algorithm: <code>INPUT x</code>; <code>IF x % 3 == 0 THEN OUTPUT \"ha\" ELSE OUTPUT \"yo‘q\"</code>. Input: <b>x = 12</b>.</p>","predict":{"q":"What is the result?","o":["ha","no","4","0"],"a":0},"result":"<code>ha</code>","why":"12 % 3 = 0 (12 is divisible by 3 with no remainder), the condition is true — the \"yes\" branch is executed."},
+   {"t":"Sum loop","task":"<p>Algorithm: <code>S ← 0</code>; <code>FOR i ← 1 TO 4: S ← S + i</code>; <code>OUTPUT S</code>.</p>","predict":{"q":"What is S equal to?","o":["4","10","6","24"],"a":1},"result":"<code>10</code>","why":"0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.","more":"Try it in the lab: <code>print(sum(range(1, 5)))</code>"},
+   {"t":"Product loop","task":"<p>Algorithm: <code>P ← 1</code>; <code>FOR i ← 1 TO 4: P ← P · i</code>; <code>OUTPUT P</code>.</p>","predict":{"q":"What is P equal to?","o":["10","24","4","0"],"a":1},"result":"<code>24</code>","why":"1·1·2·3·4 = 24. This is 4! (factorial)."},
    {"t":"Initial value error","task":"<p>The same product, but starting from <code>P ← 0</code>.</p>","predict":{"q":"What is the result?","o":["24","0","1","Error"],"a":1},"result":"<code>0</code>","why":"Anything multiplied by 0 is 0. For a product the accumulator starts from 1, for a sum from 0."},
    {"t":"Remainder and integer division","task":"<p>Input: <b>t = 135</b> seconds. <code>m ← t // 60</code>; <code>s ← t % 60</code>; <code>CHIQAR m, s</code>.</p>","predict":{"q":"What is the result?","o":["2 15","2.25 0","1 75","135 0"],"a":0},"result":"<code>2 15</code>","why":"135 // 60 = 2 (full minutes), 135 % 60 = 15 (remaining seconds)."}]
   </script></div>
@@ -874,7 +874,7 @@ P = 2 * (a + b)
 # S ni hisoblang, keyin P va S ni chiqaring:
 print("P =", P)
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"P = 14\nS = 12","nom":"3 va 4"},{"in":"10\n5","out":"P = 30\nS = 50","nom":"10 va 5"},{"in":"1\n1","out":"P = 4\nS = 1","nom":"1 va 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"P = 14\nS = 12","nom":"3 and 4"},{"in":"10\n5","out":"P = 30\nS = 50","nom":"10 va 5"},{"in":"1\n1","out":"P = 4\nS = 1","nom":"1 and 1"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -906,7 +906,7 @@ if a > b:
     print(a)
 # else: ni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n7","out":"7","nom":"3 va 7"},{"in":"9\n2","out":"9","nom":"9 va 2"},{"in":"5\n5","out":"5","nom":"teng sonlar"},{"in":"-4\n-10","out":"-4","nom":"manfiy sonlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n7","out":"7","nom":"3 va 7"},{"in":"9\n2","out":"9","nom":"9 va 2"},{"in":"5\n5","out":"5","nom":"equal numbers"},{"in":"-4\n-10","out":"-4","nom":"negative numbers"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -921,7 +921,7 @@ else:
 n = int(input())
 # if … else yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"4","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft","nom":"nol"},{"in":"-3","out":"toq","nom":"manfiy toq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4","out":"juft"},{"in":"7","out":"toq"},{"in":"0","out":"juft","nom":"zero"},{"in":"-3","out":"toq","nom":"negative odd"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 if n % 2 == 0:
@@ -938,7 +938,7 @@ for i in range(1, n + 1):
     pass  # shu qatorni S = S + i ga almashtiring
 print(S)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"100","out":"5050","nom":"Gauss masalasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"15"},{"in":"10","out":"55"},{"in":"1","out":"1"},{"in":"100","out":"5050","nom":"Gauss's problem"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 S = 0
@@ -1032,7 +1032,7 @@ print(f)
    {"t":"Website","task":"<p>A <b>website</b> for a university faculty with news, a timetable and an application section.</p>","predict":{"q":"In which language is the interactive part in the browser (frontend) written?","o":["JavaScript / TypeScript","C","Swift","COBOL"],"a":0},"result":"<b>JavaScript</b> (+ HTML, CSS)","why":"Browsers run JavaScript directly. For the server side you can choose Python (Django), PHP or Node.js."},
    {"t":"Game","task":"<p>A student team wants to create a <b>3D racing game</b> for phones.</p>","predict":{"q":"Which pair is suitable?","o":["Unity + C#","Excel + VBA","Django + Python","Arduino + C"],"a":0},"result":"<b>Unity + C#</b>","why":"Unity is a widely used engine for mobile games; scripts are written in C#. For high-quality graphics there is also Unreal Engine + C++."},
    {"t":"Artificial intelligence","task":"<p>A <b>neural network</b> that detects a disease from a photo of a cotton leaf.</p>","predict":{"q":"The most suitable language?","o":["Python","PHP","Swift","Assembler"],"a":0},"result":"<b>Python</b>","why":"PyTorch, TensorFlow, Keras, OpenCV — the core of the AI ecosystem is built around Python."},
-   {"t":"Mikrokontroller","task":"<p>An <b>Arduino</b> device with 32 KB of memory that monitors the temperature of a refrigerator on a dairy farm.</p>","predict":{"q":"The most suitable language?","o":["C / C++","JavaScript","Java","Python (full version)"],"a":0},"result":"<b>C / C++</b> (Arduino IDE)","why":"Small memory and real-time requirements call for compiled, compact code. On more powerful boards such as ESP32 or Raspberry Pi Pico, MicroPython is also used."}]
+   {"t":"Microcontroller","task":"<p>An <b>Arduino</b> device with 32 KB of memory that monitors the temperature of a refrigerator on a dairy farm.</p>","predict":{"q":"The most suitable language?","o":["C / C++","JavaScript","Java","Python (full version)"],"a":0},"result":"<b>C / C++</b> (Arduino IDE)","why":"Small memory and real-time requirements call for compiled, compact code. On more powerful boards such as ESP32 or Raspberry Pi Pico, MicroPython is also used."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -1048,7 +1048,7 @@ elif soha == "android":
 else:
     print("Python")
   </script>
-  <script type="application/json" class="testlar">[{"in":"veb","out":"JavaScript"},{"in":"ios","out":"Swift"},{"in":"oyin","out":"C#"},{"in":"ai","out":"Python"},{"in":"mikrokontroller","out":"C"},{"in":"android","out":"Kotlin"},{"in":"robot","out":"Python","nom":"noma’lum soha"}]</script>
+  <script type="application/json" class="testlar">[{"in":"veb","out":"JavaScript"},{"in":"ios","out":"Swift"},{"in":"oyin","out":"C#"},{"in":"ai","out":"Python"},{"in":"mikrokontroller","out":"C"},{"in":"android","out":"Kotlin"},{"in":"robot","out":"Python","nom":"unknown field"}]</script>
   <script type="text/plain" class="yechim">
 soha = input()
 if soha == "veb":
@@ -1136,7 +1136,7 @@ D = b ** 2 - 4 * a * c
 print("D =", D)
 # D < 0, D == 0 va D > 0 holatlarini if / elif / else bilan yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"1\n-5\n6","out":"D = 1\nx1 = 3.0\nx2 = 2.0","nom":"ikki ildiz"},{"in":"1\n2\n1","out":"D = 0\nx = -1.0","nom":"bitta ildiz"},{"in":"1\n1\n5","out":"D = -19\nHaqiqiy ildiz yo‘q","nom":"ildiz yo‘q"},{"in":"2\n-4\n-6","out":"D = 64\nx1 = 3.0\nx2 = -1.0","nom":"a = 2"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1\n-5\n6","out":"D = 1\nx1 = 3.0\nx2 = 2.0","nom":"two roots"},{"in":"1\n2\n1","out":"D = 0\nx = -1.0","nom":"one root"},{"in":"1\n1\n5","out":"D = -19\nHaqiqiy ildiz yo‘q","nom":"no roots"},{"in":"2\n-4\n-6","out":"D = 64\nx1 = 3.0\nx2 = -1.0","nom":"a = 2"}]</script>
     <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1160,7 +1160,7 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In which shape is <code>S = S + i</code> written in a flowchart?","o":["Rectangle","Parallelogramm","Romb","Oval"],"a":0,"e":"This is a calculation (process) — a rectangle."},
+  [{"q":"In which shape is <code>S = S + i</code> written in a flowchart?","o":["Rectangle","Parallelogram","Rhombus","Oval"],"a":0,"e":"This is a calculation (process) — a rectangle."},
    {"q":"How is <code>KIRIT N</code> from pseudocode written in Python (for an integer)?","o":["<code>n = int(input())</code>","<code>print(n)</code>","<code>input = n</code>","<code>n == input()</code>"],"a":0,"e":"input() returns text, and int() converts it into an integer."},
    {"q":"What value do the accumulator variables for a sum and for a product start from?","o":["Sum — 0, product — 1","Both 0","Both 1","Sum — 1, product — 0"],"a":0,"e":"Adding 0 and multiplying by 1 do not change the result."},
    {"q":"Which values does i take in the loop <code>for i in range(1, 4):</code>?","o":["1, 2, 3","1, 2, 3, 4","0, 1, 2, 3","4"],"a":0,"e":"The last bound of range is not included."},
@@ -1527,7 +1527,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词", "lead": "你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。", "duration": "2 个学时（80 分钟）", "goals": ["通过索引和切片访问字符串的字符，并牢记字符串是不可变的", "用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类", "正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法", "解决在文本中查找和替换单词与字符的问题", "编写回文、密码强度、用户名检查之类的实用检查程序", "借助 ord() 和 chr() 实现凯撒密码，并把它“破解”"], "plan": ["对字符串进行操作并处理文本", "字符串方法、字符，以及单词的查找与替换"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "py", "title": "对字符串执行操作并处理文本。字符串方法，查找和替换字符与单词", "lead": "你的 Telegram 用户名没被接受，密码被判定为“太简单”而遭拒，Instagram 评论里的脏话被星号盖住——这一切都是<b>处理字符串的</b>小程序完成的。在本次实践课中，你将学习文本的索引、切片，用字符串方法查找和替换，并编写自己的加密程序。", "duration": "2课时（80分钟）", "goals": ["通过索引和切片访问字符串的字符，并牢记字符串是不可变的", "用循环遍历字符串中的字符，并用 isalpha、isdigit、isupper 等方法对它们分类", "正确运用 upper、lower、title、strip、replace、find、count、split、join、startswith 等方法", "解决在文本中查找和替换单词与字符的问题", "编写回文、密码强度、用户名检查之类的实用检查程序", "借助 ord() 和 chr() 实现凯撒密码，并把它“破解”"], "plan": ["对字符串进行操作并处理文本", "字符串方法、字符，以及单词的查找与替换"], "file": "14_Stringlar_ustida_amallar_bajarish_va_matnlarni_qayta_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -642,14 +642,14 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个基本术语"><script type="application/json">
   [
-   {"t":"字符串（string，str）","d":"字符的序列：<code>\"Andijon\"</code>。每个字符都有自己的下标：<code>s[0]</code> → 'A'。"},
+   {"t":"字符串（string，str）","d":"字符序列：<code>\"Andijon\"</code>。每个字符都有自己的索引：<code>s[0]</code> → 'A'。"},
    {"t":"不可变性","d":"字符串创建之后，不能替换其中的字符：<code>s[0] = \"a\"</code> → TypeError。只能创建新的字符串。"},
    {"t":"切片（slice）","d":"字符串的一段：<code>s[1:4]</code>，<code>s[::-1]</code>——反转后的字符串。"},
    {"t":"字符串方法","d":"通过点号对字符串调用的函数：<code>s.upper()</code>，<code>s.replace(\"a\", \"o\")</code>。结果是一个新字符串。"},
    {"t":"split() / join()","d":"split 把字符串拆成列表；join 把列表合并成一个字符串：<code>\"-\".join([\"a\", \"b\"])</code> → 'a-b'。"},
    {"t":"find() / replace()","d":"find(x)——x 的第一个下标（不存在则为 −1）；replace(a, b)——把所有的 a 都替换成 b。"},
    {"t":"ord() / chr()","d":"字符 ↔ 它的 Unicode 码：<code>ord(\"A\")</code> → 65，<code>chr(97)</code> → 'a'。"},
-   {"t":"Palindrom","d":"正着读和倒着读都一样的单词或句子：“kiyik”（鹿）、“qoq”（干的）、“tut”（桑树）。"}
+   {"t":"回文","d":"正着读和倒着读都一样的单词或句子：“kiyik”（鹿）、“qoq”（干的）、“tut”（桑树）。"}
   ]
   </script></div>
 </section>
@@ -776,7 +776,7 @@ print("a" > "Z")
   <script type="text/plain" class="kod">
 s = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Kiyik","out":"Ha","nom":"Kiyik"},{"in":"Nur un","out":"Ha","nom":"bo‘sh joy bilan"},{"in":"Olma","out":"Yo‘q","nom":"Olma"},{"in":"A","out":"Ha","nom":"bitta harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Kiyik","out":"Ha","nom":"Kiyik"},{"in":"Nur un","out":"Ha","nom":"带空格"},{"in":"Olma","out":"Yo‘q","nom":"Olma"},{"in":"A","out":"Ha","nom":"一个字母"}]</script>
   <script type="text/plain" class="yechim">
 s = input().lower().replace(" ", "")
 if s == s[::-1]:
@@ -789,7 +789,7 @@ else:
   <script type="text/plain" class="kod">
 matn = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Assalomu alaykum","out":"Unlilar: 7","nom":"salomlashuv"},{"in":"PYTHON","out":"Unlilar: 1","nom":"katta harflar"},{"in":"Brr 123","out":"Unlilar: 0","nom":"unlisiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Assalomu alaykum","out":"Unlilar: 7","nom":"问候"},{"in":"PYTHON","out":"Unlilar: 1","nom":"大写字母"},{"in":"Brr 123","out":"Unlilar: 0","nom":"unlisiz"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 k = 0
@@ -803,7 +803,7 @@ print("Unlilar:", k)
   <script type="text/plain" class="kod">
 email = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz.karimov@gmail.com","out":"Login: aziz.karimov\nDomen: gmail.com","nom":"gmail"},{"in":"talaba@adu.uz","out":"Login: talaba\nDomen: adu.uz","nom":"adu.uz"},{"in":"aziz.gmail.com","out":"Email noto‘g‘ri","nom":"@ yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz.karimov@gmail.com","out":"Login: aziz.karimov\nDomen: gmail.com","nom":"gmail"},{"in":"talaba@adu.uz","out":"Login: talaba\nDomen: adu.uz","nom":"adu.uz"},{"in":"aziz.gmail.com","out":"Email noto‘g‘ri","nom":"没有 @"}]</script>
   <script type="text/plain" class="yechim">
 email = input()
 i = email.find("@")
@@ -818,7 +818,7 @@ else:
   <script type="text/plain" class="kod">
 r = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"998901234567","out":"+998 (90) 123-45-67","nom":"Beeline"},{"in":"998771112233","out":"+998 (77) 111-22-33","nom":"Uzmobile"},{"in":"99890123","out":"Xato raqam","nom":"qisqa"},{"in":"99890123456a","out":"Xato raqam","nom":"harf bor"}]</script>
+  <script type="application/json" class="testlar">[{"in":"998901234567","out":"+998 (90) 123-45-67","nom":"Beeline"},{"in":"998771112233","out":"+998 (77) 111-22-33","nom":"Uzmobile"},{"in":"99890123","out":"Xato raqam","nom":"过短"},{"in":"99890123456a","out":"Xato raqam","nom":"含有字母"}]</script>
   <script type="text/plain" class="yechim">
 r = input()
 if len(r) == 12 and r.isdigit():
@@ -1035,7 +1035,7 @@ print("-".join(map(str, [1, 2, 3])))
   <script type="text/plain" class="kod">
 ism, familiya = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"  aZIz   kARimov ","out":"Karimov A.","nom":"tartibsiz yozuv"},{"in":"malika TOSHMATOVA","out":"Toshmatova M.","nom":"katta familiya"},{"in":"Jasur Aliyev","out":"Aliyev J.","nom":"to‘g‘ri yozuv"}]</script>
+  <script type="application/json" class="testlar">[{"in":"  aZIz   kARimov ","out":"Karimov A.","nom":"书写杂乱"},{"in":"malika TOSHMATOVA","out":"Toshmatova M.","nom":"大写的姓"},{"in":"Jasur Aliyev","out":"Aliyev J.","nom":"书写正确"}]</script>
   <script type="text/plain" class="yechim">
 ism, familiya = input().split()
 print(f"{familiya.capitalize()} {ism[0].upper()}.")
@@ -1045,7 +1045,7 @@ print(f"{familiya.capitalize()} {ism[0].upper()}.")
   <script type="text/plain" class="kod">
 ibora = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"andijon davlat universiteti","out":"#AndijonDavlatUniversiteti","nom":"3 so‘z"},{"in":"  PYTHON   kurs  ","out":"#PythonKurs","nom":"ortiqcha bo‘sh joylar"},{"in":"   ","out":"Hashtag bo‘sh","nom":"bo‘sh ibora"}]</script>
+  <script type="application/json" class="testlar">[{"in":"andijon davlat universiteti","out":"#AndijonDavlatUniversiteti","nom":"3 个单词"},{"in":"  PYTHON   kurs  ","out":"#PythonKurs","nom":"多余的空格"},{"in":"   ","out":"Hashtag bo‘sh","nom":"空短语"}]</script>
   <script type="text/plain" class="yechim">
 ibora = input()
 sozlar = ibora.split()
@@ -1062,7 +1062,7 @@ else:
   <script type="text/plain" class="kod">
 p = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026!","out":"Ball: 5/5\nKuchli","nom":"kuchli parol"},{"in":"12345678","out":"Ball: 2/5\nKuchsiz","nom":"faqat raqamlar"},{"in":"salom123","out":"Ball: 3/5\nO‘rtacha","nom":"kichik harf + raqam"},{"in":"Ab1!","out":"Ball: 4/5\nO‘rtacha","nom":"qisqa, lekin xilma-xil"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026!","out":"Ball: 5/5\nKuchli","nom":"强密码"},{"in":"12345678","out":"Ball: 2/5\nKuchsiz","nom":"仅数字"},{"in":"salom123","out":"Ball: 3/5\nO‘rtacha","nom":"小写字母 + 数字"},{"in":"Ab1!","out":"Ball: 4/5\nO‘rtacha","nom":"短但多样"}]</script>
   <script type="text/plain" class="yechim">
 p = input()
 kichik = katta = raqam = maxsus = False
@@ -1093,7 +1093,7 @@ else:
 matn = input()
 soz = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"bu juda yomon kino, yomon!\nyomon","out":"bu juda ***** kino, *****!\nAlmashtirildi: 2","nom":"ikki marta"},{"in":"Yomon emas\nyomon","out":"Yomon emas\nAlmashtirildi: 0","nom":"katta harf — tegilmaydi"},{"in":"ahmoq\nahmoq","out":"*****\nAlmashtirildi: 1","nom":"butun matn"}]</script>
+  <script type="application/json" class="testlar">[{"in":"bu juda yomon kino, yomon!\nyomon","out":"bu juda ***** kino, *****!\nAlmashtirildi: 2","nom":"两次"},{"in":"Yomon emas\nyomon","out":"Yomon emas\nAlmashtirildi: 0","nom":"大写字母——保持不变"},{"in":"ahmoq\nahmoq","out":"*****\nAlmashtirildi: 1","nom":"整段文本"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 soz = input()
@@ -1108,7 +1108,7 @@ k = int(input())
 matn = input()
 natija = ""
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nSalom, Dunyo!","out":"Vdorp, Gxqbr!","nom":"k = 3"},{"in":"13\nPython zo‘r","out":"Clguba mb‘e","nom":"ROT13"},{"in":"1\nxyz XYZ","out":"yza YZA","nom":"alifbo aylanasi"},{"in":"0\nAbc 123","out":"Abc 123","nom":"k = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nSalom, Dunyo!","out":"Vdorp, Gxqbr!","nom":"k = 3"},{"in":"13\nPython zo‘r","out":"Clguba mb‘e","nom":"ROT13"},{"in":"1\nxyz XYZ","out":"yza YZA","nom":"字母表循环"},{"in":"0\nAbc 123","out":"Abc 123","nom":"k = 0"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 matn = input()
@@ -1144,7 +1144,7 @@ if not gap.endswith("."):
     gap = gap + "."
 print(gap)
   </script>
-  <script type="application/json" class="testlar">[{"in":"  salom dunyo  ","out":"Salom dunyo.","nom":"bo‘sh joylar bilan"},{"in":"Men talabaman.","out":"Men talabaman.","nom":"tayyor gap"},{"in":"python zo‘r","out":"Python zo‘r.","nom":"nuqtasiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"  salom dunyo  ","out":"Salom dunyo.","nom":"带空格"},{"in":"Men talabaman.","out":"Men talabaman.","nom":"现成的句子"},{"in":"python zo‘r","out":"Python zo‘r.","nom":"没有句号"}]</script>
   <script type="text/plain" class="yechim">
 gap = input()
 gap = gap.strip()
@@ -1171,7 +1171,7 @@ soz = input()
 shifr = input()
 # 26 ta kalitni sinab ko‘ring
     </script>
-    <script type="application/json" class="testlar">[{"in":"salom\nVdorp, Gxqbr!","out":"Kalit: 3\nSalom, Dunyo!","nom":"k = 3"},{"in":"PYTHON\nClguba mb‘e","out":"Kalit: 13\nPython zo‘r","nom":"ROT13, katta harfli so‘z"},{"in":"kod\nAbc def","out":"Kalit topilmadi","nom":"mos kalit yo‘q"},{"in":"andijon\nAndijon kuni","out":"Kalit: 0\nAndijon kuni","nom":"shifrlanmagan"}]</script>
+    <script type="application/json" class="testlar">[{"in":"salom\nVdorp, Gxqbr!","out":"Kalit: 3\nSalom, Dunyo!","nom":"k = 3"},{"in":"PYTHON\nClguba mb‘e","out":"Kalit: 13\nPython zo‘r","nom":"ROT13，大写单词"},{"in":"kod\nAbc def","out":"Kalit topilmadi","nom":"没有匹配的密钥"},{"in":"andijon\nAndijon kuni","out":"Kalit: 0\nAndijon kuni","nom":"未加密"}]</script>
     <script type="text/plain" class="yechim">
 soz = input().lower()
 shifr = input()
@@ -1425,7 +1425,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1439,7 +1439,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1566,7 +1566,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

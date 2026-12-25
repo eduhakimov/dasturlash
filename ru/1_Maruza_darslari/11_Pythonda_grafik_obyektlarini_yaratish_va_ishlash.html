@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Разрешение (размер)","d":"Количество пикселей в изображении: ширина × высота. Full HD — 1920 × 1080 = 2 073 600 пикселей."},
    {"t":"Система координат","d":"Правило указания положения точки парой чисел (x, y). В Turtle (0, 0) — в центре, в pygame — в левом верхнем углу."},
    {"t":"RGB","d":"Red, Green, Blue — модель, в которой цвет выражается яркостью красного, зелёного и синего света (каждая от 0 до 255)."},
-   {"t":"HEX rang","d":"Шестнадцатеричная запись RGB: <code>#FF0000</code> — красный. Каждые два символа — один канал: FF = 255."},
+   {"t":"HEX-цвет","d":"Шестнадцатеричная запись RGB: <code>#FF0000</code> — красный. Каждые два символа — один канал: FF = 255."},
    {"t":"Растровая графика","d":"Изображение хранится в виде сетки пикселей (PNG, JPG). При увеличении становятся видны «квадратики»."},
    {"t":"Векторная графика","d":"Изображение хранится в виде геометрических формул (линия, кривая, круг) (SVG, PDF). Остаётся чётким при любом увеличении."},
    {"t":"turtle","d":"Стандартная библиотека Python: «черепашка» на экране ходит по командам, оставляет след и рисует."},
@@ -996,9 +996,9 @@ turtle.done()
 
   <div class="w-trials" data-title="Предскажите, затем проверьте"><script type="application/json">
   [{"t":"Поворот для треугольника","task":"<p>Чтобы нарисовать правильный треугольник, внутри <code>for i in range(3):</code> должны быть записаны <code>t.forward(100)</code> и <code>t.left(?)</code>.</p>","predict":{"q":"Какое число вместо ?","o":["60","120","180","90"],"a":1},"result":"<code>t.left(120)</code>","why":"Черепашка поворачивает не на внутренний угол (60°), а на <b>внешний</b>: 360 / 3 = 120°. Проверьте в блоке «Правильный многоугольник», задав n = 3."},
-   {"t":"Секрет звёздочки","task":"<p>Код: <code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"Что нарисуется?","o":["Beshburchak","Пятиконечная звезда","Незамкнутая ломаная","Круг"],"a":1},"result":"Пятиконечная звезда ⭐","why":"5 × 144° = 720° — черепашка делает 2 полных оборота и соединяет каждую вторую вершину. Для пятиугольника нужно было 72° (5 × 72 = 360)."},
+   {"t":"Секрет звёздочки","task":"<p>Код: <code>for i in range(5): t.forward(150); t.right(144)</code></p>","predict":{"q":"Что нарисуется?","o":["Пятиугольник","Пятиконечная звезда","Незамкнутая ломаная","Круг"],"a":1},"result":"Пятиконечная звезда ⭐","why":"5 × 144° = 720° — черепашка делает 2 полных оборота и соединяет каждую вторую вершину. Для пятиугольника нужно было 72° (5 × 72 = 360)."},
    {"t":"Где центр circle?","task":"<p>Черепашка в точке (0, 0), смотрит вправо. Команда: <code>t.circle(50)</code></p>","predict":{"q":"В какой точке центр окружности?","o":["(0, 0)","(0, 50)","(50, 0)","(0, −50)"],"a":1},"result":"Центр — <code>(0, 50)</code>","why":"Центр окружности находится <b>слева</b> от черепашки на расстоянии радиуса. Когда она смотрит вправо, левая сторона — верх. Поэтому, чтобы нарисовать круг вокруг центра, сначала выполняют <code>goto(x, y − r)</code>."},
-   {"t":"penup unutilsa","task":"<p>Черепашка в точке (0, 0). <code>t.goto(100, 100)</code>, затем <code>t.circle(30)</code>.</p>","predict":{"q":"Что появится на экране?","o":["Только круг","Диагональная линия и круг","Ничего","Только линия"],"a":1},"result":"Линия от (0, 0) до (100, 100) + круг","why":"Когда перо опущено (pendown), <code>goto</code> тоже оставляет след. Чтобы «перепрыгнуть», нужна последовательность <code>penup() → goto() → pendown()</code>."}]
+   {"t":"если забыть penup","task":"<p>Черепашка в точке (0, 0). <code>t.goto(100, 100)</code>, затем <code>t.circle(30)</code>.</p>","predict":{"q":"Что появится на экране?","o":["Только круг","Диагональная линия и круг","Ничего","Только линия"],"a":1},"result":"Линия от (0, 0) до (100, 100) + круг","why":"Когда перо опущено (pendown), <code>goto</code> тоже оставляет след. Чтобы «перепрыгнуть», нужна последовательность <code>penup() → goto() → pendown()</code>."}]
   </script></div>
 
   <h3>Цвета и заливка</h3>
@@ -1421,7 +1421,7 @@ pygame.quit()                                  <span class="tc"># 4. Завер�
   <table><thead><tr><th>Функция</th><th>Что рисует</th><th>Пример</th></tr></thead><tbody>
     <tr><td><code>rect(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>прямоугольник; (x, y) — левый верхний угол</td><td><code>pygame.draw.rect(ekran, (0, 200, 0), (50, 50, 120, 80))</code></td></tr>
     <tr><td><code>circle(sirt, rang, (x, y), r, qalinlik=0)</code></td><td>круг; (x, y) — <b>центр</b></td><td><code>pygame.draw.circle(ekran, "red", (400, 300), 40)</code></td></tr>
-    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>отрезок</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
+    <tr><td><code>line(sirt, rang, boshi, oxiri, qalinlik=1)</code></td><td>срез</td><td><code>pygame.draw.line(ekran, "white", (0, 0), (800, 600), 3)</code></td></tr>
     <tr><td><code>polygon(sirt, rang, nuqtalar, qalinlik=0)</code></td><td>многоугольник</td><td><code>pygame.draw.polygon(ekran, "gold", [(100, 10), (150, 90), (50, 90)])</code></td></tr>
     <tr><td><code>ellipse(sirt, rang, (x, y, eni, boyi), qalinlik=0)</code></td><td>эллипс, вписанный в прямоугольник</td><td><code>pygame.draw.ellipse(ekran, "blue", (300, 200, 160, 80))</code></td></tr>
   </tbody></table></div>
@@ -1590,7 +1590,7 @@ t.end_fill()
 print("Tashqi burchak:", 360 * n)
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"oltiburchak"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"beshburchak"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6","out":"Tashqi burchak: 60.0","nom":"шестиугольник"},{"in":"5","out":"Tashqi burchak: 72.0","nom":"пятиугольник"},{"in":"8","out":"Tashqi burchak: 45.0","nom":"sakkizburchak"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -1643,7 +1643,7 @@ x = int(input())
 y = int(input())
 # ekran_x = ?, ekran_y = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"markaz"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"chap yuqori burchak"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0","out":"240 180","nom":"центр"},{"in":"80\n50","out":"320 130","nom":"(80, 50)"},{"in":"-240\n180","out":"0 0","nom":"левый верхний угол"},{"in":"100\n-150","out":"340 330","nom":"(100, -150)"}]</script>
   <script type="text/plain" class="yechim">
 x = int(input())
 y = int(input())
@@ -1656,7 +1656,7 @@ print(ekran_x, ekran_y)
 rang = input()
 # int(…, 16) dan foydalaning
   </script>
-  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"bayroq yashili"},{"in":"#FF0000","out":"255 0 0","nom":"qizil"},{"in":"#ffffff","out":"255 255 255","nom":"oq (kichik harf)"},{"in":"#0099B5","out":"0 153 181","nom":"bayroq ko‘ki"}]</script>
+  <script type="application/json" class="testlar">[{"in":"#1EB53A","out":"30 181 58","nom":"зелёный цвет флага"},{"in":"#FF0000","out":"255 0 0","nom":"красный"},{"in":"#ffffff","out":"255 255 255","nom":"oq (строчная буква)"},{"in":"#0099B5","out":"0 153 181","nom":"синий цвет флага"}]</script>
   <script type="text/plain" class="yechim">
 rang = input()
 r = int(rang[1:3], 16)
@@ -1672,7 +1672,7 @@ a = int(input())
 # Ichki burchak: 108.0
 # Perimetr: 250
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"beshburchak"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"oltiburchak"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"uchburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n50","out":"Tashqi burchak: 72.0\nIchki burchak: 108.0\nPerimetr: 250","nom":"пятиугольник"},{"in":"6\n10","out":"Tashqi burchak: 60.0\nIchki burchak: 120.0\nPerimetr: 60","nom":"шестиугольник"},{"in":"7\n20","out":"Tashqi burchak: 51.4\nIchki burchak: 128.6\nPerimetr: 140","nom":"yettiburchak"},{"in":"3\n100","out":"Tashqi burchak: 120.0\nIchki burchak: 60.0\nPerimetr: 300","nom":"треугольник"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 a = int(input())
@@ -1693,7 +1693,7 @@ t.penup(); t.goto(-100, 30); t.pendown()
 
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"5 uchli"},{"in":"7","out":"Burilish: 154.3","nom":"7 uchli"},{"in":"9","out":"Burilish: 160.0","nom":"9 uchli"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Burilish: 144.0","nom":"5-конечная"},{"in":"7","out":"Burilish: 154.3","nom":"7-конечная"},{"in":"9","out":"Burilish: 160.0","nom":"9-конечная"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -1716,7 +1716,7 @@ turtle.done()
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 11"><script type="application/json">
   [{"q":"Что называют графическим объектом?","o":["Элемент, который отображается на экране и обладает свойствами: положение, размер, цвет","Только файл с фотографией","Любая переменная в Python","Сам монитор"],"a":0,"e":"Точка, линия, круг, текст, герой игры — графические элементы со свойствами."},
-   {"q":"Сколько пикселей на экране Full HD (1920 × 1080)?","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2 073 600. 8 294 400 — это 4K."},
+   {"q":"Сколько пикселей на экране Full HD (1920 × 1080)?","o":["2 073 600","3 000","1 920 000","8 294 400"],"a":0,"e":"1920 × 1080 = 2 073 600. 8 294 400 — 4K."},
    {"q":"Какой цвет в модели RGB задаёт <code>(0, 0, 0)</code>?","o":["Чёрный","Oq","Серый","Синий"],"a":0,"e":"Все лучи выключены — чёрный."},
    {"q":"Какой цвет задаёт <code>#00FF00</code>?","o":["Зелёный","Красный","Синий","Жёлтый"],"a":0,"e":"R = 00, G = FF, B = 00."},
    {"q":"Какой формат относится к векторной графике?","o":["SVG","PNG","JPG","BMP"],"a":0,"e":"SVG — Scalable Vector Graphics."},
@@ -1974,7 +1974,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' — открыто';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -2092,7 +2092,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -644,7 +644,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   [
    {"t":"Область видимости (scope)","d":"Часть программы, где имя (переменная) видно и может использоваться."},
    {"t":"Локальная переменная","d":"Переменная, созданная внутри функции. Существует только пока работает эта функция и видна только внутри неё."},
-   {"t":"Глобальная переменная","d":"Переменная, созданная в основной части файла (вне функций). Её можно читать везде."},
+   {"t":"Глобальную переменную","d":"Переменная, созданная в основной части файла (вне функций). Её можно читать везде."},
    {"t":"global","d":"Объявление для <b>изменения</b> глобальной переменной внутри функции: <code>global balans</code>."},
    {"t":"LEGB","d":"Порядок поиска имени в Python: Local → Enclosing → Global → Built-in."},
    {"t":"Рекурсия (recursion)","d":"Вызов функцией самой себя (напрямую или через другую функцию)."},
@@ -762,7 +762,7 @@ for _ in range(n):
     # amalga qarab funksiyani chaqiring
 print(f"Balans: {balans} so‘m")
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n+ 50000\n- 120000\n- 70000","out":"Rad etildi: 70000\nBalans: 30000 so‘m","nom":"namuna"},{"in":"2\n- 100000\n+ 5000","out":"Balans: 5000 so‘m","nom":"hammasini yechish"},{"in":"1\n- 100001","out":"Rad etildi: 100001\nBalans: 100000 so‘m","nom":"1 so‘m yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n+ 50000\n- 120000\n- 70000","out":"Rad etildi: 70000\nBalans: 30000 so‘m","nom":"образец"},{"in":"2\n- 100000\n+ 5000","out":"Balans: 5000 so‘m","nom":"снять всё"},{"in":"1\n- 100001","out":"Rad etildi: 100001\nBalans: 100000 so‘m","nom":"не хватает 1 сума"}]</script>
   <script type="text/plain" class="yechim">
 balans = 100000
 
@@ -798,7 +798,7 @@ for h in input().split():
     ochko = yangila(ochko, h)
 print("Ochko:", ochko)
   </script>
-  <script type="application/json" class="testlar">[{"in":"tanga yulduz dushman tanga","out":"Ochko: 40"},{"in":"dushman dushman tanga","out":"Ochko: 10","nom":"0 dan pastga tushmaydi"},{"in":"yulduz yulduz yulduz","out":"Ochko: 150"},{"in":"tanga dushman","out":"Ochko: 0","nom":"10 − 30 → 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"tanga yulduz dushman tanga","out":"Ochko: 40"},{"in":"dushman dushman tanga","out":"Ochko: 10","nom":"не опускается ниже 0"},{"in":"yulduz yulduz yulduz","out":"Ochko: 150"},{"in":"tanga dushman","out":"Ochko: 0","nom":"10 − 30 → 0"}]</script>
   <script type="text/plain" class="yechim">
 def yangila(ochko, hodisa):
     if hodisa == "tanga":
@@ -1002,7 +1002,7 @@ def faktorial(n):
 n = int(input())
 print(faktorial(n))
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"120"},{"in":"0","out":"1","nom":"0! = 1"},{"in":"1","out":"1"},{"in":"20","out":"2432902008176640000","nom":"katta son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"120"},{"in":"0","out":"1","nom":"0! = 1"},{"in":"1","out":"1"},{"in":"20","out":"2432902008176640000","nom":"большое число"}]</script>
   <script type="text/plain" class="yechim">
 def faktorial(n):
     if n == 0:
@@ -1021,7 +1021,7 @@ def raqam_yigindi(n):
 n = int(input())
 print(raqam_yigindi(n))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026","out":"10"},{"in":"7","out":"7","nom":"bir xonali"},{"in":"99999","out":"45"},{"in":"1000001","out":"2"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026","out":"10"},{"in":"7","out":"7","nom":"однозначное"},{"in":"99999","out":"45"},{"in":"1000001","out":"2"}]</script>
   <script type="text/plain" class="yechim">
 def raqam_yigindi(n):
     if n < 10:
@@ -1041,7 +1041,7 @@ a = int(input())
 n = int(input())
 print(daraja(a, n))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n10","out":"1024"},{"in":"5\n0","out":"1","nom":"daraja 0"},{"in":"-3\n3","out":"-27","nom":"manfiy asos"},{"in":"7\n1","out":"7"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n10","out":"1024"},{"in":"5\n0","out":"1","nom":"степень 0"},{"in":"-3\n3","out":"-27","nom":"отрицательное основание"},{"in":"7\n1","out":"7"}]</script>
   <script type="text/plain" class="yechim">
 def daraja(a, n):
     if n == 0:
@@ -1123,7 +1123,7 @@ for q in input().split():
 print("Jami:", jami)
 print("Raqamlar:", raqamlar_soni(jami))
   </script>
-  <script type="application/json" class="testlar">[{"in":"4000 3500 5000","out":"Jami: 12500\nRaqamlar: 5"},{"in":"7","out":"Jami: 7\nRaqamlar: 1","nom":"bitta kun"},{"in":"99 1","out":"Jami: 100\nRaqamlar: 3"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4000 3500 5000","out":"Jami: 12500\nRaqamlar: 5"},{"in":"7","out":"Jami: 7\nRaqamlar: 1","nom":"один день"},{"in":"99 1","out":"Jami: 100\nRaqamlar: 3"}]</script>
   <script type="text/plain" class="yechim">
 jami = 0
 
@@ -1161,7 +1161,7 @@ n = int(input())
 hanoy(n, "A", "C", "B")
 print(f"Jami: {yurishlar} ta yurish")
     </script>
-    <script type="application/json" class="testlar">[{"in":"1","out":"1-disk: A → C\nJami: 1 ta yurish","nom":"1 disk"},{"in":"2","out":"1-disk: A → B\n2-disk: A → C\n1-disk: B → C\nJami: 3 ta yurish","nom":"2 disk"},{"in":"3","out":"1-disk: A → C\n2-disk: A → B\n1-disk: C → B\n3-disk: A → C\n1-disk: B → A\n2-disk: B → C\n1-disk: A → C\nJami: 7 ta yurish","nom":"3 disk"},{"in":"5","bor":["5-disk: A → C","Jami: 31 ta yurish"],"nom":"5 disk (31 yurish)"}]</script>
+    <script type="application/json" class="testlar">[{"in":"1","out":"1-disk: A → C\nJami: 1 ta yurish","nom":"1 disk"},{"in":"2","out":"1-disk: A → B\n2-disk: A → C\n1-disk: B → C\nJami: 3 ta yurish","nom":"2 disk"},{"in":"3","out":"1-disk: A → C\n2-disk: A → B\n1-disk: C → B\n3-disk: A → C\n1-disk: B → A\n2-disk: B → C\n1-disk: A → C\nJami: 7 ta yurish","nom":"3 disk"},{"in":"5","bor":["5-disk: A → C","Jami: 31 ta yurish"],"nom":"5 дисков (31 ход)"}]</script>
     <script type="text/plain" class="yechim">
 yurishlar = 0
 
@@ -1185,7 +1185,7 @@ print(f"Jami: {yurishlar} ta yurish")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="Закрепление: 5 вопросов"><script type="application/json">
-  [{"q":"Как называется переменная, созданная внутри функции и не объявленная как <code>global</code>?","o":["lokal","global","built-in","konstanta"],"a":0,"e":"Она живёт только внутри функции, во время вызова."},
+  [{"q":"Как называется переменная, созданная внутри функции и не объявленная как <code>global</code>?","o":["локальный","global","built-in","константа"],"a":0,"e":"Она живёт только внутри функции, во время вызова."},
    {"q":"<code>x = 5</code><br><code>def f(): x += 1</code><br><code>f()</code> — каков результат?","o":["UnboundLocalError","x = 6","x = 5","NameError"],"a":0,"e":"Присваивание <code>x += 1</code> — x помечается как локальная, но значения у неё ещё нет."},
    {"q":"В каком порядке Python ищет имя?","o":["Local → Enclosing → Global → Built-in","Global → Local → Built-in","Built-in → Global → Local","Случайно"],"a":0,"e":"Правило LEGB — от самой внутренней области наружу."},
    {"q":"Зачем нужен базовый случай в рекурсивной функции?","o":["Чтобы остановить рекурсию","Чтобы ускорить","Чтобы создать глобальную переменную","Не обязателен"],"a":0,"e":"Без него функция бесконечно вызывает себя и возникает RecursionError."},
@@ -1211,7 +1211,7 @@ print(f"Jami: {yurishlar} ta yurish")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы (блок функций): <b>«Область видимости переменных (локальные, глобальные). Рекурсивные функции: базовый случай, рекурсивный шаг, сравнение рекурсии и итерации»</b>. Решите каждый вариант <b>двумя способами</b>: рекурсией и циклом, затем сравните результаты.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["НОД: <code>ekub(a, b)</code> по алгоритму Евклида (база: b == 0) и на его основе <code>ekuk(a, b)</code>.","Двоичная система: <code>ikkilik(n)</code> переводит десятичное число в двоичную строку (база: n &lt; 2).","Сумма списка: <code>yigindi(royxat)</code> — база: пустой список; иначе первый элемент + сумма остальных.","Maksimum: <code>eng_katta(royxat)</code> rekursiv; max() ishlatmang.","Количество цифр и обратное число: <code>raqamlar_soni(n)</code> и <code>teskari_son(n)</code> (1234 → 4321).","Быстрое возведение в степень: <code>tez_daraja(a, n)</code> — если n чётное, (a^(n/2))², если нечётное, a × a^(n−1).","Sanoq: <code>sanoq(n)</code> n dan 1 gacha va <code>teskari_sanoq(n)</code> 1 dan n gacha chiqarsin; farqini tushuntiring.","Палиндром: <code>palindrommi(s)</code> — если первый и последний символ равны, проверьте внутреннюю часть.","Комбинаторика: по формуле треугольника Паскаля C(n, k) = C(n−1, k−1) + C(n−1, k) выведите треугольник для n ≤ 10.","Глобальный счётчик: внутри <code>fib(n)</code> посчитайте число вызовов с помощью глобальной переменной; составьте таблицу для n = 5…20.","Банк: глобальный balans и 3 функции (<code>toldir</code>, <code>yech</code>, <code>otkazma</code>); затем напишите то же самое без global (через return).","Цифровой корень: <code>raqamli_ildiz(n)</code> — рекурсивно считайте сумму цифр, пока не останется одна цифра (9875 → 29 → 11 → 2)."]
+  ["НОД: <code>ekub(a, b)</code> по алгоритму Евклида (база: b == 0) и на его основе <code>ekuk(a, b)</code>.","Двоичная система: <code>ikkilik(n)</code> переводит десятичное число в двоичную строку (база: n &lt; 2).","Сумма списка: <code>yigindi(royxat)</code> — база: пустой список; иначе первый элемент + сумма остальных.","Максимум: <code>eng_katta(royxat)</code> рекурсивно; не используйте max().","Количество цифр и обратное число: <code>raqamlar_soni(n)</code> и <code>teskari_son(n)</code> (1234 → 4321).","Быстрое возведение в степень: <code>tez_daraja(a, n)</code> — если n чётное, (a^(n/2))², если нечётное, a × a^(n−1).","Счёт: <code>sanoq(n)</code> выводит от n до 1, а <code>teskari_sanoq(n)</code> — от 1 до n; объясните разницу.","Палиндром: <code>palindrommi(s)</code> — если первый и последний символ равны, проверьте внутреннюю часть.","Комбинаторика: по формуле треугольника Паскаля C(n, k) = C(n−1, k−1) + C(n−1, k) выведите треугольник для n ≤ 10.","Глобальный счётчик: внутри <code>fib(n)</code> посчитайте число вызовов с помощью глобальной переменной; составьте таблицу для n = 5…20.","Банк: глобальный balans и 3 функции (<code>toldir</code>, <code>yech</code>, <code>otkazma</code>); затем напишите то же самое без global (через return).","Цифровой корень: <code>raqamli_ildiz(n)</code> — рекурсивно считайте сумму цифр, пока не останется одна цифра (9875 → 29 → 11 → 2)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1550,7 +1550,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

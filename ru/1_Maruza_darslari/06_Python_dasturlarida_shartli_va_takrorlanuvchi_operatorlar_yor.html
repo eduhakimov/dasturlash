@@ -651,7 +651,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Блок (block)","d":"Группа строк с одинаковым отступом, выполняющихся вместе. Начинается после двоеточия (:)."},
    {"t":"Отступ (indentation)","d":"Пробелы в начале строки. В Python блок определяется именно отступом (обычно 4 пробела)."},
    {"t":"Цикл (loop)","d":"Конструкция, повторяющая одни и те же действия несколько раз. В Python: <code>for</code> и <code>while</code>."},
-   {"t":"Iteratsiya","d":"Один проход цикла (один шаг). <code>range(5)</code> — 5 итераций."},
+   {"t":"Итерация","d":"Один проход цикла (один шаг). <code>range(5)</code> — 5 итераций."},
    {"t":"range()","d":"Создаёт последовательность чисел: <code>range(start, stop, step)</code>. <b>stop не включается!</b> <code>range(1, 4)</code> → 1, 2, 3."}
   ]
   </script></div>
@@ -854,7 +854,7 @@ else:
   (function(){
     var w=document.getElementById('m06-sv'); if(!w) return;
     var rows=w.querySelectorAll('pre span'), out=w.querySelector('.m06-out'), lamps=w.querySelectorAll('.m06-lamp i');
-    var shartlar=[[1,'qizil',2,'To‘xtang! ✋'],[3,'sariq',4,'Tayyorlaning… ⏳'],[5,'yashil',6,'Yuring! 🚶']];
+    var shartlar=[[1,'qizil',2,'Стойте! ✋'],[3,'sariq',4,'Приготовьтесь… ⏳'],[5,'yashil',6,'Yuring! 🚶']];
     function bos(r){
       for(var i=0;i<rows.length;i++){rows[i].className='skip';}
       rows[0].className='run'; w.querySelector('.m06-rang').textContent=r;
@@ -1147,7 +1147,7 @@ if s > 50
 else:
     print("Kichik")
   </script>
-  <script type="application/json" class="testlar">[{"in":"10","out":"30\nKichik","nom":"n = 10"},{"in":"15","out":"56\nKatta","nom":"n = 15"},{"in":"14","out":"56\nKatta","nom":"n = 14 (n ham kiradi)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10","out":"30\nKichik","nom":"n = 10"},{"in":"15","out":"56\nKatta","nom":"n = 15"},{"in":"14","out":"56\nKatta","nom":"n = 14 (n тоже входит)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 s = 0
@@ -1255,7 +1255,7 @@ print("Yig‘indi:", s)
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 6"><script type="application/json">
-  [{"q":"Какой фигурой в блок-схеме изображается разветвляющийся алгоритм?","o":["Romb","Прямоугольник","Parallelogramm","Овал"],"a":0,"e":"Ромб — блок условия (решения): из него выходят пути True и False."},
+  [{"q":"Какой фигурой в блок-схеме изображается разветвляющийся алгоритм?","o":["Ромб","Прямоугольник","Параллелограмм","Овал"],"a":0,"e":"Ромб — блок условия (решения): из него выходят пути True и False."},
    {"q":"Что выведется в <code>if x &gt; 3: print(\"A\")</code> при <code>x = 3</code>?","o":["Ничего не выводится","A","Ошибка","3"],"a":0,"e":"3 &gt; 3 — False, блок пропускается."},
    {"q":"<code>ball = 85</code>: <code>if ball &gt;= 86: b=5</code> / <code>elif ball &gt;= 71: b=4</code> / <code>else: b=3</code>. b = ?","o":["4","5","3","Ошибка"],"a":0,"e":"Первое условие False, второе True → b = 4."},
    {"q":"Какая запись синтаксически правильна?","o":["<code>if a == b:</code>","<code>if a = b:</code>","<code>if (a == b)</code>","<code>if a == b then:</code>"],"a":0,"e":"Сравнение <code>==</code> и двоеточие в конце."},
@@ -1643,7 +1643,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

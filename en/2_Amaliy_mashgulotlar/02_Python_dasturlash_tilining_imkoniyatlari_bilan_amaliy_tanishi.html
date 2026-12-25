@@ -647,7 +647,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"int() / float()","d":"Converts text into an integer or a real number: <code>int(\"18\")</code> → 18."},
    {"t":"Module","d":"A collection of ready-made functions. <code>import math</code> — connecting mathematical functions."},
    {"t":"Terminal (cmd, PowerShell)","d":"A window where commands are given as text: <code>python --version</code>, <code>python salom.py</code>."},
-   {"t":".py fayl","d":"A text file in which a Python program is stored. For example, <code>salom.py</code>."},
+   {"t":".py file","d":"A text file in which a Python program is stored. For example, <code>salom.py</code>."},
    {"t":"SyntaxError","d":"A rule of writing code is broken: a bracket or quote is not closed, a colon is missing, and so on."},
    {"t":"NameError","d":"A name that Python does not recognize is used: <code>prnt</code>, a variable that was not created."}
   ]
@@ -769,7 +769,7 @@ print(3 ** 40)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5","out":"Kvadrat: 25\nKub: 125"},{"in":"12","out":"Kvadrat: 144\nKub: 1728"},{"in":"-3","out":"Kvadrat: 9\nKub: -27","nom":"manfiy son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5","out":"Kvadrat: 25\nKub: 125"},{"in":"12","out":"Kvadrat: 144\nKub: 1728"},{"in":"-3","out":"Kvadrat: 9\nKub: -27","nom":"negative number"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 print("Kvadrat:", n ** 2)
@@ -781,7 +781,7 @@ print("Kub:", n ** 3)
 soz = input()
 print(soz.upper())
   </script>
-  <script type="application/json" class="testlar">[{"in":"python","out":"PYTHON\n6\nnohtyp"},{"in":"Andijon","out":"ANDIJON\n7\nnojidnA"},{"in":"kiyik","out":"KIYIK\n5\nkiyik","nom":"palindrom"}]</script>
+  <script type="application/json" class="testlar">[{"in":"python","out":"PYTHON\n6\nnohtyp"},{"in":"Andijon","out":"ANDIJON\n7\nnojidnA"},{"in":"kiyik","out":"KIYIK\n5\nkiyik","nom":"palindrome"}]</script>
   <script type="text/plain" class="yechim">
 soz = input()
 print(soz.upper())
@@ -894,7 +894,7 @@ a = int(input())
 b = int(input())
 print(a, "+", b, "=", a + b)
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n2","out":"7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5"},{"in":"10\n4","out":"10 + 4 = 14\n10 - 4 = 6\n10 * 4 = 40\n10 / 4 = 2.5"},{"in":"9\n3","out":"9 + 3 = 12\n9 - 3 = 6\n9 * 3 = 27\n9 / 3 = 3.0","nom":"qoldiqsiz bo‘lish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n2","out":"7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5"},{"in":"10\n4","out":"10 + 4 = 14\n10 - 4 = 6\n10 * 4 = 40\n10 / 4 = 2.5"},{"in":"9\n3","out":"9 + 3 = 12\n9 - 3 = 6\n9 * 3 = 27\n9 / 3 = 3.0","nom":"divides with no remainder"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1374,7 +1374,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

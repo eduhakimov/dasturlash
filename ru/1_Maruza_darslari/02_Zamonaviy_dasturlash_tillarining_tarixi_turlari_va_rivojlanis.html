@@ -688,9 +688,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Компилятор (compiler)","d":"Программа, которая заранее переводит всю программу в машинный код и создаёт отдельный исполняемый файл (например, .exe)."},
    {"t":"Интерпретатор (interpreter)","d":"Программа, которая не переводит программу заранее целиком, а читает команды по одной и сразу выполняет."},
    {"t":"Байт-код (bytecode)","d":"Код, промежуточный между машинным кодом и исходным кодом; выполняется виртуальной машиной (JVM, Python VM)."},
-   {"t":"Paradigma","d":"Основной стиль написания программ и способ мышления: императивный, ООП, функциональный, декларативный."},
+   {"t":"Парадигма","d":"Основной стиль написания программ и способ мышления: императивный, ООП, функциональный, декларативный."},
    {"t":"ООП (OOP)","d":"Объектно-ориентированное программирование: программа строится из объектов, объединяющих данные и действия."},
-   {"t":"Sintaksis","d":"«Грамматика» языка: правила записи команд. Например, в Python отступ (indent) обязателен."},
+   {"t":"Синтаксис","d":"«Грамматика» языка: правила записи команд. Например, в Python отступ (indent) обязателен."},
    {"t":"Фреймворк (framework)","d":"Набор готового «каркаса» и библиотек для быстрого создания программ определённого типа: Django, React, Flutter."}
   ]
   </script></div>
@@ -789,7 +789,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-quiz" data-title="Быстрая проверка: тема 2.1"><script type="application/json">
   [{"q":"Кто считается первым программистом в истории?","o":["Ada Lovelace","Гвидо ван Россум","Деннис Ритчи","Bill Geyts"],"a":0,"e":"В 1843 году написала алгоритм вычисления чисел Бернулли для Аналитической машины."},
    {"q":"Какой первый широко распространённый язык высокого уровня?","o":["Fortran (1957)","Python (1991)","C (1972)","Java (1995)"],"a":0,"e":"Fortran был создан в компании IBM командой Джона Бэкуса."},
-   {"q":"На каком языке написано <code>mov eax, 5</code>?","o":["Assembler","Python","Машинный код","SQL"],"a":0,"e":"Мнемоники (mov, add) — признак ассемблера."},
+   {"q":"На каком языке написано <code>mov eax, 5</code>?","o":["Ассемблер","Python","Машинный код","SQL"],"a":0,"e":"Мнемоники (mov, add) — признак ассемблера."},
    {"q":"К какому поколению языков относится SQL?","o":["4GL — ориентированные на проблему","1GL","2GL","5GL"],"a":0,"e":"В SQL вы пишете не как искать, а что нужно."}]
   </script></div>
 </section>
@@ -975,7 +975,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
   </script></div>
 
   <div class="w-match" data-title="Сопоставьте язык с его видом"><script type="application/json">
-  [["Assembler","Язык низкого уровня"],["C","Компилируемый системный язык"],["Python","Интерпретируемый мультипарадигменный язык"],["Java","Байт-код и JVM (гибридный)"],["SQL","Декларативный язык запросов"],["Haskell","Чисто функциональный язык"]]
+  [["Ассемблер","Язык низкого уровня"],["C","Компилируемый системный язык"],["Python","Интерпретируемый мультипарадигменный язык"],["Java","Байт-код и JVM (гибридный)"],["SQL","Декларативный язык запросов"],["Haskell","Чисто функциональный язык"]]
   </script></div>
 </section>
 
@@ -1032,7 +1032,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
     function start(){ step=0; sc={py:0,js:0,kt:0,sw:0,cs:0,cpp:0}; ask(); }
     function ask(){
       root.innerHTML=""; var q=Q[step];
-      root.appendChild(el("p","m02-qn",(step+1)+" / "+Q.length+" вопросов"));
+      root.appendChild(el("p","m02-qn",(step+1)+" / "+Q.length+" вопр."));
       root.appendChild(el("h4","",q[0]));
       var box=el("span","m02-opts"); box.style.display="grid"; box.style.marginTop="10px";
       q[1].forEach(function(o){ var b=el("button","m02-opt",o[0]); b.type="button"; b.onclick=function(){ for(var k in o[1]) sc[k]+=o[1][k]; step++; if(step<Q.length) ask(); else result(); }; box.appendChild(b); });
@@ -1044,7 +1044,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
       root.appendChild(el("p","m02-win","Вам подходит язык: "+L[top]));
       root.appendChild(el("p","",INFO[top]));
       keys.forEach(function(k){ var r=el("span","m02-bar"); r.style.display="flex"; r.appendChild(el("span","",L[k])); var f=el("span","m02-fill"); f.style.width="0"; r.appendChild(f); r.appendChild(el("span","",String(sc[k]))); root.appendChild(r); setTimeout(function(){ f.style.width=Math.round(sc[k]/mx*60)+"%"; },30); });
-      var n=el("p",""); n.innerHTML="🐍 <b>Примечание:</b> какой бы язык ни получился, начать с Python в этом курсе — правильный выбор: идеи алгоритмов, переменных, циклов и функций одинаковы во всех языках. Второй язык учить будет намного легче, чем первый."; root.appendChild(n);
+      var n=el("p",""); n.innerHTML="🐍 <b>Примечание:</b> какой бы язык вам ни выпал, начать с Python из этого курса — правильный выбор: идеи алгоритмов, переменных, циклов и функций одинаковы во всех языках. Выучить второй язык будет гораздо легче, чем первый."; root.appendChild(n);
       var b=el("button","m02-btn","↺ Пройти заново"); b.type="button"; b.onclick=start; root.appendChild(b);
       if(window.KG&&KG.toast) KG.toast("🎯 Вам подходит язык: "+L[top]);
     }
@@ -1070,7 +1070,7 @@ console.log("Salom, dunyo!")
 print "Python 3 dan boshlab print — funksiya"
 printf("Tayyor!");
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Salom, dunyo!\nPython 3 dan boshlab print — funksiya\nTayyor!","nom":"3 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Salom, dunyo!\nPython 3 dan boshlab print — funksiya\nTayyor!","nom":"3 строки"}]</script>
   <script type="text/plain" class="yechim">
 print("Salom, dunyo!")
 print("Python 3 dan boshlab print — funksiya")
@@ -1110,7 +1110,7 @@ print("Tayyor!")
   <script type="text/plain" class="kod">
 print("1957 — Fortran")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"1957 — Fortran\n1972 — C\n1991 — Python\n1995 — Java","nom":"4 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"1957 — Fortran\n1972 — C\n1991 — Python\n1995 — Java","nom":"4 строки"}]</script>
   <script type="text/plain" class="yechim">
 print("1957 — Fortran")
 print("1972 — C")
@@ -1121,7 +1121,7 @@ print("1995 — Java")
   <script type="text/plain" class="kod">
 print("Python:", 2026 - 1991)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python: 35\nC: 54\nFortran: 69","nom":"3 ta yosh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python: 35\nC: 54\nFortran: 69","nom":"3 возраста"}]</script>
   <script type="text/plain" class="yechim">
 print("Python:", 2026 - 1991)
 print("C:", 2026 - 1972)
@@ -1134,13 +1134,13 @@ print("Fortran:", 2026 - 1957)
   <div class="w-quiz" data-title="Итоговый тест по лекции 2"><script type="application/json">
   [{"q":"Кто написал первую компьютерную программу в истории?","o":["Ada Lovelace","Алан Тьюринг","Greys Hopper","Чарльз Бэббидж"],"a":0,"e":"В 1843 году — для Аналитической машины Бэббиджа."},
    {"q":"Когда появился язык Fortran?","o":["1957 год","1972 год","1991 год","1943 год"],"a":0,"e":"В компании IBM, под руководством Джона Бэкуса."},
-   {"q":"Кто автор языка C?","o":["Деннис Ритчи","Byarne Straustrup","Джеймс Гослинг","Гвидо ван Россум"],"a":0,"e":"1972 год, Bell Labs. Страуструп — автор C++, Гослинг — Java, ван Россум — Python."},
-   {"q":"Программа, которая переводит программу построчно во время её выполнения, — это …","o":["interpretator","kompilyator","assembler","linker"],"a":0,"e":"А компилятор переводит всё целиком заранее."},
-   {"q":"Какой язык относится к языкам низкого уровня?","o":["Assembler","Python","Java","Kotlin"],"a":0,"e":"Команды ассемблера напрямую соответствуют командам процессора."},
-   {"q":"Парадигма, в которой программа строится из объектов (свойства + поведение)?","o":["Объектно-ориентированная (ООП)","Funksional","Deklarativ","Логическая"],"a":0,"e":"Java, C#, C++, Python поддерживают ООП."},
+   {"q":"Кто автор языка C?","o":["Деннис Ритчи","Бьёрн Страуструп","Джеймс Гослинг","Гвидо ван Россум"],"a":0,"e":"1972 год, Bell Labs. Страуструп — автор C++, Гослинг — Java, ван Россум — Python."},
+   {"q":"Программа, которая переводит программу построчно во время её выполнения, — это …","o":["интерпретатор","компилятор","ассемблер","linker"],"a":0,"e":"А компилятор переводит всё целиком заранее."},
+   {"q":"Какой язык относится к языкам низкого уровня?","o":["Ассемблер","Python","Java","Kotlin"],"a":0,"e":"Команды ассемблера напрямую соответствуют командам процессора."},
+   {"q":"Парадигма, в которой программа строится из объектов (свойства + поведение)?","o":["Объектно-ориентированная (ООП)","Функциональная","Декларативный","Логическая"],"a":0,"e":"Java, C#, C++, Python поддерживают ООП."},
    {"q":"Как выполняется программа на Java?","o":["Компилируется в байт-код и выполняется на JVM","Прямо в браузере","Только интерпретируется","Переводится не в машинный код, а в HTML"],"a":0,"e":"Это гибридный способ: «написано один раз — работает везде»."},
    {"q":"Какой язык Google рекомендует в первую очередь для приложений Android?","o":["Kotlin","Swift","PHP","Fortran"],"a":0,"e":"С 2019 года Kotlin — первый рекомендуемый язык для Android."},
-   {"q":"К какой парадигме относится SQL?","o":["Deklarativ","Imperativ","Объектно-ориентированная","Assembler"],"a":0,"e":"Описывается результат, а путь к нему выбирает система."},
+   {"q":"К какой парадигме относится SQL?","o":["Декларативный","Императивная","Объектно-ориентированная","Ассемблер"],"a":0,"e":"Описывается результат, а путь к нему выбирает система."},
    {"q":"От чего произошло название Python?","o":["От комедийного шоу «Monty Python»","От змеи питона","От греческого мифа","От названия компании"],"a":0,"e":"Гвидо ван Россум был поклонником этого шоу."}]
   </script></div>
 </section>
@@ -1510,7 +1510,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

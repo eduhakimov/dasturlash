@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "py", "title": "用 for 语句编写重复和计算类题目的程序", "lead": "每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目要求合理选择 range(start, stop, step) 的参数", "正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们", "在循环中用 input() 读取 n 个值并进行统计计算", "用 for 遍历字符串中的字符，并对它们进行计算", "编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序"], "plan": ["用 for 语句编写重复和计算类题目的程序"], "file": "08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "py", "title": "用 for 语句编写重复和计算类题目的程序", "lead": "每天 10 000 步、逐月攒钱、小组里 25 名学生的平均分、校验银行卡号——这些都是<b>重复性的计算</b>。今天你将借助 <code>for</code> 和 <code>range()</code> 在实践中巩固求和、求积、计数、找最大值等“累加器”方法，并编写<b>用于校验 Payme 卡的 Luhn 算法</b>。", "duration": "2课时（80分钟）", "goals": ["根据题目要求合理选择 range(start, stop, step) 的参数", "正确地初始化求和、求积、计数以及最大/最小值累加器，并在循环内更新它们", "在循环中用 input() 读取 n 个值并进行统计计算", "用 for 遍历字符串中的字符，并对它们进行计算", "编写乘法表、乘方、阶乘、斐波那契数列、复利等经典计算题的程序"], "plan": ["用 for 语句编写重复和计算类题目的程序"], "file": "08_for_operatori_yordamida_takrorlanuvchi_va_hisoblash_masalalar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -643,7 +643,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"循环体（loop body）","d":"<code>for</code> 那一行之后带缩进书写的、每次迭代都会执行的代码行。"},
-   {"t":"循环变量","d":"<code>for i in …</code> 中的 <code>i</code>。每次迭代都取序列中的下一个值。"},
+   {"t":"循环变量","d":"<code>for i in …</code> 中的 <code>i</code>。每次迭代时取序列中的下一个值。"},
    {"t":"累加器","d":"用来累积结果的变量。在循环之前初始化：求和为 0，求积为 1。"},
    {"t":"计数器（counter）","d":"统计满足条件的元素个数的累加器：<code>soni += 1</code>。"},
    {"t":"标志变量（flag）","d":"用来记住某件事是否发生过的 bool 变量：<code>topildi = False</code>。"},
@@ -672,7 +672,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="callout tip"><span class="ct">求最大值时为什么不用 0？</span><p>如果所有值都是负数（例如冬天的气温：−5、−12、−3），用 <code>eng = 0</code> 开始的最大值最后会停在 <b>0</b>——而根本没有出现过这样的气温！稳妥的做法是：先读入第一个值，把它赋给 <code>eng</code>，再在循环中检查其余的值。</p></div>
   <div class="w-tf" data-title="热身"><script type="application/json">
   [{"s":"<code>for i in range(10, 0, -1)</code> 从 10 数到 1（包含 1）。","a":true,"e":"stop = 0 不包含，所以最后一个值是 1。"},
-   {"s":"循环结束后，循环变量会保留它的最后一个值。","a":true,"e":"<code>for i in range(5): pass</code> 之后，<code>i</code> = 4。"},
+   {"s":"循环结束后，循环变量会保留它的最后一个值。","a":true,"e":"执行 <code>for i in range(5): pass</code> 之后，<code>i</code> = 4。"},
    {"s":"<code>range(1, 10, 0)</code>——总是返回 1 的无限循环。","a":false,"e":"步长不能为 0：<code>ValueError: range() arg 3 must not be zero</code>。"},
    {"s":"在 <code>for h in \"2026\":</code> 中，<code>h</code> 的类型是 <code>int</code>。","a":false,"e":"字符串的元素是单个字符的字符串：\"2\"、\"0\"、……如果需要数字，用 <code>int(h)</code>。"}]
   </script></div>
@@ -798,7 +798,7 @@ for yil in range(1, yillar + 1):
   [{"t":"修改循环变量","task":"<pre class=\"code\">for i in range(3):\n    print(i)\n    i = 10</pre>","predict":{"q":"会输出什么？","o":["0, 1, 2（各占一行）","0 和 10","0（然后循环结束）","死循环"],"a":0},"result":"<code>0</code><br><code>1</code><br><code>2</code>","why":"for 在每次迭代时都会用 range 中的下一个值重新覆盖 <code>i</code>。在循环中修改 <code>i</code> 不会影响迭代的次数。","more":"在这一点上，for 与 while 不同（下一课你会看到）。"},
    {"t":"循环内部的累加器","task":"<pre class=\"code\">for i in range(1, 4):\n    s = 0\n    s += i\nprint(s)</pre>","predict":{"q":"结果是？","o":["6","3","0","1"],"a":1},"result":"<code>3</code>","why":"每次迭代时 <code>s</code> 都会重新回到 0；最后一次迭代是 0 + 3 = 3。","more":"累加器要在循环之前创建。"},
    {"t":"空的 range","task":"<pre class=\"code\">s = 100\nfor i in range(5, 2):\n    s += i\nprint(s)</pre>","predict":{"q":"结果是？","o":["100","107","112","错误"],"a":0},"result":"<code>100</code>","why":"<code>range(5, 2)</code> 是空的（步长为正，start &gt; stop），循环体一次也不会执行。","more":"要倒着数：<code>range(5, 2, -1)</code> → 5, 4, 3。"},
-   {"t":"end parametri","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"结果是？","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"每次 print 结束时输出的不是换行而是“-”，最后的“!”也跟在同一行。","more":"要想去掉最后的短横线，需要使用 sep 或条件判断。"}]
+   {"t":"end 参数","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"结果是？","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"每次 print 结束时输出的不是换行而是“-”，最后的“!”也跟在同一行。","more":"要想去掉最后的短横线，需要使用 sep 或条件判断。"}]
   </script></div>
 </section>
 
@@ -822,7 +822,7 @@ print("Start!")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4","out":"4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40"},{"in":"9","bor":["9 x 1 = 9","9 x 7 = 63","9 x 10 = 90"],"nom":"9 uchun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4","out":"4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40"},{"in":"9","bor":["9 x 1 = 9","9 x 7 = 63","9 x 10 = 90"],"nom":"针对 9"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 for i in range(1, 11):
@@ -834,7 +834,7 @@ for i in range(1, 11):
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\n6","out":"12\n15"},{"in":"4\n4","out":"4\n1","nom":"bitta juft son"},{"in":"3\n9","out":"18\n945"},{"in":"-3\n3","out":"0\n9","nom":"manfiylar bilan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\n6","out":"12\n15"},{"in":"4\n4","out":"4\n1","nom":"一个偶数"},{"in":"3\n9","out":"18\n945"},{"in":"-3\n3","out":"0\n9","nom":"含负数"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -853,7 +853,7 @@ print(p)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n-5\n-12\n-3\n-8","out":"O‘rtacha: -7.00\nEng issiq: -3\nEng sovuq: -12","nom":"hammasi manfiy"},{"in":"3\n20\n25\n18","out":"O‘rtacha: 21.00\nEng issiq: 25\nEng sovuq: 18"},{"in":"1\n7","out":"O‘rtacha: 7.00\nEng issiq: 7\nEng sovuq: 7","nom":"bitta kun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n-5\n-12\n-3\n-8","out":"O‘rtacha: -7.00\nEng issiq: -3\nEng sovuq: -12","nom":"全为负数"},{"in":"3\n20\n25\n18","out":"O‘rtacha: 21.00\nEng issiq: 25\nEng sovuq: 18"},{"in":"1\n7","out":"O‘rtacha: 7.00\nEng issiq: 7\nEng sovuq: 7","nom":"一天"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 birinchi = int(input())
@@ -985,7 +985,7 @@ s = input()
 # 1) formatni tekshiring
 # 2) Luhn yig‘indisini for bilan hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"4561261212345467","out":"Karta raqami to‘g‘ri"},{"in":"4561261212345464","out":"Karta raqami noto‘g‘ri","nom":"oxirgi raqam xato"},{"in":"8600123412341239","out":"Karta raqami to‘g‘ri"},{"in":"8600123412341293","out":"Karta raqami noto‘g‘ri","nom":"ikki raqam o‘rni almashgan"},{"in":"4561 2612 1234 5467","out":"Format xato","nom":"bo‘sh joylar bilan"},{"in":"12345","out":"Format xato","nom":"qisqa"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4561261212345467","out":"Karta raqami to‘g‘ri"},{"in":"4561261212345464","out":"Karta raqami noto‘g‘ri","nom":"最后一位数字错误"},{"in":"8600123412341239","out":"Karta raqami to‘g‘ri"},{"in":"8600123412341293","out":"Karta raqami noto‘g‘ri","nom":"两位数字调换"},{"in":"4561 2612 1234 5467","out":"Format xato","nom":"带空格"},{"in":"12345","out":"Format xato","nom":"过短"}]</script>
     <script type="text/plain" class="yechim">
 s = input()
 if len(s) != 16 or not s.isdigit():
@@ -1246,7 +1246,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1260,7 +1260,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

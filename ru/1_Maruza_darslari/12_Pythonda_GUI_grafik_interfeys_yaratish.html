@@ -1161,7 +1161,7 @@ sys.exit(app.exec_())</pre>
   <div class="w-quiz" data-title="Быстрая проверка: PyQt5"><script type="application/json">
   [{"q":"Какой объект в программе PyQt5 обязательно должен быть всегда в единственном числе?","o":["QApplication","QLabel","QPushButton","QMessageBox"],"a":0,"e":"QApplication управляет приложением и циклом событий."},
    {"q":"Как записать вызов функции <code>saqla</code> при нажатии кнопки?","o":["tugma.clicked.connect(saqla)","tugma.command = saqla","tugma.bind(saqla)","tugma.clicked(saqla())"],"a":0,"e":"Сигнал (clicked) подключается к слоту (saqla); без скобок."},
-   {"q":"В файл какого типа сохраняется окно, созданное в Qt Designer?","o":[".ui","py",".qt",".exe"],"a":0,"e":".ui — XML fayl; uic.loadUi() yoki pyuic5 bilan ishlatiladi."}]
+   {"q":"В файл какого типа сохраняется окно, созданное в Qt Designer?","o":[".ui","py",".qt",".exe"],"a":0,"e":".ui — XML-файл; используется с uic.loadUi() или pyuic5."}]
   </script></div>
 </section>
 
@@ -1249,7 +1249,7 @@ amal = input()
 b = float(input())
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n*\n6","out":"42.0","nom":"ko‘paytirish"},{"in":"1\n/\n3","out":"0.33","nom":"bo‘lish"},{"in":"5\n/\n0","out":"Xato: nolga bo‘lish mumkin emas","nom":"nolga bo‘lish"},{"in":"2.5\n-\n4","out":"-1.5","nom":"ayirish"},{"in":"2\n^\n3","out":"Noma’lum amal","nom":"noma’lum amal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n*\n6","out":"42.0","nom":"умножение"},{"in":"1\n/\n3","out":"0.33","nom":"деление"},{"in":"5\n/\n0","out":"Xato: nolga bo‘lish mumkin emas","nom":"деление на ноль"},{"in":"2.5\n-\n4","out":"-1.5","nom":"вычитание"},{"in":"2\n^\n3","out":"Noma’lum amal","nom":"неизвестная операция"}]</script>
   <script type="text/plain" class="yechim">
 a = float(input())
 amal = input()
@@ -1274,7 +1274,7 @@ parol = input()
 ball = 0
 # har bir shart uchun ball += 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Kuchli","nom":"Andijon2026"},{"in":"andijon2026","out":"O‘rtacha","nom":"katta harfsiz"},{"in":"Abc1","out":"O‘rtacha","nom":"qisqa"},{"in":"qwerty","out":"Zaif","nom":"qwerty"},{"in":"PAROLPAROL","out":"O‘rtacha","nom":"raqamsiz"},{"in":"12345678","out":"O‘rtacha","nom":"faqat raqam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Kuchli","nom":"Andijon2026"},{"in":"andijon2026","out":"O‘rtacha","nom":"без заглавной буквы"},{"in":"Abc1","out":"O‘rtacha","nom":"короткий"},{"in":"qwerty","out":"Zaif","nom":"qwerty"},{"in":"PAROLPAROL","out":"O‘rtacha","nom":"без цифры"},{"in":"12345678","out":"O‘rtacha","nom":"только цифры"}]</script>
   <script type="text/plain" class="yechim">
 parol = input()
 ball = 0
@@ -1303,7 +1303,7 @@ else:
 s = input()
 # s.strip(), try/except
   </script>
-  <script type="application/json" class="testlar">[{"in":"12.5","out":"Qabul qilindi: 12.5","nom":"kasr son"},{"in":"-3","out":"Qabul qilindi: -3.0","nom":"manfiy butun"},{"in":"abc","out":"Xato: son kiriting","nom":"harflar"},{"in":"   ","out":"Bo‘sh maydon!","nom":"bo‘sh joylar"},{"in":" 7 ","out":"Qabul qilindi: 7.0","nom":"atrofida bo‘sh joy"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12.5","out":"Qabul qilindi: 12.5","nom":"дробное число"},{"in":"-3","out":"Qabul qilindi: -3.0","nom":"отрицательное целое"},{"in":"abc","out":"Xato: son kiriting","nom":"буквы"},{"in":"   ","out":"Bo‘sh maydon!","nom":"пробелы"},{"in":" 7 ","out":"Qabul qilindi: 7.0","nom":"пробелы вокруг"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 if s.strip() == "":
@@ -1610,7 +1610,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' — открыто';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1728,7 +1728,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

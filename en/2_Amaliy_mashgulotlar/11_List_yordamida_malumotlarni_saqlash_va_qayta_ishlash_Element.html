@@ -644,12 +644,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   [
    {"t":"split()","d":"Splits a string by spaces and returns a list: <code>\"5 3 9\".split()</code> → <code>['5', '3', '9']</code>."},
    {"t":"map(int, …)","d":"Applies <code>int</code> to every piece: <code>list(map(int, input().split()))</code> — a list of numbers."},
-   {"t":"Accumulator","d":"A variable in which the result is gathered during a loop: <code>jami = 0</code> or <code>natija = []</code>."},
+   {"t":"Accumulator","d":"A variable that accumulates the result during the loop: <code>jami = 0</code> or <code>natija = []</code>."},
    {"t":"Linear search","d":"Finding the needed value by checking the elements one by one from the start. This is exactly what <code>in</code> and <code>index()</code> do inside."},
    {"t":"index(x) / count(x)","d":"The first index of x / how many times x occurs."},
    {"t":"Sorting","d":"Putting elements in ascending or descending order: <code>sort()</code>, <code>sorted()</code>."},
    {"t":"Bubble sort","d":"The simplest sorting algorithm: neighbouring elements are compared and the ones in the wrong order are swapped, again and again (bubble sort)."},
-   {"t":"Queue","d":"The “first come — first served” principle: <code>append()</code> at the end, <code>pop(0)</code> from the front."}
+   {"t":"Queue","d":"The “first in, first out” principle: <code>append()</code> to the end, <code>pop(0)</code> from the front."}
   ]
   </script></div>
 </section>
@@ -730,7 +730,7 @@ print(sum(a) / len(a))
   <script type="text/plain" class="kod">
 ballar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"85 90 78","out":"O‘rtacha: 84.3","nom":"3 ta ball"},{"in":"100 100","out":"O‘rtacha: 100.0","nom":"ikkita 100"},{"in":"5","out":"O‘rtacha: 5.0","nom":"bitta ball"}]</script>
+  <script type="application/json" class="testlar">[{"in":"85 90 78","out":"O‘rtacha: 84.3","nom":"3 scores"},{"in":"100 100","out":"O‘rtacha: 100.0","nom":"two 100s"},{"in":"5","out":"O‘rtacha: 5.0","nom":"one score"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 ortacha = sum(ballar) / len(ballar)
@@ -742,7 +742,7 @@ print(f"O‘rtacha: {ortacha:.1f}")
 ballar = list(map(int, input().split()))
 alo = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"85 92 100 60 86","out":"A’lochilar soni: 3\n[92, 100, 86]","nom":"aralash"},{"in":"50 60 70","out":"A’lochilar soni: 0\n[]","nom":"a’lochi yo‘q"},{"in":"86","out":"A’lochilar soni: 1\n[86]","nom":"chegara 86"}]</script>
+  <script type="application/json" class="testlar">[{"in":"85 92 100 60 86","out":"A’lochilar soni: 3\n[92, 100, 86]","nom":"mixed"},{"in":"50 60 70","out":"A’lochilar soni: 0\n[]","nom":"no top students"},{"in":"86","out":"A’lochilar soni: 1\n[86]","nom":"boundary 86"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 alo = []
@@ -757,7 +757,7 @@ print(alo)
   <script type="text/plain" class="kod">
 t = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"-3 1 -5 4 7 2 0","out":"Sovuq kunlar: 2\nEng issiq kun: 5","nom":"qish oxiri"},{"in":"2 9 9 1 0 3 4","out":"Sovuq kunlar: 0\nEng issiq kun: 2","nom":"ikki marta 9"},{"in":"-1 -2 -3 -4 -5 -6 -7","out":"Sovuq kunlar: 7\nEng issiq kun: 1","nom":"qahraton"}]</script>
+  <script type="application/json" class="testlar">[{"in":"-3 1 -5 4 7 2 0","out":"Sovuq kunlar: 2\nEng issiq kun: 5","nom":"end of winter"},{"in":"2 9 9 1 0 3 4","out":"Sovuq kunlar: 0\nEng issiq kun: 2","nom":"9 twice"},{"in":"-1 -2 -3 -4 -5 -6 -7","out":"Sovuq kunlar: 7\nEng issiq kun: 1","nom":"qahraton"}]</script>
   <script type="text/plain" class="yechim">
 t = list(map(int, input().split()))
 sovuq = 0
@@ -773,7 +773,7 @@ print("Eng issiq kun:", t.index(max(t)) + 1)
 narx = list(map(int, input().split()))
 soni = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"12000 8500 4000\n2 3 5","out":"1-mahsulot: 24000\n2-mahsulot: 25500\n3-mahsulot: 20000\nJami: 69500","nom":"3 ta mahsulot"},{"in":"5000\n1","out":"1-mahsulot: 5000\nJami: 5000","nom":"1 ta mahsulot"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12000 8500 4000\n2 3 5","out":"1-mahsulot: 24000\n2-mahsulot: 25500\n3-mahsulot: 20000\nJami: 69500","nom":"3 products"},{"in":"5000\n1","out":"1-mahsulot: 5000\nJami: 5000","nom":"1 product"}]</script>
   <script type="text/plain" class="yechim">
 narx = list(map(int, input().split()))
 soni = list(map(int, input().split()))
@@ -831,9 +831,9 @@ print("Jami:", jami)
   document.addEventListener("DOMContentLoaded", function () {
     var w = document.getElementById("a11-sim"); if (!w) return;
     function $(id) { return document.getElementById(id); }
-    var BOSH = ["Ummon", "Konsta", "Yulduz"];
+    var BOSH = ["Ummon", "Konsta", "Star"];
     var MAQSADLAR = [
-      { bosh: ["Ummon", "Konsta", "Yulduz"], kerak: ["Konsta", "Lola", "Ummon", "Yulduz"], eng: 2, izoh: "Add Lola and put everything in alphabetical order" },
+      { bosh: ["Ummon", "Konsta", "Star"], kerak: ["Konsta", "Lola", "Ummon", "Star"], eng: 2, izoh: "Add Lola and put everything in alphabetical order" },
       { bosh: ["Aziz", "Malika", "Jasur", "Dilnoza"], kerak: ["Malika", "Jasur"], eng: 2, izoh: "The first and the last person leave the queue" },
       { bosh: ["5", "3", "8", "1"], kerak: ["8", "5", "3", "1", "0"], eng: 3, izoh: "Descending order, with 0 at the end" }
     ];
@@ -976,7 +976,7 @@ print(a)
 kontaktlar = input().split()
 ism = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Malika Jasur Dilnoza\nJasur","out":"Topildi: 3-o‘rinda","nom":"bor"},{"in":"Aziz Malika\nSardor","out":"Topilmadi","nom":"yo‘q"},{"in":"Ali Vali Ali\nAli","out":"Topildi: 1-o‘rinda","nom":"takroriy ism"},{"in":"aziz Malika\nAziz","out":"Topilmadi","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Malika Jasur Dilnoza\nJasur","out":"Topildi: 3-o‘rinda","nom":"bor"},{"in":"Aziz Malika\nSardor","out":"Topilmadi","nom":"no"},{"in":"Ali Vali Ali\nAli","out":"Topildi: 1-o‘rinda","nom":"duplicate name"},{"in":"aziz Malika\nAziz","out":"Topilmadi","nom":"uppercase and lowercase"}]</script>
   <script type="text/plain" class="yechim">
 kontaktlar = input().split()
 ism = input()
@@ -991,7 +991,7 @@ else:
 a = list(map(int, input().split()))
 x = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5 3 5 1 5\n5","out":"1 3 5","nom":"uch marta"},{"in":"1 2 3\n7","out":"Yo‘q","nom":"yo‘q"},{"in":"4 4\n4","out":"1 2","nom":"hammasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5 3 5 1 5\n5","out":"1 3 5","nom":"three times"},{"in":"1 2 3\n7","out":"Yo‘q","nom":"no"},{"in":"4 4\n4","out":"1 2","nom":"all"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 x = int(input())
@@ -1010,7 +1010,7 @@ else:
 a = list(map(int, input().split()))
 noyob = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 1 3 2 1 5","out":"3 1 2 5","nom":"aralash"},{"in":"7 7 7","out":"7","nom":"bir xil"},{"in":"1 2 3","out":"1 2 3","nom":"takror yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 1 3 2 1 5","out":"3 1 2 5","nom":"mixed"},{"in":"7 7 7","out":"7","nom":"the same"},{"in":"1 2 3","out":"1 2 3","nom":"no repeats"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 noyob = []
@@ -1024,7 +1024,7 @@ print(*noyob)
   <script type="text/plain" class="kod">
 ballar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"78 95 88 61 90","out":"Top-3: 95 90 88\nO‘sish tartibida: [61, 78, 88, 90, 95]","nom":"5 ta ball"},{"in":"5 5 4","out":"Top-3: 5 5 4\nO‘sish tartibida: [4, 5, 5]","nom":"teng ballar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"78 95 88 61 90","out":"Top-3: 95 90 88\nO‘sish tartibida: [61, 78, 88, 90, 95]","nom":"5 scores"},{"in":"5 5 4","out":"Top-3: 5 5 4\nO‘sish tartibida: [4, 5, 5]","nom":"equal scores"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 kamayish = sorted(ballar, reverse=True)
@@ -1037,7 +1037,7 @@ print("O‘sish tartibida:", sorted(ballar))
 navbat = []
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\n+ Aziz\n+ Malika\n-\n+ Jasur\n-","out":"Xizmat: Aziz\nXizmat: Malika\nNavbatda: ['Jasur']","nom":"oddiy kun"},{"in":"3\n-\n+ Sardor\n-","out":"Navbat bo‘sh\nXizmat: Sardor\nNavbatda: []","nom":"bo‘sh navbatdan boshlash"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\n+ Aziz\n+ Malika\n-\n+ Jasur\n-","out":"Xizmat: Aziz\nXizmat: Malika\nNavbatda: ['Jasur']","nom":"ordinary day"},{"in":"3\n-\n+ Sardor\n-","out":"Navbat bo‘sh\nXizmat: Sardor\nNavbatda: []","nom":"starting with an empty queue"}]</script>
   <script type="text/plain" class="yechim">
 navbat = []
 n = int(input())
@@ -1081,7 +1081,7 @@ for x in a:
 a = a.sort()
 print(a)
   </script>
-  <script type="application/json" class="testlar">[{"in":"-1 -2 3 -4 5 0","out":"[0, 3, 5]","nom":"aralash"},{"in":"-5 -6","out":"[]","nom":"hammasi manfiy"},{"in":"10 9 100","out":"[9, 10, 100]","nom":"manfiysiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"-1 -2 3 -4 5 0","out":"[0, 3, 5]","nom":"mixed"},{"in":"-5 -6","out":"[]","nom":"all negative"},{"in":"10 9 100","out":"[9, 10, 100]","nom":"manfiysiz"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 musbat = []
@@ -1106,7 +1106,7 @@ ismlar = []
 ballar = []
 # ma’lumotlarni o‘qing, so‘ng reytingni chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nAziz 85\nMalika 97\nJasur 85\nDilnoza 91","out":"1. Malika — 97\n2. Dilnoza — 91\n3. Aziz — 85\n4. Jasur — 85\nO‘rtacha: 89.5","nom":"teng ballar bilan"},{"in":"1\nSardor 70","out":"1. Sardor — 70\nO‘rtacha: 70.0","nom":"bitta ishtirokchi"},{"in":"3\nA 10\nB 20\nC 30","out":"1. C — 30\n2. B — 20\n3. A — 10\nO‘rtacha: 20.0","nom":"teskari tartib"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nAziz 85\nMalika 97\nJasur 85\nDilnoza 91","out":"1. Malika — 97\n2. Dilnoza — 91\n3. Aziz — 85\n4. Jasur — 85\nO‘rtacha: 89.5","nom":"with equal scores"},{"in":"1\nSardor 70","out":"1. Sardor — 70\nO‘rtacha: 70.0","nom":"one participant"},{"in":"3\nA 10\nB 20\nC 30","out":"1. C — 30\n2. B — 20\n3. A — 10\nO‘rtacha: 20.0","nom":"reverse order"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ismlar = []
@@ -1495,7 +1495,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"setheading(a)","d":"Установка направления на точный угол: 0 — вправо, 90 — вверх, 180 — влево, 270 — вниз."},
    {"t":"distance(x, y)","d":"Расстояние от черепашки до точки (x, y): √((x₂−x₁)² + (y₂−y₁)²)."},
    {"t":"Внешний угол","d":"Поворот черепашки в каждой вершине правильного n-угольника: 360 / n."},
-   {"t":"Funksiya-shakl","d":"Функция, рисующая фигуру: <code>def kvadrat(x, y, a, rang): …</code> — пишется один раз, вызывается много раз."},
+   {"t":"Фигура-функция","d":"Функция, рисующая фигуру: <code>def kvadrat(x, y, a, rang): …</code> — пишется один раз, вызывается много раз."},
    {"t":"Canvas","d":"Область рисования в tkinter: <code>create_line</code>, <code>create_rectangle</code>, <code>create_oval</code>, <code>create_text</code>. (0, 0) — левый верхний угол."}
   ]
   </script></div>
@@ -754,7 +754,7 @@ y2 = int(input())
 # Masofa: 5.0
 # Yo‘nalish: 53
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0\n3\n4","out":"Masofa: 5.0\nYo‘nalish: 53","nom":"(0,0) → (3,4)"},{"in":"0\n0\n-100\n0","out":"Masofa: 100.0\nYo‘nalish: 180","nom":"chapga"},{"in":"10\n10\n10\n-40","out":"Masofa: 50.0\nYo‘nalish: 270","nom":"pastga"},{"in":"-20\n30\n40\n90","out":"Masofa: 84.9\nYo‘nalish: 45","nom":"diagonal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0\n3\n4","out":"Masofa: 5.0\nYo‘nalish: 53","nom":"(0,0) → (3,4)"},{"in":"0\n0\n-100\n0","out":"Masofa: 100.0\nYo‘nalish: 180","nom":"влево"},{"in":"10\n10\n10\n-40","out":"Masofa: 50.0\nYo‘nalish: 270","nom":"вниз"},{"in":"-20\n30\n40\n90","out":"Masofa: 84.9\nYo‘nalish: 45","nom":"diagonal"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -786,7 +786,7 @@ for i in range(k):
 # natijani chiqaring
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\noldinga 100\nchapga 90\noldinga 50\nongga 45","out":"Oxirgi nuqta: 100 50\nYo‘nalish: 45","nom":"namuna"},{"in":"8\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90","out":"Oxirgi nuqta: 0 0\nYo‘nalish: 0","nom":"kvadrat — joyiga qaytadi"},{"in":"3\noldinga 80\norqaga 30\nchapga 180","out":"Oxirgi nuqta: 50 0\nYo‘nalish: 180","nom":"orqaga yurish"},{"in":"2\nongga 90\noldinga 120","out":"Oxirgi nuqta: 0 -120\nYo‘nalish: 270","nom":"pastga"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\noldinga 100\nchapga 90\noldinga 50\nongga 45","out":"Oxirgi nuqta: 100 50\nYo‘nalish: 45","nom":"образец"},{"in":"8\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90","out":"Oxirgi nuqta: 0 0\nYo‘nalish: 0","nom":"квадрат — возвращается на место"},{"in":"3\noldinga 80\norqaga 30\nchapga 180","out":"Oxirgi nuqta: 50 0\nYo‘nalish: 180","nom":"движение назад"},{"in":"2\nongga 90\noldinga 120","out":"Oxirgi nuqta: 0 -120\nYo‘nalish: 270","nom":"вниз"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -980,7 +980,7 @@ turtle.done()
   [{"t":"Внутренний угол квадрата","task":"<p>Для правильного четырёхугольника <code>180 - 360 / 4</code></p>","predict":{"q":"Результат?","o":["90.0","90","45.0","270.0"],"a":0},"result":"<code>90.0</code>","why":"Деление <code>/</code> всегда возвращает float: 360 / 4 = 90.0, 180 − 90.0 = 90.0."},
    {"t":"Сколько фигур в розетке?","task":"<p><code>for i in range(?): kvadrat(); t.left(20)</code> — чтобы узор замкнул полный круг.</p>","predict":{"q":"Чему должно быть равно ?","o":["18","20","36","9"],"a":0},"result":"18","why":"18 × 20° = 360°. Общее правило: число повторов = 360 / поворот."},
    {"t":"Проверка формулы площади","task":"<p>Для квадрата со стороной 10: <code>4 * 10**2 / (4 * math.tan(math.pi / 4))</code></p>","predict":{"q":"Чему примерно равно?","o":["100","40","25","400"],"a":0},"result":"<code>100.00000000000001</code>","why":"tg(45°) = 1, значит 400 / 4 = 100. Хвост …0001 — следствие приближённого хранения дробных чисел в компьютере. Поэтому мы используем <code>round()</code>."},
-   {"t":"y в Canvas","task":"<p>tkinter Canvas: <code>c.create_oval(50, 20, 90, 60)</code> и <code>c.create_oval(50, 120, 90, 160)</code></p>","predict":{"q":"Какой круг будет выше на экране?","o":["Первый (y = 20…60)","Второй (y = 120…160)","Оба на одном уровне","Ни один не будет виден"],"a":0},"result":"Birinchisi","why":"В Canvas y растёт вниз: меньший y — выше. В turtle было бы наоборот."}]
+   {"t":"y в Canvas","task":"<p>tkinter Canvas: <code>c.create_oval(50, 20, 90, 60)</code> и <code>c.create_oval(50, 120, 90, 160)</code></p>","predict":{"q":"Какой круг будет выше на экране?","o":["Первый (y = 20…60)","Второй (y = 120…160)","Оба на одном уровне","Ни один не будет виден"],"a":0},"result":"Первый","why":"В Canvas y растёт вниз: меньший y — выше. В turtle было бы наоборот."}]
   </script></div>
 
   <h3>Самостоятельные задания</h3>
@@ -995,7 +995,7 @@ a = int(input())
 # Yuza: 259.81
 # Diagonallar: 9
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Ichki burchak: 120.0\nPerimetr: 60\nYuza: 259.81\nDiagonallar: 9","nom":"oltiburchak"},{"in":"4\n10","out":"Ichki burchak: 90.0\nPerimetr: 40\nYuza: 100.0\nDiagonallar: 2","nom":"kvadrat"},{"in":"3\n10","out":"Ichki burchak: 60.0\nPerimetr: 30\nYuza: 43.3\nDiagonallar: 0","nom":"uchburchak"},{"in":"8\n5","out":"Ichki burchak: 135.0\nPerimetr: 40\nYuza: 120.71\nDiagonallar: 20","nom":"sakkizburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Ichki burchak: 120.0\nPerimetr: 60\nYuza: 259.81\nDiagonallar: 9","nom":"шестиугольник"},{"in":"4\n10","out":"Ichki burchak: 90.0\nPerimetr: 40\nYuza: 100.0\nDiagonallar: 2","nom":"kvadrat"},{"in":"3\n10","out":"Ichki burchak: 60.0\nPerimetr: 30\nYuza: 43.3\nDiagonallar: 0","nom":"треугольник"},{"in":"8\n5","out":"Ichki burchak: 135.0\nPerimetr: 40\nYuza: 120.71\nDiagonallar: 20","nom":"sakkizburchak"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -1343,7 +1343,7 @@ eni = 360 // k
 # 2) natijalarni chiqaring
 turtle.done()
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nMatematika 78\nFizika 65\nDasturlash 92\nIngliz 85\nTarix 70","out":"Eng yuqori: Dasturlash (92)\nEng past: Fizika (65)\nO‘rtacha: 78.0","nom":"5 ta fan"},{"in":"3\nKimyo 55\nBiologiya 90\nGeografiya 90","out":"Eng yuqori: Biologiya (90)\nEng past: Kimyo (55)\nO‘rtacha: 78.3","nom":"teng ballar"},{"in":"1\nFalsafa 100","out":"Eng yuqori: Falsafa (100)\nEng past: Falsafa (100)\nO‘rtacha: 100.0","nom":"bitta fan"},{"in":"4\nA 60\nB 59\nC 84\nD 85","out":"Eng yuqori: D (85)\nEng past: B (59)\nO‘rtacha: 72.0","nom":"chegaraviy ballar"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nMatematika 78\nFizika 65\nDasturlash 92\nIngliz 85\nTarix 70","out":"Eng yuqori: Dasturlash (92)\nEng past: Fizika (65)\nO‘rtacha: 78.0","nom":"5 предметов"},{"in":"3\nKimyo 55\nBiologiya 90\nGeografiya 90","out":"Eng yuqori: Biologiya (90)\nEng past: Kimyo (55)\nO‘rtacha: 78.3","nom":"равные баллы"},{"in":"1\nFalsafa 100","out":"Eng yuqori: Falsafa (100)\nEng past: Falsafa (100)\nO‘rtacha: 100.0","nom":"один предмет"},{"in":"4\nA 60\nB 59\nC 84\nD 85","out":"Eng yuqori: D (85)\nEng past: B (59)\nO‘rtacha: 72.0","nom":"граничные баллы"}]</script>
     <script type="text/plain" class="yechim">
 import turtle
 
@@ -1764,7 +1764,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

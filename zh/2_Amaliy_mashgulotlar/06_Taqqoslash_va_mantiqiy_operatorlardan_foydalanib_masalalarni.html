@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序", "lead": "地铁闸机一秒钟内就能做出决定：卡有没有被锁定？余额够不够，或者有没有优惠资格？Uzum Nasiya、Click、大学系统——它们每天都要处理成千上万个这样的<b>逻辑问题</b>。在这节实践课中，你将用比较运算符和逻辑运算符把生活中的条件写成 Python 表达式，以 <code>True</code> / <code>False</code> 的形式输出结果，并在边界值上测试复杂条件。", "duration": "2 个学时（80 分钟）", "goals": ["用 ==、!=、<, >、<=, >= 运算符和链式比较正确地比较数字和字符串", "用 math.isclose() 安全地比较 float 值", "把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式", "在实践中运用运算符优先级与括号、短路求值以及德摩根定律", "把复杂条件拆分成有意义的中间变量，并在边界值上进行测试", "完成至少 10 道带测试的题目"], "plan": ["运用比较运算符和逻辑运算符解决问题", "复杂逻辑条件的编程"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序", "lead": "地铁闸机一秒钟内就能做出决定：卡有没有被锁定？余额够不够，或者有没有优惠资格？Uzum Nasiya、Click、大学系统——它们每天都要处理成千上万个这样的<b>逻辑问题</b>。在这节实践课中，你将用比较运算符和逻辑运算符把生活中的条件写成 Python 表达式，以 <code>True</code> / <code>False</code> 的形式输出结果，并在边界值上测试复杂条件。", "duration": "2课时（80分钟）", "goals": ["用 ==、!=、<, >、<=, >= 运算符和链式比较正确地比较数字和字符串", "用 math.isclose() 安全地比较 float 值", "把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式", "在实践中运用运算符优先级与括号、短路求值以及德摩根定律", "把复杂条件拆分成有意义的中间变量，并在边界值上进行测试", "完成至少 10 道带测试的题目"], "plan": ["运用比较运算符和逻辑运算符解决问题", "复杂逻辑条件的编程"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -643,7 +643,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 个核心概念"><script type="application/json">
   [
    {"t":"逻辑表达式","d":"结果为 <code>True</code> 或 <code>False</code> 的表达式：<code>yosh &gt;= 18</code>，<code>a and not b</code>。"},
-   {"t":"链式比较","d":"<code>18 &lt;= t &lt;= 25</code> 是 <code>18 &lt;= t and t &lt;= 25</code> 的简写。"},
+   {"t":"链式比较","d":"<code>18 &lt;= t &lt;= 25</code> 是 <code>18 &lt;= t and t &lt;= 25</code> 的简写形式。"},
    {"t":"边界值","d":"条件发生变化的那个点：对于“18 及以上”，必须检查 17、18、19。"},
    {"t":"短路求值","d":"在 <code>False and …</code> 和 <code>True or …</code> 中，第二部分不会被计算。"},
    {"t":"德摩根定律","d":"<code>not (a and b)</code> = <code>not a or not b</code>；<code>not (a or b)</code> = <code>not a and not b</code>。"},
@@ -728,7 +728,7 @@ print(f"{n} juftmi? {n % 2 == 0}")
   <script type="text/plain" class="kod">
 t = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"22.5","out":"Qulay harorat: True","nom":"22.5"},{"in":"25","out":"Qulay harorat: True","nom":"chegara 25"},{"in":"17.9","out":"Qulay harorat: False","nom":"17.9"},{"in":"30","out":"Qulay harorat: False","nom":"30"}]</script>
+  <script type="application/json" class="testlar">[{"in":"22.5","out":"Qulay harorat: True","nom":"22.5"},{"in":"25","out":"Qulay harorat: True","nom":"边界值 25"},{"in":"17.9","out":"Qulay harorat: False","nom":"17.9"},{"in":"30","out":"Qulay harorat: False","nom":"30"}]</script>
   <script type="text/plain" class="yechim">
 t = float(input())
 print("Qulay harorat:", 18 <= t <= 25)
@@ -755,7 +755,7 @@ a = float(input())
 b = float(input())
 c = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.1\n0.2\n0.3","out":"a + b == c: False\nDeyarli teng: True","nom":"0.1 + 0.2"},{"in":"1.5\n2.5\n4","out":"a + b == c: True\nDeyarli teng: True","nom":"1.5 + 2.5"},{"in":"0.1\n0.2\n0.31","out":"a + b == c: False\nDeyarli teng: False","nom":"teng emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.1\n0.2\n0.3","out":"a + b == c: False\nDeyarli teng: True","nom":"0.1 + 0.2"},{"in":"1.5\n2.5\n4","out":"a + b == c: True\nDeyarli teng: True","nom":"1.5 + 2.5"},{"in":"0.1\n0.2\n0.31","out":"a + b == c: False\nDeyarli teng: False","nom":"不相等"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = float(input())
@@ -770,7 +770,7 @@ print("Deyarli teng:", math.isclose(a + b, c))
 login = input()
 parol = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz2007\nQwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: True\nKirish: True","nom":"to‘g‘ri"},{"in":"aziz2007\nqwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: False\nKirish: False","nom":"parol registri"},{"in":"ali\nQwerty!23","out":"Login to‘g‘ri: False\nParol to‘g‘ri: True\nKirish: False","nom":"boshqa login"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz2007\nQwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: True\nKirish: True","nom":"正确"},{"in":"aziz2007\nqwerty!23","out":"Login to‘g‘ri: True\nParol to‘g‘ri: False\nKirish: False","nom":"密码大小写"},{"in":"ali\nQwerty!23","out":"Login to‘g‘ri: False\nParol to‘g‘ri: True\nKirish: False","nom":"其他登录名"}]</script>
   <script type="text/plain" class="yechim">
 login = input()
 parol = input()
@@ -855,7 +855,7 @@ print("Kirish:", login_ok and parol_ok)
 balans = int(input())
 narx = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"5000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: True","nom":"balans yetadi"},{"in":"1000\n2000\nyo‘q\nha","out":"O‘tadi: True","nom":"imtiyozli"},{"in":"100000\n2000\nha\nyo‘q","out":"O‘tadi: False","nom":"bloklangan, puli ko‘p"},{"in":"1000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: False","nom":"pul yetmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: True","nom":"余额充足"},{"in":"1000\n2000\nyo‘q\nha","out":"O‘tadi: True","nom":"特权"},{"in":"100000\n2000\nha\nyo‘q","out":"O‘tadi: False","nom":"已冻结，余额很多"},{"in":"1000\n2000\nyo‘q\nyo‘q","out":"O‘tadi: False","nom":"余额不足"}]</script>
   <script type="text/plain" class="yechim">
 balans = int(input())
 narx = int(input())
@@ -868,7 +868,7 @@ print("O‘tadi:", not bloklangan and (imtiyoz or balans >= narx))
   <div class="w-trials" data-title="逻辑：4 个测试"><script type="application/json">
   [{"t":"or 与比较","task":"<p>请写：<code>kun = \"juma\"</code>，<code>print(kun == \"shanba\" or \"yakshanba\")</code></p>","predict":{"q":"结果是？","o":["False","yakshanba","True","错误"],"a":1},"result":"<code>yakshanba</code>","why":"它其实是 <code>(kun == \"shanba\") or \"yakshanba\"</code>。第一部分是 False，所以 or 返回第二个操作数——一个非空字符串，它被视为“真”。这样一来，星期五也成了休息日！正确写法是：<code>kun == \"shanba\" or kun == \"yakshanba\"</code>。"},
    {"t":"短路求值起到保护作用","task":"<p>请写：<code>n = 0</code>，<code>print(n != 0 and 100 / n &gt; 10)</code></p>","predict":{"q":"结果是？","o":["ZeroDivisionError","False","True","0"],"a":1},"result":"<code>False</code>","why":"第一部分是 False，and 的结果已经确定，除法不会被执行。如果你把条件的顺序对调，就会报错。"},
-   {"t":"Mehmon","task":"<p>输入时留空（只按 Enter）：<code>ism = input() or \"Mehmon\"</code>，<code>print(ism)</code></p>","predict":{"q":"结果是？","o":["（空行）","Mehmon","False","错误"],"a":1},"result":"<code>Mehmon</code>","why":"空字符串是“假”，所以 or 返回第二个操作数。这是设置默认值的简便写法。"},
+   {"t":"顾客","task":"<p>输入时留空（只按 Enter）：<code>ism = input() or \"Mehmon\"</code>，<code>print(ism)</code></p>","predict":{"q":"结果是？","o":["（空行）","顾客","False","错误"],"a":1},"result":"<code>Mehmon</code>","why":"空字符串是“假”，所以 or 返回第二个操作数。这是设置默认值的简便写法。"},
    {"t":"统计 bool 的个数","task":"<p>请写：<code>print((5 &gt; 3) + (2 &gt; 9) + (1 == 1))</code></p>","predict":{"q":"结果是？","o":["2","True","3","错误"],"a":0},"result":"<code>2</code>","why":"True = 1，False = 0：1 + 0 + 1 = 2。“有几个条件成立？”这个问题就是这样得到答案的——在 Boss 题里会用到。"}]
   </script></div>
   <div class="w-py" id="py-9" data-title="实验" data-desc="请在这里完成测试。" data-rows="5">
@@ -881,7 +881,7 @@ print(kun == "shanba" or "yakshanba")
   <script type="text/plain" class="kod">
 ism = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz","out":"Salom, Aziz!","nom":"Aziz"},{"in":"\n","out":"Salom, Mehmon!","nom":"bo‘sh kiritish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz","out":"Salom, Aziz!","nom":"Aziz"},{"in":"\n","out":"Salom, Mehmon!","nom":"空输入"}]</script>
   <script type="text/plain" class="yechim">
 ism = input() or "Mehmon"
 print(f"Salom, {ism}!")
@@ -893,7 +893,7 @@ a = int(input())
 b = int(input())
 c = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: True","nom":"3-4-5"},{"in":"5\n5\n5","out":"Mavjud: True\nTeng tomonli: True\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-5"},{"in":"1\n2\n3","out":"Mavjud: False\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: False","nom":"1-2-3 (yassi)"},{"in":"5\n5\n8","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-8"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: True","nom":"3-4-5"},{"in":"5\n5\n5","out":"Mavjud: True\nTeng tomonli: True\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-5"},{"in":"1\n2\n3","out":"Mavjud: False\nTeng tomonli: False\nTeng yonli: False\nTo‘g‘ri burchakli: False","nom":"1-2-3（不等边）"},{"in":"5\n5\n8","out":"Mavjud: True\nTeng tomonli: False\nTeng yonli: True\nTo‘g‘ri burchakli: False","nom":"5-5-8"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -909,7 +909,7 @@ print("To‘g‘ri burchakli:", a**2 + b**2 == c**2 or a**2 + c**2 == b**2 or b*
 x = float(input())
 y = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n3\n0\n0\n5\n5","out":"Ichida: True","nom":"ichida"},{"in":"5\n5\n0\n0\n5\n5","out":"Ichida: True","nom":"burchakda"},{"in":"-1\n2\n0\n0\n5\n5","out":"Ichida: False","nom":"chapda"},{"in":"2.5\n7\n1\n1\n4\n6","out":"Ichida: False","nom":"yuqorida"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\n0\n0\n5\n5","out":"Ichida: True","nom":"在内部"},{"in":"5\n5\n0\n0\n5\n5","out":"Ichida: True","nom":"在角落"},{"in":"-1\n2\n0\n0\n5\n5","out":"Ichida: False","nom":"在左侧"},{"in":"2.5\n7\n1\n1\n4\n6","out":"Ichida: False","nom":"在上方"}]</script>
   <script type="text/plain" class="yechim">
 x = float(input())
 y = float(input())
@@ -925,7 +925,7 @@ print("Ichida:", x1 <= x <= x2 and y1 <= y <= y2)
 kun = int(input())
 soat = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Dam olish kuni: True\nChegirma: True","nom":"shanba"},{"in":"3\n19","out":"Dam olish kuni: False\nChegirma: True","nom":"chorshanba 19:00"},{"in":"3\n22","out":"Dam olish kuni: False\nChegirma: False","nom":"chorshanba 22:00"},{"in":"1\n20","out":"Dam olish kuni: False\nChegirma: False","nom":"dushanba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Dam olish kuni: True\nChegirma: True","nom":"星期六"},{"in":"3\n19","out":"Dam olish kuni: False\nChegirma: True","nom":"星期三 19:00"},{"in":"3\n22","out":"Dam olish kuni: False\nChegirma: False","nom":"星期三 22:00"},{"in":"1\n20","out":"Dam olish kuni: False\nChegirma: False","nom":"星期一"}]</script>
   <script type="text/plain" class="yechim">
 kun = int(input())
 soat = int(input())
@@ -939,7 +939,7 @@ print("Chegirma:", dam_olish or kechki_aksiya)
   <script type="text/plain" class="kod">
 a = input() == "ha"
   </script>
-  <script type="application/json" class="testlar">[{"in":"ha\nyo‘q","out":"Faqat bittasi: True","nom":"ha / yo‘q"},{"in":"ha\nha","out":"Faqat bittasi: False","nom":"ikkalasi"},{"in":"yo‘q\nyo‘q","out":"Faqat bittasi: False","nom":"hech biri"}]</script>
+  <script type="application/json" class="testlar">[{"in":"ha\nyo‘q","out":"Faqat bittasi: True","nom":"是 / 否"},{"in":"ha\nha","out":"Faqat bittasi: False","nom":"两者"},{"in":"yo‘q\nyo‘q","out":"Faqat bittasi: False","nom":"两者都不"}]</script>
   <script type="text/plain" class="yechim">
 a = input() == "ha"
 b = input() == "ha"
@@ -975,7 +975,7 @@ bayram = bool(input())
 dam = kun == "shanba" or "yakshanba"
 print("Ishlamaymiz:", dam and bayram)
   </script>
-  <script type="application/json" class="testlar">[{"in":"juma\nyo‘q","out":"Ishlamaymiz: False","nom":"oddiy juma"},{"in":"yakshanba\nyo‘q","out":"Ishlamaymiz: True","nom":"yakshanba"},{"in":"seshanba\nha","out":"Ishlamaymiz: True","nom":"bayram kuni"},{"in":"shanba\nha","out":"Ishlamaymiz: True","nom":"shanba + bayram"}]</script>
+  <script type="application/json" class="testlar">[{"in":"juma\nyo‘q","out":"Ishlamaymiz: False","nom":"普通的星期五"},{"in":"yakshanba\nyo‘q","out":"Ishlamaymiz: True","nom":"yakshanba"},{"in":"seshanba\nha","out":"Ishlamaymiz: True","nom":"节假日"},{"in":"shanba\nha","out":"Ishlamaymiz: True","nom":"星期六 + 节日"}]</script>
   <script type="text/plain" class="yechim">
 kun = input()
 bayram = input() == "ha"
@@ -1000,7 +1000,7 @@ Nasiya tasdiqlandi: True</pre></div>
 yosh = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"25\n6000000\n2500000\n12\nyo‘q","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 4/4\nNasiya tasdiqlandi: True","nom":"ideal mijoz"},{"in":"17\n3000000\n2000000\n3\nyo‘q","out":"Yosh mos: False\nDaromad yetarli: False\nStaj yetarli: False\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 1/4\nNasiya tasdiqlandi: False","nom":"yosh talaba"},{"in":"40\n10000000\n3000000\n24\nha","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: False\nBajarilgan shartlar: 3/4\nNasiya tasdiqlandi: False","nom":"qora ro‘yxatda"}]</script>
+    <script type="application/json" class="testlar">[{"in":"25\n6000000\n2500000\n12\nyo‘q","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 4/4\nNasiya tasdiqlandi: True","nom":"理想客户"},{"in":"17\n3000000\n2000000\n3\nyo‘q","out":"Yosh mos: False\nDaromad yetarli: False\nStaj yetarli: False\nQora ro‘yxatda emas: True\nBajarilgan shartlar: 1/4\nNasiya tasdiqlandi: False","nom":"年轻学生"},{"in":"40\n10000000\n3000000\n24\nha","out":"Yosh mos: True\nDaromad yetarli: True\nStaj yetarli: True\nQora ro‘yxatda emas: False\nBajarilgan shartlar: 3/4\nNasiya tasdiqlandi: False","nom":"在黑名单中"}]</script>
     <script type="text/plain" class="yechim">
 yosh = int(input())
 daromad = int(input())
@@ -1261,7 +1261,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1275,7 +1275,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1402,7 +1402,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

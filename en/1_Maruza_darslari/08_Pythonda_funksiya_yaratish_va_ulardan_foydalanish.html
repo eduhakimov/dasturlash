@@ -653,7 +653,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Default value","d":"The value used when no argument is given: <code>def salom(ism=\"do‘stim\"):</code>"},
    {"t":"Keyword argument","d":"An argument passed by name: <code>taqdimot(yosh=19, ism=\"Aziz\")</code>. The order does not matter."},
    {"t":"Docstring","d":"The <code>\"\"\"…\"\"\"</code> documentation comment on the first line of a function body. <code>help()</code> displays it."},
-   {"t":"DRY tamoyili","d":"«Don’t Repeat Yourself». The rule of moving code into a function instead of copying the same code."}
+   {"t":"DRY principle","d":"«Don’t Repeat Yourself». The rule of moving code into a function instead of copying the same code."}
   ]
   </script></div>
 </section>
@@ -971,7 +971,7 @@ help(len)
   <div class="w-quiz" data-title="Quick check: Topic 8.2"><script type="application/json">
   [{"q":"If <code>def f(a, b=3): return a * b</code>, what is <code>f(2)</code> equal to?","o":["6","5","2","TypeError"],"a":0,"e":"b was not passed — the default value 3 is used: 2 * 3 = 6."},
    {"q":"What does a function with no <code>return</code> return?","o":["None","0","An empty string","It raises an error"],"a":0,"e":"Python automatically returns <code>None</code>."},
-   {"q":"What is <code>ism</code> in <code>def salom(ism):</code> called?","o":["parametr","argument","docstring","keyword"],"a":0,"e":"The name in the declaration is a parameter; the value in the call is an argument."},
+   {"q":"What is <code>ism</code> in <code>def salom(ism):</code> called?","o":["parameter","argument","docstring","keyword"],"a":0,"e":"The name in the declaration is a parameter; the value in the call is an argument."},
    {"q":"<code>def f(): return 1, 2</code>; <code>x = f()</code>. What is the type of x?","o":["tuple","list","int","str"],"a":0,"e":"Values returned separated by commas become a tuple: (1, 2)."}]
   </script></div>
 </section>
@@ -1083,7 +1083,7 @@ def yetkazish(masofa):
 km = int(input())
 print(f"Yetkazish: {yetkazish(km)} so‘m")
     </script>
-    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 km (chegara)"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 km (boundary)"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
     <script type="text/plain" class="yechim">
 def yetkazish(masofa):
     if masofa <= 3:
@@ -1148,11 +1148,11 @@ print("O‘rtacha:", round(natija, 1))
     <div><span class="e">🏭</span><b>Automation</b>The function <code>haroratni_tekshir(t)</code> [check_temperature(t)] analyzes the value coming from a sensor and issues a warning.</div>
   </div>
   <div class="w-match" data-title="Term and its meaning"><script type="application/json">
-  [["<code>def</code>","the keyword that declares a function"],["parametr","the name in parentheses in the declaration"],["argument","the value passed at call time"],["<code>return</code>","returns the result and ends the function"],["<code>None</code>","the result of a function with no return"],["<code>lambda</code>","a nameless function with one expression"]]
+  [["<code>def</code>","the keyword that declares a function"],["parameter","the name in parentheses in the declaration"],["argument","the value passed at call time"],["<code>return</code>","returns the result and ends the function"],["<code>None</code>","the result of a function with no return"],["<code>lambda</code>","a nameless function with one expression"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"A function declared with <code>def</code> is executed immediately.","a":false,"e":"def only creates the function; the body is executed when it is called."},
-   {"s":"A single function can have several <code>return</code> statements.","a":true,"e":"For example, in <code>baho()</code> each branch of the condition has its own return. Whichever is reached first is the one that runs."},
+   {"s":"A single function can have several <code>return</code> statements.","a":true,"e":"For example, in <code>baho()</code> each condition branch has its own return. Whichever one is executed first is the one that works."},
    {"s":"In <code>print(f(3))</code>, if <code>f</code> does not return anything, <code>None</code> appears on the screen.","a":true,"e":"The function’s result is None, and print displays it."},
    {"s":"Order matters in keyword arguments.","a":false,"e":"Because they are passed by name, the order does not matter: <code>f(b=2, a=1)</code>."},
    {"s":"You can write a <code>for</code> loop inside a <code>lambda</code>.","a":false,"e":"lambda accepts only a single expression."}]
@@ -1245,7 +1245,7 @@ print(f"min={kichik} max={katta} orta={orta}")
    {"q":"Which declaration is wrong?","o":["<code>def f(a=1, b):</code>","<code>def f(a, b=1):</code>","<code>def f():</code>","<code>def f(a, b, c=0, d=0):</code>"],"a":0,"e":"A parameter without a default value cannot come after a parameter with a default value."},
    {"q":"<code>def f(): print(5)</code>; <code>x = f()</code>. What is the value of x?","o":["None","5","\"5\"","0"],"a":0,"e":"f only prints and does not return — x = None (and 5 appears on the screen)."},
    {"q":"<code>def mm(a, b): return min(a, b), max(a, b)</code>; <code>p, q = mm(9, 4)</code>. p = ?","o":["4","9","(4, 9)","Error"],"a":0,"e":"The tuple (4, 9) is unpacked: p = 4, q = 9."},
-   {"q":"What are the arguments in the call <code>tanishtir(yosh=18, ism=\"Ali\")</code> called?","o":["keyword","pozitsion","standart","lokal"],"a":0,"e":"Arguments given by name are keyword arguments."},
+   {"q":"What are the arguments in the call <code>tanishtir(yosh=18, ism=\"Ali\")</code> called?","o":["keyword","positional","default","local"],"a":0,"e":"Arguments given by name are keyword arguments."},
    {"q":"What does <code>sorted(t, key=lambda x: x[1])</code> do?","o":["Sorts by the 2nd part of each element","Returns only the 2nd element","Reverses the list","It raises an error"],"a":0,"e":"For each element, lambda returns the sort key — x[1]."}]
   </script></div>
 </section>
@@ -1275,7 +1275,7 @@ print(f"min={kichik} max={katta} orta={orta}")
     <li>Complete the following individual task: split the problem into at least 2 functions, and one of them should have a parameter with a default value.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Taxi: <code>yol_haqi(km, tarif=\"ekonom\")</code> [fare] — economy 2000, comfort 3000 soums/km, minimum fare 8000 soums. Print the total amount for several trips.","Scholarship: <code>stipendiya(orta_baho, asosiy=600000)</code> [scholarship(average_grade, base=600000)] — +25% if it is 5.0, +10% if above 4.5, 0 if below 3.0. Print a table for the group.","Kommunal: <code>elektr_tolov(kvt, tarif=1000)</code> va <code>gaz_tolov(m3, tarif=1500)</code>; oylik umumiy to‘lovni hisoblang.","Valyuta: <code>almashtir(summa, kurs, komissiya=0.5)</code> — komissiya foizini ayirib natijani qaytaring; 3 xil valyuta uchun sinang.","Sports: let <code>tezlik(masofa_m, vaqt_s)</code> [speed(distance_m, time_s)] return km/h, and <code>natija_bahosi(tezlik)</code> [result_rating(speed)] return «a’lo/yaxshi/qoniqarli» [excellent/good/satisfactory].","Shop: <code>savat_jami(narxlar, chegirma=0)</code> [cart_total(prices, discount=0)] and <code>qqs_bilan(summa, qqs=12)</code> [with_vat(amount, vat=12)]; print the receipt.","Geometriya: <code>tortburchak(a, b)</code> yuza va perimetrni birga qaytarsin; <code>kvadratmi(a, b)</code> bool qaytarsin.","Exam: <code>baho(ball)</code> [grade(score)] (5-point scale) and <code>reyting(ballar)</code> [rating(scores)] (min, max, average) — print the group report.","Phone plan: <code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code> [monthly_payment(minutes, sms, internet_gb, subscription=30000)] — calculate anything over the limit at the extra price.","Loan: <code>oylik_tolov(summa, oy, foiz=24)</code> [monthly_payment(amount, months, rate=24)] — return each monthly payment and the total overpayment using simple interest.","Parol: <code>parol_bahosi(parol)</code> 0–4 ball qaytarsin (uzunlik, raqam, katta harf, belgi); <code>maslahat(ball)</code> matn qaytarsin.","Age: <code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> [calculate_age(birth_year, current_year=2026)] and <code>toifa(yosh)</code> [category(age)] (bola/o‘smir/yosh/katta [child/teen/young/adult]) — print for 5 people."]
+  ["Taxi: <code>yol_haqi(km, tarif=\"ekonom\")</code> [fare] — economy 2000, comfort 3000 soums/km, minimum fare 8000 soums. Print the total amount for several trips.","Scholarship: <code>stipendiya(orta_baho, asosiy=600000)</code> [scholarship(average_grade, base=600000)] — +25% if it is 5.0, +10% if above 4.5, 0 if below 3.0. Print a table for the group.","Utilities: <code>elektr_tolov(kvt, tarif=1000)</code> and <code>gaz_tolov(m3, tarif=1500)</code>; calculate the total monthly payment.","Currency: <code>almashtir(summa, kurs, komissiya=0.5)</code> — subtract the commission percentage and return the result; test with 3 different currencies.","Sports: let <code>tezlik(masofa_m, vaqt_s)</code> [speed(distance_m, time_s)] return km/h, and <code>natija_bahosi(tezlik)</code> [result_rating(speed)] return «a’lo/yaxshi/qoniqarli» [excellent/good/satisfactory].","Shop: <code>savat_jami(narxlar, chegirma=0)</code> [cart_total(prices, discount=0)] and <code>qqs_bilan(summa, qqs=12)</code> [with_vat(amount, vat=12)]; print the receipt.","Geometry: <code>tortburchak(a, b)</code> should return the area and perimeter together; <code>kvadratmi(a, b)</code> should return a bool.","Exam: <code>baho(ball)</code> [grade(score)] (5-point scale) and <code>reyting(ballar)</code> [rating(scores)] (min, max, average) — print the group report.","Phone plan: <code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code> [monthly_payment(minutes, sms, internet_gb, subscription=30000)] — calculate anything over the limit at the extra price.","Loan: <code>oylik_tolov(summa, oy, foiz=24)</code> [monthly_payment(amount, months, rate=24)] — return each monthly payment and the total overpayment using simple interest.","Password: <code>parol_bahosi(parol)</code> should return a score of 0–4 (length, digit, capital letter, symbol); <code>maslahat(ball)</code> should return a text.","Age: <code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> [calculate_age(birth_year, current_year=2026)] and <code>toifa(yosh)</code> [category(age)] (bola/o‘smir/yosh/katta [child/teen/young/adult]) — print for 5 people."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1614,7 +1614,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

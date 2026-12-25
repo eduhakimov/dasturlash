@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据", "lead": "Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是<b>字符序列</b>。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在<b>文件</b>里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。", "duration": "2 个学时（80 分钟）", "goals": ["借助 ord() 和 chr() 在字符与其Unicode编码之间转换，并能解释表情符号也是字符", "用 isalpha()、isdigit()、isupper()、isspace() 等方法把字符分类", "对字符串使用 len()、切片（slicing）、各种方法、split()/join() 以及f-字符串格式化", "解释文件、扩展名、路径（path）、编码（UTF-8）的概念，以及文本文件与二进制文件的区别", "区分 open() 的 r、w、a、x 模式，并用 with 语句编写向文件写入和从文件读取的程序", "在 read()、readline()、readlines() 和循环读取这几种方式中选出合适的一种", "借助 os.path.exists()、os.listdir() 和 csv 模块安全地处理文件"], "plan": ["Python中处理字符的函数", "Python中处理文本的函数", "文件的概念", "在Python中处理文件", "使用Python中处理文件的函数"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据", "lead": "Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是<b>字符序列</b>。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在<b>文件</b>里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。", "duration": "2课时（80分钟）", "goals": ["借助 ord() 和 chr() 在字符与其Unicode编码之间转换，并能解释表情符号也是字符", "用 isalpha()、isdigit()、isupper()、isspace() 等方法把字符分类", "对字符串使用 len()、切片（slicing）、各种方法、split()/join() 以及f-字符串格式化", "解释文件、扩展名、路径（path）、编码（UTF-8）的概念，以及文本文件与二进制文件的区别", "区分 open() 的 r、w、a、x 模式，并用 with 语句编写向文件写入和从文件读取的程序", "在 read()、readline()、readlines() 和循环读取这几种方式中选出合适的一种", "借助 os.path.exists()、os.listdir() 和 csv 模块安全地处理文件"], "plan": ["Python中处理字符的函数", "Python中处理文本的函数", "文件的概念", "在Python中处理文件", "使用Python中处理文件的函数"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -644,7 +644,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="12个核心术语"><script type="application/json">
   [
    {"t":"字符（character）","d":"文本最小的组成单位：字母、数字、空格、标点符号或表情符号。Python中没有单独的「char」类型——字符就是长度为1的字符串。"},
-   {"t":"Unicode","d":"为世界上所有文字（拉丁文、西里尔文、阿拉伯文、汉字……）和表情符号分配统一编号的国际标准。包含15万多个字符。"},
+   {"t":"统一码（Unicode）","d":"为世界上所有文字（拉丁文、西里尔文、阿拉伯文、汉字……）和表情符号分配统一编号的国际标准。包含15万多个字符。"},
    {"t":"码点（code point）","d":"字符在Unicode中的序号：<code>A</code> → 65，<code>Ж</code> → 1046，<code>😀</code> → 128512。"},
    {"t":"ord() / chr()","d":"<code>ord(\"A\")</code> → 65（字符转数字），<code>chr(65)</code> → <code>\"A\"</code>（数字转字符）。"},
    {"t":"字符串（string，str）","d":"由字符按顺序组成的、<b>不可变</b>（immutable）的序列：<code>\"Andijon\"</code>。"},
@@ -1262,7 +1262,7 @@ print(f"{b} kodi {ord(b)}, keyingisi {chr(ord(b) + 1)}")
   <script type="text/plain" class="kod">
 login = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz2007","out":"Qabul qilindi","nom":"aziz2007"},{"in":"2007aziz","out":"Login noto‘g‘ri","nom":"raqam bilan boshlanadi"},{"in":"az_iz","out":"Login noto‘g‘ri","nom":"pastki chiziq"},{"in":"abc","out":"Login noto‘g‘ri","nom":"juda qisqa"},{"in":"Malika","out":"Qabul qilindi","nom":"Malika"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz2007","out":"Qabul qilindi","nom":"aziz2007"},{"in":"2007aziz","out":"Login noto‘g‘ri","nom":"以数字开头"},{"in":"az_iz","out":"Login noto‘g‘ri","nom":"下划线"},{"in":"abc","out":"Login noto‘g‘ri","nom":"太短"},{"in":"Malika","out":"Qabul qilindi","nom":"Malika"}]</script>
   <script type="text/plain" class="yechim">
 login = input()
 if 5 <= len(login) <= 12 and login.isalnum() and login[0].isalpha():
@@ -1545,7 +1545,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1559,7 +1559,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1686,7 +1686,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

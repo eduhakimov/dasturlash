@@ -1183,7 +1183,7 @@ print("O‘rtacha baho:", round(jami / 3, 2))
 
   <div class="w-quiz" data-title="Quick check: 10.4–10.5"><script type="application/json">
   [{"q":"Which mode writes to the <b>end</b> of an existing file?","o":["\"a\"","\"w\"","\"r\"","\"x\""],"a":0,"e":"append — adding. \"w\" erases the old contents."},
-   {"q":"What does <code>os.path.exists(\"baho.txt\")</code> return?","o":["True or False","The contents of the file","The size of the file","The file object"],"a":0,"e":"It only checks whether it exists."},
+   {"q":"What does <code>os.path.exists(\"baho.txt\")</code> return?","o":["True or False","The contents of the file","File size","The file object"],"a":0,"e":"It only checks whether it exists."},
    {"q":"What does <code>f.write(5)</code> give?","o":["TypeError — only str can be written","5 is written to the file","\"5\\n\" is written to the file","Nothing"],"a":0,"e":"Write <code>f.write(str(5))</code> or <code>f.write(f\"{5}\\n\")</code>."},
    {"q":"How does csv.reader return each row?","o":["a list of strings","a dictionary","a single string","a list of numbers"],"a":0,"e":"For example, <code>['Aziz', 'Python', '5']</code> — the grade is a string too."}]
   </script></div>
@@ -1262,7 +1262,7 @@ print(f"{b} kodi {ord(b)}, keyingisi {chr(ord(b) + 1)}")
   <script type="text/plain" class="kod">
 login = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz2007","out":"Qabul qilindi","nom":"aziz2007"},{"in":"2007aziz","out":"Login noto‘g‘ri","nom":"raqam bilan boshlanadi"},{"in":"az_iz","out":"Login noto‘g‘ri","nom":"pastki chiziq"},{"in":"abc","out":"Login noto‘g‘ri","nom":"juda qisqa"},{"in":"Malika","out":"Qabul qilindi","nom":"Malika"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz2007","out":"Qabul qilindi","nom":"aziz2007"},{"in":"2007aziz","out":"Login noto‘g‘ri","nom":"starts with a digit"},{"in":"az_iz","out":"Login noto‘g‘ri","nom":"underscore"},{"in":"abc","out":"Login noto‘g‘ri","nom":"too short"},{"in":"Malika","out":"Qabul qilindi","nom":"Malika"}]</script>
   <script type="text/plain" class="yechim">
 login = input()
 if 5 <= len(login) <= 12 and login.isalnum() and login[0].isalpha():
@@ -1686,7 +1686,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

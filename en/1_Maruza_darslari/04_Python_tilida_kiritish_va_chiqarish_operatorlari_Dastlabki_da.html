@@ -703,7 +703,7 @@ ball = <span class="tn">95</span>
   <div class="callout tip"><span class="ct">Tip</span><p>There are two kinds of quotes: <code>"…"</code> and <code>'…'</code>. Both are correct, but <b>close with the same quote you opened with</b>. If the text contains an apostrophe (for example <code>"ma’lumot"</code>), put double quotes around it.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.1"><script type="application/json">
-  [{"s":"The result of <code>print(\"A\", \"B\")</code> will be <code>AB</code> (with no space between).","a":false,"e":"By default, one space is placed between values separated by a comma: <code>A B</code>."},
+  [{"s":"The result of <code>print(\"A\", \"B\")</code> is <code>AB</code> (with no space in between).","a":false,"e":"By default, one space is placed between values separated by a comma: <code>A B</code>."},
    {"s":"The <code>sep</code> parameter changes the separator between values.","a":true,"e":"For example, <code>print(1, 2, 3, sep=\"-\")</code> → <code>1-2-3</code>."},
    {"s":"If <code>end=\"\"</code> is given, the next print continues on the same line.","a":true,"e":"By default <code>end=\"\\n\"</code>, that is, it moves to a new line. If an empty string is given, the cursor stays on that line."},
    {"s":"<code>print(f\"{2+3}\")</code> prints <code>2+3</code> on the screen.","a":false,"e":"What is inside the curly braces of an f-string is calculated: the result is <code>5</code>."}]
@@ -772,7 +772,7 @@ print(f"Jami to‘lov: {jami} so‘m")
 yil = input("Tug‘ilgan yilingiz: ")
 # shu yerdan davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"2007","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 19 yoshga to‘lasiz","nom":"2007-yil"},{"in":"2000","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 26 yoshga to‘lasiz","nom":"2000-yil"},{"in":"2010","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 16 yoshga to‘lasiz","nom":"2010-yil"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2007","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 19 yoshga to‘lasiz","nom":"year 2007"},{"in":"2000","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 26 yoshga to‘lasiz","nom":"year 2000"},{"in":"2010","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 16 yoshga to‘lasiz","nom":"year 2010"}]</script>
     <script type="text/plain" class="yechim">
 yil = input("Tug‘ilgan yilingiz: ")
 yosh = 2026 - int(yil)
@@ -832,7 +832,7 @@ print(ball, a, b)
   <div class="w-quiz" data-title="Which name is correct?"><script type="application/json">
   [{"q":"Which of the following is a valid variable name?","o":["<code>talaba_soni</code>","<code>1talaba</code>","<code>talaba soni</code>","<code>for</code>"],"a":0,"e":"A name cannot start with a digit, cannot contain spaces and cannot be a keyword."},
    {"q":"If you write <code>Narx = 5</code> and <code>narx = 7</code>, how many variables are created?","o":["2","1","0 — an error occurs","3"],"a":0,"e":"Python distinguishes uppercase from lowercase: <code>Narx</code> and <code>narx</code> are different names."},
-   {"q":"<code>x = 4</code>, then <code>x = x * 2</code>. What is x now?","o":["8","4","16","an error occurs"],"a":0,"e":"The right side is calculated first: 4 * 2 = 8, then the result is written into x."}]
+   {"q":"<code>x = 4</code>, then <code>x = x * 2</code>. What does x equal now?","o":["8","4","16","an error occurs"],"a":0,"e":"The right side is calculated first: 4 * 2 = 8, then the result is written into x."}]
   </script></div>
 </section>
 
@@ -1366,7 +1366,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在 Python 中创建并使用函数", "lead": "Uzum Market 为每个订单计算配送费，Payme 为每笔支付计算手续费，Telegram 为每条消息记录发送时间：每天数百万次，用的却是<b>同一段</b>代码。这是怎么做到的？答案是<b>函数</b>。本讲中你将学习编写自己的函数、向函数传递数据（参数）、获取结果（<code>return</code>），并像搭乐高积木一样组装大型程序。", "duration": "2 个学时（80 分钟）", "goals": ["结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "用 def 关键字声明函数，并用不同的实参调用它", "区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "理解 return 与 print 的区别，并让函数返回一个或多个值", "编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在 Python 中创建并使用函数", "lead": "Uzum Market 为每个订单计算配送费，Payme 为每笔支付计算手续费，Telegram 为每条消息记录发送时间：每天数百万次，用的却是<b>同一段</b>代码。这是怎么做到的？答案是<b>函数</b>。本讲中你将学习编写自己的函数、向函数传递数据（参数）、获取结果（<code>return</code>），并像搭乐高积木一样组装大型程序。", "duration": "2课时（80分钟）", "goals": ["结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "用 def 关键字声明函数，并用不同的实参调用它", "区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "理解 return 与 print 的区别，并让函数返回一个或多个值", "编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -652,8 +652,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"None","d":"表示「什么都没有」的特殊值。没有写 <code>return</code> 的函数会自动返回 <code>None</code>。"},
    {"t":"默认值（default）","d":"未传入实参时使用的值：<code>def salom(ism=\"do‘stim\"):</code>"},
    {"t":"关键字参数（keyword argument）","d":"按名称传入的实参：<code>taqdimot(yosh=19, ism=\"Aziz\")</code>。顺序无关紧要。"},
-   {"t":"Docstring","d":"位于函数体第一行的 <code>\"\"\"…\"\"\"</code> 说明文档。<code>help()</code> 会显示它。"},
-   {"t":"DRY tamoyili","d":"「Don’t Repeat Yourself」——「不要重复自己」。不复制相同的代码，而是把它提取成函数的原则。"}
+   {"t":"文档字符串（Docstring）","d":"位于函数体第一行的 <code>\"\"\"…\"\"\"</code> 说明文档。<code>help()</code> 会显示它。"},
+   {"t":"DRY 原则","d":"「Don’t Repeat Yourself」——「不要重复自己」。不复制相同的代码，而是把它提取成函数的原则。"}
   ]
   </script></div>
 </section>
@@ -880,7 +880,7 @@ ogohlantir()
   <div class="w-trials" data-title="预测一下：return 与 print"><script type="application/json">
   [{"t":"用 print 输出的函数会返回什么？","task":"<p>在实验课中运行：</p><pre class=\"code\">def ikkilantir(x):\n    print(x * 2)\n\nnatija = ikkilantir(4)\nprint(\"natija =\", natija)</pre>","predict":{"q":"屏幕上会输出什么？","o":["8 和 natija = 8","8 和 natija = None","只有 natija = 8","错误"],"a":1},"result":"<code>8</code><br><code>natija = None</code>","why":"函数把 8 <b>输出</b>到了屏幕上，但没有<b>返回</b>任何值。没有 return 时，函数会自动返回 <code>None</code>。","more":"修改方法：用 <code>return x * 2</code> 代替 <code>print(x * 2)</code>。"},
    {"t":"return 之后的那一行","task":"<pre class=\"code\">def test():\n    return \"birinchi\"\n    print(\"ikkinchi\")\n\nprint(test())</pre>","predict":{"q":"会输出什么？","o":["birinchi","birinchi 和 ikkinchi","ikkinchi","什么也没有"],"a":0},"result":"<code>birinchi</code>","why":"<code>return</code> 会立即结束函数。其后的 <code>print</code> 永远不会执行——这样的代码叫做「死代码」（dead code）。"},
-   {"t":"用 None 做运算","task":"<pre class=\"code\">def yarim(x):\n    x / 2\n\nprint(yarim(10) + 1)</pre>","predict":{"q":"结果如何？","o":["6.0","6","5.0","TypeError"],"a":3},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'NoneType' and 'int'","why":"<code>x / 2</code> 算出来了，但没有被返回。<code>yarim(10)</code> → <code>None</code>，而 <code>None + 1</code> 是不可能的。","more":"这是学生最常犯的错误：忘记写 <code>return</code>。"}]
+   {"t":"用 None 做运算","task":"<pre class=\"code\">def yarim(x):\n    x / 2\n\nprint(yarim(10) + 1)</pre>","predict":{"q":"结果是什么？","o":["6.0","6","5.0","TypeError"],"a":3},"result":"<b>TypeError</b>: unsupported operand type(s) for +: 'NoneType' and 'int'","why":"<code>x / 2</code> 算出来了，但没有被返回。<code>yarim(10)</code> → <code>None</code>，而 <code>None + 1</code> 是不可能的。","more":"这是学生最常犯的错误：忘记写 <code>return</code>。"}]
   </script></div>
   <div class="w-py" id="py-3" data-title="实验" data-desc="在这里完成上面的测试。" data-rows="7">
   <script type="text/plain" class="kod">
@@ -971,7 +971,7 @@ help(len)
   <div class="w-quiz" data-title="快速检测：主题8.2"><script type="application/json">
   [{"q":"如果 <code>def f(a, b=3): return a * b</code>，那么 <code>f(2)</code> 等于多少？","o":["6","5","2","TypeError"],"a":0,"e":"没有传入 b——使用默认值3：2 * 3 = 6。"},
    {"q":"没有写 <code>return</code> 的函数返回什么？","o":["None","0","空字符串","会报错"],"a":0,"e":"Python 会自动返回 <code>None</code>。"},
-   {"q":"<code>def salom(ism):</code> 中的 <code>ism</code> 叫什么？","o":["parametr","argument","docstring","关键字"],"a":0,"e":"声明中的名字是形参；调用中的值是实参。"},
+   {"q":"<code>def salom(ism):</code> 中的 <code>ism</code> 叫什么？","o":["形参","argument","docstring","关键字"],"a":0,"e":"声明中的名字是形参；调用中的值是实参。"},
    {"q":"<code>def f(): return 1, 2</code>；<code>x = f()</code>。x 是什么类型？","o":["tuple","list","int","str"],"a":0,"e":"用逗号返回的多个值会成为元组（tuple）：(1, 2)。"}]
   </script></div>
 </section>
@@ -1083,7 +1083,7 @@ def yetkazish(masofa):
 km = int(input())
 print(f"Yetkazish: {yetkazish(km)} so‘m")
     </script>
-    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 km (chegara)"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 公里（边界值）"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
     <script type="text/plain" class="yechim">
 def yetkazish(masofa):
     if masofa <= 3:
@@ -1148,11 +1148,11 @@ print("O‘rtacha:", round(natija, 1))
     <div><span class="e">🏭</span><b>自动化</b>来自传感器的数值由 <code>haroratni_tekshir(t)</code> 函数分析，并发出警告。</div>
   </div>
   <div class="w-match" data-title="术语及其含义"><script type="application/json">
-  [["<code>def</code>","用来声明函数的关键字"],["parametr","声明中括号里的名字"],["argument","调用时传入的值"],["<code>return</code>","返回结果并结束函数"],["<code>None</code>","没有 return 的函数的结果"],["<code>lambda</code>","只有一个表达式的匿名函数"]]
+  [["<code>def</code>","用来声明函数的关键字"],["形参","声明中括号里的名字"],["argument","调用时传入的值"],["<code>return</code>","返回结果并结束函数"],["<code>None</code>","没有 return 的函数的结果"],["<code>lambda</code>","只有一个表达式的匿名函数"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"用 <code>def</code> 声明的函数会立即执行。","a":false,"e":"def 只是创建函数；函数体在被调用时才执行。"},
-   {"s":"一个函数中可以有多个 <code>return</code>。","a":true,"e":"例如，<code>baho()</code> 的每个条件分支都有自己的 return。哪个先执行，哪个就起作用。"},
+   {"s":"一个函数中可以有多个 <code>return</code>。","a":true,"e":"例如，在 <code>baho()</code> 中，每个条件分支都有自己的 return。哪个先执行，哪个就起作用。"},
    {"s":"在 <code>print(f(3))</code> 中，如果 <code>f</code> 没有 return，屏幕上会输出 <code>None</code>。","a":true,"e":"函数的结果是 None，print 把它输出了。"},
    {"s":"关键字参数的顺序很重要。","a":false,"e":"因为是按名称传入的，顺序无关紧要：<code>f(b=2, a=1)</code>。"},
    {"s":"在 <code>lambda</code> 内可以写 <code>for</code> 循环。","a":false,"e":"lambda 只接受一个表达式。"}]
@@ -1245,7 +1245,7 @@ print(f"min={kichik} max={katta} orta={orta}")
    {"q":"哪个声明是错误的？","o":["<code>def f(a=1, b):</code>","<code>def f(a, b=1):</code>","<code>def f():</code>","<code>def f(a, b, c=0, d=0):</code>"],"a":0,"e":"不带默认值的形参不能出现在带默认值的形参之后。"},
    {"q":"<code>def f(): print(5)</code>；<code>x = f()</code>。x 的值是？","o":["None","5","\"5\"","0"],"a":0,"e":"f 只是输出，并不返回——x = None（屏幕上会输出5）。"},
    {"q":"<code>def mm(a, b): return min(a, b), max(a, b)</code>；<code>p, q = mm(9, 4)</code>。p = ?","o":["4","9","(4, 9)","错误"],"a":0,"e":"元组 (4, 9) 被拆开：p = 4，q = 9。"},
-   {"q":"调用 <code>tanishtir(yosh=18, ism=\"Ali\")</code> 中的实参叫什么？","o":["关键字（keyword）参数","pozitsion","standart","lokal"],"a":0,"e":"按名称传入的实参叫关键字参数。"},
+   {"q":"调用 <code>tanishtir(yosh=18, ism=\"Ali\")</code> 中的实参叫什么？","o":["关键字（keyword）参数","位置参数","默认参数","局部"],"a":0,"e":"按名称传入的实参叫关键字参数。"},
    {"q":"<code>sorted(t, key=lambda x: x[1])</code> 的作用是什么？","o":["按每个元素的第2部分排序","只返回第2个元素","把列表反转","会报错"],"a":0,"e":"lambda 为每个元素返回排序键——x[1]。"}]
   </script></div>
 </section>
@@ -1275,7 +1275,7 @@ print(f"min={kichik} max={katta} orta={orta}")
     <li>完成下面的个人任务：把问题拆分成至少2个函数，其中一个带默认值形参。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["出租车：<code>yol_haqi(km, tarif=\"ekonom\")</code>——经济型每公里2000苏姆，舒适型每公里3000苏姆，最低收费8000苏姆。输出多次行程的总金额。","奖学金：<code>stipendiya(orta_baho, asosiy=600000)</code>——若为5.0则加25%，高于4.5则加10%，低于3.0则为0。为整个小组输出表格。","Kommunal: <code>elektr_tolov(kvt, tarif=1000)</code> va <code>gaz_tolov(m3, tarif=1500)</code>; oylik umumiy to‘lovni hisoblang.","Valyuta: <code>almashtir(summa, kurs, komissiya=0.5)</code> — komissiya foizini ayirib natijani qaytaring; 3 xil valyuta uchun sinang.","体育：<code>tezlik(masofa_m, vaqt_s)</code> 以千米/小时为单位返回速度，<code>natija_bahosi(tezlik)</code> 返回「优秀/良好/及格」（a’lo/yaxshi/qoniqarli）。","商店：<code>savat_jami(narxlar, chegirma=0)</code> 和 <code>qqs_bilan(summa, qqs=12)</code>；输出账单。","Geometriya: <code>tortburchak(a, b)</code> yuza va perimetrni birga qaytarsin; <code>kvadratmi(a, b)</code> bool qaytarsin.","考试：<code>baho(ball)</code>（五分制）和 <code>reyting(ballar)</code>（最小值、最大值、平均值）——输出小组报告。","手机资费：<code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code>——超出额度的部分按额外价格计算。","贷款：<code>oylik_tolov(summa, oy, foiz=24)</code>——按单利返回每月还款额和多付的总利息。","Parol: <code>parol_bahosi(parol)</code> 0–4 ball qaytarsin (uzunlik, raqam, katta harf, belgi); <code>maslahat(ball)</code> matn qaytarsin.","年龄：<code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> 和 <code>toifa(yosh)</code>（儿童/少年/青年/成年）——为5个人输出结果。"]
+  ["出租车：<code>yol_haqi(km, tarif=\"ekonom\")</code>——经济型每公里2000苏姆，舒适型每公里3000苏姆，最低收费8000苏姆。输出多次行程的总金额。","奖学金：<code>stipendiya(orta_baho, asosiy=600000)</code>——若为5.0则加25%，高于4.5则加10%，低于3.0则为0。为整个小组输出表格。","公用事业费：<code>elektr_tolov(kvt, tarif=1000)</code> 和 <code>gaz_tolov(m3, tarif=1500)</code>；计算每月总费用。","货币：<code>almashtir(summa, kurs, komissiya=0.5)</code>——扣除手续费百分比后返回结果；用 3 种货币测试。","体育：<code>tezlik(masofa_m, vaqt_s)</code> 以千米/小时为单位返回速度，<code>natija_bahosi(tezlik)</code> 返回「优秀/良好/及格」（a’lo/yaxshi/qoniqarli）。","商店：<code>savat_jami(narxlar, chegirma=0)</code> 和 <code>qqs_bilan(summa, qqs=12)</code>；输出账单。","几何：<code>tortburchak(a, b)</code> 同时返回面积和周长；<code>kvadratmi(a, b)</code> 返回 bool。","考试：<code>baho(ball)</code>（五分制）和 <code>reyting(ballar)</code>（最小值、最大值、平均值）——输出小组报告。","手机资费：<code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code>——超出额度的部分按额外价格计算。","贷款：<code>oylik_tolov(summa, oy, foiz=24)</code>——按单利返回每月还款额和多付的总利息。","密码：<code>parol_bahosi(parol)</code> 返回 0–4 分（长度、数字、大写字母、符号）；<code>maslahat(ball)</code> 返回一段文字。","年龄：<code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> 和 <code>toifa(yosh)</code>（儿童/少年/青年/成年）——为5个人输出结果。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1473,7 +1473,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1487,7 +1487,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1614,7 +1614,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

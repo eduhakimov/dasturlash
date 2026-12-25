@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "在 Python 中导入和使用附加库", "lead": "你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的<b>模块</b>，另外还有60多万个<b>库</b>，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、<code>import</code> 的四种方式，以及如何用 <code>pip</code> 安装外部库。", "duration": "2 个学时（80 分钟）", "goals": ["区分模块、包、库和标准库的概念，并能举例说明", "根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）", "运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点", "借助 dir() 和 help() 独立学习陌生的模块", "创建自己的模块，并把它引入到另一个文件中", "你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法"], "plan": ["库与模块的概念", "导入模块的方式", "安装外部库"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "在 Python 中导入和使用附加库", "lead": "你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的<b>模块</b>，另外还有60多万个<b>库</b>，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、<code>import</code> 的四种方式，以及如何用 <code>pip</code> 安装外部库。", "duration": "2课时（80分钟）", "goals": ["区分模块、包、库和标准库的概念，并能举例说明", "根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）", "运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点", "借助 dir() 和 help() 独立学习陌生的模块", "创建自己的模块，并把它引入到另一个文件中", "你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法"], "plan": ["库与模块的概念", "导入模块的方式", "安装外部库"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -909,7 +909,7 @@ print(talaba_utils.baho(77), talaba_utils.baho(93))
 
   <div class="w-quiz" data-title="快速检测：主题9.2"><script type="application/json">
   [{"q":"执行 <code>from random import randint</code> 之后，哪种调用是正确的？","o":["<code>randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>random(1, 6)</code>","<code>import randint</code>"],"a":0,"e":"程序中只添加了 <code>randint</code> 这个名称。"},
-   {"q":"在 <code>import numpy as np</code> 中，<code>np</code> 是什么？","o":["模块的别名（alias）","新模块","函数","包名"],"a":0,"e":"np 是 numpy 模块的简称。"},
+   {"q":"<code>import numpy as np</code> 中的 <code>np</code> 是什么？","o":["模块的别名（alias）","新模块","函数","包名"],"a":0,"e":"np 是 numpy 模块的简称。"},
    {"q":"为什么不推荐使用 <code>from modul import *</code>？","o":["分不清名称来自哪里，还可能覆盖已有的名称","它无法运行","它很慢","它只存在于 Python 2 中"],"a":0,"e":"例如，内置的 pow() 会被 math.pow() 替换。"},
    {"q":"要在另一个文件中使用 <code>calc.py</code> 里的 <code>qosh()</code> 函数，应该怎么写？","o":["<code>from calc import qosh</code>","<code>import calc.py</code>","<code>include calc</code>","<code>from qosh import calc</code>"],"a":0,"e":"模块名就是文件名去掉 .py 扩展名。"}]
   </script></div>
@@ -1030,7 +1030,7 @@ c = math.sqrt(a ** 2 + b ** 2)
 print("Gipotenuza:", round(c, 2))
 print("√a =", round(sqroot(a), 2))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Gipotenuza: 5.0\n√a = 1.73","nom":"3 va 4"},{"in":"5\n12","out":"Gipotenuza: 13.0\n√a = 2.24","nom":"5 va 12"},{"in":"1\n1","out":"Gipotenuza: 1.41\n√a = 1.0","nom":"1 va 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Gipotenuza: 5.0\n√a = 1.73","nom":"3 和 4"},{"in":"5\n12","out":"Gipotenuza: 13.0\n√a = 2.24","nom":"5 va 12"},{"in":"1\n1","out":"Gipotenuza: 1.41\n√a = 1.0","nom":"1 和 1"}]</script>
   <script type="text/plain" class="yechim">
 import math
 from math import sqrt
@@ -1062,10 +1062,10 @@ print("√a =", round(sqrt(a), 2))
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"<code>pip install requests</code> 命令是写在Python解释器内部（<code>&gt;&gt;&gt;</code>）的。","a":false,"e":"pip 是终端（命令行）程序。"},
-   {"s":"执行 <code>import math as m</code> 之后，<code>math.sqrt(4)</code> 能运行。","a":false,"e":"只存在 <code>m</code> 这个名称：<code>m.sqrt(4)</code>。"},
+   {"s":"执行 <code>import math as m</code> 之后，<code>math.sqrt(4)</code> 可以运行。","a":false,"e":"只存在名称 <code>m</code>：<code>m.sqrt(4)</code>。"},
    {"s":"把自己的文件命名为 <code>random.py</code> 会「遮住」标准的 random 模块。","a":true,"e":"Python 会先从当前文件夹中查找。"},
    {"s":"虚拟环境为每个项目提供一套单独的库。","a":true,"e":"因此版本不会冲突。"},
-   {"s":"执行 <code>pip install Pillow</code> 之后，要写 <code>import Pillow</code>。","a":false,"e":"导入名是 <code>PIL</code>。"}]
+   {"s":"执行 <code>pip install Pillow</code> 之后，应写 <code>import Pillow</code>。","a":false,"e":"导入名是 <code>PIL</code>。"}]
   </script></div>
 </section>
 
@@ -1130,7 +1130,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
    {"q":"标准库的模块如何获得？","o":["随Python一起安装，只需导入","用 pip 安装","从互联网手动下载","需要付费"],"a":0,"e":"「Batteries included」——一切都已备好。"},
    {"q":"执行 <code>from math import sqrt</code> 之后，下面哪一个会报错？","o":["<code>math.sqrt(4)</code>","<code>sqrt(4)</code>","<code>print(sqrt(9))</code>","<code>x = sqrt(2)</code>"],"a":0,"e":"math 这个名称没有被导入——NameError。"},
    {"q":"执行 <code>import random as r</code> 之后，掷骰子怎么写？","o":["<code>r.randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>randint(1, 6)</code>","<code>r(1, 6)</code>"],"a":0,"e":"模块通过别名 r 来使用。"},
-   {"q":"PyPI 是什么？","o":["Python包的官方在线仓库","Python的版本","代码编辑器","标准模块"],"a":0,"e":"Python Package Index——pypi.org。"},
+   {"q":"PyPI 是什么？","o":["Python包的官方在线仓库","Python 版本","代码编辑器","标准模块"],"a":0,"e":"Python Package Index——pypi.org。"},
    {"q":"外部库在哪里安装？","o":["在终端中：<code>pip install nom</code>","在Python代码中：<code>install nom</code>","<code>import pip nom</code>","在浏览器中"],"a":0,"e":"pip 是终端程序。"},
    {"q":"<code>ModuleNotFoundError: No module named 'pandas'</code> 表示什么？","o":["库没有安装（或装到了别的环境中）","代码中有语法错误","pandas 内部没有这个函数","没有网络"],"a":0,"e":"先执行 <code>pip install pandas</code>。"},
    {"q":"为什么需要虚拟环境（venv）？","o":["为了把每个项目的库分开保存","为了让代码运行得更快","为了连接互联网","为了加密文件"],"a":0,"e":"各项目的版本不会冲突。"},
@@ -1361,7 +1361,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1375,7 +1375,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

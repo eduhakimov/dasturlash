@@ -909,7 +909,7 @@ print(talaba_utils.baho(77), talaba_utils.baho(93))
 
   <div class="w-quiz" data-title="Quick check: Topic 9.2"><script type="application/json">
   [{"q":"After <code>from random import randint</code>, which call is correct?","o":["<code>randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>random(1, 6)</code>","<code>import randint</code>"],"a":0,"e":"Only the name <code>randint</code> was added to the program."},
-   {"q":"In <code>import numpy as np</code>, what is <code>np</code>?","o":["Module alias","A new module","Function","A package name"],"a":0,"e":"np is the short name of the numpy module."},
+   {"q":"What is <code>np</code> in <code>import numpy as np</code>?","o":["Module alias","A new module","Function","A package name"],"a":0,"e":"np is the short name of the numpy module."},
    {"q":"Why is <code>from modul import *</code> not recommended?","o":["It is unclear where names come from, and existing names can be overwritten","It does not work","It is slow","It exists only in Python 2"],"a":0,"e":"For example, the built-in pow() gets replaced by math.pow()."},
    {"q":"What do you write to use the function <code>qosh()</code> from the file <code>calc.py</code> in another file?","o":["<code>from calc import qosh</code>","<code>import calc.py</code>","<code>include calc</code>","<code>from qosh import calc</code>"],"a":0,"e":"The module name is the file name without the .py extension."}]
   </script></div>
@@ -1030,7 +1030,7 @@ c = math.sqrt(a ** 2 + b ** 2)
 print("Gipotenuza:", round(c, 2))
 print("√a =", round(sqroot(a), 2))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Gipotenuza: 5.0\n√a = 1.73","nom":"3 va 4"},{"in":"5\n12","out":"Gipotenuza: 13.0\n√a = 2.24","nom":"5 va 12"},{"in":"1\n1","out":"Gipotenuza: 1.41\n√a = 1.0","nom":"1 va 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Gipotenuza: 5.0\n√a = 1.73","nom":"3 and 4"},{"in":"5\n12","out":"Gipotenuza: 13.0\n√a = 2.24","nom":"5 va 12"},{"in":"1\n1","out":"Gipotenuza: 1.41\n√a = 1.0","nom":"1 and 1"}]</script>
   <script type="text/plain" class="yechim">
 import math
 from math import sqrt
@@ -1130,7 +1130,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
    {"q":"How are standard library modules obtained?","o":["They are installed with Python, you only import them","Installed with pip","Downloaded manually from the internet","Paid"],"a":0,"e":"«Batteries included» — everything is ready."},
    {"q":"After <code>from math import sqrt</code>, which of these raises an error?","o":["<code>math.sqrt(4)</code>","<code>sqrt(4)</code>","<code>print(sqrt(9))</code>","<code>x = sqrt(2)</code>"],"a":0,"e":"The name math was not imported — NameError."},
    {"q":"After <code>import random as r</code>, how do you write rolling a die?","o":["<code>r.randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>randint(1, 6)</code>","<code>r(1, 6)</code>"],"a":0,"e":"The module is used through the alias r."},
-   {"q":"What is PyPI?","o":["The official online repository of Python packages","A Python version","A code editor","A standard module"],"a":0,"e":"Python Package Index — pypi.org."},
+   {"q":"What is PyPI?","o":["The official online repository of Python packages","Python version","Code editor","A standard module"],"a":0,"e":"Python Package Index — pypi.org."},
    {"q":"Where is an external library installed?","o":["In the terminal: <code>pip install nom</code>","In Python code: <code>install nom</code>","<code>import pip nom</code>","In the browser"],"a":0,"e":"pip is a terminal program."},
    {"q":"What does <code>ModuleNotFoundError: No module named 'pandas'</code> mean?","o":["The library is not installed (or was installed into another environment)","A syntax error in the code","There is no function inside pandas","No internet"],"a":0,"e":"First run <code>pip install pandas</code>."},
    {"q":"Why is a virtual environment (venv) needed?","o":["To keep each project’s libraries separate","To speed up the code","To connect to the internet","To encrypt a file"],"a":0,"e":"The versions of different projects do not collide."},
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -647,7 +647,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Команда (statement)","d":"Одна законченная инструкция: <code>x = 5</code>, <code>print(x)</code>. В Python обычно в одной строке пишется одна команда."},
    {"t":"Отступ (indentation)","d":"Пробелы в начале строки. В Python они имеют смысл: лишний пробел вызывает <code>IndentationError</code>. Блоки сдвигаются на 4 пробела."},
    {"t":"Комментарий (comment)","d":"Текст от знака <code>#</code> до конца строки. Python его не выполняет — он пишется для людей."},
-   {"t":"Чувствительность к регистру (case sensitivity)","d":"Большие и маленькие буквы различаются: <code>print</code> ≠ <code>Print</code>, <code>ism</code> ≠ <code>Ism</code>."},
+   {"t":"Чувствительность к регистру (case sensitivity)","d":"Прописные и строчные буквы различаются: <code>print</code> ≠ <code>Print</code>, <code>ism</code> ≠ <code>Ism</code>."},
    {"t":"Строковый литерал (string literal)","d":"Текст в кавычках внутри кода: <code>\"Salom\"</code>, <code>'Salom'</code>, <code>\"\"\"ko‘p qatorli\"\"\"</code>."},
    {"t":"Специальный символ (escape sequence)","d":"Пара символов, начинающаяся с <code>\\</code>: <code>\\n</code> — новая строка, <code>\\t</code> — табуляция, <code>\\\\</code> — обратная косая черта, <code>\\\"</code> — кавычка."},
    {"t":"Приглашение (prompt)","d":"Текст в скобках <code>input(\"…\")</code> подсказывает пользователю, что вводить. Он выводится на экран, но в переменную не записывается."}
@@ -797,7 +797,7 @@ ism = "Malika"
  print("Salom," ism)
 Print("Darsga xush kelibsiz!)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Salom, Malika\nDarsga xush kelibsiz!","nom":"ikki qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Salom, Malika\nDarsga xush kelibsiz!","nom":"две строки"}]</script>
   <script type="text/plain" class="yechim">
 ism = "Malika"
 print("Salom,", ism)
@@ -807,7 +807,7 @@ print("Darsga xush kelibsiz!")
   <h3>Пробные работы: сначала предсказание, потом проверка</h3>
   <div class="w-trials" data-title="5 проб по синтаксису"><script type="application/json">
   [{"t":"Две строки рядом","task":"<p>Напишите в лаборатории: <code>print(\"Salom\" \"dunyo\")</code> (запятой между ними нет!)</p>","predict":{"q":"Что произойдёт?","o":["SyntaxError","Salomdunyo","Salom dunyo","Salom"],"a":1},"result":"<code>Salomdunyo</code>","why":"Два строковых литерала, записанных рядом, в Python автоматически склеиваются (implicit concatenation). Это не ошибка, но пробел не ставится. Поэтому забытая запятая иногда не вызывает ошибки — а результат получается неверным!"},
-   {"t":"# внутри строки","task":"<p>Напишите: <code>print(\"Guruh #3\")  # izoh</code></p>","predict":{"q":"Что появится на экране?","o":["Guruh","Guruh #3","Guruh #3  # izoh","Ошибка"],"a":1},"result":"<code>Guruh #3</code>","why":"<code>#</code> внутри кавычек — обычный символ. А <code>#</code> за пределами кавычек начинает комментарий, и всё до конца строки игнорируется."},
+   {"t":"# внутри строки","task":"<p>Напишите: <code>print(\"Guruh #3\")  # izoh</code></p>","predict":{"q":"Что появится на экране?","o":["Группа","Guruh #3","Guruh #3  # izoh","Ошибка"],"a":1},"result":"<code>Guruh #3</code>","why":"<code>#</code> внутри кавычек — обычный символ. А <code>#</code> за пределами кавычек начинает комментарий, и всё до конца строки игнорируется."},
    {"t":"Проблема с апострофом","task":"<p>Напишите: <code>print('It's my code')</code></p>","predict":{"q":"Результат?","o":["It's my code","SyntaxError","Its my code","It"],"a":1},"result":"<b>SyntaxError</b>: unterminated string literal","why":"Строка заканчивается на <code>'It'</code>, а остальное <code>s my code')</code> для Python непонятно. Решение: <code>\"It's my code\"</code> или <code>'It\\'s my code'</code>."},
    {"t":"Путь Windows","task":"<p>Напишите: <code>print(\"C:\\new\\test\")</code></p>","predict":{"q":"Что будет выведено?","o":["C:\\new\\test","Разобьётся на две строки, между ними табуляция","Ошибка","C:/new/test"],"a":1},"result":"<code>C:</code> и в следующей строке <code>ew&nbsp;&nbsp;&nbsp;&nbsp;est</code>","why":"<code>\\n</code> превратился в новую строку, <code>\\t</code> — в табуляцию! Правильно: <code>\"C:\\\\new\\\\test\"</code> или <code>r\"C:\\new\\test\"</code> (r-строка)."},
    {"t":"Заглавная буква","task":"<p>Напишите: <code>PRINT(\"Salom\")</code></p>","predict":{"q":"Результат?","o":["Salom","SALOM","NameError","SyntaxError"],"a":2},"result":"<b>NameError</b>: name 'PRINT' is not defined","why":"С точки зрения синтаксиса всё верно (имя + скобки), поэтому это не SyntaxError. Но функции с именем <code>PRINT</code> нет — Python чувствителен к регистру."}]
@@ -828,7 +828,7 @@ print("Salom" "dunyo")
   <script type="text/plain" class="kod">
 # bitta print yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python\nsintaksisi\noddiy, lekin qat’iy!","nom":"uch qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python\nsintaksisi\noddiy, lekin qat’iy!","nom":"три строки"}]</script>
   <script type="text/plain" class="yechim">
 print("Python\nsintaksisi\noddiy, lekin qat’iy!")
   </script></div>
@@ -837,7 +837,7 @@ print("Python\nsintaksisi\noddiy, lekin qat’iy!")
   <script type="text/plain" class="kod">
 print("Ustoz dedi: ...")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Ustoz dedi: \"Kod ham she’r kabi o‘qiladi\".\nTalaba: It's my first code!\nFayl: C:\\new\\test.py","nom":"uch qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Ustoz dedi: \"Kod ham she’r kabi o‘qiladi\".\nTalaba: It's my first code!\nFayl: C:\\new\\test.py","nom":"три строки"}]</script>
   <script type="text/plain" class="yechim">
 print("Ustoz dedi: \"Kod ham she’r kabi o‘qiladi\".")
 print("Talaba: It's my first code!")
@@ -848,7 +848,7 @@ print("Fayl: C:\\new\\test.py")
   <script type="text/plain" class="kod">
 print("Kun\tFan\tXona")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Kun\tFan\tXona\nDushanba\tPython\t305\nSeshanba\tFizika\t112","nom":"3 qatorli jadval"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Kun\tFan\tXona\nDushanba\tPython\t305\nSeshanba\tFizika\t112","nom":"таблица из 3 строк"}]</script>
   <script type="text/plain" class="yechim">
 print("Kun\tFan\tXona")
 print("Dushanba", "Python", 305, sep="\t")
@@ -861,7 +861,7 @@ elon = """DIQQAT!
 """
 print(elon)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"DIQQAT!\nErtaga soat 9:00 da\n305-xonada Python olimpiadasi.","nom":"e’lon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"DIQQAT!\nErtaga soat 9:00 da\n305-xonada Python olimpiadasi.","nom":"объявление"}]</script>
   <script type="text/plain" class="yechim">
 elon = """DIQQAT!
 Ertaga soat 9:00 da
@@ -973,7 +973,7 @@ a = input()
 b = input()
 c = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"90\n123\n45\n67","out":"+998 (90) 123-45-67","nom":"90 kodi"},{"in":"33\n500\n01\n02","out":"+998 (33) 500-01-02","nom":"33 kodi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"90\n123\n45\n67","out":"+998 (90) 123-45-67","nom":"код 90"},{"in":"33\n500\n01\n02","out":"+998 (33) 500-01-02","nom":"код 33"}]</script>
   <script type="text/plain" class="yechim">
 kod = input()
 a = input()
@@ -990,7 +990,7 @@ yil = input()
 soat = input()
 daqiqa = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"27\n11\n2026\n09\n05","out":"27.11.2026 | 09:05","nom":"27-noyabr"},{"in":"01\n09\n1991\n12\n00","out":"01.09.1991 | 12:00","nom":"Mustaqillik kuni"}]</script>
+  <script type="application/json" class="testlar">[{"in":"27\n11\n2026\n09\n05","out":"27.11.2026 | 09:05","nom":"27 ноября"},{"in":"01\n09\n1991\n12\n00","out":"01.09.1991 | 12:00","nom":"День независимости"}]</script>
   <script type="text/plain" class="yechim">
 kun = input()
 oy = input()
@@ -1034,7 +1034,7 @@ a = input()
 b = input()
 c = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon\nToshkent\nSamarqand","out":"Andijon → Toshkent → Samarqand","nom":"3 shahar"},{"in":"Namangan\nQo‘qon\nBuxoro","out":"Namangan → Qo‘qon → Buxoro","nom":"boshqa shaharlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon\nToshkent\nSamarqand","out":"Andijon → Toshkent → Samarqand","nom":"3 города"},{"in":"Namangan\nQo‘qon\nBuxoro","out":"Namangan → Qo‘qon → Buxoro","nom":"другие города"}]</script>
   <script type="text/plain" class="yechim">
 a = input()
 b = input()
@@ -1377,7 +1377,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' — открыто';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
@@ -1495,7 +1495,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

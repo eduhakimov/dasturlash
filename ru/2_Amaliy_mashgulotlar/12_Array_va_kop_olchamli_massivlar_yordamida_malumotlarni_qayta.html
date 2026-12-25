@@ -646,7 +646,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Матрица","d":"Прямоугольная таблица из чисел; n×m — n строк, m столбцов."},
    {"t":"a[i][j]","d":"Элемент в i-й строке и j-м столбце. Сначала строка, потом столбец! <code>a[i]</code> — вся строка (список)."},
    {"t":"Главная диагональ","d":"Элементы квадратной матрицы, для которых i = j: <code>a[0][0], a[1][1], …</code>."},
-   {"t":"Transponirlash","d":"Обмен местами строк и столбцов: новая[j][i] = a[i][j]. В NumPy — <code>a.T</code>."},
+   {"t":"Транспонирование","d":"Обмен местами строк и столбцов: новая[j][i] = a[i][j]. В NumPy — <code>a.T</code>."},
    {"t":"shape","d":"Размер массива NumPy: <code>(qatorlar, ustunlar)</code>. Например, <code>(3, 4)</code>."},
    {"t":"reshape","d":"Изменение формы массива без изменения элементов: 12 элементов → (3, 4) или (2, 6)."},
    {"t":"np.dot / @","d":"Умножение матриц по математическому правилу (строка × столбец). А <code>*</code> умножает поэлементно."}
@@ -796,7 +796,7 @@ print("Har bir filial tushumi:", np.dot(dona, narx))
   <div class="w-trials" data-title="Проверочные задания: предскажите результат"><script type="application/json">
   [{"t":"Строка или элемент?","task":"<p>Напишите: <code>a = [[1, 2, 3], [4, 5, 6]]</code>, <code>print(a[1])</code></p>","predict":{"q":"Что будет выведено?","o":["2","[4, 5, 6]","[2, 5]","4"],"a":1},"result":"<code>[4, 5, 6]</code>","why":"Один индекс даёт всю строку (внутренний список). Для элемента нужны два индекса: <code>a[1][0]</code> → 4."},
    {"t":"Два смысла len()","task":"<p>Напишите: <code>a = [[1, 2, 3], [4, 5, 6]]</code>, <code>print(len(a), len(a[0]))</code></p>","predict":{"q":"Результат?","o":["6 3","2 3","3 2","2 6"],"a":1},"result":"<code>2 3</code>","why":"len(a) — число строк, len(a[0]) — число столбцов в первой строке."},
-   {"t":"Отрицательный индекс в 2D","task":"<p>Напишите: <code>print([[1, 2, 3], [4, 5, 6]][-1][-1])</code></p>","predict":{"q":"Результат?","o":["6","3","4","IndexError"],"a":0},"result":"<code>6</code>","why":"[-1] — oxirgi qator, keyingi [-1] — undagi oxirgi element."},
+   {"t":"Отрицательный индекс в 2D","task":"<p>Напишите: <code>print([[1, 2, 3], [4, 5, 6]][-1][-1])</code></p>","predict":{"q":"Результат?","o":["6","3","4","IndexError"],"a":0},"result":"<code>6</code>","why":"[-1] — последняя строка, следующий [-1] — последний элемент в ней."},
    {"t":"* и @","task":"<p>Напишите: <code>import numpy as np</code>, <code>A = np.array([[1, 0], [0, 1]])</code>, <code>B = np.array([[2, 3], [4, 5]])</code>, <code>print(A * B)</code></p>","predict":{"q":"Что будет выведено?","o":["[[2 3] [4 5]]","[[2 0] [0 5]]","[[2 3 4 5]]","Ошибка"],"a":1},"result":"<code>[[2 0]<br> [0 5]]</code>","why":"<code>*</code> — поэлементно: нули дают ноль. А <code>A @ B</code> (A — единичная матрица) вернуло бы именно B."}]
   </script></div>
   <div class="w-py" id="py-5" data-title="Лабораторная" data-rows="6" data-desc="Выполняйте проверки здесь.">
@@ -815,7 +815,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"6\n15","nom":"2×3"},{"in":"3 2\n-1 1\n0 0\n10 20","out":"0\n0\n30","nom":"3×2, manfiy bilan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"6\n15","nom":"2×3"},{"in":"3 2\n-1 1\n0 0\n10 20","out":"0\n0\n30","nom":"3×2, с отрицательным"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -832,7 +832,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"5 7 9","nom":"2×3"},{"in":"3 1\n7\n8\n9","out":"24","nom":"bitta ustun"},{"in":"1 4\n1 2 3 4","out":"1 2 3 4","nom":"bitta qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"5 7 9","nom":"2×3"},{"in":"3 1\n7\n8\n9","out":"24","nom":"один столбец"},{"in":"1 4\n1 2 3 4","out":"1 2 3 4","nom":"одна строка"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -851,7 +851,7 @@ print(*yigindi)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nAziz 5 4 5\nMalika 5 5 5\nJasur 4 4 5","out":"Malika: 5.00","nom":"3 talaba"},{"in":"2\nSardor 4 5\nLola 5 4","out":"Sardor: 4.50","nom":"teng o‘rtacha"},{"in":"1\nDilnoza 3 4 4 5","out":"Dilnoza: 4.00","nom":"1 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nAziz 5 4 5\nMalika 5 5 5\nJasur 4 4 5","out":"Malika: 5.00","nom":"3 студента"},{"in":"2\nSardor 4 5\nLola 5 4","out":"Sardor: 4.50","nom":"равное среднее"},{"in":"1\nDilnoza 3 4 4 5","out":"Dilnoza: 4.00","nom":"1 студент"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 eng_ism = ""
@@ -910,7 +910,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
             var b = document.createElement("button"); b.type = "button";
             b.className = "a12-joy" + (zal[i][j] ? " band" : "") + (i === yi && j === yj ? " yon" : "");
             b.textContent = (i + 1) + "-" + (j + 1);
-            b.title = "zal[" + i + "][" + j + "] — " + (i + 1) + "-й ряд, " + (j + 1) + "-е место";
+            b.title = "zal[" + i + "][" + j + "] — " + (i + 1) + "-я строка, " + (j + 1) + "-е место";
             b.addEventListener("click", function () { bos(i, j); });
             g.appendChild(b);
           })(i, j);
@@ -927,7 +927,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
     function bos(i, j) {
       if (savol) {
         var ok = savol[0] === i && savol[1] === j; jami++; if (ok) { togri++; zal[i][j] = 1; }
-        $("a12-msg").textContent = (ok ? "✓ Верно! " : "✕ Ошибка. Вы нажали zal[" + i + "][" + j + "]. ") + "zal[" + savol[0] + "][" + savol[1] + "] = " + (savol[0] + 1) + "-й ряд, " + (savol[1] + 1) + "-е место.";
+        $("a12-msg").textContent = (ok ? "✓ Верно! " : "✕ Ошибка. Вы нажали zal[" + i + "][" + j + "]. ") + "zal[" + savol[0] + "][" + savol[1] + "] = " + (savol[0] + 1) + "-я строка, " + (savol[1] + 1) + "-е место.";
         $("a12-ball").textContent = togri + " / " + jami;
         chiz(savol[0], savol[1]);
         if (jami >= 5) { savol = null; if (window.KG && window.KG.setScore) window.KG.setScore("a12-kino", togri, 5, "Кинозал: zal[i][j]"); $("a12-msg").textContent += "  Yakun: " + togri + " / 5."; }
@@ -935,7 +935,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
         return;
       }
       zal[i][j] = zal[i][j] ? 0 : 1;
-      $("a12-msg").textContent = "zal[" + i + "][" + j + "] = " + zal[i][j] + "    # " + (i + 1) + "-й ряд, " + (j + 1) + "-е место " + (zal[i][j] ? "занято" : "освобождено");
+      $("a12-msg").textContent = "zal[" + i + "][" + j + "] = " + zal[i][j] + "    # " + (i + 1) + "-я строка, " + (j + 1) + "-е место " + (zal[i][j] ? "занято" : "освобождено");
       chiz(i, j);
     }
     function yangi() {
@@ -1020,7 +1020,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n1 2 3\n4 5 6\n7 8 9","out":"Bosh: 15\nYordamchi: 15","nom":"3×3"},{"in":"2\n1 2\n3 4","out":"Bosh: 5\nYordamchi: 5","nom":"2×2"},{"in":"1\n7","out":"Bosh: 7\nYordamchi: 7","nom":"1×1"},{"in":"3\n2 0 0\n0 3 1\n9 0 4","out":"Bosh: 9\nYordamchi: 12","nom":"har xil"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n1 2 3\n4 5 6\n7 8 9","out":"Bosh: 15\nYordamchi: 15","nom":"3×3"},{"in":"2\n1 2\n3 4","out":"Bosh: 5\nYordamchi: 5","nom":"2×2"},{"in":"1\n7","out":"Bosh: 7\nYordamchi: 7","nom":"1×1"},{"in":"3\n2 0 0\n0 3 1\n9 0 4","out":"Bosh: 9\nYordamchi: 12","nom":"разные"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 a = []
@@ -1042,7 +1042,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"1 4\n2 5\n3 6","nom":"2×3 → 3×2"},{"in":"1 3\n7 8 9","out":"7\n8\n9","nom":"qator → ustun"},{"in":"2 2\n1 2\n3 4","out":"1 3\n2 4","nom":"kvadrat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"1 4\n2 5\n3 6","nom":"2×3 → 3×2"},{"in":"1 3\n7 8 9","out":"7\n8\n9","nom":"строка → столбец"},{"in":"2 2\n1 2\n3 4","out":"1 3\n2 4","nom":"kvadrat"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -1062,7 +1062,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 3\n4 9 2\n7 1 9\n3 8 5","out":"Eng katta: 9 (qator 1, ustun 2)","nom":"ikki marta 9"},{"in":"2 2\n-5 -2\n-7 -3","out":"Eng katta: -2 (qator 1, ustun 2)","nom":"manfiylar"},{"in":"2 3\n1 2 3\n4 5 60","out":"Eng katta: 60 (qator 2, ustun 3)","nom":"oxirgi burchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 3\n4 9 2\n7 1 9\n3 8 5","out":"Eng katta: 9 (qator 1, ustun 2)","nom":"дважды 9"},{"in":"2 2\n-5 -2\n-7 -3","out":"Eng katta: -2 (qator 1, ustun 2)","nom":"manfiylar"},{"in":"2 3\n1 2 3\n4 5 60","out":"Eng katta: 60 (qator 2, ustun 3)","nom":"последний угол"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -1084,7 +1084,7 @@ zal = []
 for _ in range(n):
     zal.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 5\n1 1 0 1 1\n0 0 1 0 0\n1 0 0 0 1","out":"1-qator: 1 ta bo‘sh\n2-qator: 4 ta bo‘sh\n3-qator: 3 ta bo‘sh\nEng bo‘sh qator: 2","nom":"3 qator"},{"in":"2 2\n0 0\n0 0","out":"1-qator: 2 ta bo‘sh\n2-qator: 2 ta bo‘sh\nEng bo‘sh qator: 1","nom":"bo‘sh zal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 5\n1 1 0 1 1\n0 0 1 0 0\n1 0 0 0 1","out":"1-qator: 1 ta bo‘sh\n2-qator: 4 ta bo‘sh\n3-qator: 3 ta bo‘sh\nEng bo‘sh qator: 2","nom":"3 строки"},{"in":"2 2\n0 0\n0 0","out":"1-qator: 2 ta bo‘sh\n2-qator: 2 ta bo‘sh\nEng bo‘sh qator: 1","nom":"пустой зал"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 zal = []
@@ -1105,7 +1105,7 @@ print("Eng bo‘sh qator:", eng_qator)
   <script type="text/plain" class="kod">
 n, m = map(int, input().split())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6\n10 20 30\n40 50 60","out":"11 22 33\n44 55 66","nom":"2×3"},{"in":"1 2\n5 -5\n-5 5","out":"0 0","nom":"1×2, nol natija"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6\n10 20 30\n40 50 60","out":"11 22 33\n44 55 66","nom":"2×3"},{"in":"1 2\n5 -5\n-5 5","out":"0 0","nom":"1×2, нулевой результат"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 A = []
@@ -1155,7 +1155,7 @@ for qator in zal:
     print(*qator)
 print("Band:", sum(zal))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 4\n2\n1 1\n3 4","out":"1 0 0 0\n0 0 0 0\n0 0 0 1\nBand: 2","nom":"2 ta bron"},{"in":"2 2\n1\n2 1","out":"0 0\n1 0\nBand: 1","nom":"1 ta bron"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 4\n2\n1 1\n3 4","out":"1 0 0 0\n0 0 0 0\n0 0 0 1\nBand: 2","nom":"2 брони"},{"in":"2 2\n1\n2 1","out":"0 0\n1 0\nBand: 1","nom":"1 бронь"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 zal = [[0] * m for _ in range(n)]
@@ -1188,7 +1188,7 @@ n, m = map(int, input().split())
 k = int(input())
 # zal yarating va so‘rovlarni bajaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"3 4\n4\n1 2\n1 2\n5 1\n3 4","out":"OK: 1 2\nBand: 1 2\nBunday joy yo‘q: 5 1\nOK: 3 4\n. X . .\n. . . .\n. . . X\nBo‘sh joylar: 10","nom":"aralash so‘rovlar"},{"in":"1 2\n3\n1 1\n1 2\n1 3","out":"OK: 1 1\nOK: 1 2\nBunday joy yo‘q: 1 3\nX X\nBo‘sh joylar: 0","nom":"to‘liq zal"},{"in":"2 2\n1\n0 1","out":"Bunday joy yo‘q: 0 1\n. .\n. .\nBo‘sh joylar: 4","nom":"0-qator yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3 4\n4\n1 2\n1 2\n5 1\n3 4","out":"OK: 1 2\nBand: 1 2\nBunday joy yo‘q: 5 1\nOK: 3 4\n. X . .\n. . . .\n. . . X\nBo‘sh joylar: 10","nom":"смешанные запросы"},{"in":"1 2\n3\n1 1\n1 2\n1 3","out":"OK: 1 1\nOK: 1 2\nBunday joy yo‘q: 1 3\nX X\nBo‘sh joylar: 0","nom":"полный зал"},{"in":"2 2\n1\n0 1","out":"Bunday joy yo‘q: 0 1\n. .\n. .\nBo‘sh joylar: 4","nom":"0-го ряда нет"}]</script>
     <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 k = int(input())
@@ -1586,7 +1586,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

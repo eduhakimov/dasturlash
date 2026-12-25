@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "创建函数并使用参数。使用函数参数和返回值", "lead": "在第 8 讲中你已经知道了什么是函数。现在我们来<b>动手</b>巩固它：借助函数解决体重指数、质数、折扣、GPA 和考试报告之类的生活化问题。每道题都由自动测试来检查。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目条件，自己确定函数名、参数和返回值", "编写带一个或多个参数的函数，并用输入的数据来调用它们", "恰当地使用位置实参、关键字实参和带默认值的参数", "让函数返回数字、字符串、bool 以及多个值（元组），并在主程序中使用结果", "在一个函数内调用另一个函数，把问题拆分成小的部分", "发现并修正与函数有关的典型错误（None、TypeError、NameError）"], "plan": ["创建函数并使用参数", "使用函数的实参与返回值"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "py", "title": "创建函数并使用参数。使用函数参数和返回值", "lead": "在第 8 讲中你已经知道了什么是函数。现在我们来<b>动手</b>巩固它：借助函数解决体重指数、质数、折扣、GPA 和考试报告之类的生活化问题。每道题都由自动测试来检查。", "duration": "2课时（80分钟）", "goals": ["根据题目条件，自己确定函数名、参数和返回值", "编写带一个或多个参数的函数，并用输入的数据来调用它们", "恰当地使用位置实参、关键字实参和带默认值的参数", "让函数返回数字、字符串、bool 以及多个值（元组），并在主程序中使用结果", "在一个函数内调用另一个函数，把问题拆分成小的部分", "发现并修正与函数有关的典型错误（None、TypeError、NameError）"], "plan": ["创建函数并使用参数", "使用函数的实参与返回值"], "file": "15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -756,7 +756,7 @@ b = int(input())
 c = int(input())
 print(eng_katta(a, b, c))
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n19\n12","out":"19","nom":"o‘rtadagi katta"},{"in":"30\n2\n5","out":"30","nom":"birinchisi katta"},{"in":"-4\n-9\n-1","out":"-1","nom":"manfiy sonlar"},{"in":"8\n8\n8","out":"8","nom":"hammasi teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n19\n12","out":"19","nom":"中间的数最大"},{"in":"30\n2\n5","out":"30","nom":"第一个数最大"},{"in":"-4\n-9\n-1","out":"-1","nom":"负数"},{"in":"8\n8\n8","out":"8","nom":"全部相等"}]</script>
   <script type="text/plain" class="yechim">
 def eng_katta(a, b, c):
     katta = a
@@ -783,7 +783,7 @@ if tub_mi(n):
 else:
     print("tub emas")
   </script>
-  <script type="application/json" class="testlar">[{"in":"17","out":"tub"},{"in":"21","out":"tub emas"},{"in":"2","out":"tub","nom":"eng kichik tub"},{"in":"1","out":"tub emas","nom":"1 tub emas"},{"in":"97","out":"tub"},{"in":"49","out":"tub emas","nom":"7×7"}]</script>
+  <script type="application/json" class="testlar">[{"in":"17","out":"tub"},{"in":"21","out":"tub emas"},{"in":"2","out":"tub","nom":"最小的质数"},{"in":"1","out":"tub emas","nom":"1 不是质数"},{"in":"97","out":"tub"},{"in":"49","out":"tub emas","nom":"7×7"}]</script>
   <script type="text/plain" class="yechim">
 def tub_mi(n):
     if n < 2:
@@ -810,7 +810,7 @@ def kabisami(yil):
 yil = int(input())
 # shu yerga chiqarish kodini yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"2028","out":"2028 — kabisa yili"},{"in":"2026","out":"2026 — oddiy yil"},{"in":"1900","out":"1900 — oddiy yil","nom":"100 ga bo‘linadi"},{"in":"2000","out":"2000 — kabisa yili","nom":"400 ga bo‘linadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2028","out":"2028 — kabisa yili"},{"in":"2026","out":"2026 — oddiy yil"},{"in":"1900","out":"1900 — oddiy yil","nom":"能被 100 整除"},{"in":"2000","out":"2000 — kabisa yili","nom":"能被 400 整除"}]</script>
   <script type="text/plain" class="yechim">
 def kabisami(yil):
     return (yil % 4 == 0 and yil % 100 != 0) or yil % 400 == 0
@@ -869,7 +869,7 @@ print(divmod(135, 60))
   <div class="w-trials" data-title="小测验：实参与 return"><script type="application/json">
   [{"t":"给一个形参赋了两次值","task":"<pre class=\"code\">def f(a, b):\n    return a - b\n\nprint(f(10, a=3))</pre>","predict":{"q":"会输出什么？","o":["-7","7","TypeError: got multiple values for argument 'a'","13"],"a":2},"result":"<b>TypeError</b>: f() got multiple values for argument 'a'","why":"10 作为位置实参传给了 <code>a</code>，然后 <code>a=3</code> 又在给 <code>a</code> 赋值。每个形参只能得到一个值。"},
    {"t":"错误地解包元组","task":"<pre class=\"code\">def mm(r):\n    return min(r), max(r)\n\na, b, c = mm([4, 8, 1])</pre>","predict":{"q":"会发生什么？","o":["a=1, b=8, c=None","ValueError: not enough values to unpack","a=4, b=8, c=1","什么也没有"],"a":1},"result":"<b>ValueError</b>: not enough values to unpack (expected 3, got 2)","why":"函数返回 2 个值——左边也必须正好是 2 个变量。"},
-   {"t":"条件中忘了 return","task":"<pre class=\"code\">def belgi(n):\n    if n > 0:\n        return \"musbat\"\n    elif n < 0:\n        return \"manfiy\"\n\nprint(belgi(0))</pre>","predict":{"q":"会输出什么？","o":["nol","musbat","None","错误"],"a":2},"result":"<code>None</code>","why":"当 n = 0 时，没有执行任何 <code>return</code>——函数走到结尾，返回了 <code>None</code>。请检查每个分支都有返回值！","more":"修正：在末尾加上 <code>return \"nol\"</code>。"}]
+   {"t":"条件中忘了 return","task":"<pre class=\"code\">def belgi(n):\n    if n > 0:\n        return \"musbat\"\n    elif n < 0:\n        return \"manfiy\"\n\nprint(belgi(0))</pre>","predict":{"q":"会输出什么？","o":["零","musbat","None","错误"],"a":2},"result":"<code>None</code>","why":"当 n = 0 时，没有执行任何 <code>return</code>——函数走到结尾，返回了 <code>None</code>。请检查每个分支都有返回值！","more":"修正：在末尾加上 <code>return \"nol\"</code>。"}]
   </script></div>
   <div class="w-py" id="py-8" data-title="实验室 2" data-rows="6">
   <script type="text/plain" class="kod">
@@ -892,7 +892,7 @@ narx = int(input())
 kod = input()
 # promokodga qarab funksiyani chaqiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"200000\nUZUM20","out":"To‘lov: 160000 so‘m","nom":"UZUM20"},{"in":"85000\nTALABA","out":"To‘lov: 76500 so‘m","nom":"TALABA"},{"in":"50000\nXYZ","out":"To‘lov: 50000 so‘m","nom":"noma’lum kod"},{"in":"99999\nUZUM20","out":"To‘lov: 79999 so‘m","nom":"butun qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200000\nUZUM20","out":"To‘lov: 160000 so‘m","nom":"UZUM20"},{"in":"85000\nTALABA","out":"To‘lov: 76500 so‘m","nom":"TALABA"},{"in":"50000\nXYZ","out":"To‘lov: 50000 so‘m","nom":"未知代码"},{"in":"99999\nUZUM20","out":"To‘lov: 79999 so‘m","nom":"整数部分"}]</script>
   <script type="text/plain" class="yechim">
 def narx_hisobla(narx, foiz=0):
     return narx * (100 - foiz) // 100
@@ -940,7 +940,7 @@ def gpa(ballar):
 ballar = list(map(int, input().split()))
 print(f"GPA: {gpa(ballar):.2f}")
   </script>
-  <script type="application/json" class="testlar">[{"in":"91 74 88 60","out":"GPA: 4.25"},{"in":"100 95 87","out":"GPA: 5.00","nom":"a’lochi"},{"in":"50 56 70 71","out":"GPA: 3.00","nom":"chegaralar"},{"in":"40","out":"GPA: 2.00","nom":"bitta fan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"91 74 88 60","out":"GPA: 4.25"},{"in":"100 95 87","out":"GPA: 5.00","nom":"优等生"},{"in":"50 56 70 71","out":"GPA: 3.00","nom":"边界值"},{"in":"40","out":"GPA: 2.00","nom":"一门课程"}]</script>
   <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
@@ -971,7 +971,7 @@ qism = int(input())
 d = input()
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n-","out":"Marafon: 7 soat 30 daqiqa","nom":"standart 45 daqiqa"},{"in":"8\n52","out":"Marafon: 6 soat 56 daqiqa"},{"in":"3\n20","out":"Marafon: 1 soat 0 daqiqa"},{"in":"1\n-","out":"Marafon: 0 soat 45 daqiqa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n-","out":"Marafon: 7 soat 30 daqiqa","nom":"标准的 45 分钟"},{"in":"8\n52","out":"Marafon: 6 soat 56 daqiqa"},{"in":"3\n20","out":"Marafon: 1 soat 0 daqiqa"},{"in":"1\n-","out":"Marafon: 0 soat 45 daqiqa"}]</script>
   <script type="text/plain" class="yechim">
 def jami_vaqt(qism, daqiqa=45):
     return qism * daqiqa
@@ -1012,7 +1012,7 @@ def juft_yigindi(sonlar):
 sonlar = list(map(int, input().split()))
 print("Juftlar yig‘indisi: " + juft_yigindi(sonlar))
   </script>
-  <script type="application/json" class="testlar">[{"in":"1 2 3 4 5 6","out":"Juftlar yig‘indisi: 12"},{"in":"7 9 11","out":"Juftlar yig‘indisi: 0","nom":"juft yo‘q"},{"in":"10 -4 3","out":"Juftlar yig‘indisi: 6","nom":"manfiy juft"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1 2 3 4 5 6","out":"Juftlar yig‘indisi: 12"},{"in":"7 9 11","out":"Juftlar yig‘indisi: 0","nom":"没有偶数"},{"in":"10 -4 3","out":"Juftlar yig‘indisi: 6","nom":"负偶数"}]</script>
   <script type="text/plain" class="yechim">
 def juft_yigindi(sonlar):
     jami = 0
@@ -1055,7 +1055,7 @@ for _ in range(n):
     talabalar.append((ism, int(ball)))
 # hisobotni chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"namuna"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"teng ballar"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"bitta talaba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"示例"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"分数相同"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"一名学生"}]</script>
     <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
@@ -1127,7 +1127,7 @@ print(f"Eng yaxshi: {ism} ({ball})")
   <h2>自主学习</h2>
   <p>自主学习主题（函数部分）：<b>“函数的形参与实参：位置实参、关键字实参、带默认值的参数。从函数返回多个值”</b>。每个选题至少要有 3 个函数，其中一个带有默认值参数，另一个返回元组。</p>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["一元二次方程：<code>diskriminant(a, b, c)</code>，<code>ildizlar(a, b, c)</code>（用元组返回两个根，或者返回“ildiz yo‘q”，即无实根），并输出结果。","银行存款：<code>omonat(summa, yil, foiz=18)</code> 按复利返回最终金额，<code>foyda(…)</code> 返回净收益。","三角形：<code>mavjudmi(a, b, c)</code>（是否存在），<code>turi(a, b, c)</code>（等边/等腰/不等边），<code>geron(a, b, c)</code> 求面积（海伦公式）。","货币兑换：<code>sotib_olish(summa, kurs, komissiya=1)</code> 和 <code>sotish(…)</code>；根据汇率差计算盈亏。","汽车销售店：<code>kredit(narx, boshlangich=30, oy=36)</code> 用元组返回每月还款额和还款总额。","学生排名：<code>orta(ballar)</code>，<code>daraja(orta)</code>（a’lo / yaxshi / qoniqarli，即优 / 良 / 及格），<code>min_max(ballar)</code>。","智能家居：<code>sarf(vatt, soat, kun=30)</code> 计算 kWh（千瓦时），<code>tolov(kvt, tarif=1000)</code>；为 5 台设备制作表格。","健身：<code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code>（yugurish 跑步 10，velosiped 骑行 8，yurish 步行 4 kcal/kg/小时）以及每周总计。","数字：<code>raqamlar(n)</code> 用元组返回数字的个数和数字之和，<code>palindrommi(n)</code> 返回 bool。","时间：<code>sekund_format(s)</code> 返回（小时，分钟，秒）元组，<code>chiroyli(s, ajratuvchi=\":\")</code> 返回字符串“01:05:09”。","商店仓库：<code>qoldiq(kirim, chiqim)</code>，<code>ogohlantirish(qoldiq, chegara=10)</code> 返回 bool，并为 5 种商品出具报告。","路程：<code>vaqt(masofa, tezlik=60)</code> 返回（小时，分钟）元组，<code>yoqilgi(masofa, sarf=8)</code> 返回升数；请针对安集延–塔什干（≈ 340 公里）进行计算。"]
+  ["一元二次方程：<code>diskriminant(a, b, c)</code>，<code>ildizlar(a, b, c)</code>（用元组返回两个根，或者返回“ildiz yo‘q”，即无实根），并输出结果。","银行存款：<code>omonat(summa, yil, foiz=18)</code> 按复利返回最终金额，<code>foyda(…)</code> 返回净收益。","三角形：<code>mavjudmi(a, b, c)</code>（是否存在），<code>turi(a, b, c)</code>（等边/等腰/不等边），<code>geron(a, b, c)</code> 求面积（海伦公式）。","货币兑换：<code>sotib_olish(summa, kurs, komissiya=1)</code> 和 <code>sotish(…)</code>；根据汇率差计算盈亏。","汽车销售店：<code>kredit(narx, boshlangich=30, oy=36)</code> 用元组返回每月还款额和还款总额。","学生排名：<code>orta(ballar)</code>，<code>daraja(orta)</code>（a’lo / yaxshi / qoniqarli，即优 / 良 / 及格），<code>min_max(ballar)</code>。","智能家居：<code>sarf(vatt, soat, kun=30)</code> 计算 kWh（千瓦时），<code>tolov(kvt, tarif=1000)</code>；为 5 台设备制作表格。","健身：<code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code>（yugurish 跑步 10，velosiped 骑行 8，yurish 步行 4 kcal/kg/小时）以及每周总计。","数字：<code>raqamlar(n)</code> 用元组返回数字的个数和数字之和，<code>palindrommi(n)</code> 返回 bool。","时间：<code>sekund_format(s)</code> 应返回元组（时，分，秒），<code>chiroyli(s, ajratuvchi=\":\")</code> 应返回字符串“01:05:09”。","商店仓库：<code>qoldiq(kirim, chiqim)</code>，<code>ogohlantirish(qoldiq, chegara=10)</code> 返回 bool，并为 5 种商品出具报告。","路程：<code>vaqt(masofa, tezlik=60)</code> 返回（小时，分钟）元组，<code>yoqilgi(masofa, sarf=8)</code> 返回升数；请针对安集延–塔什干（≈ 340 公里）进行计算。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1324,7 +1324,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1338,7 +1338,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1465,7 +1465,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

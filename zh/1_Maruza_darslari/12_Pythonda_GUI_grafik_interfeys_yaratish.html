@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/12_Pythonda_GUI_grafik_interfeys_yaratish.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "py", "title": "在 Python 中创建 GUI（图形界面）", "lead": "Click、Payme、Telegram、Uzum——没有一个会要求你输入命令：你点按钮、在输入框里写字、从列表中选择。这些就是<b>图形用户界面（GUI）</b>。这节课你将了解GUI是如何“思考”的（基于事件的编程），用<b>Tkinter</b>创建窗口、文字、按钮和输入框——它们就在本页面中运行——并认识专业的<b>PyQt5</b>库。", "duration": "2 个学时（80 分钟）", "goals": ["解释GUI与CLI界面的区别、GUI的优点及其基本元素（控件）", "结合例子说明基于事件的编程（event-driven）、事件循环（mainloop）和回调函数（callback）的概念", "在Tkinter中创建Tk窗口以及Label、Button、Entry、Checkbutton、Radiobutton、Spinbox控件，并通过command为它们绑定函数", "使用pack()和grid()布局管理器把控件有序地排布", "借助StringVar/IntVar和messagebox编写与用户交互的简单应用", "解释PyQt5程序的结构（QApplication、QWidget、layout、signal–slot、exec_），并与Tkinter进行比较"], "plan": ["GUI的概念与意义", "用Tkinter库创建GUI", "使用PyQt5库"], "file": "12_Pythonda_GUI_grafik_interfeys_yaratish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "py", "title": "在 Python 中创建 GUI（图形界面）", "lead": "Click、Payme、Telegram、Uzum——没有一个会要求你输入命令：你点按钮、在输入框里写字、从列表中选择。这些就是<b>图形用户界面（GUI）</b>。这节课你将了解GUI是如何“思考”的（基于事件的编程），用<b>Tkinter</b>创建窗口、文字、按钮和输入框——它们就在本页面中运行——并认识专业的<b>PyQt5</b>库。", "duration": "2课时（80分钟）", "goals": ["解释GUI与CLI界面的区别、GUI的优点及其基本元素（控件）", "结合例子说明基于事件的编程（event-driven）、事件循环（mainloop）和回调函数（callback）的概念", "在Tkinter中创建Tk窗口以及Label、Button、Entry、Checkbutton、Radiobutton、Spinbox控件，并通过command为它们绑定函数", "使用pack()和grid()布局管理器把控件有序地排布", "借助StringVar/IntVar和messagebox编写与用户交互的简单应用", "解释PyQt5程序的结构（QApplication、QWidget、layout、signal–slot、exec_），并与Tkinter进行比较"], "plan": ["GUI的概念与意义", "用Tkinter库创建GUI", "使用PyQt5库"], "file": "12_Pythonda_GUI_grafik_interfeys_yaratish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -1161,7 +1161,7 @@ sys.exit(app.exec_())</pre>
   <div class="w-quiz" data-title="快速检测：PyQt5"><script type="application/json">
   [{"q":"在PyQt5程序中，哪个对象是必须始终有且仅有一个的？","o":["QApplication","QLabel","QPushButton","QMessageBox"],"a":0,"e":"QApplication负责管理应用程序和事件循环。"},
    {"q":"按钮被点击时，如何写才能调用<code>saqla</code>函数？","o":["tugma.clicked.connect(saqla)","tugma.command = saqla","tugma.bind(saqla)","tugma.clicked(saqla())"],"a":0,"e":"信号（clicked）连接到槽（saqla）；不带括号。"},
-   {"q":"在Qt Designer中创建的窗口保存为什么文件？","o":[".ui","py",".qt",".exe"],"a":0,"e":".ui — XML fayl; uic.loadUi() yoki pyuic5 bilan ishlatiladi."}]
+   {"q":"在Qt Designer中创建的窗口保存为什么文件？","o":[".ui","py",".qt",".exe"],"a":0,"e":".ui 是 XML 文件；配合 uic.loadUi() 或 pyuic5 使用。"}]
   </script></div>
 </section>
 
@@ -1249,7 +1249,7 @@ amal = input()
 b = float(input())
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n*\n6","out":"42.0","nom":"ko‘paytirish"},{"in":"1\n/\n3","out":"0.33","nom":"bo‘lish"},{"in":"5\n/\n0","out":"Xato: nolga bo‘lish mumkin emas","nom":"nolga bo‘lish"},{"in":"2.5\n-\n4","out":"-1.5","nom":"ayirish"},{"in":"2\n^\n3","out":"Noma’lum amal","nom":"noma’lum amal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n*\n6","out":"42.0","nom":"乘法"},{"in":"1\n/\n3","out":"0.33","nom":"除法"},{"in":"5\n/\n0","out":"Xato: nolga bo‘lish mumkin emas","nom":"除以零"},{"in":"2.5\n-\n4","out":"-1.5","nom":"减法"},{"in":"2\n^\n3","out":"Noma’lum amal","nom":"未知运算"}]</script>
   <script type="text/plain" class="yechim">
 a = float(input())
 amal = input()
@@ -1274,7 +1274,7 @@ parol = input()
 ball = 0
 # har bir shart uchun ball += 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Kuchli","nom":"Andijon2026"},{"in":"andijon2026","out":"O‘rtacha","nom":"katta harfsiz"},{"in":"Abc1","out":"O‘rtacha","nom":"qisqa"},{"in":"qwerty","out":"Zaif","nom":"qwerty"},{"in":"PAROLPAROL","out":"O‘rtacha","nom":"raqamsiz"},{"in":"12345678","out":"O‘rtacha","nom":"faqat raqam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Kuchli","nom":"Andijon2026"},{"in":"andijon2026","out":"O‘rtacha","nom":"没有大写字母"},{"in":"Abc1","out":"O‘rtacha","nom":"过短"},{"in":"qwerty","out":"Zaif","nom":"qwerty"},{"in":"PAROLPAROL","out":"O‘rtacha","nom":"没有数字"},{"in":"12345678","out":"O‘rtacha","nom":"仅数字"}]</script>
   <script type="text/plain" class="yechim">
 parol = input()
 ball = 0
@@ -1303,7 +1303,7 @@ else:
 s = input()
 # s.strip(), try/except
   </script>
-  <script type="application/json" class="testlar">[{"in":"12.5","out":"Qabul qilindi: 12.5","nom":"kasr son"},{"in":"-3","out":"Qabul qilindi: -3.0","nom":"manfiy butun"},{"in":"abc","out":"Xato: son kiriting","nom":"harflar"},{"in":"   ","out":"Bo‘sh maydon!","nom":"bo‘sh joylar"},{"in":" 7 ","out":"Qabul qilindi: 7.0","nom":"atrofida bo‘sh joy"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12.5","out":"Qabul qilindi: 12.5","nom":"小数"},{"in":"-3","out":"Qabul qilindi: -3.0","nom":"负整数"},{"in":"abc","out":"Xato: son kiriting","nom":"字母"},{"in":"   ","out":"Bo‘sh maydon!","nom":"空格"},{"in":" 7 ","out":"Qabul qilindi: 7.0","nom":"前后有空格"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 if s.strip() == "":
@@ -1587,7 +1587,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1601,7 +1601,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1728,7 +1728,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -943,7 +943,7 @@ Salom, Python!
       out.textContent="C:\\Users\\Talaba> "+cmd+"\n";
       var s=el("span",ok?"ok":"er",res); out.appendChild(s); out.appendChild(document.createTextNode("\n\nC:\\Users\\Talaba>"));
       var note=document.getElementById("m03-note");
-      if(!ok){ note.innerHTML="❌ <b>Windows could not find the python command</b>, because the Python folder was not added to the PATH list. Fun fact: <code>py --version</code> still works — the <code>py</code> launcher is installed into the Windows folder. <b>Solution:</b> run the installer again and tick \"Add Python to environment variables\" through \"Modify\", or install again with \"Add python.exe to PATH\"."; }
+      if(!ok){ note.innerHTML="❌ <b>Windows could not find the python command</b> because the Python folder was not added to the PATH list. Fun fact: <code>py --version</code> still works — the <code>py</code> launcher is installed into the Windows folder. <b>Solution:</b> run the installer again and tick “Add Python to environment variables” via “Modify”, or reinstall with “Add python.exe to PATH”."; }
       else if(cmd!=="py --version"){ note.innerHTML="✅ <b>Everything is correct!</b> Python is in PATH, so the terminal finds it from any folder."; if(window.KG&&KG.toast) KG.toast("🐍 Python was installed successfully!"); }
       else note.innerHTML="ℹ️ <code>py</code> — the Python launcher for Windows. It works regardless of PATH and, if several versions are installed, chooses the one you need: <code>py -3.12</code>.";
     }
@@ -1034,7 +1034,7 @@ print "Python 3 ga xush kelibsiz"
 print 7 / 2
 Print("Tayyor")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python 3 ga xush kelibsiz\n3.5\nTayyor","nom":"3 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python 3 ga xush kelibsiz\n3.5\nTayyor","nom":"3 lines"}]</script>
   <script type="text/plain" class="yechim">
 print("Python 3 ga xush kelibsiz")
 print(7 / 2)
@@ -1057,7 +1057,7 @@ print("Tayyor")
    {"s":"Python 3 is fully compatible with Python 2, and old code works unchanged.","a":false,"e":"Python 3 was made incompatible on purpose: print, division, text and other things changed."},
    {"s":"In the Windows installer, \"Add python.exe to PATH\" is ticked by default.","a":false,"e":"No, you have to tick it yourself."},
    {"s":"In script mode the line <code>2 + 3</code> prints 5 on the screen.","a":false,"e":"In a script a result is shown only with print(); in interactive mode it is automatic."},
-   {"s":"Jupyter Notebook combines code, results and notes in one document.","a":true,"e":".ipynb fayllari — ma’lumotlar tahlilining standart vositasi."},
+   {"s":"Jupyter Notebook combines code, results and notes in one document.","a":true,"e":".ipynb files are a standard tool of data analysis."},
    {"s":"IDLE is installed automatically together with Python.","a":true,"e":"IDLE comes with the Windows and macOS installers (on Linux it may be a separate package)."}]
   </script></div>
 </section>
@@ -1069,7 +1069,7 @@ print("Tayyor")
   <script type="text/plain" class="kod">
 print("Til: Python")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Til: Python\nMuallif: Gvido van Rossum\nBirinchi versiya: 1991\nPython 3: 2008","nom":"4 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Til: Python\nMuallif: Gvido van Rossum\nBirinchi versiya: 1991\nPython 3: 2008","nom":"4 lines"}]</script>
   <script type="text/plain" class="yechim">
 print("Til: Python")
 print("Muallif: Gvido van Rossum")
@@ -1090,7 +1090,7 @@ print("*" * 17)
   <script type="text/plain" class="kod">
 print("Python yoshi:", 2026 - 1991)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python yoshi: 35\nPython 3 yoshi: 18","nom":"2 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python yoshi: 35\nPython 3 yoshi: 18","nom":"2 rows"}]</script>
   <script type="text/plain" class="yechim">
 print("Python yoshi:", 2026 - 1991)
 print("Python 3 yoshi:", 2026 - 2008)
@@ -1109,7 +1109,7 @@ print("Python 3 yoshi:", 2026 - 2008)
    {"q":"Which tick is very important when installing on Windows?","o":["Add python.exe to PATH","Install for all users","Download debug binaries","Precompile standard library"],"a":0,"e":"Otherwise the terminal does not recognize the python command."},
    {"q":"Which command checks that Python is installed?","o":["<code>python --version</code>","<code>python install</code>","<code>run python</code>","<code>pip python</code>"],"a":0,"e":"If a version number appears, the installation was successful."},
    {"q":"Which is the sign of interactive mode?","o":["<code>&gt;&gt;&gt;</code>","<code>C:\\&gt;</code>","<code>$</code>","<code>#</code>"],"a":0,"e":"The prompt of the Python Shell (REPL)."},
-   {"q":"Which environment combines code, results, charts and text in one document?","o":["Jupyter Notebook","IDLE","Bloknot","cmd"],"a":0,"e":"It is widely used in data analysis and AI."}]
+   {"q":"Which environment combines code, results, charts and text in one document?","o":["Jupyter Notebook","IDLE","Notepad","cmd"],"a":0,"e":"It is widely used in data analysis and AI."}]
   </script></div>
 </section>
 
@@ -1477,7 +1477,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

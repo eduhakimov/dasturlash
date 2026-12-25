@@ -649,7 +649,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"split() / join()","d":"split cuts a string into a list; join gathers a list into one string: <code>\"-\".join([\"a\", \"b\"])</code> → 'a-b'."},
    {"t":"find() / replace()","d":"find(x) — the first index of x (−1 if missing); replace(a, b) — replaces all a's with b."},
    {"t":"ord() / chr()","d":"A character ↔ its Unicode code: <code>ord(\"A\")</code> → 65, <code>chr(97)</code> → 'a'."},
-   {"t":"Palindrom","d":"A word or sentence that reads the same from both directions: «kiyik» (deer), «qoq» (dry), «tut» (mulberry)."}
+   {"t":"Palindrome","d":"A word or sentence that reads the same from both directions: «kiyik» (deer), «qoq» (dry), «tut» (mulberry)."}
   ]
   </script></div>
 </section>
@@ -776,7 +776,7 @@ print("a" > "Z")
   <script type="text/plain" class="kod">
 s = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Kiyik","out":"Ha","nom":"Kiyik"},{"in":"Nur un","out":"Ha","nom":"bo‘sh joy bilan"},{"in":"Olma","out":"Yo‘q","nom":"Olma"},{"in":"A","out":"Ha","nom":"bitta harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Kiyik","out":"Ha","nom":"Kiyik"},{"in":"Nur un","out":"Ha","nom":"with a space"},{"in":"Olma","out":"Yo‘q","nom":"Olma"},{"in":"A","out":"Ha","nom":"one letter"}]</script>
   <script type="text/plain" class="yechim">
 s = input().lower().replace(" ", "")
 if s == s[::-1]:
@@ -789,7 +789,7 @@ else:
   <script type="text/plain" class="kod">
 matn = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Assalomu alaykum","out":"Unlilar: 7","nom":"salomlashuv"},{"in":"PYTHON","out":"Unlilar: 1","nom":"katta harflar"},{"in":"Brr 123","out":"Unlilar: 0","nom":"unlisiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Assalomu alaykum","out":"Unlilar: 7","nom":"greeting"},{"in":"PYTHON","out":"Unlilar: 1","nom":"capital letters"},{"in":"Brr 123","out":"Unlilar: 0","nom":"unlisiz"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 k = 0
@@ -803,7 +803,7 @@ print("Unlilar:", k)
   <script type="text/plain" class="kod">
 email = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz.karimov@gmail.com","out":"Login: aziz.karimov\nDomen: gmail.com","nom":"gmail"},{"in":"talaba@adu.uz","out":"Login: talaba\nDomen: adu.uz","nom":"adu.uz"},{"in":"aziz.gmail.com","out":"Email noto‘g‘ri","nom":"@ yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz.karimov@gmail.com","out":"Login: aziz.karimov\nDomen: gmail.com","nom":"gmail"},{"in":"talaba@adu.uz","out":"Login: talaba\nDomen: adu.uz","nom":"adu.uz"},{"in":"aziz.gmail.com","out":"Email noto‘g‘ri","nom":"no @"}]</script>
   <script type="text/plain" class="yechim">
 email = input()
 i = email.find("@")
@@ -818,7 +818,7 @@ else:
   <script type="text/plain" class="kod">
 r = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"998901234567","out":"+998 (90) 123-45-67","nom":"Beeline"},{"in":"998771112233","out":"+998 (77) 111-22-33","nom":"Uzmobile"},{"in":"99890123","out":"Xato raqam","nom":"qisqa"},{"in":"99890123456a","out":"Xato raqam","nom":"harf bor"}]</script>
+  <script type="application/json" class="testlar">[{"in":"998901234567","out":"+998 (90) 123-45-67","nom":"Beeline"},{"in":"998771112233","out":"+998 (77) 111-22-33","nom":"Uzmobile"},{"in":"99890123","out":"Xato raqam","nom":"short"},{"in":"99890123456a","out":"Xato raqam","nom":"contains a letter"}]</script>
   <script type="text/plain" class="yechim">
 r = input()
 if len(r) == 12 and r.isdigit():
@@ -1035,7 +1035,7 @@ print("-".join(map(str, [1, 2, 3])))
   <script type="text/plain" class="kod">
 ism, familiya = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"  aZIz   kARimov ","out":"Karimov A.","nom":"tartibsiz yozuv"},{"in":"malika TOSHMATOVA","out":"Toshmatova M.","nom":"katta familiya"},{"in":"Jasur Aliyev","out":"Aliyev J.","nom":"to‘g‘ri yozuv"}]</script>
+  <script type="application/json" class="testlar">[{"in":"  aZIz   kARimov ","out":"Karimov A.","nom":"messy input"},{"in":"malika TOSHMATOVA","out":"Toshmatova M.","nom":"surname in capitals"},{"in":"Jasur Aliyev","out":"Aliyev J.","nom":"correct input"}]</script>
   <script type="text/plain" class="yechim">
 ism, familiya = input().split()
 print(f"{familiya.capitalize()} {ism[0].upper()}.")
@@ -1045,7 +1045,7 @@ print(f"{familiya.capitalize()} {ism[0].upper()}.")
   <script type="text/plain" class="kod">
 ibora = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"andijon davlat universiteti","out":"#AndijonDavlatUniversiteti","nom":"3 so‘z"},{"in":"  PYTHON   kurs  ","out":"#PythonKurs","nom":"ortiqcha bo‘sh joylar"},{"in":"   ","out":"Hashtag bo‘sh","nom":"bo‘sh ibora"}]</script>
+  <script type="application/json" class="testlar">[{"in":"andijon davlat universiteti","out":"#AndijonDavlatUniversiteti","nom":"3 words"},{"in":"  PYTHON   kurs  ","out":"#PythonKurs","nom":"extra spaces"},{"in":"   ","out":"Hashtag bo‘sh","nom":"empty phrase"}]</script>
   <script type="text/plain" class="yechim">
 ibora = input()
 sozlar = ibora.split()
@@ -1062,7 +1062,7 @@ else:
   <script type="text/plain" class="kod">
 p = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026!","out":"Ball: 5/5\nKuchli","nom":"kuchli parol"},{"in":"12345678","out":"Ball: 2/5\nKuchsiz","nom":"faqat raqamlar"},{"in":"salom123","out":"Ball: 3/5\nO‘rtacha","nom":"kichik harf + raqam"},{"in":"Ab1!","out":"Ball: 4/5\nO‘rtacha","nom":"qisqa, lekin xilma-xil"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026!","out":"Ball: 5/5\nKuchli","nom":"strong password"},{"in":"12345678","out":"Ball: 2/5\nKuchsiz","nom":"digits only"},{"in":"salom123","out":"Ball: 3/5\nO‘rtacha","nom":"lowercase + digit"},{"in":"Ab1!","out":"Ball: 4/5\nO‘rtacha","nom":"short but varied"}]</script>
   <script type="text/plain" class="yechim">
 p = input()
 kichik = katta = raqam = maxsus = False
@@ -1093,7 +1093,7 @@ else:
 matn = input()
 soz = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"bu juda yomon kino, yomon!\nyomon","out":"bu juda ***** kino, *****!\nAlmashtirildi: 2","nom":"ikki marta"},{"in":"Yomon emas\nyomon","out":"Yomon emas\nAlmashtirildi: 0","nom":"katta harf — tegilmaydi"},{"in":"ahmoq\nahmoq","out":"*****\nAlmashtirildi: 1","nom":"butun matn"}]</script>
+  <script type="application/json" class="testlar">[{"in":"bu juda yomon kino, yomon!\nyomon","out":"bu juda ***** kino, *****!\nAlmashtirildi: 2","nom":"twice"},{"in":"Yomon emas\nyomon","out":"Yomon emas\nAlmashtirildi: 0","nom":"capital letter — left untouched"},{"in":"ahmoq\nahmoq","out":"*****\nAlmashtirildi: 1","nom":"the whole text"}]</script>
   <script type="text/plain" class="yechim">
 matn = input()
 soz = input()
@@ -1108,7 +1108,7 @@ k = int(input())
 matn = input()
 natija = ""
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nSalom, Dunyo!","out":"Vdorp, Gxqbr!","nom":"k = 3"},{"in":"13\nPython zo‘r","out":"Clguba mb‘e","nom":"ROT13"},{"in":"1\nxyz XYZ","out":"yza YZA","nom":"alifbo aylanasi"},{"in":"0\nAbc 123","out":"Abc 123","nom":"k = 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nSalom, Dunyo!","out":"Vdorp, Gxqbr!","nom":"k = 3"},{"in":"13\nPython zo‘r","out":"Clguba mb‘e","nom":"ROT13"},{"in":"1\nxyz XYZ","out":"yza YZA","nom":"wrapping around the alphabet"},{"in":"0\nAbc 123","out":"Abc 123","nom":"k = 0"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 matn = input()
@@ -1144,7 +1144,7 @@ if not gap.endswith("."):
     gap = gap + "."
 print(gap)
   </script>
-  <script type="application/json" class="testlar">[{"in":"  salom dunyo  ","out":"Salom dunyo.","nom":"bo‘sh joylar bilan"},{"in":"Men talabaman.","out":"Men talabaman.","nom":"tayyor gap"},{"in":"python zo‘r","out":"Python zo‘r.","nom":"nuqtasiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"  salom dunyo  ","out":"Salom dunyo.","nom":"with spaces"},{"in":"Men talabaman.","out":"Men talabaman.","nom":"a ready sentence"},{"in":"python zo‘r","out":"Python zo‘r.","nom":"no period"}]</script>
   <script type="text/plain" class="yechim">
 gap = input()
 gap = gap.strip()
@@ -1171,7 +1171,7 @@ soz = input()
 shifr = input()
 # 26 ta kalitni sinab ko‘ring
     </script>
-    <script type="application/json" class="testlar">[{"in":"salom\nVdorp, Gxqbr!","out":"Kalit: 3\nSalom, Dunyo!","nom":"k = 3"},{"in":"PYTHON\nClguba mb‘e","out":"Kalit: 13\nPython zo‘r","nom":"ROT13, katta harfli so‘z"},{"in":"kod\nAbc def","out":"Kalit topilmadi","nom":"mos kalit yo‘q"},{"in":"andijon\nAndijon kuni","out":"Kalit: 0\nAndijon kuni","nom":"shifrlanmagan"}]</script>
+    <script type="application/json" class="testlar">[{"in":"salom\nVdorp, Gxqbr!","out":"Kalit: 3\nSalom, Dunyo!","nom":"k = 3"},{"in":"PYTHON\nClguba mb‘e","out":"Kalit: 13\nPython zo‘r","nom":"ROT13, a word in capitals"},{"in":"kod\nAbc def","out":"Kalit topilmadi","nom":"no matching key"},{"in":"andijon\nAndijon kuni","out":"Kalit: 0\nAndijon kuni","nom":"not encrypted"}]</script>
     <script type="text/plain" class="yechim">
 soz = input().lower()
 shifr = input()
@@ -1566,7 +1566,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

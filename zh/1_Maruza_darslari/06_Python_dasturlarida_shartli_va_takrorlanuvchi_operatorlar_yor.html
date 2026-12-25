@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法", "lead": "红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。", "duration": "2 个学时（80 分钟）", "goals": ["用if语句检查条件，并编写只在条件成立时才运行的代码", "借助if…else构建双分支（是/否）算法", "用if…elif…else按正确的顺序组织多条件分支", "运用嵌套（nested）条件以及复合条件（and、or、not）", "借助for和range()编写重复计算（求和、计数）的程序", "把分支算法的流程图与代码联系起来加以讲解"], "plan": ["用if语句检查简单条件", "通过if...else语句构建双分支算法", "借助if...elif...else语句组织多条件分支", "在解决重复性问题时使用for语句", "实际示例与算法的设计"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "py", "title": "借助条件语句和循环语句（if、if...else 和 if...elif...else）在 Python 程序中构造分支算法", "lead": "红灯亮——你停下，绿灯亮——你通行。Payme账户里钱不够，付款就不会成功。生活中的每个决定，都从“<b>如果……</b>”这个问题开始。本节课我们教程序做决定（<b>if</b>、<b>if…else</b>、<b>if…elif…else</b>），以及把一件事重复很多次（<b>for</b>）。学完之后，你的程序就会开始变得“聪明”。", "duration": "2课时（80分钟）", "goals": ["用if语句检查条件，并编写只在条件成立时才运行的代码", "借助if…else构建双分支（是/否）算法", "用if…elif…else按正确的顺序组织多条件分支", "运用嵌套（nested）条件以及复合条件（and、or、not）", "借助for和range()编写重复计算（求和、计数）的程序", "把分支算法的流程图与代码联系起来加以讲解"], "plan": ["用if语句检查简单条件", "通过if...else语句构建双分支算法", "借助if...elif...else语句组织多条件分支", "在解决重复性问题时使用for语句", "实际示例与算法的设计"], "file": "06_Python_dasturlarida_shartli_va_takrorlanuvchi_operatorlar_yor.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -646,12 +646,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"条件（condition）","d":"结果为<code>True</code>或<code>False</code>的表达式：<code>yosh >= 18</code>、<code>parol == \"1234\"</code>。"},
    {"t":"分支算法","d":"根据条件执行几条路径之一的算法。在流程图中用菱形（◇）表示。"},
    {"t":"if","d":"“如果”。条件为<code>True</code>时执行其下的代码块，否则跳过。"},
-   {"t":"else","d":"“否则”。当<code>if</code>的条件为<code>False</code>时执行的代码块。它自己没有条件。"},
+   {"t":"else","d":"“否则”。当 <code>if</code> 的条件为 <code>False</code> 时执行的代码块。它自身没有条件。"},
    {"t":"elif","d":"“else if”的缩写——“否则，如果……”。检查下一个条件。"},
-   {"t":"代码块（block）","d":"以相同缩进书写、一起执行的一组行。在冒号（:）之后开始。"},
+   {"t":"区块（block）","d":"以相同缩进书写、一起执行的一组行。在冒号（:）之后开始。"},
    {"t":"缩进 (indentation)","d":"行首的空格。在Python中，代码块正是由缩进决定的（通常是4个空格）。"},
    {"t":"循环（loop）","d":"把相同的操作重复多次的结构。在Python中：<code>for</code>和<code>while</code>。"},
-   {"t":"Iteratsiya","d":"循环的一次转动（一步）。<code>range(5)</code>——5次迭代。"},
+   {"t":"迭代","d":"循环的一次转动（一步）。<code>range(5)</code>——5次迭代。"},
    {"t":"range()","d":"生成数字序列：<code>range(start, stop, step)</code>。<b>stop不包含在内！</b><code>range(1, 4)</code> → 1, 2, 3。"}
   ]
   </script></div>
@@ -728,7 +728,7 @@ print("To‘lov:", summa + yetkazish, "so‘m")
   </script></div>
 
   <div class="w-tf" data-title="快速检查：主题6.1"><script type="application/json">
-  [{"s":"如果<code>if</code>的条件为<code>False</code>，程序就会停止。","a":false,"e":"程序不会停止——只是跳过if代码块，然后从下一行没有缩进的代码继续。"},
+  [{"s":"如果 <code>if</code> 的条件为 <code>False</code>，程序就会停止。","a":false,"e":"程序不会停止——只是跳过if代码块，然后从下一行没有缩进的代码继续。"},
    {"s":"<code>if x > 5</code>这一行末尾的冒号可以不写。","a":false,"e":"冒号是必需的。没有它会出现<code>SyntaxError: expected ':'</code>。"},
    {"s":"if代码块中的所有行必须具有相同的缩进。","a":true,"e":"代码块——缩进相同的若干行。通常是4个空格。"},
    {"s":"在一个程序中连续写的两个<code>if</code>，可能两个都被执行。","a":true,"e":"它们相互独立：每个都按自己的条件单独检查。"}]
@@ -854,7 +854,7 @@ else:
   (function(){
     var w=document.getElementById('m06-sv'); if(!w) return;
     var rows=w.querySelectorAll('pre span'), out=w.querySelector('.m06-out'), lamps=w.querySelectorAll('.m06-lamp i');
-    var shartlar=[[1,'qizil',2,'To‘xtang! ✋'],[3,'sariq',4,'Tayyorlaning… ⏳'],[5,'yashil',6,'Yuring! 🚶']];
+    var shartlar=[[1,'qizil',2,'请停下！✋'],[3,'sariq',4,'请准备…… ⏳'],[5,'yashil',6,'Yuring! 🚶']];
     function bos(r){
       for(var i=0;i<rows.length;i++){rows[i].className='skip';}
       rows[0].className='run'; w.querySelector('.m06-rang').textContent=r;
@@ -1018,7 +1018,7 @@ print(f"Sizga mos tarif: {tarif} — {narx} so‘m/oy")
       for(var i=0;i<r.v.length;i++){ var s=document.createElement('span'); s.textContent=r.v[i]; bx.appendChild(s); }
       if(!r.v.length){ log.textContent='range('+r.a+', '+r.b+', '+r.c+') ——为空！循环体一次也不会执行。'; return false; }
       return true; }
-    w.querySelector('.m06-show').addEventListener('click',function(){ clearInterval(tm); var r=vals(); if(chiz(r)){ var sp=bx.querySelectorAll('span'); for(var k=0;k<sp.length;k++) sp[k].className='was'; log.textContent='共 '+r.v.length+' 次迭代。最后一个值： '+r.v[r.v.length-1]+'. stop ('+r.b+') 本身不包含在内。'; } });
+    w.querySelector('.m06-show').addEventListener('click',function(){ clearInterval(tm); var r=vals(); if(chiz(r)){ var sp=bx.querySelectorAll('span'); for(var k=0;k<sp.length;k++) sp[k].className='was'; log.textContent='总计 '+r.v.length+' 次迭代。最后一个值： '+r.v[r.v.length-1]+'. stop ('+r.b+') 本身不包含在内。'; } });
     w.querySelector('.m06-play').addEventListener('click',function(){ clearInterval(tm); var r=vals(); if(!chiz(r)) return; var sp=bx.querySelectorAll('span'), k=0, yig=0;
       tm=setInterval(function(){ if(k>0) sp[k-1].className='was'; if(k>=sp.length){ clearInterval(tm); log.textContent='值已取完 → 退出循环。\n迭代次数： '+sp.length+'，i的和： '+yig; return; }
         sp[k].className='on'; yig+=r.v[k]; log.textContent=(k+1)+'-迭代：i = '+r.v[k]+'   (和 += i → '+yig+')'; k++; },700); });
@@ -1147,7 +1147,7 @@ if s > 50
 else:
     print("Kichik")
   </script>
-  <script type="application/json" class="testlar">[{"in":"10","out":"30\nKichik","nom":"n = 10"},{"in":"15","out":"56\nKatta","nom":"n = 15"},{"in":"14","out":"56\nKatta","nom":"n = 14 (n ham kiradi)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10","out":"30\nKichik","nom":"n = 10"},{"in":"15","out":"56\nKatta","nom":"n = 15"},{"in":"14","out":"56\nKatta","nom":"n = 14（包含 n）"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 s = 0
@@ -1255,7 +1255,7 @@ print("Yig‘indi:", s)
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第6讲结业测试"><script type="application/json">
-  [{"q":"分支算法在流程图中用哪种图形表示？","o":["Romb","矩形","Parallelogramm","椭圆"],"a":0,"e":"菱形——条件（判断）框：从它引出True和False两条路径。"},
+  [{"q":"分支算法在流程图中用哪种图形表示？","o":["菱形","矩形","平行四边形","椭圆"],"a":0,"e":"菱形——条件（判断）框：从它引出True和False两条路径。"},
    {"q":"对于<code>if x &gt; 3: print(\"A\")</code>，如果<code>x = 3</code>会怎样？","o":["什么也不会输出","A","错误","3"],"a":0,"e":"3 &gt; 3——False，代码块被跳过。"},
    {"q":"<code>ball = 85</code>：<code>if ball &gt;= 86: b=5</code> / <code>elif ball &gt;= 71: b=4</code> / <code>else: b=3</code>。b = ?","o":["4","5","3","错误"],"a":0,"e":"第一个条件为False，第二个为True → b = 4。"},
    {"q":"哪种写法在语法上是正确的？","o":["<code>if a == b:</code>","<code>if a = b:</code>","<code>if (a == b)</code>","<code>if a == b then:</code>"],"a":0,"e":"比较用<code>==</code>，末尾要有冒号。"},
@@ -1502,7 +1502,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1516,7 +1516,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1643,7 +1643,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

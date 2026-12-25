@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据", "lead": "手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。", "duration": "2 个学时（80 分钟）", "goals": ["创建 tuple、从中解包取值（unpacking），并解释其不可变的特性", "用 set 去除重复项，并进行并集、交集、差集运算", "创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取", "用 keys()、values()、items() 遍历字典", "用字典解决词频统计、电话簿、翻译器之类的问题", "根据任务，在 list、tuple、set 或 dict 中选出最合适的一种"], "plan": ["使用 Tuple、Set 和 Dictionary 数据结构", "数据的高效存储与处理"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "py", "title": "使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据", "lead": "手机里的联系人是“姓名 → 号码”的配对，Instagram 的关注者是不重复的名字集合，地图上的地址是一对不可更改的坐标。每一种任务都有属于自己的“容器”：<b>tuple</b>、<b>set</b> 和 <b>dictionary</b>。在本次实践课中，你将学习何时以及如何使用它们中的每一种。", "duration": "2课时（80分钟）", "goals": ["创建 tuple、从中解包取值（unpacking），并解释其不可变的特性", "用 set 去除重复项，并进行并集、交集、差集运算", "创建 dictionary，按键添加、修改、删除，并用 get() 安全地读取", "用 keys()、values()、items() 遍历字典", "用字典解决词频统计、电话簿、翻译器之类的问题", "根据任务，在 list、tuple、set 或 dict 中选出最合适的一种"], "plan": ["使用 Tuple、Set 和 Dictionary 数据结构", "数据的高效存储与处理"], "file": "13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -863,7 +863,7 @@ print(d)
   <script type="text/plain" class="kod">
 sozlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum nok olma","out":"Noyob so‘zlar: 3\nnok olma uzum","nom":"takrorlar bilan"},{"in":"bir","out":"Noyob so‘zlar: 1\nbir","nom":"bitta so‘z"},{"in":"Salom salom SALOM","out":"Noyob so‘zlar: 3\nSALOM Salom salom","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum nok olma","out":"Noyob so‘zlar: 3\nnok olma uzum","nom":"含重复项"},{"in":"bir","out":"Noyob so‘zlar: 1\nbir","nom":"其实是同一个单词"},{"in":"Salom salom SALOM","out":"Noyob so‘zlar: 3\nSALOM Salom salom","nom":"字母大小写"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = input().split()
 noyob = set(sozlar)
@@ -876,7 +876,7 @@ print(*sorted(noyob))
 n = int(input())
 kontakt = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nOnam +998901112233\nAziz +998935556677\nAziz +998930000001\n2\nAziz\nLola","out":"+998930000001\nTopilmadi","nom":"yangilangan raqam"},{"in":"1\nDad +998712223344\n3\nDad\ndad\nDad","out":"+998712223344\nTopilmadi\n+998712223344","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nOnam +998901112233\nAziz +998935556677\nAziz +998930000001\n2\nAziz\nLola","out":"+998930000001\nTopilmadi","nom":"更新后的号码"},{"in":"1\nDad +998712223344\n3\nDad\ndad\nDad","out":"+998712223344\nTopilmadi\n+998712223344","nom":"字母大小写"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 kontakt = {}
@@ -893,7 +893,7 @@ for _ in range(q):
 futbol = set(input().split())
 shaxmat = set(input().split())
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Jasur Malika Sardor\nMalika Lola Sardor","out":"Ikkalasida: Malika Sardor\nFaqat futbolda: Aziz Jasur\nJami talabalar: 5","nom":"oddiy holat"},{"in":"Aziz\nLola","out":"Ikkalasida: -\nFaqat futbolda: Aziz\nJami talabalar: 2","nom":"umumiy yo‘q"},{"in":"Aziz Lola\nLola Aziz","out":"Ikkalasida: Aziz Lola\nFaqat futbolda: -\nJami talabalar: 2","nom":"bir xil to‘garaklar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Jasur Malika Sardor\nMalika Lola Sardor","out":"Ikkalasida: Malika Sardor\nFaqat futbolda: Aziz Jasur\nJami talabalar: 5","nom":"普通情况"},{"in":"Aziz\nLola","out":"Ikkalasida: -\nFaqat futbolda: Aziz\nJami talabalar: 2","nom":"没有交集"},{"in":"Aziz Lola\nLola Aziz","out":"Ikkalasida: Aziz Lola\nFaqat futbolda: -\nJami talabalar: 2","nom":"相同的社团"}]</script>
   <script type="text/plain" class="yechim">
 futbol = set(input().split())
 shaxmat = set(input().split())
@@ -915,7 +915,7 @@ print("Jami talabalar:", len(futbol | shaxmat))
 n = int(input())
 nuqtalar = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n3 4\n-1 2\n5 0","out":"Eng yaqin: (-1, 2)","nom":"3 do‘kon"},{"in":"2\n1 0\n0 -1","out":"Eng yaqin: (1, 0)","nom":"teng masofa"},{"in":"1\n7 7","out":"Eng yaqin: (7, 7)","nom":"bitta do‘kon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n3 4\n-1 2\n5 0","out":"Eng yaqin: (-1, 2)","nom":"3 家商店"},{"in":"2\n1 0\n0 -1","out":"Eng yaqin: (1, 0)","nom":"距离相等"},{"in":"1\n7 7","out":"Eng yaqin: (7, 7)","nom":"一家商店"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 nuqtalar = []
@@ -1010,7 +1010,7 @@ print(guruhlar)
 sozlar = input().split()
 chastota = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"men kod yozaman men kod sevaman","out":"kod: 2\nmen: 2\nsevaman: 1\nyozaman: 1","nom":"6 so‘z"},{"in":"a a a","out":"a: 3","nom":"bir xil so‘z"},{"in":"Python python","out":"Python: 1\npython: 1","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"men kod yozaman men kod sevaman","out":"kod: 2\nmen: 2\nsevaman: 1\nyozaman: 1","nom":"6 个单词"},{"in":"a a a","out":"a: 3","nom":"相同的单词"},{"in":"Python python","out":"Python: 1\npython: 1","nom":"字母大小写"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = input().split()
 chastota = {}
@@ -1025,7 +1025,7 @@ for s in sorted(chastota):
 n = int(input())
 lugat = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nmen I\nkod code\nyozaman write\nmen kod yozaman tez","out":"I code write [tez]","nom":"bitta noma’lum so‘z"},{"in":"1\nsalom hello\nsalom salom dunyo","out":"hello hello [dunyo]","nom":"takroriy so‘z"},{"in":"0\nhech narsa","out":"[hech] [narsa]","nom":"bo‘sh lug‘at"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nmen I\nkod code\nyozaman write\nmen kod yozaman tez","out":"I code write [tez]","nom":"一个未知单词"},{"in":"1\nsalom hello\nsalom salom dunyo","out":"hello hello [dunyo]","nom":"重复的单词"},{"in":"0\nhech narsa","out":"[hech] [narsa]","nom":"空字典"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 lugat = {}
@@ -1045,7 +1045,7 @@ print(*natija)
   <script type="text/plain" class="kod">
 ovozlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Lola Aziz Jasur Lola Aziz","out":"G‘olib: Aziz (3 ovoz)","nom":"aniq g‘olib"},{"in":"Lola Aziz Lola Aziz","out":"G‘olib: Aziz (2 ovoz)","nom":"teng ovoz"},{"in":"Jasur","out":"G‘olib: Jasur (1 ovoz)","nom":"bitta ovoz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Lola Aziz Jasur Lola Aziz","out":"G‘olib: Aziz (3 ovoz)","nom":"明确的获胜者"},{"in":"Lola Aziz Lola Aziz","out":"G‘olib: Aziz (2 ovoz)","nom":"票数相同"},{"in":"Jasur","out":"G‘olib: Jasur (1 ovoz)","nom":"一张票"}]</script>
   <script type="text/plain" class="yechim">
 ovozlar = input().split()
 sanoq = {}
@@ -1065,7 +1065,7 @@ print(f"G‘olib: {golib} ({eng} ovoz)")
 n = int(input())
 guruhlar = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nLola KI-21\nJasur AT-22\nAziz KI-21\nBekzod AT-22","out":"AT-22: Bekzod Jasur\nKI-21: Aziz Lola","nom":"2 guruh"},{"in":"1\nDilnoza MT-23","out":"MT-23: Dilnoza","nom":"1 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nLola KI-21\nJasur AT-22\nAziz KI-21\nBekzod AT-22","out":"AT-22: Bekzod Jasur\nKI-21: Aziz Lola","nom":"2 个组"},{"in":"1\nDilnoza MT-23","out":"MT-23: Dilnoza","nom":"1 名学生"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 guruhlar = {}
@@ -1101,7 +1101,7 @@ for s in sozlar:
 print("Noyob:", len(noyob))
 print("Birinchi so‘z:", chastota(sozlar[0]))
   </script>
-  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum","out":"Noyob: 3\nBirinchi so‘z: 2","nom":"4 so‘z"},{"in":"a b c","out":"Noyob: 3\nBirinchi so‘z: 1","nom":"takrorsiz"},{"in":"x x x x","out":"Noyob: 1\nBirinchi so‘z: 4","nom":"bir xil so‘zlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum","out":"Noyob: 3\nBirinchi so‘z: 2","nom":"4 个单词"},{"in":"a b c","out":"Noyob: 3\nBirinchi so‘z: 1","nom":"不重复"},{"in":"x x x x","out":"Noyob: 1\nBirinchi so‘z: 4","nom":"相同的单词"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = input().split()
 noyob = set()
@@ -1132,7 +1132,7 @@ n = int(input())
 ombor = {}
 # buyruqlarni bajaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n+ non 10\n+ sut 5\n- non 3\n- choy 1\n- sut 7\n? non","out":"Mahsulot yo‘q: choy\nYetarli emas: sut\nnon: 7\nOmbor:\nnon: 7\nsut: 5","nom":"aralash buyruqlar"},{"in":"3\n+ olma 2\n- olma 2\n? olma","out":"olma: 0\nOmbor:\nbo‘sh","nom":"0 ga tushdi — o‘chirildi"},{"in":"3\n+ choy 4\n+ choy 6\n+ asal 1","out":"Ombor:\nasal: 1\nchoy: 10","nom":"kirimlar qo‘shiladi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n+ non 10\n+ sut 5\n- non 3\n- choy 1\n- sut 7\n? non","out":"Mahsulot yo‘q: choy\nYetarli emas: sut\nnon: 7\nOmbor:\nnon: 7\nsut: 5","nom":"混合命令"},{"in":"3\n+ olma 2\n- olma 2\n? olma","out":"olma: 0\nOmbor:\nbo‘sh","nom":"降为 0——已删除"},{"in":"3\n+ choy 4\n+ choy 6\n+ asal 1","out":"Ombor:\nasal: 1\nchoy: 10","nom":"入库数量累加"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ombor = {}
@@ -1170,7 +1170,7 @@ else:
    {"q":"<code>{1, 2, 3} &amp; {2, 3, 4}</code> = ?","o":["{2, 3}","{1, 2, 3, 4}","{1, 4}","{1}"],"a":0,"e":"交集——同时在两个集合中的元素。"},
    {"q":"<code>d = {\"a\": 1}</code>；<code>d.get(\"b\", 5)</code> = ?","o":["5","None","KeyError","1"],"a":0,"e":"键不存在——返回默认值。"},
    {"q":"下面哪一个可以作为字典的键？","o":["(1, 2)","[1, 2]","{1, 2}","{\"a\": 1}"],"a":0,"e":"键必须是不可变的（可哈希的）：tuple 可以，list/set/dict 不行。"},
-   {"q":"<code>x, y = (10, 20)</code> 这个操作叫什么？","o":["Unpacking（解包）","Kesim","Konkatenatsiya","Transponirlash"],"a":0,"e":"tuple 的元素被分配给对应的变量。"}]
+   {"q":"<code>x, y = (10, 20)</code> 这个操作叫什么？","o":["Unpacking（解包）","切片","拼接","转置"],"a":0,"e":"tuple 的元素被分配给对应的变量。"}]
   </script></div>
 </section>
 
@@ -1392,7 +1392,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1406,7 +1406,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1533,7 +1533,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

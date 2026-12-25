@@ -863,7 +863,7 @@ print(d)
   <script type="text/plain" class="kod">
 sozlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum nok olma","out":"Noyob so‘zlar: 3\nnok olma uzum","nom":"takrorlar bilan"},{"in":"bir","out":"Noyob so‘zlar: 1\nbir","nom":"bitta so‘z"},{"in":"Salom salom SALOM","out":"Noyob so‘zlar: 3\nSALOM Salom salom","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum nok olma","out":"Noyob so‘zlar: 3\nnok olma uzum","nom":"with duplicates"},{"in":"bir","out":"Noyob so‘zlar: 1\nbir","nom":"one and the same word"},{"in":"Salom salom SALOM","out":"Noyob so‘zlar: 3\nSALOM Salom salom","nom":"uppercase and lowercase"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = input().split()
 noyob = set(sozlar)
@@ -876,7 +876,7 @@ print(*sorted(noyob))
 n = int(input())
 kontakt = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nOnam +998901112233\nAziz +998935556677\nAziz +998930000001\n2\nAziz\nLola","out":"+998930000001\nTopilmadi","nom":"yangilangan raqam"},{"in":"1\nDad +998712223344\n3\nDad\ndad\nDad","out":"+998712223344\nTopilmadi\n+998712223344","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nOnam +998901112233\nAziz +998935556677\nAziz +998930000001\n2\nAziz\nLola","out":"+998930000001\nTopilmadi","nom":"updated number"},{"in":"1\nDad +998712223344\n3\nDad\ndad\nDad","out":"+998712223344\nTopilmadi\n+998712223344","nom":"uppercase and lowercase"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 kontakt = {}
@@ -893,7 +893,7 @@ for _ in range(q):
 futbol = set(input().split())
 shaxmat = set(input().split())
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Jasur Malika Sardor\nMalika Lola Sardor","out":"Ikkalasida: Malika Sardor\nFaqat futbolda: Aziz Jasur\nJami talabalar: 5","nom":"oddiy holat"},{"in":"Aziz\nLola","out":"Ikkalasida: -\nFaqat futbolda: Aziz\nJami talabalar: 2","nom":"umumiy yo‘q"},{"in":"Aziz Lola\nLola Aziz","out":"Ikkalasida: Aziz Lola\nFaqat futbolda: -\nJami talabalar: 2","nom":"bir xil to‘garaklar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Jasur Malika Sardor\nMalika Lola Sardor","out":"Ikkalasida: Malika Sardor\nFaqat futbolda: Aziz Jasur\nJami talabalar: 5","nom":"normal case"},{"in":"Aziz\nLola","out":"Ikkalasida: -\nFaqat futbolda: Aziz\nJami talabalar: 2","nom":"nothing in common"},{"in":"Aziz Lola\nLola Aziz","out":"Ikkalasida: Aziz Lola\nFaqat futbolda: -\nJami talabalar: 2","nom":"identical clubs"}]</script>
   <script type="text/plain" class="yechim">
 futbol = set(input().split())
 shaxmat = set(input().split())
@@ -915,7 +915,7 @@ print("Jami talabalar:", len(futbol | shaxmat))
 n = int(input())
 nuqtalar = []
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n3 4\n-1 2\n5 0","out":"Eng yaqin: (-1, 2)","nom":"3 do‘kon"},{"in":"2\n1 0\n0 -1","out":"Eng yaqin: (1, 0)","nom":"teng masofa"},{"in":"1\n7 7","out":"Eng yaqin: (7, 7)","nom":"bitta do‘kon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n3 4\n-1 2\n5 0","out":"Eng yaqin: (-1, 2)","nom":"3 shops"},{"in":"2\n1 0\n0 -1","out":"Eng yaqin: (1, 0)","nom":"equal distance"},{"in":"1\n7 7","out":"Eng yaqin: (7, 7)","nom":"one shop"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 nuqtalar = []
@@ -1010,7 +1010,7 @@ print(guruhlar)
 sozlar = input().split()
 chastota = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"men kod yozaman men kod sevaman","out":"kod: 2\nmen: 2\nsevaman: 1\nyozaman: 1","nom":"6 so‘z"},{"in":"a a a","out":"a: 3","nom":"bir xil so‘z"},{"in":"Python python","out":"Python: 1\npython: 1","nom":"katta-kichik harf"}]</script>
+  <script type="application/json" class="testlar">[{"in":"men kod yozaman men kod sevaman","out":"kod: 2\nmen: 2\nsevaman: 1\nyozaman: 1","nom":"6 words"},{"in":"a a a","out":"a: 3","nom":"the same word"},{"in":"Python python","out":"Python: 1\npython: 1","nom":"uppercase and lowercase"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = input().split()
 chastota = {}
@@ -1025,7 +1025,7 @@ for s in sorted(chastota):
 n = int(input())
 lugat = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nmen I\nkod code\nyozaman write\nmen kod yozaman tez","out":"I code write [tez]","nom":"bitta noma’lum so‘z"},{"in":"1\nsalom hello\nsalom salom dunyo","out":"hello hello [dunyo]","nom":"takroriy so‘z"},{"in":"0\nhech narsa","out":"[hech] [narsa]","nom":"bo‘sh lug‘at"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nmen I\nkod code\nyozaman write\nmen kod yozaman tez","out":"I code write [tez]","nom":"one unknown word"},{"in":"1\nsalom hello\nsalom salom dunyo","out":"hello hello [dunyo]","nom":"duplicate word"},{"in":"0\nhech narsa","out":"[hech] [narsa]","nom":"empty dictionary"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 lugat = {}
@@ -1045,7 +1045,7 @@ print(*natija)
   <script type="text/plain" class="kod">
 ovozlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Lola Aziz Jasur Lola Aziz","out":"G‘olib: Aziz (3 ovoz)","nom":"aniq g‘olib"},{"in":"Lola Aziz Lola Aziz","out":"G‘olib: Aziz (2 ovoz)","nom":"teng ovoz"},{"in":"Jasur","out":"G‘olib: Jasur (1 ovoz)","nom":"bitta ovoz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Lola Aziz Jasur Lola Aziz","out":"G‘olib: Aziz (3 ovoz)","nom":"clear winner"},{"in":"Lola Aziz Lola Aziz","out":"G‘olib: Aziz (2 ovoz)","nom":"tied vote"},{"in":"Jasur","out":"G‘olib: Jasur (1 ovoz)","nom":"one vote"}]</script>
   <script type="text/plain" class="yechim">
 ovozlar = input().split()
 sanoq = {}
@@ -1065,7 +1065,7 @@ print(f"G‘olib: {golib} ({eng} ovoz)")
 n = int(input())
 guruhlar = {}
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nLola KI-21\nJasur AT-22\nAziz KI-21\nBekzod AT-22","out":"AT-22: Bekzod Jasur\nKI-21: Aziz Lola","nom":"2 guruh"},{"in":"1\nDilnoza MT-23","out":"MT-23: Dilnoza","nom":"1 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nLola KI-21\nJasur AT-22\nAziz KI-21\nBekzod AT-22","out":"AT-22: Bekzod Jasur\nKI-21: Aziz Lola","nom":"2 groups"},{"in":"1\nDilnoza MT-23","out":"MT-23: Dilnoza","nom":"1 student"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 guruhlar = {}
@@ -1101,7 +1101,7 @@ for s in sozlar:
 print("Noyob:", len(noyob))
 print("Birinchi so‘z:", chastota(sozlar[0]))
   </script>
-  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum","out":"Noyob: 3\nBirinchi so‘z: 2","nom":"4 so‘z"},{"in":"a b c","out":"Noyob: 3\nBirinchi so‘z: 1","nom":"takrorsiz"},{"in":"x x x x","out":"Noyob: 1\nBirinchi so‘z: 4","nom":"bir xil so‘zlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"olma nok olma uzum","out":"Noyob: 3\nBirinchi so‘z: 2","nom":"4 words"},{"in":"a b c","out":"Noyob: 3\nBirinchi so‘z: 1","nom":"no duplicates"},{"in":"x x x x","out":"Noyob: 1\nBirinchi so‘z: 4","nom":"identical words"}]</script>
   <script type="text/plain" class="yechim">
 sozlar = input().split()
 noyob = set()
@@ -1132,7 +1132,7 @@ n = int(input())
 ombor = {}
 # buyruqlarni bajaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n+ non 10\n+ sut 5\n- non 3\n- choy 1\n- sut 7\n? non","out":"Mahsulot yo‘q: choy\nYetarli emas: sut\nnon: 7\nOmbor:\nnon: 7\nsut: 5","nom":"aralash buyruqlar"},{"in":"3\n+ olma 2\n- olma 2\n? olma","out":"olma: 0\nOmbor:\nbo‘sh","nom":"0 ga tushdi — o‘chirildi"},{"in":"3\n+ choy 4\n+ choy 6\n+ asal 1","out":"Ombor:\nasal: 1\nchoy: 10","nom":"kirimlar qo‘shiladi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n+ non 10\n+ sut 5\n- non 3\n- choy 1\n- sut 7\n? non","out":"Mahsulot yo‘q: choy\nYetarli emas: sut\nnon: 7\nOmbor:\nnon: 7\nsut: 5","nom":"mixed commands"},{"in":"3\n+ olma 2\n- olma 2\n? olma","out":"olma: 0\nOmbor:\nbo‘sh","nom":"dropped to 0 — removed"},{"in":"3\n+ choy 4\n+ choy 6\n+ asal 1","out":"Ombor:\nasal: 1\nchoy: 10","nom":"receipts are added up"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ombor = {}
@@ -1170,7 +1170,7 @@ else:
    {"q":"<code>{1, 2, 3} &amp; {2, 3, 4}</code> = ?","o":["{2, 3}","{1, 2, 3, 4}","{1, 4}","{1}"],"a":0,"e":"Intersection — the elements that are in both sets."},
    {"q":"<code>d = {\"a\": 1}</code>; <code>d.get(\"b\", 5)</code> = ?","o":["5","None","KeyError","1"],"a":0,"e":"The key does not exist — the default value is returned."},
    {"q":"Which of these can be a dictionary key?","o":["(1, 2)","[1, 2]","{1, 2}","{\"a\": 1}"],"a":0,"e":"A key must be immutable (hashable): a tuple is fine, a list/set/dict is not."},
-   {"q":"What is the name of the operation <code>x, y = (10, 20)</code>?","o":["Unpacking","Kesim","Konkatenatsiya","Transponirlash"],"a":0,"e":"The elements of the tuple are distributed to the matching variables."}]
+   {"q":"What is the name of the operation <code>x, y = (10, 20)</code>?","o":["Unpacking","Slice","Concatenation","Transposition"],"a":0,"e":"The elements of the tuple are distributed to the matching variables."}]
   </script></div>
 </section>
 
@@ -1533,7 +1533,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

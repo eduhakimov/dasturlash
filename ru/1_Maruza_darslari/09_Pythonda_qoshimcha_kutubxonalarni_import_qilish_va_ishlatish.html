@@ -910,7 +910,7 @@ print(talaba_utils.baho(77), talaba_utils.baho(93))
   <div class="w-quiz" data-title="Быстрая проверка: тема 9.2"><script type="application/json">
   [{"q":"Какой вызов правильный после <code>from random import randint</code>?","o":["<code>randint(1, 6)</code>","<code>random.randint(1, 6)</code>","<code>random(1, 6)</code>","<code>import randint</code>"],"a":0,"e":"В программу добавлено только имя <code>randint</code>."},
    {"q":"Что такое <code>np</code> в <code>import numpy as np</code>?","o":["Псевдоним модуля (alias)","Новый модуль","Функция","Имя пакета"],"a":0,"e":"np — короткое имя модуля numpy."},
-   {"q":"Почему <code>from modul import *</code> не рекомендуется?","o":["Непонятно, откуда взялись имена, и можно перезаписать существующие","Он не работает","Он медленный","Он есть только в Python 2"],"a":0,"e":"Например, встроенная pow() подменяется на math.pow()."},
+   {"q":"Почему не рекомендуется <code>from modul import *</code>?","o":["Непонятно, откуда взялись имена, и можно перезаписать существующие","Он не работает","Он медленный","Он есть только в Python 2"],"a":0,"e":"Например, встроенная pow() подменяется на math.pow()."},
    {"q":"Что нужно написать, чтобы использовать функцию <code>qosh()</code> из файла <code>calc.py</code> в другом файле?","o":["<code>from calc import qosh</code>","<code>import calc.py</code>","<code>include calc</code>","<code>from qosh import calc</code>"],"a":0,"e":"Имя модуля — имя файла без расширения .py."}]
   </script></div>
 </section>
@@ -1030,7 +1030,7 @@ c = math.sqrt(a ** 2 + b ** 2)
 print("Gipotenuza:", round(c, 2))
 print("√a =", round(sqroot(a), 2))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Gipotenuza: 5.0\n√a = 1.73","nom":"3 va 4"},{"in":"5\n12","out":"Gipotenuza: 13.0\n√a = 2.24","nom":"5 va 12"},{"in":"1\n1","out":"Gipotenuza: 1.41\n√a = 1.0","nom":"1 va 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4","out":"Gipotenuza: 5.0\n√a = 1.73","nom":"3 и 4"},{"in":"5\n12","out":"Gipotenuza: 13.0\n√a = 2.24","nom":"5 va 12"},{"in":"1\n1","out":"Gipotenuza: 1.41\n√a = 1.0","nom":"1 и 1"}]</script>
   <script type="text/plain" class="yechim">
 import math
 from math import sqrt
@@ -1065,7 +1065,7 @@ print("√a =", round(sqrt(a), 2))
    {"s":"После <code>import math as m</code> работает <code>math.sqrt(4)</code>.","a":false,"e":"Существует только имя <code>m</code>: <code>m.sqrt(4)</code>."},
    {"s":"Если назвать свой файл <code>random.py</code>, он «скроет» стандартный модуль random.","a":true,"e":"Python сначала ищет в текущей папке."},
    {"s":"Виртуальное окружение даёт каждому проекту собственный набор библиотек.","a":true,"e":"Поэтому версии не конфликтуют."},
-   {"s":"После <code>pip install Pillow</code> пишется <code>import Pillow</code>.","a":false,"e":"Имя для импорта — <code>PIL</code>."}]
+   {"s":"После <code>pip install Pillow</code> пишут <code>import Pillow</code>.","a":false,"e":"Имя для импорта — <code>PIL</code>."}]
   </script></div>
 </section>
 
@@ -1502,7 +1502,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

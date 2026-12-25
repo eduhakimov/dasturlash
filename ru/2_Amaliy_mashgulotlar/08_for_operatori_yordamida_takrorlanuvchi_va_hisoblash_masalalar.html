@@ -643,7 +643,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Тело цикла (loop body)","d":"Строки, записанные с отступом после строки <code>for</code>, которые выполняются на каждой итерации."},
-   {"t":"Переменная цикла","d":"<code>i</code> в <code>for i in …</code>. На каждой итерации получает очередное значение последовательности."},
+   {"t":"Переменная цикла","d":"Переменная <code>i</code> в <code>for i in …</code>. На каждой итерации получает очередное значение последовательности."},
    {"t":"Аккумулятор","d":"Переменная, в которой накапливается результат. Задаётся до цикла: сумма — 0, произведение — 1."},
    {"t":"Счётчик (counter)","d":"Аккумулятор, подсчитывающий число элементов, соответствующих условию: <code>soni += 1</code>."},
    {"t":"Флаг (flag)","d":"Переменная типа bool, запоминающая, произошло ли какое-то событие: <code>topildi = False</code>."},
@@ -672,7 +672,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="callout tip"><span class="ct">Почему для максимума не 0?</span><p>Если все значения отрицательные (например, зимние температуры: −5, −12, −3), максимум, начатый с <code>eng = 0</code>, останется <b>0</b> — а такой температуры вообще не было! Безопасный способ: прочитать первое значение, присвоить его <code>eng</code>, а остальные проверять в цикле.</p></div>
   <div class="w-tf" data-title="Разминка"><script type="application/json">
   [{"s":"<code>for i in range(10, 0, -1)</code> считает от 10 до 1 (1 включительно).","a":true,"e":"stop = 0 не включается, значит последнее значение — 1."},
-   {"s":"После завершения цикла переменная цикла сохраняет своё последнее значение.","a":true,"e":"После <code>for i in range(5): pass</code> значение <code>i</code> = 4."},
+   {"s":"После завершения цикла переменная цикла сохраняет своё последнее значение.","a":true,"e":"После <code>for i in range(5): pass</code> переменная <code>i</code> = 4."},
    {"s":"<code>range(1, 10, 0)</code> — бесконечный цикл, всегда возвращающий 1.","a":false,"e":"Шаг не может быть равен 0: <code>ValueError: range() arg 3 must not be zero</code>."},
    {"s":"В <code>for h in \"2026\":</code> тип <code>h</code> — <code>int</code>.","a":false,"e":"Элементы строки — строки из одного символа: \"2\", \"0\", … Если нужно число, используйте <code>int(h)</code>."}]
   </script></div>
@@ -798,7 +798,7 @@ for yil in range(1, yillar + 1):
   [{"t":"Изменение переменной цикла","task":"<pre class=\"code\">for i in range(3):\n    print(i)\n    i = 10</pre>","predict":{"q":"Что будет выведено?","o":["0, 1, 2 (на отдельных строках)","0 и 10","0 (затем цикл заканчивается)","Бесконечный цикл"],"a":0},"result":"<code>0</code><br><code>1</code><br><code>2</code>","why":"for на каждой итерации заново записывает в <code>i</code> очередное значение из range. Изменение <code>i</code> внутри цикла не влияет на число итераций.","more":"Этим for отличается от while (увидите на следующем занятии)."},
    {"t":"Аккумулятор внутри цикла","task":"<pre class=\"code\">for i in range(1, 4):\n    s = 0\n    s += i\nprint(s)</pre>","predict":{"q":"Результат?","o":["6","3","0","1"],"a":1},"result":"<code>3</code>","why":"На каждой итерации <code>s</code> снова становится 0; на последней итерации 0 + 3 = 3.","more":"Аккумулятор создаётся до цикла."},
    {"t":"Пустой range","task":"<pre class=\"code\">s = 100\nfor i in range(5, 2):\n    s += i\nprint(s)</pre>","predict":{"q":"Результат?","o":["100","107","112","Ошибка"],"a":0},"result":"<code>100</code>","why":"<code>range(5, 2)</code> пуст (шаг положительный, start &gt; stop), тело цикла не выполняется ни разу.","more":"Для обратного отсчёта: <code>range(5, 2, -1)</code> → 5, 4, 3."},
-   {"t":"end parametri","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"Результат?","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"В конце каждого print вместо перевода строки ставится «-», и последний «!» тоже попадает в эту же строку.","more":"Чтобы вывести без последнего дефиса, нужно использовать sep или условие."}]
+   {"t":"параметр end","task":"<pre class=\"code\">for i in range(1, 4):\n    print(i, end=\"-\")\nprint(\"!\")</pre>","predict":{"q":"Результат?","o":["1-2-3-!","1-2-3!","1 2 3 !","1-\\n2-\\n3-\\n!"],"a":0},"result":"<code>1-2-3-!</code>","why":"В конце каждого print вместо перевода строки ставится «-», и последний «!» тоже попадает в эту же строку.","more":"Чтобы вывести без последнего дефиса, нужно использовать sep или условие."}]
   </script></div>
 </section>
 
@@ -822,7 +822,7 @@ print("Start!")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4","out":"4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40"},{"in":"9","bor":["9 x 1 = 9","9 x 7 = 63","9 x 10 = 90"],"nom":"9 uchun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4","out":"4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40"},{"in":"9","bor":["9 x 1 = 9","9 x 7 = 63","9 x 10 = 90"],"nom":"для 9"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 for i in range(1, 11):
@@ -834,7 +834,7 @@ for i in range(1, 11):
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\n6","out":"12\n15"},{"in":"4\n4","out":"4\n1","nom":"bitta juft son"},{"in":"3\n9","out":"18\n945"},{"in":"-3\n3","out":"0\n9","nom":"manfiylar bilan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\n6","out":"12\n15"},{"in":"4\n4","out":"4\n1","nom":"одно чётное число"},{"in":"3\n9","out":"18\n945"},{"in":"-3\n3","out":"0\n9","nom":"с отрицательными"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -853,7 +853,7 @@ print(p)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n-5\n-12\n-3\n-8","out":"O‘rtacha: -7.00\nEng issiq: -3\nEng sovuq: -12","nom":"hammasi manfiy"},{"in":"3\n20\n25\n18","out":"O‘rtacha: 21.00\nEng issiq: 25\nEng sovuq: 18"},{"in":"1\n7","out":"O‘rtacha: 7.00\nEng issiq: 7\nEng sovuq: 7","nom":"bitta kun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n-5\n-12\n-3\n-8","out":"O‘rtacha: -7.00\nEng issiq: -3\nEng sovuq: -12","nom":"все отрицательные"},{"in":"3\n20\n25\n18","out":"O‘rtacha: 21.00\nEng issiq: 25\nEng sovuq: 18"},{"in":"1\n7","out":"O‘rtacha: 7.00\nEng issiq: 7\nEng sovuq: 7","nom":"один день"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 birinchi = int(input())
@@ -985,7 +985,7 @@ s = input()
 # 1) formatni tekshiring
 # 2) Luhn yig‘indisini for bilan hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"4561261212345467","out":"Karta raqami to‘g‘ri"},{"in":"4561261212345464","out":"Karta raqami noto‘g‘ri","nom":"oxirgi raqam xato"},{"in":"8600123412341239","out":"Karta raqami to‘g‘ri"},{"in":"8600123412341293","out":"Karta raqami noto‘g‘ri","nom":"ikki raqam o‘rni almashgan"},{"in":"4561 2612 1234 5467","out":"Format xato","nom":"bo‘sh joylar bilan"},{"in":"12345","out":"Format xato","nom":"qisqa"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4561261212345467","out":"Karta raqami to‘g‘ri"},{"in":"4561261212345464","out":"Karta raqami noto‘g‘ri","nom":"неверна последняя цифра"},{"in":"8600123412341239","out":"Karta raqami to‘g‘ri"},{"in":"8600123412341293","out":"Karta raqami noto‘g‘ri","nom":"две цифры поменяны местами"},{"in":"4561 2612 1234 5467","out":"Format xato","nom":"с пробелами"},{"in":"12345","out":"Format xato","nom":"короткий"}]</script>
     <script type="text/plain" class="yechim">
 s = input()
 if len(s) != 16 or not s.isdigit():
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/07_Pythonda_massivlar_list_array_bilan_ishlash.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "在 Python 中使用数组（list、array）", "lead": "Spotify 的歌单、Telegram 的聊天列表、小组里 30 名学生的成绩，这些都是<b>列表</b>。如果为每个值单独开一个变量，程序会拖到几百行。本节课你将认识能在一个名称下保存任意多个值的<b>数组</b>：Python 的 <code>list</code> 类型、<code>array</code> 模块，以及科学计算的明星 <b>NumPy</b>。", "duration": "2 个学时（80 分钟）", "goals": ["解释数组的概念和Python中list类型的特性（有序、可变）", "创建list，用正负索引访问元素，并进行切片（slicing）", "用append、insert、remove、pop、sort、len、in等操作修改列表", "用for循环处理列表元素，求出总和、最大值和最小值", "用array模块创建同一类型数字的数组，并说出它与list的区别", "创建NumPy数组，并运用向量运算、shape和二维数组的基础知识"], "plan": ["数组的概念与Python中的list数据类型", "创建list、访问元素以及对list进行操作", "借助array库和NumPy使用数组"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "py", "title": "在 Python 中使用数组（list、array）", "lead": "Spotify 的歌单、Telegram 的聊天列表、小组里 30 名学生的成绩，这些都是<b>列表</b>。如果为每个值单独开一个变量，程序会拖到几百行。本节课你将认识能在一个名称下保存任意多个值的<b>数组</b>：Python 的 <code>list</code> 类型、<code>array</code> 模块，以及科学计算的明星 <b>NumPy</b>。", "duration": "2课时（80分钟）", "goals": ["解释数组的概念和Python中list类型的特性（有序、可变）", "创建list，用正负索引访问元素，并进行切片（slicing）", "用append、insert、remove、pop、sort、len、in等操作修改列表", "用for循环处理列表元素，求出总和、最大值和最小值", "用array模块创建同一类型数字的数组，并说出它与list的区别", "创建NumPy数组，并运用向量运算、shape和二维数组的基础知识"], "plan": ["数组的概念与Python中的list数据类型", "创建list、访问元素以及对list进行操作", "借助array库和NumPy使用数组"], "file": "07_Pythonda_massivlar_list_array_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -646,12 +646,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"数组（array）","d":"在一个名字下按顺序保存的一组值。每个值都有自己的序号。"},
    {"t":"列表（list）","d":"Python的主要数组类型：<code>[12, 7, 30]</code>。有序、可变，可以保存不同类型的值。"},
    {"t":"元素","d":"列表中的一个值。<code>[\"olma\", \"nok\"]</code>中有2个元素。"},
-   {"t":"索引（index）","d":"元素的序号。在Python中从<b>0开始</b>：第一个元素——<code>a[0]</code>。"},
+   {"t":"索引（index）","d":"元素的序号。在 Python 中<b>从 0</b> 开始：第一个元素是 <code>a[0]</code>。"},
    {"t":"负索引","d":"从末尾开始数：<code>a[-1]</code>——最后一个，<code>a[-2]</code>——倒数第二个元素。"},
    {"t":"切片（slice）","d":"列表的一部分：<code>a[1:4]</code>——索引1、2、3处的元素（不包含4）。"},
    {"t":"方法（method）","d":"“附属于”对象的函数，用点来调用：<code>a.append(5)</code>、<code>a.sort()</code>。"},
    {"t":"可变（mutable）","d":"创建之后内容仍可修改的类型。list——可变，str——不可变。"},
-   {"t":"array moduli","d":"标准库中的模块：只紧凑地存储<b>同一类型</b>的数字的数组。"},
+   {"t":"array 模块","d":"标准库中的模块：只紧凑地存储<b>同一类型</b>的数字的数组。"},
    {"t":"NumPy（ndarray）","d":"用于科学计算的库。对其数组的运算会一次作用于整个数组：<code>a * 2</code>。"}
   ]
   </script></div>
@@ -997,7 +997,7 @@ print(a, b, c)
 
   <div class="w-quiz" data-title="检验这些方法"><script type="application/json">
   [{"q":"<code>a = [5, 8]</code>；<code>a.insert(1, 3)</code>。现在a = ?","o":["[5, 3, 8]","[3, 5, 8]","[5, 8, 3]","[5, 1, 3, 8]"],"a":0,"e":"insert(1, 3)——把3放到索引1处，其余元素向右移动。"},
-   {"q":"<code>a = [4, 7, 4, 9]</code>；<code>a.remove(4)</code>。现在a = ?","o":["[7, 4, 9]","[7, 9]","[4, 7, 9]","[4, 7, 4]"],"a":0,"e":"remove只会删除<b>第一个</b>出现的值。"},
+   {"q":"<code>a = [4, 7, 4, 9]</code>；<code>a.remove(4)</code>。现在a = ?","o":["[7, 4, 9]","[7, 9]","[4, 7, 9]","[4, 7, 4]"],"a":0,"e":"remove 只删除该值<b>第一次</b>出现的那一个。"},
    {"q":"<code>a = [10, 20, 30]</code>；<code>x = a.pop(0)</code>。x和a分别等于什么？","o":["x = 10, a = [20, 30]","x = 30, a = [10, 20]","x = 0, a = [10, 20, 30]","x = [10], a = [20, 30]"],"a":0,"e":"pop(i)删除索引i处的元素，并把它返回。"},
    {"q":"<code>a = [3, 1, 2]</code>；<code>b = sorted(a)</code>。a等于什么？","o":["[3, 1, 2]","[1, 2, 3]","None","[]"],"a":0,"e":"sorted()返回新列表，原列表不变。"}]
   </script></div>
@@ -1125,7 +1125,7 @@ print(jurnal.reshape(2, 6))
 
   <div class="w-trials" data-title="预测一下：是list还是NumPy？"><script type="application/json">
   [{"t":"list相加","task":"<p>输入：<code>print([1, 2] + [10, 20])</code></p>","predict":{"q":"会输出什么？","o":["[11, 22]","[1, 2, 10, 20]","错误","[1, 2, [10, 20]]"],"a":1},"result":"<code>[1, 2, 10, 20]</code>","why":"对list来说，<code>+</code>是连接（拼接）。"},
-   {"t":"NumPy相加","task":"<p>输入：<code>import numpy as np</code>，然后<code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"会输出什么？","o":["[11 22]","[1 2 10 20]","错误","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"NumPy数组按元素逐个相加；输出时没有逗号。"},
+   {"t":"NumPy相加","task":"<p>请输入：<code>import numpy as np</code>，然后输入 <code>print(np.array([1, 2]) + np.array([10, 20]))</code></p>","predict":{"q":"会输出什么？","o":["[11 22]","[1 2 10 20]","错误","[11, 22]"],"a":0},"result":"<code>[11 22]</code>","why":"NumPy数组按元素逐个相加；输出时没有逗号。"},
    {"t":"shape","task":"<p>输入：<code>print(np.array([[1, 2, 3], [4, 5, 6]]).shape)</code></p>","predict":{"q":"结果是？","o":["(3, 2)","(2, 3)","6","(2,)"],"a":1},"result":"<code>(2, 3)</code>","why":"2行，每行3列：(行数, 列数)。"}]
   </script></div>
   <div class="w-py" id="py-8" data-title="实验" data-desc="在这里完成上面的测试。" data-rows="6">
@@ -1154,7 +1154,7 @@ ballar.append(input())
 ballar = ballar.sort()
 print("Eng yuqori:", ballar[len(ballar)])
   </script>
-  <script type="application/json" class="testlar">[{"in":"85 92 78\n99","out":"Eng yuqori: 99","nom":"85 92 78 + 99"},{"in":"100 95 60\n70","out":"Eng yuqori: 100","nom":"100 bor (satr saralash tuzog‘i)"},{"in":"5\n3","out":"Eng yuqori: 5","nom":"bitta ball + 3"}]</script>
+  <script type="application/json" class="testlar">[{"in":"85 92 78\n99","out":"Eng yuqori: 99","nom":"85 92 78 + 99"},{"in":"100 95 60\n70","out":"Eng yuqori: 100","nom":"含 100（字符串排序陷阱）"},{"in":"5\n3","out":"Eng yuqori: 5","nom":"一个分数 + 3"}]</script>
   <script type="text/plain" class="yechim">
 ballar = list(map(int, input().split()))
 ballar.append(int(input()))
@@ -1185,7 +1185,7 @@ print("Eng yuqori:", ballar[-1])
   [{"s":"<code>a.pop()</code>删除最后一个元素并将其返回。","a":true,"e":"例如，<code>x = [1, 2, 3].pop()</code> → x = 3。"},
    {"s":"<code>a.remove(x)</code>会删除列表中所有的x。","a":false,"e":"只删除第一个出现的。"},
    {"s":"不能向数组<code>array('i', [1, 2])</code>中添加<code>2.5</code>。","a":true,"e":"'i'——整数数组；小数会引发TypeError。"},
-   {"s":"<code>np.array([1, 2, 3]) * 2</code>的结果是<code>[1 2 3 1 2 3]</code>。","a":false,"e":"在NumPy中，每个元素都会乘以2：<code>[2 4 6]</code>。"},
+   {"s":"<code>np.array([1, 2, 3]) * 2</code> 的结果是 <code>[1 2 3 1 2 3]</code>。","a":false,"e":"在NumPy中，每个元素都会乘以2：<code>[2 4 6]</code>。"},
    {"s":"<code>a[1:1]</code>返回空列表。","a":true,"e":"如果start = stop，切片中什么也不包含。"}]
   </script></div>
 </section>
@@ -1198,7 +1198,7 @@ print("Eng yuqori:", ballar[-1])
 qadamlar = list(map(int, input().split()))
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"8000 12000 6500 9000 15000 4000 11000","out":"Jami: 65500\nEng ko‘p: 15000","nom":"oddiy hafta"},{"in":"1000 1000 1000 1000 1000 1000 1000","out":"Jami: 7000\nEng ko‘p: 1000","nom":"bir xil kunlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8000 12000 6500 9000 15000 4000 11000","out":"Jami: 65500\nEng ko‘p: 15000","nom":"普通的一周"},{"in":"1000 1000 1000 1000 1000 1000 1000","out":"Jami: 7000\nEng ko‘p: 1000","nom":"每天相同"}]</script>
   <script type="text/plain" class="yechim">
 qadamlar = list(map(int, input().split()))
 print("Jami:", sum(qadamlar))
@@ -1209,7 +1209,7 @@ print("Eng ko‘p:", max(qadamlar))
   <script type="text/plain" class="kod">
 navbat = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz Malika Jasur Dilnoza","out":"Birinchi: Aziz\nOxirgi: Dilnoza\nJami: 4","nom":"4 kishi"},{"in":"Sardor","out":"Birinchi: Sardor\nOxirgi: Sardor\nJami: 1","nom":"1 kishi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz Malika Jasur Dilnoza","out":"Birinchi: Aziz\nOxirgi: Dilnoza\nJami: 4","nom":"4 人"},{"in":"Sardor","out":"Birinchi: Sardor\nOxirgi: Sardor\nJami: 1","nom":"1 人"}]</script>
   <script type="text/plain" class="yechim">
 navbat = input().split()
 print("Birinchi:", navbat[0])
@@ -1221,7 +1221,7 @@ print("Jami:", len(navbat))
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"10 20 30 40 50","out":"[10, 20, 30]\n[50, 40, 30, 20, 10]\n[10, 30, 50]","nom":"5 ta son"},{"in":"7 8 9","out":"[7, 8, 9]\n[9, 8, 7]\n[7, 9]","nom":"3 ta son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10 20 30 40 50","out":"[10, 20, 30]\n[50, 40, 30, 20, 10]\n[10, 30, 50]","nom":"5 个数"},{"in":"7 8 9","out":"[7, 8, 9]\n[9, 8, 7]\n[7, 9]","nom":"3 个数"}]</script>
   <script type="text/plain" class="yechim">
 a = list(map(int, input().split()))
 print(a[:3])
@@ -1235,7 +1235,7 @@ playlist = input().split()
 yangi = input()
 ochir = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"Ummon Konsta Yulduz\nLola\nKonsta","out":"['Lola', 'Ummon', 'Yulduz']","nom":"o‘chiriladigan bor"},{"in":"Ummon Yulduz\nAli\nSevara","out":"['Ali', 'Ummon', 'Yulduz']","nom":"o‘chiriladigan yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Ummon Konsta Yulduz\nLola\nKonsta","out":"['Lola', 'Ummon', 'Yulduz']","nom":"有需删除项"},{"in":"Ummon Yulduz\nAli\nSevara","out":"['Ali', 'Ummon', 'Yulduz']","nom":"没有需删除项"}]</script>
   <script type="text/plain" class="yechim">
 playlist = input().split()
 yangi = input()
@@ -1487,7 +1487,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1501,7 +1501,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1628,7 +1628,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

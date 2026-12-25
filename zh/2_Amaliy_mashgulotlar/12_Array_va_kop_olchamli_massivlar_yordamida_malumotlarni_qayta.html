@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "用 Array 和多维数组处理数据。处理二维数组", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2 个学时（80 分钟）", "goals": ["使用 array 模块和嵌套列表来存储和处理数据", "从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "用嵌套循环求出行和、列和、对角线、最大元素及其位置", "手动转置矩阵，并能把两个矩阵相加", "解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "用 Array 和多维数组处理数据。处理二维数组", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2课时（80分钟）", "goals": ["使用 array 模块和嵌套列表来存储和处理数据", "从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "用嵌套循环求出行和、列和、对角线、最大元素及其位置", "手动转置矩阵，并能把两个矩阵相加", "解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -644,10 +644,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   [
    {"t":"二维数组","d":"由行和列组成的表格。在 Python 中就是列表的列表：<code>[[1, 2], [3, 4]]</code>。"},
    {"t":"矩阵","d":"由数字构成的矩形表格；n×m 表示 n 行、m 列。"},
-   {"t":"a[i][j]","d":"第 i 行、第 j 列的元素。先行后列！<code>a[i]</code> 是整行（一个列表）。"},
+   {"t":"a[i][j]","d":"第 i 行第 j 列的元素。先行后列！<code>a[i]</code> 是整行（一个列表）。"},
    {"t":"主对角线","d":"在方阵中 i = j 的元素：<code>a[0][0], a[1][1], …</code>。"},
-   {"t":"Transponirlash","d":"交换行与列的位置：新[j][i] = a[i][j]。在 NumPy 中用 <code>a.T</code>。"},
-   {"t":"shape","d":"NumPy 数组的尺寸：<code>(qatorlar, ustunlar)</code>。例如 <code>(3, 4)</code>。"},
+   {"t":"转置","d":"交换行与列的位置：新[j][i] = a[i][j]。在 NumPy 中用 <code>a.T</code>。"},
+   {"t":"shape","d":"NumPy 数组的形状：<code>(qatorlar, ustunlar)</code>。例如 <code>(3, 4)</code>。"},
    {"t":"reshape","d":"在不改变元素的前提下改变数组的形状：12 个元素 → (3, 4) 或 (2, 6)。"},
    {"t":"np.dot / @","d":"按数学规则（行 × 列）对矩阵做乘法。而 <code>*</code> 则是逐元素相乘。"}
   ]
@@ -796,7 +796,7 @@ print("Har bir filial tushumi:", np.dot(dona, narx))
   <div class="w-trials" data-title="测试用例：先预测"><script type="application/json">
   [{"t":"是行还是元素？","task":"<p>输入：<code>a = [[1, 2, 3], [4, 5, 6]]</code>，<code>print(a[1])</code></p>","predict":{"q":"会输出什么？","o":["2","[4, 5, 6]","[2, 5]","4"],"a":1},"result":"<code>[4, 5, 6]</code>","why":"一个下标——得到整行（内层列表）。要得到元素需要两个下标：<code>a[1][0]</code> → 4。"},
    {"t":"len() 的两种含义","task":"<p>输入：<code>a = [[1, 2, 3], [4, 5, 6]]</code>，<code>print(len(a), len(a[0]))</code></p>","predict":{"q":"结果是？","o":["6 3","2 3","3 2","2 6"],"a":1},"result":"<code>2 3</code>","why":"len(a) 是行数，len(a[0]) 是第一行中的列数。"},
-   {"t":"二维中的负下标","task":"<p>输入：<code>print([[1, 2, 3], [4, 5, 6]][-1][-1])</code></p>","predict":{"q":"结果是？","o":["6","3","4","IndexError"],"a":0},"result":"<code>6</code>","why":"[-1] — oxirgi qator, keyingi [-1] — undagi oxirgi element."},
+   {"t":"二维中的负下标","task":"<p>输入：<code>print([[1, 2, 3], [4, 5, 6]][-1][-1])</code></p>","predict":{"q":"结果是？","o":["6","3","4","IndexError"],"a":0},"result":"<code>6</code>","why":"[-1] 是最后一行，后一个 [-1] 是该行的最后一个元素。"},
    {"t":"* 和 @","task":"<p>输入：<code>import numpy as np</code>，<code>A = np.array([[1, 0], [0, 1]])</code>，<code>B = np.array([[2, 3], [4, 5]])</code>，<code>print(A * B)</code></p>","predict":{"q":"会输出什么？","o":["[[2 3] [4 5]]","[[2 0] [0 5]]","[[2 3 4 5]]","错误"],"a":1},"result":"<code>[[2 0]<br> [0 5]]</code>","why":"<code>*</code> 是逐元素相乘：0 乘任何数得 0。而 <code>A @ B</code>（A 是单位矩阵）则恰好会返回 B。"}]
   </script></div>
   <div class="w-py" id="py-5" data-title="实验" data-rows="6" data-desc="请在这里完成测试。">
@@ -815,7 +815,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"6\n15","nom":"2×3"},{"in":"3 2\n-1 1\n0 0\n10 20","out":"0\n0\n30","nom":"3×2, manfiy bilan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"6\n15","nom":"2×3"},{"in":"3 2\n-1 1\n0 0\n10 20","out":"0\n0\n30","nom":"3×2，含负数"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -832,7 +832,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"5 7 9","nom":"2×3"},{"in":"3 1\n7\n8\n9","out":"24","nom":"bitta ustun"},{"in":"1 4\n1 2 3 4","out":"1 2 3 4","nom":"bitta qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"5 7 9","nom":"2×3"},{"in":"3 1\n7\n8\n9","out":"24","nom":"单列"},{"in":"1 4\n1 2 3 4","out":"1 2 3 4","nom":"单行"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -851,7 +851,7 @@ print(*yigindi)
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nAziz 5 4 5\nMalika 5 5 5\nJasur 4 4 5","out":"Malika: 5.00","nom":"3 talaba"},{"in":"2\nSardor 4 5\nLola 5 4","out":"Sardor: 4.50","nom":"teng o‘rtacha"},{"in":"1\nDilnoza 3 4 4 5","out":"Dilnoza: 4.00","nom":"1 talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nAziz 5 4 5\nMalika 5 5 5\nJasur 4 4 5","out":"Malika: 5.00","nom":"3 名学生"},{"in":"2\nSardor 4 5\nLola 5 4","out":"Sardor: 4.50","nom":"平均分相同"},{"in":"1\nDilnoza 3 4 4 5","out":"Dilnoza: 4.00","nom":"1 名学生"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 eng_ism = ""
@@ -910,7 +910,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
             var b = document.createElement("button"); b.type = "button";
             b.className = "a12-joy" + (zal[i][j] ? " band" : "") + (i === yi && j === yj ? " yon" : "");
             b.textContent = (i + 1) + "-" + (j + 1);
-            b.title = "zal[" + i + "][" + j + "] — " + (i + 1) + "排， " + (j + 1) + "座";
+            b.title = "zal[" + i + "][" + j + "] — " + (i + 1) + "号行， " + (j + 1) + "座";
             b.addEventListener("click", function () { bos(i, j); });
             g.appendChild(b);
           })(i, j);
@@ -927,7 +927,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
     function bos(i, j) {
       if (savol) {
         var ok = savol[0] === i && savol[1] === j; jami++; if (ok) { togri++; zal[i][j] = 1; }
-        $("a12-msg").textContent = (ok ? "✓ 正确！ " : "✕ 错误。你点击了 zal[" + i + "][" + j + "]。正确答案： ") + "zal[" + savol[0] + "][" + savol[1] + "] = " + (savol[0] + 1) + "排， " + (savol[1] + 1) + "座。";
+        $("a12-msg").textContent = (ok ? "✓ 正确！ " : "✕ 错误。你点击了 zal[" + i + "][" + j + "]。正确答案： ") + "zal[" + savol[0] + "][" + savol[1] + "] = " + (savol[0] + 1) + "号行， " + (savol[1] + 1) + "座。";
         $("a12-ball").textContent = togri + " / " + jami;
         chiz(savol[0], savol[1]);
         if (jami >= 5) { savol = null; if (window.KG && window.KG.setScore) window.KG.setScore("a12-kino", togri, 5, "影厅：zal[i][j]"); $("a12-msg").textContent += "  Yakun: " + togri + " / 5."; }
@@ -935,7 +935,7 @@ print(f"{eng_ism}: {eng_ort:.2f}")
         return;
       }
       zal[i][j] = zal[i][j] ? 0 : 1;
-      $("a12-msg").textContent = "zal[" + i + "][" + j + "] = " + zal[i][j] + "    # " + (i + 1) + "排， " + (j + 1) + "座 " + (zal[i][j] ? "已被占用" : "已空出");
+      $("a12-msg").textContent = "zal[" + i + "][" + j + "] = " + zal[i][j] + "    # " + (i + 1) + "号行， " + (j + 1) + "座 " + (zal[i][j] ? "已被占用" : "已空出");
       chiz(i, j);
     }
     function yangi() {
@@ -1020,7 +1020,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n1 2 3\n4 5 6\n7 8 9","out":"Bosh: 15\nYordamchi: 15","nom":"3×3"},{"in":"2\n1 2\n3 4","out":"Bosh: 5\nYordamchi: 5","nom":"2×2"},{"in":"1\n7","out":"Bosh: 7\nYordamchi: 7","nom":"1×1"},{"in":"3\n2 0 0\n0 3 1\n9 0 4","out":"Bosh: 9\nYordamchi: 12","nom":"har xil"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n1 2 3\n4 5 6\n7 8 9","out":"Bosh: 15\nYordamchi: 15","nom":"3×3"},{"in":"2\n1 2\n3 4","out":"Bosh: 5\nYordamchi: 5","nom":"2×2"},{"in":"1\n7","out":"Bosh: 7\nYordamchi: 7","nom":"1×1"},{"in":"3\n2 0 0\n0 3 1\n9 0 4","out":"Bosh: 9\nYordamchi: 12","nom":"各不相同"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 a = []
@@ -1042,7 +1042,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"1 4\n2 5\n3 6","nom":"2×3 → 3×2"},{"in":"1 3\n7 8 9","out":"7\n8\n9","nom":"qator → ustun"},{"in":"2 2\n1 2\n3 4","out":"1 3\n2 4","nom":"kvadrat"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6","out":"1 4\n2 5\n3 6","nom":"2×3 → 3×2"},{"in":"1 3\n7 8 9","out":"7\n8\n9","nom":"行 → 列"},{"in":"2 2\n1 2\n3 4","out":"1 3\n2 4","nom":"kvadrat"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -1062,7 +1062,7 @@ a = []
 for _ in range(n):
     a.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 3\n4 9 2\n7 1 9\n3 8 5","out":"Eng katta: 9 (qator 1, ustun 2)","nom":"ikki marta 9"},{"in":"2 2\n-5 -2\n-7 -3","out":"Eng katta: -2 (qator 1, ustun 2)","nom":"manfiylar"},{"in":"2 3\n1 2 3\n4 5 60","out":"Eng katta: 60 (qator 2, ustun 3)","nom":"oxirgi burchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 3\n4 9 2\n7 1 9\n3 8 5","out":"Eng katta: 9 (qator 1, ustun 2)","nom":"两个 9"},{"in":"2 2\n-5 -2\n-7 -3","out":"Eng katta: -2 (qator 1, ustun 2)","nom":"manfiylar"},{"in":"2 3\n1 2 3\n4 5 60","out":"Eng katta: 60 (qator 2, ustun 3)","nom":"最后一个角"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 a = []
@@ -1084,7 +1084,7 @@ zal = []
 for _ in range(n):
     zal.append(list(map(int, input().split())))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 5\n1 1 0 1 1\n0 0 1 0 0\n1 0 0 0 1","out":"1-qator: 1 ta bo‘sh\n2-qator: 4 ta bo‘sh\n3-qator: 3 ta bo‘sh\nEng bo‘sh qator: 2","nom":"3 qator"},{"in":"2 2\n0 0\n0 0","out":"1-qator: 2 ta bo‘sh\n2-qator: 2 ta bo‘sh\nEng bo‘sh qator: 1","nom":"bo‘sh zal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 5\n1 1 0 1 1\n0 0 1 0 0\n1 0 0 0 1","out":"1-qator: 1 ta bo‘sh\n2-qator: 4 ta bo‘sh\n3-qator: 3 ta bo‘sh\nEng bo‘sh qator: 2","nom":"3 行"},{"in":"2 2\n0 0\n0 0","out":"1-qator: 2 ta bo‘sh\n2-qator: 2 ta bo‘sh\nEng bo‘sh qator: 1","nom":"空场"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 zal = []
@@ -1105,7 +1105,7 @@ print("Eng bo‘sh qator:", eng_qator)
   <script type="text/plain" class="kod">
 n, m = map(int, input().split())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6\n10 20 30\n40 50 60","out":"11 22 33\n44 55 66","nom":"2×3"},{"in":"1 2\n5 -5\n-5 5","out":"0 0","nom":"1×2, nol natija"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2 3\n1 2 3\n4 5 6\n10 20 30\n40 50 60","out":"11 22 33\n44 55 66","nom":"2×3"},{"in":"1 2\n5 -5\n-5 5","out":"0 0","nom":"1×2，结果为零"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 A = []
@@ -1155,7 +1155,7 @@ for qator in zal:
     print(*qator)
 print("Band:", sum(zal))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3 4\n2\n1 1\n3 4","out":"1 0 0 0\n0 0 0 0\n0 0 0 1\nBand: 2","nom":"2 ta bron"},{"in":"2 2\n1\n2 1","out":"0 0\n1 0\nBand: 1","nom":"1 ta bron"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3 4\n2\n1 1\n3 4","out":"1 0 0 0\n0 0 0 0\n0 0 0 1\nBand: 2","nom":"2 个预订"},{"in":"2 2\n1\n2 1","out":"0 0\n1 0\nBand: 1","nom":"1 个预订"}]</script>
   <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 zal = [[0] * m for _ in range(n)]
@@ -1188,7 +1188,7 @@ n, m = map(int, input().split())
 k = int(input())
 # zal yarating va so‘rovlarni bajaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"3 4\n4\n1 2\n1 2\n5 1\n3 4","out":"OK: 1 2\nBand: 1 2\nBunday joy yo‘q: 5 1\nOK: 3 4\n. X . .\n. . . .\n. . . X\nBo‘sh joylar: 10","nom":"aralash so‘rovlar"},{"in":"1 2\n3\n1 1\n1 2\n1 3","out":"OK: 1 1\nOK: 1 2\nBunday joy yo‘q: 1 3\nX X\nBo‘sh joylar: 0","nom":"to‘liq zal"},{"in":"2 2\n1\n0 1","out":"Bunday joy yo‘q: 0 1\n. .\n. .\nBo‘sh joylar: 4","nom":"0-qator yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3 4\n4\n1 2\n1 2\n5 1\n3 4","out":"OK: 1 2\nBand: 1 2\nBunday joy yo‘q: 5 1\nOK: 3 4\n. X . .\n. . . .\n. . . X\nBo‘sh joylar: 10","nom":"混合请求"},{"in":"1 2\n3\n1 1\n1 2\n1 3","out":"OK: 1 1\nOK: 1 2\nBunday joy yo‘q: 1 3\nX X\nBo‘sh joylar: 0","nom":"满场"},{"in":"2 2\n1\n0 1","out":"Bunday joy yo‘q: 0 1\n. .\n. .\nBo‘sh joylar: 4","nom":"没有第 0 排"}]</script>
     <script type="text/plain" class="yechim">
 n, m = map(int, input().split())
 k = int(input())
@@ -1445,7 +1445,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1459,7 +1459,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1586,7 +1586,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

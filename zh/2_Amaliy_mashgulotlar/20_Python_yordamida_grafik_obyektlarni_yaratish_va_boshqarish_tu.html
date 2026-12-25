@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "py", "title": "用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形", "lead": "在讲座中你认识了小乌龟——现在我们让它<b>动起来</b>。今天你要绘制快递员的路线，用命令控制机器人，计算钟表指针的角度，制作国际象棋棋盘和柱状图。每幅图背后都有确切的几何知识——所以很多作业中，计算机会自动检查结果。", "duration": "2 个学时（80 分钟）", "goals": ["创建 Turtle() 对象，并在程序运行过程中控制它们的属性（位置、方向、颜色、粗细）", "借助 goto、setheading、distance、xcor/ycor、heading 等命令处理坐标和角度", "计算正多边形的角度、周长和面积，并用 turtle 把它画出来", "把重复出现的图形（正方形、圆、多边形）提取成函数，并用它们拼出复杂的图案", "用嵌套循环绘制网格（国际象棋棋盘），并根据数据绘制图表", "在 tkinter Canvas 上用屏幕坐标绘制简单图形"], "plan": ["用 Python 创建和控制图形对象", "借助 turtle 或其他图形库创建几何图形"], "file": "20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A20", "kind": "amaliy", "num": 20, "prog": "py", "title": "用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形", "lead": "在讲座中你认识了小乌龟——现在我们让它<b>动起来</b>。今天你要绘制快递员的路线，用命令控制机器人，计算钟表指针的角度，制作国际象棋棋盘和柱状图。每幅图背后都有确切的几何知识——所以很多作业中，计算机会自动检查结果。", "duration": "2课时（80分钟）", "goals": ["创建 Turtle() 对象，并在程序运行过程中控制它们的属性（位置、方向、颜色、粗细）", "借助 goto、setheading、distance、xcor/ycor、heading 等命令处理坐标和角度", "计算正多边形的角度、周长和面积，并用 turtle 把它画出来", "把重复出现的图形（正方形、圆、多边形）提取成函数，并用它们拼出复杂的图案", "用嵌套循环绘制网格（国际象棋棋盘），并根据数据绘制图表", "在 tkinter Canvas 上用屏幕坐标绘制简单图形"], "plan": ["用 Python 创建和控制图形对象", "借助 turtle 或其他图形库创建几何图形"], "file": "20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -648,7 +648,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"setheading(a)","d":"把方向设置为确切的角度：0 — 向右，90 — 向上，180 — 向左，270 — 向下。"},
    {"t":"distance(x, y)","d":"乌龟到点 (x, y) 的距离：√((x₂−x₁)² + (y₂−y₁)²)。"},
    {"t":"外角","d":"在正 n 边形的每个顶点处乌龟的转角：360 / n。"},
-   {"t":"Funksiya-shakl","d":"画出图形的函数：<code>def kvadrat(x, y, a, rang): …</code> ——写一次，调用多次。"},
+   {"t":"函数图形","d":"画出图形的函数：<code>def kvadrat(x, y, a, rang): …</code> ——写一次，调用多次。"},
    {"t":"Canvas","d":"tkinter 中的绘图区域：<code>create_line</code>、<code>create_rectangle</code>、<code>create_oval</code>、<code>create_text</code>。(0, 0) 是左上角。"}
   ]
   </script></div>
@@ -725,8 +725,8 @@ turtle.done()
 
   <h3>测试题</h3>
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
-  [{"t":"heading 会指向哪里？","task":"<p>新建一只乌龟：<code>t.left(90)</code>、<code>t.left(90)</code>、<code>t.right(45)</code>，然后 <code>print(t.heading())</code></p>","predict":{"q":"会输出什么？","o":["135.0","225.0","45.0","−45.0"],"a":0},"result":"<code>135.0</code>","why":"0 + 90 + 90 − 45 = 135。heading() 始终在 0…360 的范围内，返回小数。"},
-   {"t":"向右转不会得到负数","task":"<p>新建一只乌龟：<code>t.right(90)</code>，然后 <code>print(t.heading())</code></p>","predict":{"q":"会输出什么？","o":["−90.0","270.0","90.0","0.0"],"a":1},"result":"<code>270.0</code>","why":"角度按对 360 取余保存：(0 − 90) % 360 = 270。这是“向下”的方向。"},
+  [{"t":"heading 会指向哪里？","task":"<p>一只新海龟：<code>t.left(90)</code>，<code>t.left(90)</code>，<code>t.right(45)</code>，然后 <code>print(t.heading())</code></p>","predict":{"q":"会输出什么？","o":["135.0","225.0","45.0","−45.0"],"a":0},"result":"<code>135.0</code>","why":"0 + 90 + 90 − 45 = 135。heading() 始终在 0…360 的范围内，返回小数。"},
+   {"t":"向右转不会得到负数","task":"<p>一只新海龟：<code>t.right(90)</code>，然后 <code>print(t.heading())</code></p>","predict":{"q":"会输出什么？","o":["−90.0","270.0","90.0","0.0"],"a":1},"result":"<code>270.0</code>","why":"角度按对 360 取余保存：(0 − 90) % 360 = 270。这是“向下”的方向。"},
    {"t":"distance 与 goto 的顺序","task":"<p><code>t.goto(30, 40)</code>，然后 <code>print(t.distance(30, 40))</code></p>","predict":{"q":"结果是？","o":["50.0","0.0","70.0","错误"],"a":1},"result":"<code>0.0</code>","why":"乌龟已经在 (30, 40) 了——到自己的距离是 0。应该<b>在移动之前</b>测量距离。（从 (0, 0) 算起则是 50。）"},
    {"t":"setheading 与 left 的区别","task":"<p><code>t.left(30)</code>、<code>t.setheading(90)</code>、<code>t.left(30)</code>、<code>print(t.heading())</code></p>","predict":{"q":"会输出什么？","o":["150.0","120.0","90.0","30.0"],"a":1},"result":"<code>120.0</code>","why":"setheading 会“忘掉”之前的转动，把方向准确地设为 90；然后再 +30。"}]
   </script></div>
@@ -754,7 +754,7 @@ y2 = int(input())
 # Masofa: 5.0
 # Yo‘nalish: 53
   </script>
-  <script type="application/json" class="testlar">[{"in":"0\n0\n3\n4","out":"Masofa: 5.0\nYo‘nalish: 53","nom":"(0,0) → (3,4)"},{"in":"0\n0\n-100\n0","out":"Masofa: 100.0\nYo‘nalish: 180","nom":"chapga"},{"in":"10\n10\n10\n-40","out":"Masofa: 50.0\nYo‘nalish: 270","nom":"pastga"},{"in":"-20\n30\n40\n90","out":"Masofa: 84.9\nYo‘nalish: 45","nom":"diagonal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0\n0\n3\n4","out":"Masofa: 5.0\nYo‘nalish: 53","nom":"(0,0) → (3,4)"},{"in":"0\n0\n-100\n0","out":"Masofa: 100.0\nYo‘nalish: 180","nom":"向左"},{"in":"10\n10\n10\n-40","out":"Masofa: 50.0\nYo‘nalish: 270","nom":"向下"},{"in":"-20\n30\n40\n90","out":"Masofa: 84.9\nYo‘nalish: 45","nom":"diagonal"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -786,7 +786,7 @@ for i in range(k):
 # natijani chiqaring
 turtle.done()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\noldinga 100\nchapga 90\noldinga 50\nongga 45","out":"Oxirgi nuqta: 100 50\nYo‘nalish: 45","nom":"namuna"},{"in":"8\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90","out":"Oxirgi nuqta: 0 0\nYo‘nalish: 0","nom":"kvadrat — joyiga qaytadi"},{"in":"3\noldinga 80\norqaga 30\nchapga 180","out":"Oxirgi nuqta: 50 0\nYo‘nalish: 180","nom":"orqaga yurish"},{"in":"2\nongga 90\noldinga 120","out":"Oxirgi nuqta: 0 -120\nYo‘nalish: 270","nom":"pastga"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\noldinga 100\nchapga 90\noldinga 50\nongga 45","out":"Oxirgi nuqta: 100 50\nYo‘nalish: 45","nom":"示例"},{"in":"8\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90\noldinga 80\nchapga 90","out":"Oxirgi nuqta: 0 0\nYo‘nalish: 0","nom":"正方形——回到原处"},{"in":"3\noldinga 80\norqaga 30\nchapga 180","out":"Oxirgi nuqta: 50 0\nYo‘nalish: 180","nom":"后退"},{"in":"2\nongga 90\noldinga 120","out":"Oxirgi nuqta: 0 -120\nYo‘nalish: 270","nom":"向下"}]</script>
   <script type="text/plain" class="yechim">
 import turtle
 
@@ -980,7 +980,7 @@ turtle.done()
   [{"t":"正方形的内角","task":"<p>正四边形的 <code>180 - 360 / 4</code></p>","predict":{"q":"结果是？","o":["90.0","90","45.0","270.0"],"a":0},"result":"<code>90.0</code>","why":"<code>/</code> 除法总是返回 float：360 / 4 = 90.0，180 − 90.0 = 90.0。"},
    {"t":"玫瑰花饰有多少个图形？","task":"<p><code>for i in range(?): kvadrat(); t.left(20)</code> ——要让图案恰好转满一整圈。</p>","predict":{"q":"? 应该是多少？","o":["18","20","36","9"],"a":0},"result":"18","why":"18 × 20° = 360°。通用规则：重复次数 = 360 / 转角。"},
    {"t":"面积公式检验","task":"<p>边长为 10 的正方形：<code>4 * 10**2 / (4 * math.tan(math.pi / 4))</code></p>","predict":{"q":"大约等于多少？","o":["100","40","25","400"],"a":0},"result":"<code>100.00000000000001</code>","why":"tg(45°) = 1，所以 400 / 4 = 100。末尾的 …0001 是小数在计算机中近似存储的结果。所以我们要用 <code>round()</code>。"},
-   {"t":"Canvas 中的 y","task":"<p>tkinter Canvas：<code>c.create_oval(50, 20, 90, 60)</code> 和 <code>c.create_oval(50, 120, 90, 160)</code></p>","predict":{"q":"哪个圆在屏幕上更靠上？","o":["第一个（y = 20…60）","第二个（y = 120…160）","两个在同一水平线上","两个都看不见"],"a":0},"result":"Birinchisi","why":"Canvas 中 y 向下增大：y 越小越靠上。而在 turtle 中则正好相反。"}]
+   {"t":"Canvas 中的 y","task":"<p>tkinter Canvas：<code>c.create_oval(50, 20, 90, 60)</code> 和 <code>c.create_oval(50, 120, 90, 160)</code></p>","predict":{"q":"哪个圆在屏幕上更靠上？","o":["第一个（y = 20…60）","第二个（y = 120…160）","两个在同一水平线上","两个都看不见"],"a":0},"result":"第一个","why":"Canvas 中 y 向下增大：y 越小越靠上。而在 turtle 中则正好相反。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -995,7 +995,7 @@ a = int(input())
 # Yuza: 259.81
 # Diagonallar: 9
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Ichki burchak: 120.0\nPerimetr: 60\nYuza: 259.81\nDiagonallar: 9","nom":"oltiburchak"},{"in":"4\n10","out":"Ichki burchak: 90.0\nPerimetr: 40\nYuza: 100.0\nDiagonallar: 2","nom":"kvadrat"},{"in":"3\n10","out":"Ichki burchak: 60.0\nPerimetr: 30\nYuza: 43.3\nDiagonallar: 0","nom":"uchburchak"},{"in":"8\n5","out":"Ichki burchak: 135.0\nPerimetr: 40\nYuza: 120.71\nDiagonallar: 20","nom":"sakkizburchak"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10","out":"Ichki burchak: 120.0\nPerimetr: 60\nYuza: 259.81\nDiagonallar: 9","nom":"六边形"},{"in":"4\n10","out":"Ichki burchak: 90.0\nPerimetr: 40\nYuza: 100.0\nDiagonallar: 2","nom":"kvadrat"},{"in":"3\n10","out":"Ichki burchak: 60.0\nPerimetr: 30\nYuza: 43.3\nDiagonallar: 0","nom":"三角形"},{"in":"8\n5","out":"Ichki burchak: 135.0\nPerimetr: 40\nYuza: 120.71\nDiagonallar: 20","nom":"sakkizburchak"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -1343,7 +1343,7 @@ eni = 360 // k
 # 2) natijalarni chiqaring
 turtle.done()
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nMatematika 78\nFizika 65\nDasturlash 92\nIngliz 85\nTarix 70","out":"Eng yuqori: Dasturlash (92)\nEng past: Fizika (65)\nO‘rtacha: 78.0","nom":"5 ta fan"},{"in":"3\nKimyo 55\nBiologiya 90\nGeografiya 90","out":"Eng yuqori: Biologiya (90)\nEng past: Kimyo (55)\nO‘rtacha: 78.3","nom":"teng ballar"},{"in":"1\nFalsafa 100","out":"Eng yuqori: Falsafa (100)\nEng past: Falsafa (100)\nO‘rtacha: 100.0","nom":"bitta fan"},{"in":"4\nA 60\nB 59\nC 84\nD 85","out":"Eng yuqori: D (85)\nEng past: B (59)\nO‘rtacha: 72.0","nom":"chegaraviy ballar"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nMatematika 78\nFizika 65\nDasturlash 92\nIngliz 85\nTarix 70","out":"Eng yuqori: Dasturlash (92)\nEng past: Fizika (65)\nO‘rtacha: 78.0","nom":"5 门课程"},{"in":"3\nKimyo 55\nBiologiya 90\nGeografiya 90","out":"Eng yuqori: Biologiya (90)\nEng past: Kimyo (55)\nO‘rtacha: 78.3","nom":"分数相同"},{"in":"1\nFalsafa 100","out":"Eng yuqori: Falsafa (100)\nEng past: Falsafa (100)\nO‘rtacha: 100.0","nom":"一门课程"},{"in":"4\nA 60\nB 59\nC 84\nD 85","out":"Eng yuqori: D (85)\nEng past: B (59)\nO‘rtacha: 72.0","nom":"边界分数"}]</script>
     <script type="text/plain" class="yechim">
 import turtle
 
@@ -1623,7 +1623,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1637,7 +1637,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1764,7 +1764,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

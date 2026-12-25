@@ -643,9 +643,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Эскиз (макет)","d":"Примерный чертёж окна приложения на бумаге или в Figma: какой виджет где находится."},
-   {"t":"Callback","d":"Функция, которая вызывается при нажатии кнопки или клавиши: <code>command=hisobla</code>, <code>bind(\"&lt;Return&gt;\", f)</code>."},
+   {"t":"Функция обратного вызова (Callback)","d":"Функция, которая вызывается при нажатии кнопки или клавиши: <code>command=hisobla</code>, <code>bind(\"&lt;Return&gt;\", f)</code>."},
    {"t":"config()","d":"Последующее изменение параметра виджета: <code>natija.config(text=\"…\", fg=\"red\")</code>."},
-   {"t":"Валидация","d":"Проверка введённых данных: не пусто ли, число ли, в пределах ли. Обычно с помощью <code>try/except</code>."},
+   {"t":"Валидация","d":"Проверка введённых данных: не пусто ли, число ли это, в допустимых ли пределах. Обычно с помощью <code>try/except</code>."},
    {"t":"Frame","d":"Контейнер, группирующий виджеты. В каждом Frame может быть свой способ размещения."},
    {"t":"Listbox","d":"Список элементов: <code>insert(tk.END, x)</code>, <code>delete(i)</code>, <code>curselection()</code>, <code>get(i)</code>, <code>size()</code>."},
    {"t":"Состояние (state)","d":"Данные, которые помнит приложение: число попыток, номер текущего вопроса, балл. Хранится в глобальной переменной или в IntVar."},
@@ -871,7 +871,7 @@ vazn = float(input())
 boy = float(input())
 # tmi = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"70\n1.75","out":"TMI: 22.9\nNormal","nom":"70 kg, 1.75 m"},{"in":"50\n1.80","out":"TMI: 15.4\nVazn yetishmasligi","nom":"50 kg, 1.80 m"},{"in":"85\n1.70","out":"TMI: 29.4\nOrtiqcha vazn","nom":"85 kg, 1.70 m"},{"in":"110\n1.75","out":"TMI: 35.9\nSemizlik","nom":"110 kg, 1.75 m"},{"in":"60\n1.80","out":"TMI: 18.5\nNormal","nom":"chegaraviy holat: 18.518… ≥ 18.5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"70\n1.75","out":"TMI: 22.9\nNormal","nom":"70 kg, 1.75 m"},{"in":"50\n1.80","out":"TMI: 15.4\nVazn yetishmasligi","nom":"50 kg, 1.80 m"},{"in":"85\n1.70","out":"TMI: 29.4\nOrtiqcha vazn","nom":"85 kg, 1.70 m"},{"in":"110\n1.75","out":"TMI: 35.9\nSemizlik","nom":"110 kg, 1.75 m"},{"in":"60\n1.80","out":"TMI: 18.5\nNormal","nom":"граничный случай: 18.518… ≥ 18.5"}]</script>
   <script type="text/plain" class="yechim">
 vazn = float(input())
 boy = float(input())
@@ -1002,7 +1002,7 @@ som = int(input())
 kod = input()
 # shu yerdan
   </script>
-  <script type="application/json" class="testlar">[{"in":"1265000\nUSD","out":"1265000 so‘m = 100.0 USD","nom":"USD"},{"in":"500000\nEUR","out":"500000 so‘m = 36.5 EUR","nom":"EUR"},{"in":"7000\nRUB","out":"7000 so‘m = 50.0 RUB","nom":"RUB"},{"in":"100000\nGBP","out":"Bunday valyuta yo‘q","nom":"noma’lum kod"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1265000\nUSD","out":"1265000 so‘m = 100.0 USD","nom":"USD"},{"in":"500000\nEUR","out":"500000 so‘m = 36.5 EUR","nom":"EUR"},{"in":"7000\nRUB","out":"7000 so‘m = 50.0 RUB","nom":"RUB"},{"in":"100000\nGBP","out":"Bunday valyuta yo‘q","nom":"неизвестный код"}]</script>
   <script type="text/plain" class="yechim">
 KURS = {"USD": 12650, "EUR": 13700, "RUB": 140}
 som = int(input())
@@ -1137,7 +1137,7 @@ for i in range(n):
     # buyruqni bajaring
 # natijani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nqosh Dars tayyorlash\nqosh Non olish\nbajardim 2\nqosh Sport","out":"1. Dars tayyorlash\n2. ✓ Non olish\n3. Sport","nom":"namuna"},{"in":"3\nqosh A\nqosh B\nochir 1","out":"1. B","nom":"o‘chirish"},{"in":"2\nqosh Kitob o‘qish\nochir 1","out":"Ro‘yxat bo‘sh","nom":"bo‘sh qoldi"},{"in":"4\nqosh X\nbajardim 1\nbajardim 1\nochir 5","out":"1. ✓ X","nom":"ikki marta bajardim, noto‘g‘ri raqam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nqosh Dars tayyorlash\nqosh Non olish\nbajardim 2\nqosh Sport","out":"1. Dars tayyorlash\n2. ✓ Non olish\n3. Sport","nom":"образец"},{"in":"3\nqosh A\nqosh B\nochir 1","out":"1. B","nom":"удалить"},{"in":"2\nqosh Kitob o‘qish\nochir 1","out":"Ro‘yxat bo‘sh","nom":"остался пустым"},{"in":"4\nqosh X\nbajardim 1\nbajardim 1\nochir 5","out":"1. ✓ X","nom":"выполнил дважды, неверный номер"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 vazifalar = []
@@ -1298,7 +1298,7 @@ kalit = input()
 javob = input()
 # harflarni bir xil registrga keltiring: .upper()
     </script>
-    <script type="application/json" class="testlar">[{"in":"ABCDA\nabdda","out":"To‘g‘ri: 4 / 5\nFoiz: 80.0\nBaho: 4","nom":"4 / 5"},{"in":"ABCDABCDAB\nABCDABCDAB","out":"To‘g‘ri: 10 / 10\nFoiz: 100.0\nBaho: 5","nom":"a’lo"},{"in":"AAA\nBBB","out":"To‘g‘ri: 0 / 3\nFoiz: 0.0\nBaho: 2","nom":"hammasi xato"},{"in":"ABCDEFG\nABCDXXX","out":"To‘g‘ri: 4 / 7\nFoiz: 57.1\nBaho: 3","nom":"qoniqarli"},{"in":"ABCDEFG\nABCDEXX","out":"To‘g‘ri: 5 / 7\nFoiz: 71.4\nBaho: 4","nom":"chegaraga yaqin"}]</script>
+    <script type="application/json" class="testlar">[{"in":"ABCDA\nabdda","out":"To‘g‘ri: 4 / 5\nFoiz: 80.0\nBaho: 4","nom":"4 / 5"},{"in":"ABCDABCDAB\nABCDABCDAB","out":"To‘g‘ri: 10 / 10\nFoiz: 100.0\nBaho: 5","nom":"отлично"},{"in":"AAA\nBBB","out":"To‘g‘ri: 0 / 3\nFoiz: 0.0\nBaho: 2","nom":"всё неверно"},{"in":"ABCDEFG\nABCDXXX","out":"To‘g‘ri: 4 / 7\nFoiz: 57.1\nBaho: 3","nom":"удовлетворительно"},{"in":"ABCDEFG\nABCDEXX","out":"To‘g‘ri: 5 / 7\nFoiz: 71.4\nBaho: 4","nom":"близко к границе"}]</script>
     <script type="text/plain" class="yechim">
 kalit = input().upper()
 javob = input().upper()
@@ -1816,7 +1816,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -603,7 +603,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "py", "title": "现代编程语言的历史、类型与发展趋势", "lead": "Instagram 应用是用一种语言写的，Telegram 用另一种，你最喜欢的游戏又用另一种。为什么世界上不止一种，而是有几百种程序设计语言？在本课中，你将走过从<b>阿达·洛芙莱斯（Ada Lovelace）</b>1843 年的程序到如今的<b>Python、Rust 和 Kotlin</b>的历程，学会区分语言的<b>类型</b>和<b>编程范式</b>，并找出适合你自己的语言。", "duration": "2 个学时（80 分钟）", "goals": ["说出程序设计语言历史上的主要阶段（机器码 → 汇编语言 → 高级语言）和重要年份", "区分低级语言与高级语言、编译型语言与解释型语言", "结合实例解释命令式、过程式、面向对象、函数式和声明式范式", "比较同一个程序在不同语言中的写法", "分析现代语言的应用领域和发展趋势", "为某个具体问题有依据地选择合适的程序设计语言"], "plan": ["程序设计语言的产生历史与早期阶段", "程序设计语言的主要类型及其优点", "现代程序设计语言的应用领域"], "file": "02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "py", "title": "现代编程语言的历史、类型与发展趋势", "lead": "Instagram 应用是用一种语言写的，Telegram 用另一种，你最喜欢的游戏又用另一种。为什么世界上不止一种，而是有几百种程序设计语言？在本课中，你将走过从<b>阿达·洛芙莱斯（Ada Lovelace）</b>1843 年的程序到如今的<b>Python、Rust 和 Kotlin</b>的历程，学会区分语言的<b>类型</b>和<b>编程范式</b>，并找出适合你自己的语言。", "duration": "2课时（80分钟）", "goals": ["说出程序设计语言历史上的主要阶段（机器码 → 汇编语言 → 高级语言）和重要年份", "区分低级语言与高级语言、编译型语言与解释型语言", "结合实例解释命令式、过程式、面向对象、函数式和声明式范式", "比较同一个程序在不同语言中的写法", "分析现代语言的应用领域和发展趋势", "为某个具体问题有依据地选择合适的程序设计语言"], "plan": ["程序设计语言的产生历史与早期阶段", "程序设计语言的主要类型及其优点", "现代程序设计语言的应用领域"], "file": "02_Zamonaviy_dasturlash_tillarining_tarixi_turlari_va_rivojlanis.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -688,10 +688,10 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"编译器 (compiler)","d":"事先把整个程序翻译成机器码，并生成独立的可执行文件（例如 .exe）的程序。"},
    {"t":"解释器 (interpreter)","d":"不事先完整翻译程序，而是逐条读取指令并立即执行的程序。"},
    {"t":"字节码 (bytecode)","d":"介于机器码和源代码之间的代码；由虚拟机（JVM、Python VM）执行。"},
-   {"t":"Paradigma","d":"编写程序的基本风格和思维方式：命令式、OOP、函数式、声明式。"},
+   {"t":"范式","d":"编写程序的基本风格和思维方式：命令式、OOP、函数式、声明式。"},
    {"t":"OOP（面向对象编程）","d":"面向对象编程：程序由把数据和操作结合在一起的对象构成。"},
-   {"t":"Sintaksis","d":"语言的“语法”：关于指令如何书写的规则。例如，在 Python 中缩进（indent）是必须的。"},
-   {"t":"框架 (framework)","d":"为快速创建某类程序而准备的现成“骨架”和库的集合：Django、React、Flutter。"}
+   {"t":"语法","d":"语言的“语法”：关于指令如何书写的规则。例如，在 Python 中缩进（indent）是必须的。"},
+   {"t":"框架（framework）","d":"为快速创建某类程序而准备的现成“骨架”和库的集合：Django、React、Flutter。"}
   ]
   </script></div>
 </section>
@@ -789,7 +789,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-quiz" data-title="快速检测：主题 2.1"><script type="application/json">
   [{"q":"历史上第一位程序员被认为是谁？","o":["Ada Lovelace","吉多·范罗苏姆","丹尼斯·里奇","Bill Geyts"],"a":0,"e":"1843 年为分析机编写了伯努利数的算法。"},
    {"q":"第一种被广泛使用的高级语言是哪一种？","o":["Fortran (1957)","Python (1991)","C (1972)","Java (1995)"],"a":0,"e":"Fortran 是由 IBM 公司的约翰·巴克斯团队创建的。"},
-   {"q":"<code>mov eax, 5</code> 是用哪种语言写的？","o":["Assembler","Python","机器码","SQL"],"a":0,"e":"助记符（mov、add）是汇编语言的标志。"},
+   {"q":"<code>mov eax, 5</code> 是用哪种语言写的？","o":["汇编语言","Python","机器码","SQL"],"a":0,"e":"助记符（mov、add）是汇编语言的标志。"},
    {"q":"SQL 属于哪一代语言？","o":["4GL——面向问题","1GL","2GL","5GL"],"a":0,"e":"在 SQL 中，你写的是需要什么，而不是怎样查找。"}]
   </script></div>
 </section>
@@ -975,7 +975,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
   </script></div>
 
   <div class="w-match" data-title="把语言与其类型配对"><script type="application/json">
-  [["Assembler","低级语言"],["C","编译型系统语言"],["Python","解释型多范式语言"],["Java","字节码与 JVM（混合）"],["SQL","声明式查询语言"],["Haskell","纯函数式语言"]]
+  [["汇编语言","低级语言"],["C","编译型系统语言"],["Python","解释型多范式语言"],["Java","字节码与 JVM（混合）"],["SQL","声明式查询语言"],["Haskell","纯函数式语言"]]
   </script></div>
 </section>
 
@@ -1032,7 +1032,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
     function start(){ step=0; sc={py:0,js:0,kt:0,sw:0,cs:0,cpp:0}; ask(); }
     function ask(){
       root.innerHTML=""; var q=Q[step];
-      root.appendChild(el("p","m02-qn",(step+1)+" / "+Q.length+" 个问题"));
+      root.appendChild(el("p","m02-qn",(step+1)+" / "+Q.length+" 题"));
       root.appendChild(el("h4","",q[0]));
       var box=el("span","m02-opts"); box.style.display="grid"; box.style.marginTop="10px";
       q[1].forEach(function(o){ var b=el("button","m02-opt",o[0]); b.type="button"; b.onclick=function(){ for(var k in o[1]) sc[k]+=o[1][k]; step++; if(step<Q.length) ask(); else result(); }; box.appendChild(b); });
@@ -1044,7 +1044,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
       root.appendChild(el("p","m02-win","适合你的语言： "+L[top]));
       root.appendChild(el("p","",INFO[top]));
       keys.forEach(function(k){ var r=el("span","m02-bar"); r.style.display="flex"; r.appendChild(el("span","",L[k])); var f=el("span","m02-fill"); f.style.width="0"; r.appendChild(f); r.appendChild(el("span","",String(sc[k]))); root.appendChild(r); setTimeout(function(){ f.style.width=Math.round(sc[k]/mx*60)+"%"; },30); });
-      var n=el("p",""); n.innerHTML="🐍 <b>提示：</b>无论测出来是哪种语言，从本课程的 Python 开始都是正确的选择——算法、变量、循环和函数的思想在所有语言中都是一样的。学第二门语言会比学第一门容易得多。"; root.appendChild(n);
+      var n=el("p",""); n.innerHTML="🐍 <b>提示：</b>无论结果是哪种语言，从本课程的 Python 开始都是正确的选择——算法、变量、循环和函数的思想在所有语言中都一样。学习第二门语言会比第一门容易得多。"; root.appendChild(n);
       var b=el("button","m02-btn","↺ 重新测试"); b.type="button"; b.onclick=start; root.appendChild(b);
       if(window.KG&&KG.toast) KG.toast("🎯 适合你的语言： "+L[top]);
     }
@@ -1070,7 +1070,7 @@ console.log("Salom, dunyo!")
 print "Python 3 dan boshlab print — funksiya"
 printf("Tayyor!");
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Salom, dunyo!\nPython 3 dan boshlab print — funksiya\nTayyor!","nom":"3 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Salom, dunyo!\nPython 3 dan boshlab print — funksiya\nTayyor!","nom":"3 行"}]</script>
   <script type="text/plain" class="yechim">
 print("Salom, dunyo!")
 print("Python 3 dan boshlab print — funksiya")
@@ -1110,7 +1110,7 @@ print("Tayyor!")
   <script type="text/plain" class="kod">
 print("1957 — Fortran")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"1957 — Fortran\n1972 — C\n1991 — Python\n1995 — Java","nom":"4 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"1957 — Fortran\n1972 — C\n1991 — Python\n1995 — Java","nom":"4 行"}]</script>
   <script type="text/plain" class="yechim">
 print("1957 — Fortran")
 print("1972 — C")
@@ -1121,7 +1121,7 @@ print("1995 — Java")
   <script type="text/plain" class="kod">
 print("Python:", 2026 - 1991)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python: 35\nC: 54\nFortran: 69","nom":"3 ta yosh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python: 35\nC: 54\nFortran: 69","nom":"3 个年龄"}]</script>
   <script type="text/plain" class="yechim">
 print("Python:", 2026 - 1991)
 print("C:", 2026 - 1972)
@@ -1134,13 +1134,13 @@ print("Fortran:", 2026 - 1957)
   <div class="w-quiz" data-title="第2讲结业测试"><script type="application/json">
   [{"q":"历史上第一个计算机程序是谁写的？","o":["Ada Lovelace","艾伦·图灵","Greys Hopper","查尔斯·巴贝奇"],"a":0,"e":"1843 年为巴贝奇的分析机而写。"},
    {"q":"Fortran 语言是什么时候出现的？","o":["1957 年","1972 年","1991 年","1943 年"],"a":0,"e":"在 IBM 公司，由约翰·巴克斯领导。"},
-   {"q":"C 语言的作者是谁？","o":["丹尼斯·里奇","Byarne Straustrup","詹姆斯·高斯林","吉多·范罗苏姆"],"a":0,"e":"1972 年，Bell Labs。斯特劳斯特鲁普是 C++ 的作者，高斯林是 Java 的作者，范罗苏姆是 Python 的作者。"},
-   {"q":"在程序执行时逐行翻译的程序是……","o":["interpretator","kompilyator","assembler","linker"],"a":0,"e":"而编译器则是事先整体翻译。"},
-   {"q":"哪种语言是低级语言？","o":["Assembler","Python","Java","Kotlin"],"a":0,"e":"汇编指令与处理器指令直接对应。"},
-   {"q":"程序由对象（属性 + 行为）构成的范式是？","o":["面向对象（OOP）","Funksional","Deklarativ","逻辑式"],"a":0,"e":"Java、C#、C++、Python——都支持 OOP。"},
+   {"q":"C 语言的作者是谁？","o":["丹尼斯·里奇","本贾尼·斯特劳斯特鲁普","詹姆斯·高斯林","吉多·范罗苏姆"],"a":0,"e":"1972 年，Bell Labs。斯特劳斯特鲁普是 C++ 的作者，高斯林是 Java 的作者，范罗苏姆是 Python 的作者。"},
+   {"q":"在程序执行时逐行翻译的程序是……","o":["解释器","编译器","汇编器","linker"],"a":0,"e":"而编译器则是事先整体翻译。"},
+   {"q":"哪种语言是低级语言？","o":["汇编语言","Python","Java","Kotlin"],"a":0,"e":"汇编指令与处理器指令直接对应。"},
+   {"q":"程序由对象（属性 + 行为）构成的范式是？","o":["面向对象（OOP）","功能内聚","声明式","逻辑式"],"a":0,"e":"Java、C#、C++、Python——都支持 OOP。"},
    {"q":"Java 程序是怎样执行的？","o":["先编译成字节码，再在 JVM 上执行","直接在浏览器中","只经过解释","不转换成机器码，而是转换成 HTML"],"a":0,"e":"这是混合方式：“一次编写，到处运行”。"},
    {"q":"Google 首选推荐哪种语言来开发 Android 应用？","o":["Kotlin","Swift","PHP","Fortran"],"a":0,"e":"自 2019 年起，Kotlin 成为首选推荐的 Android 语言。"},
-   {"q":"SQL 属于哪种范式？","o":["Deklarativ","Imperativ","面向对象","Assembler"],"a":0,"e":"只描述结果，获得结果的途径由系统选择。"},
+   {"q":"SQL 属于哪种范式？","o":["声明式","命令式","面向对象","汇编语言"],"a":0,"e":"只描述结果，获得结果的途径由系统选择。"},
    {"q":"Python 这个名字取自什么？","o":["喜剧节目“Monty Python”","蟒蛇","希腊神话","公司的名称"],"a":0,"e":"吉多·范罗苏姆是这档节目的粉丝。"}]
   </script></div>
 </section>
@@ -1369,7 +1369,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1383,7 +1383,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1510,7 +1510,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

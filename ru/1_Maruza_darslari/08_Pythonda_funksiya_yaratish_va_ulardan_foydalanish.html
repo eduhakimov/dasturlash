@@ -652,8 +652,8 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"None","d":"Особое значение, означающее «ничего». Функция, в которой нет <code>return</code>, автоматически возвращает <code>None</code>."},
    {"t":"Значение по умолчанию (default)","d":"Значение, которое используется, если аргумент не передан: <code>def salom(ism=\"do‘stim\"):</code>"},
    {"t":"Именованный аргумент (keyword argument)","d":"Аргумент, передаваемый по имени: <code>taqdimot(yosh=19, ism=\"Aziz\")</code>. Порядок не важен."},
-   {"t":"Docstring","d":"Комментарий-документация <code>\"\"\"…\"\"\"</code> в первой строке тела функции. <code>help()</code> показывает его."},
-   {"t":"DRY tamoyili","d":"«Don’t Repeat Yourself» — «Не повторяйтесь». Правило: не копировать один и тот же код, а выносить его в функцию."}
+   {"t":"Строка документации (Docstring)","d":"Комментарий-документация <code>\"\"\"…\"\"\"</code> в первой строке тела функции. <code>help()</code> показывает его."},
+   {"t":"Принцип DRY","d":"«Don’t Repeat Yourself» — «Не повторяйтесь». Правило: не копировать один и тот же код, а выносить его в функцию."}
   ]
   </script></div>
 </section>
@@ -971,7 +971,7 @@ help(len)
   <div class="w-quiz" data-title="Быстрая проверка: тема 8.2"><script type="application/json">
   [{"q":"Если <code>def f(a, b=3): return a * b</code>, чему равно <code>f(2)</code>?","o":["6","5","2","TypeError"],"a":0,"e":"b не передан — используется значение по умолчанию 3: 2 * 3 = 6."},
    {"q":"Что возвращает функция, в которой не написано <code>return</code>?","o":["None","0","Пустую строку","Выдаёт ошибку"],"a":0,"e":"Python автоматически возвращает <code>None</code>."},
-   {"q":"Как называется <code>def salom(ism):</code> в <code>ism</code>?","o":["parametr","argument","docstring","ключевое слово"],"a":0,"e":"Имя в объявлении — параметр; значение в вызове — аргумент."},
+   {"q":"Как называется <code>def salom(ism):</code> в <code>ism</code>?","o":["параметр","argument","docstring","ключевое слово"],"a":0,"e":"Имя в объявлении — параметр; значение в вызове — аргумент."},
    {"q":"<code>def f(): return 1, 2</code>; <code>x = f()</code>. Какого типа x?","o":["tuple","list","int","str"],"a":0,"e":"Значения, возвращённые через запятую, образуют кортеж (tuple): (1, 2)."}]
   </script></div>
 </section>
@@ -1083,7 +1083,7 @@ def yetkazish(masofa):
 km = int(input())
 print(f"Yetkazish: {yetkazish(km)} so‘m")
     </script>
-    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 km (chegara)"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5","out":"Yetkazish: 15000 so‘m","nom":"5 km"},{"in":"3","out":"Yetkazish: 10000 so‘m","nom":"3 км (граница)"},{"in":"1","out":"Yetkazish: 10000 so‘m","nom":"1 km"},{"in":"12","out":"Yetkazish: 32500 so‘m","nom":"12 km"}]</script>
     <script type="text/plain" class="yechim">
 def yetkazish(masofa):
     if masofa <= 3:
@@ -1148,11 +1148,11 @@ print("O‘rtacha:", round(natija, 1))
     <div><span class="e">🏭</span><b>Автоматизация</b>Функция <code>haroratni_tekshir(t)</code> анализирует значение с датчика и выдаёт предупреждение.</div>
   </div>
   <div class="w-match" data-title="Термин и его значение"><script type="application/json">
-  [["<code>def</code>","ключевое слово, объявляющее функцию"],["parametr","имя в скобках при объявлении"],["argument","значение, передаваемое при вызове"],["<code>return</code>","возвращает результат и завершает функцию"],["<code>None</code>","результат функции без return"],["<code>lambda</code>","безымянная функция из одного выражения"]]
+  [["<code>def</code>","ключевое слово, объявляющее функцию"],["параметр","имя в скобках при объявлении"],["argument","значение, передаваемое при вызове"],["<code>return</code>","возвращает результат и завершает функцию"],["<code>None</code>","результат функции без return"],["<code>lambda</code>","безымянная функция из одного выражения"]]
   </script></div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Функция, объявленная с помощью <code>def</code>, выполняется сразу.","a":false,"e":"def только создаёт функцию; тело выполняется при вызове."},
-   {"s":"В одной функции может быть несколько <code>return</code>.","a":true,"e":"Например, в <code>baho()</code> в каждой ветке условия есть свой return. Работает тот, который выполнится первым."},
+   {"s":"В одной функции может быть несколько <code>return</code>.","a":true,"e":"Например, в <code>baho()</code> у каждой ветви условия есть свой return. Какой выполнится первым, тот и сработает."},
    {"s":"Если в <code>print(f(3))</code> функция <code>f</code> не делает return, на экран выводится <code>None</code>.","a":true,"e":"Результат функции — None, print его выводит."},
    {"s":"В именованных аргументах порядок важен.","a":false,"e":"Раз аргументы переданы по имени, порядок не имеет значения: <code>f(b=2, a=1)</code>."},
    {"s":"Внутри <code>lambda</code> можно написать цикл <code>for</code>.","a":false,"e":"lambda принимает только одно выражение."}]
@@ -1245,7 +1245,7 @@ print(f"min={kichik} max={katta} orta={orta}")
    {"q":"Какое объявление ошибочно?","o":["<code>def f(a=1, b):</code>","<code>def f(a, b=1):</code>","<code>def f():</code>","<code>def f(a, b, c=0, d=0):</code>"],"a":0,"e":"Параметр без значения по умолчанию не может стоять после параметра со значением по умолчанию."},
    {"q":"<code>def f(): print(5)</code>; <code>x = f()</code>. Каково значение x?","o":["None","5","\"5\"","0"],"a":0,"e":"f только выводит, но не возвращает — x = None (а на экран выводится 5)."},
    {"q":"<code>def mm(a, b): return min(a, b), max(a, b)</code>; <code>p, q = mm(9, 4)</code>. p = ?","o":["4","9","(4, 9)","Ошибка"],"a":0,"e":"Кортеж (4, 9) распаковывается: p = 4, q = 9."},
-   {"q":"Как называются аргументы в вызове <code>tanishtir(yosh=18, ism=\"Ali\")</code>?","o":["именованные (keyword)","pozitsion","standart","lokal"],"a":0,"e":"Аргументы, переданные по имени, — именованные."},
+   {"q":"Как называются аргументы в вызове <code>tanishtir(yosh=18, ism=\"Ali\")</code>?","o":["именованные (keyword)","позиционный","по умолчанию","локальный"],"a":0,"e":"Аргументы, переданные по имени, — именованные."},
    {"q":"Что делает <code>sorted(t, key=lambda x: x[1])</code>?","o":["Сортирует по 2-й части каждого элемента","Возвращает только 2-й элемент","Переворачивает список","Выдаёт ошибку"],"a":0,"e":"lambda возвращает для каждого элемента ключ сортировки — x[1]."}]
   </script></div>
 </section>
@@ -1275,7 +1275,7 @@ print(f"min={kichik} max={katta} orta={orta}")
     <li>Выполните следующее индивидуальное задание: задача должна быть разбита минимум на 2 функции, и у одной из них должен быть параметр со значением по умолчанию.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Такси: <code>yol_haqi(km, tarif=\"ekonom\")</code> — эконом 2000, комфорт 3000 сум/км, минимальная плата 8000 сум. Выведите общую сумму за несколько поездок.","Стипендия: <code>stipendiya(orta_baho, asosiy=600000)</code> — при 5.0 надбавка +25%, при балле выше 4.5 надбавка +10%, при балле ниже 3.0 — 0. Выведите таблицу для группы.","Kommunal: <code>elektr_tolov(kvt, tarif=1000)</code> va <code>gaz_tolov(m3, tarif=1500)</code>; oylik umumiy to‘lovni hisoblang.","Valyuta: <code>almashtir(summa, kurs, komissiya=0.5)</code> — komissiya foizini ayirib natijani qaytaring; 3 xil valyuta uchun sinang.","Спорт: <code>tezlik(masofa_m, vaqt_s)</code> должна возвращать скорость в км/ч, а <code>natija_bahosi(tezlik)</code> — «отлично/хорошо/удовлетворительно».","Магазин: <code>savat_jami(narxlar, chegirma=0)</code> и <code>qqs_bilan(summa, qqs=12)</code>; выведите чек.","Geometriya: <code>tortburchak(a, b)</code> yuza va perimetrni birga qaytarsin; <code>kvadratmi(a, b)</code> bool qaytarsin.","Экзамен: <code>baho(ball)</code> (5-балльная) и <code>reyting(ballar)</code> (min, max, среднее) — выведите отчёт по группе.","Тариф мобильной связи: <code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code> — превышение лимита считайте по дополнительной цене.","Кредит: <code>oylik_tolov(summa, oy, foiz=24)</code> — верните ежемесячный платёж и общую переплату по простым процентам.","Parol: <code>parol_bahosi(parol)</code> 0–4 ball qaytarsin (uzunlik, raqam, katta harf, belgi); <code>maslahat(ball)</code> matn qaytarsin.","Возраст: <code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> и <code>toifa(yosh)</code> (ребёнок/подросток/молодой/взрослый) — выведите для 5 человек."]
+  ["Такси: <code>yol_haqi(km, tarif=\"ekonom\")</code> — эконом 2000, комфорт 3000 сум/км, минимальная плата 8000 сум. Выведите общую сумму за несколько поездок.","Стипендия: <code>stipendiya(orta_baho, asosiy=600000)</code> — при 5.0 надбавка +25%, при балле выше 4.5 надбавка +10%, при балле ниже 3.0 — 0. Выведите таблицу для группы.","Коммуналка: <code>elektr_tolov(kvt, tarif=1000)</code> и <code>gaz_tolov(m3, tarif=1500)</code>; посчитайте общий ежемесячный платёж.","Валюта: <code>almashtir(summa, kurs, komissiya=0.5)</code> — вычтите процент комиссии и верните результат; проверьте на 3 разных валютах.","Спорт: <code>tezlik(masofa_m, vaqt_s)</code> должна возвращать скорость в км/ч, а <code>natija_bahosi(tezlik)</code> — «отлично/хорошо/удовлетворительно».","Магазин: <code>savat_jami(narxlar, chegirma=0)</code> и <code>qqs_bilan(summa, qqs=12)</code>; выведите чек.","Геометрия: <code>tortburchak(a, b)</code> возвращает сразу площадь и периметр; <code>kvadratmi(a, b)</code> возвращает bool.","Экзамен: <code>baho(ball)</code> (5-балльная) и <code>reyting(ballar)</code> (min, max, среднее) — выведите отчёт по группе.","Тариф мобильной связи: <code>oylik_tolov(daqiqa, sms, internet_gb, abonent=30000)</code> — превышение лимита считайте по дополнительной цене.","Кредит: <code>oylik_tolov(summa, oy, foiz=24)</code> — верните ежемесячный платёж и общую переплату по простым процентам.","Пароль: <code>parol_bahosi(parol)</code> возвращает балл 0–4 (длина, цифра, заглавная буква, символ); <code>maslahat(ball)</code> возвращает текст.","Возраст: <code>yosh_hisobla(tugilgan_yil, joriy_yil=2026)</code> и <code>toifa(yosh)</code> (ребёнок/подросток/молодой/взрослый) — выведите для 5 человек."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1614,7 +1614,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

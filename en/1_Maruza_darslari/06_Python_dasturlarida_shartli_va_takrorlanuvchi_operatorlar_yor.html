@@ -646,12 +646,12 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Condition","d":"An expression whose result is <code>True</code> or <code>False</code>: <code>yosh >= 18</code>, <code>parol == \"1234\"</code>."},
    {"t":"Branching algorithm","d":"An algorithm in which one of several paths is executed depending on a condition. In a flowchart it is drawn with a diamond (◇)."},
    {"t":"if","d":"“If”. If the condition is <code>True</code>, it runs the block below it; otherwise it skips it."},
-   {"t":"else","d":"“Otherwise”. The block that runs when the <code>if</code> condition is <code>False</code>. It has no condition of its own."},
+   {"t":"else","d":"“Otherwise”. The block executed when the <code>if</code> condition is <code>False</code>. It has no condition of its own."},
    {"t":"elif","d":"Short for “else if” — “otherwise, if…”. It checks the next condition."},
    {"t":"Block","d":"A group of lines written with the same indentation and executed together. It starts after a colon (:)."},
    {"t":"Indentation","d":"The spaces at the start of a line. In Python it is exactly the indentation that marks a block (usually 4 spaces)."},
    {"t":"Loop","d":"A construct that repeats the same operations several times. In Python: <code>for</code> and <code>while</code>."},
-   {"t":"Iteratsiya","d":"One turn of a loop (one step). <code>range(5)</code> — 5 iterations."},
+   {"t":"Iteration","d":"One turn of a loop (one step). <code>range(5)</code> — 5 iterations."},
    {"t":"range()","d":"Produces a sequence of numbers: <code>range(start, stop, step)</code>. <b>stop is not included!</b> <code>range(1, 4)</code> → 1, 2, 3."}
   ]
   </script></div>
@@ -854,7 +854,7 @@ else:
   (function(){
     var w=document.getElementById('m06-sv'); if(!w) return;
     var rows=w.querySelectorAll('pre span'), out=w.querySelector('.m06-out'), lamps=w.querySelectorAll('.m06-lamp i');
-    var shartlar=[[1,'qizil',2,'To‘xtang! ✋'],[3,'sariq',4,'Tayyorlaning… ⏳'],[5,'yashil',6,'Yuring! 🚶']];
+    var shartlar=[[1,'qizil',2,'Stop! ✋'],[3,'sariq',4,'Get ready… ⏳'],[5,'yashil',6,'Yuring! 🚶']];
     function bos(r){
       for(var i=0;i<rows.length;i++){rows[i].className='skip';}
       rows[0].className='run'; w.querySelector('.m06-rang').textContent=r;
@@ -1147,7 +1147,7 @@ if s > 50
 else:
     print("Kichik")
   </script>
-  <script type="application/json" class="testlar">[{"in":"10","out":"30\nKichik","nom":"n = 10"},{"in":"15","out":"56\nKatta","nom":"n = 15"},{"in":"14","out":"56\nKatta","nom":"n = 14 (n ham kiradi)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10","out":"30\nKichik","nom":"n = 10"},{"in":"15","out":"56\nKatta","nom":"n = 15"},{"in":"14","out":"56\nKatta","nom":"n = 14 (n is included)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 s = 0
@@ -1255,7 +1255,7 @@ print("Yig‘indi:", s)
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
-  [{"q":"Which shape represents a branching algorithm in a flowchart?","o":["Romb","Rectangle","Parallelogramm","Oval"],"a":0,"e":"The diamond is the condition (decision) block: the True and False paths come out of it."},
+  [{"q":"Which shape represents a branching algorithm in a flowchart?","o":["Rhombus","Rectangle","Parallelogram","Oval"],"a":0,"e":"The diamond is the condition (decision) block: the True and False paths come out of it."},
    {"q":"What happens in <code>if x &gt; 3: print(\"A\")</code> if <code>x = 3</code>?","o":["Nothing is printed","A","Error","3"],"a":0,"e":"3 &gt; 3 is False, the block is skipped."},
    {"q":"<code>ball = 85</code>: <code>if ball &gt;= 86: b=5</code> / <code>elif ball &gt;= 71: b=4</code> / <code>else: b=3</code>. b = ?","o":["4","5","3","Error"],"a":0,"e":"The first condition is False, the second is True → b = 4."},
    {"q":"Which notation is syntactically correct?","o":["<code>if a == b:</code>","<code>if a = b:</code>","<code>if (a == b)</code>","<code>if a == b then:</code>"],"a":0,"e":"The comparison is <code>==</code> and a colon at the end."},
@@ -1643,7 +1643,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

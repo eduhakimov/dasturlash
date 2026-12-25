@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "py", "title": "引入并使用 Python 库。使用 math、random、datetime 等标准模块", "lead": "离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——<b>math</b>、<b>random</b>、<b>datetime</b> 和 <b>statistics</b>——几行代码就能回答这些问题。今天我们要把它们用到实际中，让它们“听我们的话”。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目选择并运用各种 import 导入模块的方式", "借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题", "借助 statistics 模块计算平均数、中位数和众数", "解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果", "借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几", "把多个模块结合起来，编写出贴近生活的程序（考试日程表）"], "plan": ["引入并使用 Python 库", "使用 math、random、datetime 等标准模块"], "file": "17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "py", "title": "引入并使用 Python 库。使用 math、random、datetime 等标准模块", "lead": "离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——<b>math</b>、<b>random</b>、<b>datetime</b> 和 <b>statistics</b>——几行代码就能回答这些问题。今天我们要把它们用到实际中，让它们“听我们的话”。", "duration": "2课时（80分钟）", "goals": ["根据题目选择并运用各种 import 导入模块的方式", "借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题", "借助 statistics 模块计算平均数、中位数和众数", "解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果", "借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几", "把多个模块结合起来，编写出贴近生活的程序（考试日程表）"], "plan": ["引入并使用 Python 库", "使用 math、random、datetime 等标准模块"], "file": "17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -649,7 +649,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"datetime.date","d":"日期对象：<code>date(2027, 3, 21)</code>。它有年、月、日属性和 <code>weekday()</code> 方法。"},
    {"t":"timedelta","d":"两个日期之间的差（时间间隔）：<code>d2 - d1</code>。天数——<code>.days</code>。"},
    {"t":"ISO 格式","d":"日期的国际写法 <code>YYYY-MM-DD</code>：<code>date.fromisoformat(\"2026-11-28\")</code>。"},
-   {"t":"statistics","d":"统计函数模块：<code>mean</code>（平均数）、<code>median</code>（中位数）、<code>mode</code>（众数）。"}
+   {"t":"statistics","d":"统计函数模块：<code>mean</code>（平均值）、<code>median</code>（中位数）、<code>mode</code>（众数）。"}
   ]
   </script></div>
 </section>
@@ -723,7 +723,7 @@ print("4 kishilik guruhlar:", ceil(n / 4))
 
   <div class="w-trials" data-title="小测验：使用模块"><script type="application/json">
   [{"t":"randint 的边界","task":"<pre class=\"code\">import random\nprint(sorted({random.randint(1, 3) for _ in range(1000)}))</pre>","predict":{"q":"会输出什么集合？","o":["[1, 2]","[1, 2, 3]","[0, 1, 2]","每次都不一样"],"a":1},"result":"<code>[1, 2, 3]</code>","why":"<code>randint(a, b)</code> 中<b>b 也包含在内</b>——和 range() 不同！尝试 1000 次，三个值肯定都会出现。"},
-   {"t":"shuffle 返回什么？","task":"<pre class=\"code\">import random\nr = [1, 2, 3]\nnatija = random.shuffle(r)\nprint(natija)</pre>","predict":{"q":"会输出什么？","o":["被打乱的列表","None","[1, 2, 3]","错误"],"a":1},"result":"<code>None</code>","why":"<code>shuffle</code> <b>原地</b>修改列表，什么也不返回（就像 <code>sort()</code> 一样）。要从 <code>r</code> 本身获取结果。"},
+   {"t":"shuffle 返回什么？","task":"<pre class=\"code\">import random\nr = [1, 2, 3]\nnatija = random.shuffle(r)\nprint(natija)</pre>","predict":{"q":"会输出什么？","o":["被打乱的列表","None","[1, 2, 3]","错误"],"a":1},"result":"<code>None</code>","why":"<code>shuffle</code> 是<b>原地</b>修改列表，不返回任何值（和 <code>sort()</code> 一样）。结果要从 <code>r</code> 本身读取。"},
    {"t":"日期之差","task":"<pre class=\"code\">from datetime import date\nfarq = date(2027, 1, 1) - date(2026, 11, 28)\nprint(farq)\nprint(farq.days)</pre>","predict":{"q":"第二行会输出什么？","o":["34","35","1 个月零 4 天","错误"],"a":0},"result":"<code>34 days, 0:00:00</code><br><code>34</code>","why":"日期之差是一个 <code>timedelta</code> 对象。纯粹的天数在它的 <code>.days</code> 属性里。11 月还剩 2 天（11 月 30 日）：2 + 31 + 1 = 34。"},
    {"t":"整除还是 ceil？","task":"<pre class=\"code\">import math\nprint(17 // 4, math.ceil(17 / 4))</pre>","predict":{"q":"结果是？","o":["4 4","4 5","5 5","4.25 5"],"a":1},"result":"<code>4 5</code>","why":"要让 17 个人坐上每辆坐 4 人的出租车，需要 5 辆——这时 <code>ceil</code> 是对的，而 <code>//</code> 会少算一辆。"}]
   </script></div>
@@ -743,7 +743,7 @@ b = float(input())
 c = float(input())
 # p = (a + b + c) / 2;  S = √(p(p−a)(p−b)(p−c))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Yuza: 6.0"},{"in":"2\n2\n3","out":"Yuza: 1.98"},{"in":"1\n2\n3","out":"Uchburchak mavjud emas","nom":"cho‘zilgan (1+2=3)"},{"in":"10\n1\n1","out":"Uchburchak mavjud emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Yuza: 6.0"},{"in":"2\n2\n3","out":"Yuza: 1.98"},{"in":"1\n2\n3","out":"Uchburchak mavjud emas","nom":"退化（1+2=3）"},{"in":"10\n1\n1","out":"Uchburchak mavjud emas"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -865,7 +865,7 @@ import random
 seed = int(input())
 ismlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\nAziz Malika Jasur Lola Sardor Nodira","out":"1-jamoa: Jasur, Lola, Nodira\n2-jamoa: Aziz, Sardor, Malika"},{"in":"5\nA B C D","out":"1-jamoa: A, B\n2-jamoa: D, C"},{"in":"10\nAli Vali Gani Sami Kamol","out":"1-jamoa: Sami, Gani, Vali\n2-jamoa: Ali, Kamol","nom":"toq son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\nAziz Malika Jasur Lola Sardor Nodira","out":"1-jamoa: Jasur, Lola, Nodira\n2-jamoa: Aziz, Sardor, Malika"},{"in":"5\nA B C D","out":"1-jamoa: A, B\n2-jamoa: D, C"},{"in":"10\nAli Vali Gani Sami Kamol","out":"1-jamoa: Sami, Gani, Vali\n2-jamoa: Ali, Kamol","nom":"奇数"}]</script>
   <script type="text/plain" class="yechim">
 import random
 
@@ -885,7 +885,7 @@ from datetime import date
 tugilgan = date.fromisoformat(input())
 bugun = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2007-05-14\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 7138"},{"in":"2007-11-28\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 6940","nom":"aynan tug‘ilgan kun"},{"in":"2007-11-29\n2026-11-28","out":"Yosh: 18\nYashagan kunlar: 6939","nom":"ertaga tug‘ilgan kun"},{"in":"2008-02-29\n2026-02-28","out":"Yosh: 17\nYashagan kunlar: 6574","nom":"29-fevral"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2007-05-14\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 7138"},{"in":"2007-11-28\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 6940","nom":"正好是生日"},{"in":"2007-11-29\n2026-11-28","out":"Yosh: 18\nYashagan kunlar: 6939","nom":"明天是生日"},{"in":"2008-02-29\n2026-02-28","out":"Yosh: 17\nYashagan kunlar: 6574","nom":"2 月 29 日"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -906,7 +906,7 @@ KUNLAR = ["dushanba", "seshanba", "chorshanba", "payshanba",
           "juma", "shanba", "yakshanba"]
 d = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2007-05-14","out":"14.05.2007 — dushanba"},{"in":"2026-03-21","out":"21.03.2026 — shanba","nom":"Navro‘z 2026"},{"in":"1991-09-01","out":"01.09.1991 — yakshanba","nom":"Mustaqillik kuni"},{"in":"2000-01-01","out":"01.01.2000 — shanba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2007-05-14","out":"14.05.2007 — dushanba"},{"in":"2026-03-21","out":"21.03.2026 — shanba","nom":"Navro‘z 2026"},{"in":"1991-09-01","out":"01.09.1991 — yakshanba","nom":"独立日"},{"in":"2000-01-01","out":"01.01.2000 — shanba"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -922,7 +922,7 @@ from datetime import date
 
 bugun = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026-11-28","out":"Yangi yilgacha 34 kun (4 hafta 6 kun)"},{"in":"2026-12-31","out":"Yangi yilgacha 1 kun (0 hafta 1 kun)"},{"in":"2027-01-01","out":"Yangi yilgacha 365 kun (52 hafta 1 kun)","nom":"1-yanvar"},{"in":"2028-01-01","out":"Yangi yilgacha 366 kun (52 hafta 2 kun)","nom":"kabisa yili"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026-11-28","out":"Yangi yilgacha 34 kun (4 hafta 6 kun)"},{"in":"2026-12-31","out":"Yangi yilgacha 1 kun (0 hafta 1 kun)"},{"in":"2027-01-01","out":"Yangi yilgacha 365 kun (52 hafta 1 kun)","nom":"1 月 1 日"},{"in":"2028-01-01","out":"Yangi yilgacha 366 kun (52 hafta 2 kun)","nom":"闰年"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -956,7 +956,7 @@ qoldi = imtihon - bugun
 print("Imtihongacha", qoldi, "kun")
 print("Imtihon kuni:", KUNLAR[imtihon.weekday])
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026-11-28\n2027-01-15","out":"Imtihongacha 48 kun\nImtihon kuni: juma","nom":"qishki sessiya"},{"in":"2027-05-01\n2027-06-10","out":"Imtihongacha 40 kun\nImtihon kuni: payshanba","nom":"yozgi sessiya"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026-11-28\n2027-01-15","out":"Imtihongacha 48 kun\nImtihon kuni: juma","nom":"冬季考试期"},{"in":"2027-05-01\n2027-06-10","out":"Imtihongacha 40 kun\nImtihon kuni: payshanba","nom":"夏季考试期"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -991,7 +991,7 @@ n = int(input())
 k = int(input())
 # jadvalni tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"2027-01-05\n4\n4","out":"1-imtihon: 05.01.2027 (seshanba)\n2-imtihon: 09.01.2027 (shanba)\n3-imtihon: 13.01.2027 (chorshanba)\n4-imtihon: 18.01.2027 (dushanba)\nSessiya davomiyligi: 14 kun","nom":"yakshanbadan surish"},{"in":"2027-06-01\n3\n3","out":"1-imtihon: 01.06.2027 (seshanba)\n2-imtihon: 04.06.2027 (juma)\n3-imtihon: 07.06.2027 (dushanba)\nSessiya davomiyligi: 7 kun","nom":"yozgi sessiya"},{"in":"2026-12-27\n2\n2","out":"1-imtihon: 28.12.2026 (dushanba)\n2-imtihon: 30.12.2026 (chorshanba)\nSessiya davomiyligi: 3 kun","nom":"birinchisi yakshanba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2027-01-05\n4\n4","out":"1-imtihon: 05.01.2027 (seshanba)\n2-imtihon: 09.01.2027 (shanba)\n3-imtihon: 13.01.2027 (chorshanba)\n4-imtihon: 18.01.2027 (dushanba)\nSessiya davomiyligi: 14 kun","nom":"从星期日顺延"},{"in":"2027-06-01\n3\n3","out":"1-imtihon: 01.06.2027 (seshanba)\n2-imtihon: 04.06.2027 (juma)\n3-imtihon: 07.06.2027 (dushanba)\nSessiya davomiyligi: 7 kun","nom":"夏季考试期"},{"in":"2026-12-27\n2\n2","out":"1-imtihon: 28.12.2026 (dushanba)\n2-imtihon: 30.12.2026 (chorshanba)\nSessiya davomiyligi: 3 kun","nom":"第一天是星期日"}]</script>
     <script type="text/plain" class="yechim">
 from datetime import date, timedelta
 
@@ -1023,7 +1023,7 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
   [{"q":"<code>random.randint(1, 10)</code> 可能返回哪些值？","o":["1 到 10（包括 10）","1 到 9","0 到 10","0 到 9"],"a":0,"e":"randint 的两个边界都包含在内。"},
    {"q":"<code>random.seed(5)</code> 是用来做什么的？","o":["为了让随机结果可以重复","为了让它更随机","为了生成 5 个数","为了安装模块"],"a":0,"e":"相同的 seed——相同的序列。"},
    {"q":"<code>(date(2027, 3, 21) - date(2027, 3, 1)).days</code> = ?","o":["20","21","19","错误"],"a":0,"e":"21 − 1 = 20 天。"},
-   {"q":"如果 <code>date(2027, 3, 21).weekday()</code> 返回 6，这是星期几？","o":["yakshanba","shanba","dushanba","juma"],"a":0,"e":"0——星期一，…，6——星期日。"},
+   {"q":"如果 <code>date(2027, 3, 21).weekday()</code> 返回 6，这是星期几？","o":["yakshanba","星期六","星期一","juma"],"a":0,"e":"0——星期一，…，6——星期日。"},
    {"q":"<code>math.comb(4, 2)</code> = ?","o":["6","12","8","2"],"a":0,"e":"从 4 个中不计顺序地选 2 个：4·3/2 = 6。"}]
   </script></div>
 </section>
@@ -1244,7 +1244,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1258,7 +1258,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1385,7 +1385,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

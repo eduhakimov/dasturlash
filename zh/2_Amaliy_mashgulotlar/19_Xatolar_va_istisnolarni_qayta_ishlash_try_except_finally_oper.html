@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "py", "title": "错误与异常处理。用 try、except、finally 语句管理程序中的错误", "lead": "在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是<b>异常处理</b>。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。", "duration": "2 个学时（80 分钟）", "goals": ["区分语法错误与运行时异常，并读懂 traceback（错误报告）", "识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因", "用 try … except 捕获错误，并向用户输出易懂的提示", "按正确顺序使用多个 except 以及 else 和 finally 块", "用 raise 主动抛出异常，并创建简单的自定义异常类", "编写能容忍错误输入的（while + try）校验循环"], "plan": ["错误与异常处理", "用 try、except、finally 语句管理程序中的错误"], "file": "19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "py", "title": "错误与异常处理。用 try、except、finally 语句管理程序中的错误", "lead": "在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是<b>异常处理</b>。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。", "duration": "2课时（80分钟）", "goals": ["区分语法错误与运行时异常，并读懂 traceback（错误报告）", "识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因", "用 try … except 捕获错误，并向用户输出易懂的提示", "按正确顺序使用多个 except 以及 else 和 finally 块", "用 raise 主动抛出异常，并创建简单的自定义异常类", "编写能容忍错误输入的（while + try）校验循环"], "plan": ["错误与异常处理", "用 try、except、finally 语句管理程序中的错误"], "file": "19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -644,11 +644,11 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   [
    {"t":"语法错误（SyntaxError）","d":"代码违反了 Python 的规则（括号没闭合、少了 <code>:</code>）。程序<b>根本无法启动</b>。"},
    {"t":"异常（exception）","d":"程序<b>运行过程中</b>发生的错误：除以零、把文本转成数字、文件不存在……"},
-   {"t":"Traceback","d":"错误报告：哪个文件、哪一行、出了什么错。最重要的是最后一行。"},
+   {"t":"回溯信息（Traceback）","d":"错误报告：哪个文件、哪一行、出了什么错。最重要的是最后一行。"},
    {"t":"try","d":"“试试看”块：可能出错的代码写在这里。"},
    {"t":"except","d":"“捕获”块：如果 try 中出现匹配的异常，就执行这里，程序不会停止。"},
    {"t":"else","d":"try 块<b>没有出错</b>地执行完时才执行的部分。"},
-   {"t":"finally","d":"不管有没有出错，<b>总是</b>会执行的部分：关闭文件、说一声“谢谢”。"},
+   {"t":"finally","d":"无论是否出错都<b>一定</b>会执行的部分：关闭文件、说“谢谢”。"},
    {"t":"raise","d":"自己主动“抛出”异常：<code>raise ValueError(\"Yosh manfiy bo‘lmaydi\")</code>。"}
   ]
   </script></div>
@@ -768,7 +768,7 @@ print("Dastur ishlashda davom etmoqda ✅")
         if(n===0){ xato=2; bajar=bajar.concat([3,5,6,9,10]); chiq=['Nolga bo‘lib bo‘lmaydi']; iz='son = 0 → 100 / 0 — ZeroDivisionError。Python 从上到下检查 except 块：ValueError 不匹配，ZeroDivisionError 匹配。'; }
         else { bajar=bajar.concat([7,8,9,10]); chiq=['Natija: '+pyFloat(100/n)]; iz='没有错误：except 块被跳过，else 和 finally 被执行。/ 除法的结果始终是 float。'; }
       }
-      chiq.push('Tekshiruv tugadi');
+      chiq.push('检查完毕');
       kod.textContent='';
       L.forEach(function(s,i){ var sp=document.createElement('span'); sp.textContent=s+'\n'; sp.style.display='block'; sp.style.padding='0 6px'; sp.style.borderRadius='6px';
         if(i===xato){ sp.style.background='rgba(248,113,113,.18)'; sp.style.color='var(--bad)'; sp.textContent=s+'   ← 出错！\n'; }
@@ -983,7 +983,7 @@ print("Qabul qilindi:", yosh)
   <div class="w-trials" data-title="else、finally 与 raise"><script type="application/json">
   [{"t":"finally 与 return","task":"<pre>def f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\")\nprint(f())</pre>","predict":{"q":"输出顺序是？","o":["try, finally","finally, try","只有 try","只有 finally"],"a":1},"result":"先 <code>finally</code>，然后 <code>try</code>","why":"在 return 执行之前 finally 也会执行——所以它是关闭文件的可靠位置。"},
    {"t":"else 何时不会执行","task":"<pre>try:\n    x = int(\"12\")\nexcept ValueError:\n    print(\"E\")\nelse:\n    print(\"OK\")\nfinally:\n    print(\"F\")</pre>","predict":{"q":"会输出什么？","o":["E F","OK F","OK","E OK F"],"a":1},"result":"<code>OK</code>, <code>F</code>","why":"没有错误——except 被跳过，else 和 finally 被执行。"},
-   {"t":"raise xabari","task":"<pre>try:\n    raise ValueError(\"PIN 4 xonali bo‘lishi kerak\")\nexcept ValueError as e:\n    print(\"Xato:\", e)</pre>","predict":{"q":"会输出什么？","o":["Xato: PIN 4 xonali bo‘lishi kerak","Xato: ValueError","ValueError traceback","Xato: e"],"a":0},"result":"<code>Xato: PIN 4 xonali bo‘lishi kerak</code>","why":"打印异常对象时，会输出 raise 中的提示信息。"}]
+   {"t":"raise 的消息","task":"<pre>try:\n    raise ValueError(\"PIN 4 xonali bo‘lishi kerak\")\nexcept ValueError as e:\n    print(\"Xato:\", e)</pre>","predict":{"q":"会输出什么？","o":["Xato: PIN 4 xonali bo‘lishi kerak","Xato: ValueError","ValueError traceback","Xato: e"],"a":0},"result":"<code>Xato: PIN 4 xonali bo‘lishi kerak</code>","why":"打印异常对象时，会输出 raise 中的提示信息。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -1121,7 +1121,7 @@ else:
 finaly:
     print("Rahmat")
   </script>
-  <script type="application/json" class="testlar">[{"in":"non\n3","out":"Jami: 12000\nRahmat","nom":"non, 3"},{"in":"choy\n2","out":"Bunday mahsulot yo‘q\nRahmat","nom":"choy"},{"in":"sut\nikki","out":"Soni son bo‘lishi kerak\nRahmat","nom":"sut, ikki"}]</script>
+  <script type="application/json" class="testlar">[{"in":"non\n3","out":"Jami: 12000\nRahmat","nom":"non, 3"},{"in":"choy\n2","out":"Bunday mahsulot yo‘q\nRahmat","nom":"choy"},{"in":"sut\nikki","out":"Soni son bo‘lishi kerak\nRahmat","nom":"sut，两个"}]</script>
   <script type="text/plain" class="yechim">
 narxlar = {"non": 4000, "sut": 12500}
 try:
@@ -1163,7 +1163,7 @@ balans = 500000
 
 # PIN tekshiruvi, keyin pul yechish
     </script>
-    <script type="application/json" class="testlar">[{"in":"2026\n150000","out":"PIN to‘g‘ri ✅\nBerildi: 150000 so‘m. Qoldiq: 350000 so‘m\nKartangizni olishni unutmang 💳","nom":"birinchi urinishda"},{"in":"abc\n1234\n2026\n600000","out":"Xato: PIN faqat raqamlardan iborat\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nPIN to‘g‘ri ✅\nMablag‘ yetarli emas. Balans: 500000 so‘m\nKartangizni olishni unutmang 💳","nom":"uchinchi urinishda, mablag‘ yetmaydi"},{"in":"12\n0000\n9999","out":"Xato: PIN 4 xonali bo‘lishi kerak\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nNoto‘g‘ri PIN\nKarta bloklandi 🔒\nKartangizni olishni unutmang 💳","nom":"bloklandi"},{"in":"2026\nyuz ming","out":"PIN to‘g‘ri ✅\nXato: summa butun son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"summa matn"},{"in":"2026\n15000","out":"PIN to‘g‘ri ✅\nXato: summa 10 000 ga karrali musbat son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"karrali emas"},{"in":"1111\n2026\n500000","out":"Noto‘g‘ri PIN\nQolgan urinish: 2\nPIN to‘g‘ri ✅\nBerildi: 500000 so‘m. Qoldiq: 0 so‘m\nKartangizni olishni unutmang 💳","nom":"hammasini yechish"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2026\n150000","out":"PIN to‘g‘ri ✅\nBerildi: 150000 so‘m. Qoldiq: 350000 so‘m\nKartangizni olishni unutmang 💳","nom":"第一次尝试"},{"in":"abc\n1234\n2026\n600000","out":"Xato: PIN faqat raqamlardan iborat\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nPIN to‘g‘ri ✅\nMablag‘ yetarli emas. Balans: 500000 so‘m\nKartangizni olishni unutmang 💳","nom":"第三次尝试时余额不足"},{"in":"12\n0000\n9999","out":"Xato: PIN 4 xonali bo‘lishi kerak\nQolgan urinish: 2\nNoto‘g‘ri PIN\nQolgan urinish: 1\nNoto‘g‘ri PIN\nKarta bloklandi 🔒\nKartangizni olishni unutmang 💳","nom":"bloklandi"},{"in":"2026\nyuz ming","out":"PIN to‘g‘ri ✅\nXato: summa butun son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"金额为文本"},{"in":"2026\n15000","out":"PIN to‘g‘ri ✅\nXato: summa 10 000 ga karrali musbat son bo‘lishi kerak\nKartangizni olishni unutmang 💳","nom":"不是整数倍"},{"in":"1111\n2026\n500000","out":"Noto‘g‘ri PIN\nQolgan urinish: 2\nPIN to‘g‘ri ✅\nBerildi: 500000 so‘m. Qoldiq: 0 so‘m\nKartangizni olishni unutmang 💳","nom":"全部取出"}]</script>
     <script type="text/plain" class="yechim">
 class KartaBloklandi(Exception):
     pass
@@ -1450,7 +1450,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1464,7 +1464,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1591,7 +1591,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

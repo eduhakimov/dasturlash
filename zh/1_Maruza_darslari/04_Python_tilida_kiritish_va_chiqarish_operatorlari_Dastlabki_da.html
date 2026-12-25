@@ -647,7 +647,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"参数","d":"在括号内传给函数的值：<code>print(\"Salom\")</code>中的<code>\"Salom\"</code>。"},
    {"t":"print()","d":"把值输出到屏幕（控制台）上的函数。这是Python中的输出语句。"},
    {"t":"input()","d":"读取用户在键盘上输入的文本，并<b>始终以字符串（str）形式</b>返回。"},
-   {"t":"变量 (variable)","d":"为在内存中保存值而起的名字。<code>yosh = 18</code>——名为“yosh”的盒子，里面装着18。"},
+   {"t":"变量（variable）","d":"为在内存中保存值而起的名字。<code>yosh = 18</code>——名为“yosh”的盒子，里面装着18。"},
    {"t":"赋值（=）","d":"把右边的值写入左边变量的操作。它不是数学中的“等于”！"},
    {"t":"数据类型（data type）","d":"表示值是什么样的：整数（int）、实数（float）、文本（str）、逻辑值（bool）。"},
    {"t":"字符串（string，str）","d":"引号内的字符序列：<code>\"Andijon\"</code>、<code>'2026'</code>。"},
@@ -703,7 +703,7 @@ ball = <span class="tn">95</span>
   <div class="callout tip"><span class="ct">提示</span><p>引号有两种：<code>"…"</code>和<code>'…'</code>。两种都正确，但要<b>用开始时的那种引号来结束</b>。如果文本内部含有撇号（例如<code>"ma’lumot"</code>），就在外面用双引号。</p></div>
 
   <div class="w-tf" data-title="快速检查：主题4.1"><script type="application/json">
-  [{"s":"<code>print(\"A\", \"B\")</code>的结果是<code>AB</code>（中间没有空格）。","a":false,"e":"用逗号传入的值之间，默认加一个空格：<code>A B</code>。"},
+  [{"s":"<code>print(\"A\", \"B\")</code> 的结果是 <code>AB</code>（中间没有空格）。","a":false,"e":"用逗号传入的值之间，默认加一个空格：<code>A B</code>。"},
    {"s":"<code>sep</code>参数用来更改值之间的分隔符。","a":true,"e":"例如，<code>print(1, 2, 3, sep=\"-\")</code> → <code>1-2-3</code>。"},
    {"s":"如果给定<code>end=\"\"</code>，下一个print就会在同一行继续输出。","a":true,"e":"默认是<code>end=\"\\n\"</code>，即换到新的一行。如果给出空字符串，光标就留在这一行。"},
    {"s":"<code>print(f\"{2+3}\")</code>会在屏幕上输出<code>2+3</code>。","a":false,"e":"f字符串中花括号内的内容会被计算：结果是<code>5</code>。"}]
@@ -772,7 +772,7 @@ print(f"Jami to‘lov: {jami} so‘m")
 yil = input("Tug‘ilgan yilingiz: ")
 # shu yerdan davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"2007","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 19 yoshga to‘lasiz","nom":"2007-yil"},{"in":"2000","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 26 yoshga to‘lasiz","nom":"2000-yil"},{"in":"2010","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 16 yoshga to‘lasiz","nom":"2010-yil"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2007","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 19 yoshga to‘lasiz","nom":"2007 年"},{"in":"2000","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 26 yoshga to‘lasiz","nom":"2000 年"},{"in":"2010","out":"Tug‘ilgan yilingiz: Siz 2026-yilda 16 yoshga to‘lasiz","nom":"2010 年"}]</script>
     <script type="text/plain" class="yechim">
 yil = input("Tug‘ilgan yilingiz: ")
 yosh = 2026 - int(yil)
@@ -832,7 +832,7 @@ print(ball, a, b)
   <div class="w-quiz" data-title="哪个名字是正确的？"><script type="application/json">
   [{"q":"下面哪一个是正确的变量名？","o":["<code>talaba_soni</code>","<code>1talaba</code>","<code>talaba soni</code>","<code>for</code>"],"a":0,"e":"不能以数字开头，不能含有空格，也不能是关键字。"},
    {"q":"如果写了<code>Narx = 5</code>和<code>narx = 7</code>，会创建几个变量？","o":["2个","1个","0个——会报错","3个"],"a":0,"e":"Python区分大小写：<code>Narx</code>和<code>narx</code>——是不同的名字。"},
-   {"q":"<code>x = 4</code>，然后<code>x = x * 2</code>。现在x等于多少？","o":["8","4","16","会报错"],"a":0,"e":"先计算右边：4 * 2 = 8，然后把结果写入x。"}]
+   {"q":"<code>x = 4</code>，然后 <code>x = x * 2</code>。现在 x 等于多少？","o":["8","4","16","会报错"],"a":0,"e":"先计算右边：4 * 2 = 8，然后把结果写入x。"}]
   </script></div>
 </section>
 
@@ -886,7 +886,7 @@ print(type(7 / 2))
 
   <div class="w-trials" data-title="先预测，再检验"><script type="application/json">
   [{"t":"文本 + 文本","task":"<p>在下面的“实验室”代码块中输入：<code>print(\"10\" + \"5\")</code></p>","predict":{"q":"屏幕上会输出什么？","o":["15","105","错误","10 5"],"a":1},"result":"<code>105</code>","why":"两个值都在引号里——它们是文本。对文本来说，<code>+</code>不是相加，而是把它们并排连接起来。"},
-   {"t":"int()是怎样截去小数的？","task":"<p>输入：<code>print(int(9.99))</code></p>","predict":{"q":"结果会是什么？","o":["10","9","9.99","错误"],"a":1},"result":"<code>9</code>","why":"<code>int()</code>不会四舍五入，只是把小数部分<b>直接舍去</b>。要四舍五入，使用<code>round(9.99)</code> → 10。"},
+   {"t":"int()是怎样截去小数的？","task":"<p>输入：<code>print(int(9.99))</code></p>","predict":{"q":"结果会怎样？","o":["10","9","9.99","错误"],"a":1},"result":"<code>9</code>","why":"<code>int()</code>不会四舍五入，只是把小数部分<b>直接舍去</b>。要四舍五入，使用<code>round(9.99)</code> → 10。"},
    {"t":"重复文本","task":"<p>输入：<code>print(\"Go! \" * 3)</code></p>","predict":{"q":"会输出什么？","o":["Go! Go! Go! ","错误","Go! 3","3Go!"],"a":0},"result":"<code>Go! Go! Go! </code>","why":"文本乘以整数，文本就会重复相应的次数。"},
    {"t":"把小数文本转成整数","task":"<p>输入：<code>print(int(\"3.5\"))</code></p>","predict":{"q":"会发生什么？","o":["3","4","3.5","ValueError错误"],"a":3},"result":"<b>ValueError</b>: invalid literal for int()","why":"<code>int()</code>只接受整数形式的文本。请先把“3.5”转换为<code>float()</code>，需要的话再转换为<code>int()</code>：<code>int(float(\"3.5\"))</code> → 3。"}]
   </script></div>
@@ -936,7 +936,7 @@ print(ism, "kelasi yil", yosh + 1, "yoshda")
     <div><span class="e">🎮</span><b>游戏</b>玩家姓名、得分、“生命”数量，全都保存在变量里。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"如果用户输入的是数字，<code>input()</code>会自动返回<code>int</code>。","a":false,"e":"始终返回<code>str</code>。要转换成数字，得你自己来。"},
+  [{"s":"如果用户输入的是数字，<code>input()</code>会自动返回<code>int</code>。","a":false,"e":"它总是返回 <code>str</code>，需要你自己转换成数字。"},
    {"s":"<code>type(\"3.14\")</code>的结果是<code>float</code>。","a":false,"e":"它在引号里——这是文本：<code>&lt;class 'str'&gt;</code>。"},
    {"s":"<code>a, b = b, a</code>会交换两个变量的值。","a":true,"e":"Python先计算右边（b, a），然后按顺序写入a和b。"},
    {"s":"<code>Ism</code>和<code>ism</code>是同一个变量。","a":false,"e":"Python对大小写敏感（case-sensitive）。"},
@@ -1225,7 +1225,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1239,7 +1239,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1366,7 +1366,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

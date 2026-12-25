@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "借助 if、if...else 和 if...elif...else 语句编写分支程序", "lead": "在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。", "duration": "2 个学时（80 分钟）", "goals": ["根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）", "按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序", "用 and、or、not 以及嵌套的 if 来表达复杂条件", "用测试集（test）按每个分支检查程序", "独立编写至少 7 个分支程序"], "plan": ["借助 if、if...else 和 if...elif...else 语句编写分支程序"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "py", "title": "借助 if、if...else 和 if...elif...else 语句编写分支程序", "lead": "在讲座中你已经看到了程序是如何“做决定”的。今天是动手日：折扣计算器、考试资格、坐标象限、12 小时制时钟，以及<b>石头剪刀布裁判</b>。你将学会把每个程序的所有分支都测一遍——尤其是在<b>边界值</b>上。", "duration": "2课时（80分钟）", "goals": ["根据题目条件确定分支数量，并选择合适的语句（if、if…else、if…elif…else）", "按正确的顺序书写条件，写出在边界值（如 55、71、86）上也能正确运行的程序", "用 and、or、not 以及嵌套的 if 来表达复杂条件", "用测试集（test）按每个分支检查程序", "独立编写至少 7 个分支程序"], "plan": ["借助 if、if...else 和 if...elif...else 语句编写分支程序"], "file": "07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>程序设计基础</span></a>
@@ -675,7 +675,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
         <span class="tb">print</span>(<span class="ts">"⚠ Uskunani o‘chiring!"</span>)</pre>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"<code>if 0 &lt;= t &lt;= 25:</code> 在 Python 中是正确的写法。","a":true,"e":"Python 支持链式比较。"},
-   {"s":"不能在 <code>else</code> 块里再写 <code>if</code>。","a":false,"e":"可以在任何块里写 if——这就是嵌套条件。"},
+   {"s":"在 <code>else</code> 代码块中不能再写 <code>if</code>。","a":false,"e":"可以在任何块里写 if——这就是嵌套条件。"},
    {"s":"对于有 4 种结果的题目，至少需要 3 个条件。","a":true,"e":"if + 2 个 elif + else = 4 个分支。最后一种情况交给 else。"},
    {"s":"测试分支程序时，只用一组输入就够了。","a":false,"e":"每个分支至少要测试一次，并且要单独检查边界值。"}]
   </script></div>
@@ -793,10 +793,10 @@ else:
 
   <h3>测试练习：先预测，再检验</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"逻辑运算符的优先级","task":"<pre class=\"code\">a, b = 5, 0\nif a &gt; 3 or b &gt; 3 and b != 0:\n    print(\"Ha\")\nelse:\n    print(\"Yo‘q\")</pre>","predict":{"q":"会输出什么？","o":["Ha","Yo‘q","错误","什么都不输出"],"a":0},"result":"<code>Ha</code>","why":"<code>and</code> 的优先级高于 <code>or</code>：<code>a &gt; 3 or (b &gt; 3 and b != 0)</code> → <code>True or False</code> → True。","more":"拿不准时就加括号——代码也会更容易读懂。"},
-   {"t":"比较字符串","task":"<pre class=\"code\">javob = \"Ha\"\nif javob == \"ha\":\n    print(\"Qabul\")\nelse:\n    print(\"Rad\")</pre>","predict":{"q":"结果是？","o":["Qabul","Rad","错误","Ha"],"a":1},"result":"<code>Rad</code>","why":"字符串比较区分大小写：<code>\"Ha\" != \"ha\"</code>。","more":"解决办法：<code>javob.lower() == \"ha\"</code>——把输入的文本转成小写后再比较。"},
+  [{"t":"逻辑运算符的优先级","task":"<pre class=\"code\">a, b = 5, 0\nif a &gt; 3 or b &gt; 3 and b != 0:\n    print(\"Ha\")\nelse:\n    print(\"Yo‘q\")</pre>","predict":{"q":"会输出什么？","o":["Ha","否","错误","什么都不输出"],"a":0},"result":"<code>Ha</code>","why":"<code>and</code> 的优先级高于 <code>or</code>：<code>a &gt; 3 or (b &gt; 3 and b != 0)</code> → <code>True or False</code> → True。","more":"拿不准时就加括号——代码也会更容易读懂。"},
+   {"t":"比较字符串","task":"<pre class=\"code\">javob = \"Ha\"\nif javob == \"ha\":\n    print(\"Qabul\")\nelse:\n    print(\"Rad\")</pre>","predict":{"q":"结果是？","o":["验收","拒绝","错误","Ha"],"a":1},"result":"<code>Rad</code>","why":"字符串比较区分大小写：<code>\"Ha\" != \"ha\"</code>。","more":"解决办法：<code>javob.lower() == \"ha\"</code>——先把输入的文本转成小写再比较。"},
    {"t":"嵌套 if 与 else","task":"<pre class=\"code\">x = 7\nif x &gt; 0:\n    if x % 2 == 0:\n        print(\"musbat juft\")\nelse:\n    print(\"musbat emas\")</pre>","predict":{"q":"会输出什么？","o":["musbat juft","musbat emas","什么都不输出","错误"],"a":2},"result":"<i>什么都不输出</i>","why":"<code>else</code> 属于外层的 <code>if</code>（缩进相同）。x &gt; 0 为 True，内层条件为 False，而内层 if 没有 else。","more":"else 属于哪个 if，只由缩进决定。"},
-   {"t":"把字符串与数字比较","task":"<pre class=\"code\">yosh = input()   # 20 kiritildi\nif yosh &gt;= 18:\n    print(\"Katta\")</pre>","predict":{"q":"会发生什么？","o":["Katta","什么都不输出","TypeError","20"],"a":2},"result":"<b>TypeError</b>: '&gt;=' not supported between instances of 'str' and 'int'","why":"<code>input()</code> 返回字符串；字符串不能通过 &lt;、&gt; 与数字比较。","more":"<code>yosh = int(input())</code>。"}]
+   {"t":"把字符串与数字比较","task":"<pre class=\"code\">yosh = input()   # 输入了 20\nif yosh &gt;= 18:\n    print(\"Katta\")</pre>","predict":{"q":"会发生什么？","o":["大","什么都不输出","TypeError","20"],"a":2},"result":"<b>TypeError</b>: '&gt;=' not supported between instances of 'str' and 'int'","why":"<code>input()</code> 返回字符串；字符串不能通过 &lt;、&gt; 与数字比较。","more":"<code>yosh = int(input())</code>。"}]
   </script></div>
 </section>
 
@@ -809,7 +809,7 @@ else:
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n27","out":"Katta: 27","nom":"b katta"},{"in":"40\n-3","out":"Katta: 40","nom":"a katta"},{"in":"5\n5","out":"Teng","nom":"teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n27","out":"Katta: 27","nom":"b 较大"},{"in":"40\n-3","out":"Katta: 40","nom":"a 较大"},{"in":"5\n5","out":"Teng","nom":"teng"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -826,7 +826,7 @@ else:
 jami = int(input())
 qoldirgan = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"60\n15","out":"Ruxsat berildi","nom":"aynan 25%"},{"in":"60\n16","out":"Ruxsat yo‘q","nom":"25% dan ko‘p"},{"in":"40\n0","out":"Ruxsat berildi","nom":"qoldirmagan"},{"in":"80\n30","out":"Ruxsat yo‘q","nom":"37.5%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"60\n15","out":"Ruxsat berildi","nom":"恰好 25%"},{"in":"60\n16","out":"Ruxsat yo‘q","nom":"超过 25%"},{"in":"40\n0","out":"Ruxsat berildi","nom":"qoldirmagan"},{"in":"80\n30","out":"Ruxsat yo‘q","nom":"37.5%"}]</script>
   <script type="text/plain" class="yechim">
 jami = int(input())
 qoldirgan = int(input())
@@ -925,7 +925,7 @@ soat = int(input())
 daqiqa = int(input())
 # maslahat: f"{daqiqa:02d}" — 5 ni 05 qilib chiqaradi
   </script>
-  <script type="application/json" class="testlar">[{"in":"13\n5","out":"1:05 PM"},{"in":"0\n0","out":"12:00 AM","nom":"yarim tun"},{"in":"12\n30","out":"12:30 PM","nom":"tush"},{"in":"9\n45","out":"9:45 AM"},{"in":"23\n59","out":"11:59 PM"},{"in":"11\n7","out":"11:07 AM"}]</script>
+  <script type="application/json" class="testlar">[{"in":"13\n5","out":"1:05 PM"},{"in":"0\n0","out":"12:00 AM","nom":"午夜"},{"in":"12\n30","out":"12:30 PM","nom":"正午"},{"in":"9\n45","out":"9:45 AM"},{"in":"23\n59","out":"11:59 PM"},{"in":"11\n7","out":"11:07 AM"}]</script>
   <script type="text/plain" class="yechim">
 soat = int(input())
 daqiqa = int(input())
@@ -960,7 +960,7 @@ if t =< 28:
 else
     print("Shamollatish yoqildi")
   </script>
-  <script type="application/json" class="testlar">[{"in":"30","out":"Shamollatish yoqildi"},{"in":"10","out":"Isitish yoqildi","nom":"10 (faqat bitta xabar!)"},{"in":"15","out":"Me’yor","nom":"chegara 15"},{"in":"28","out":"Me’yor","nom":"chegara 28"},{"in":"29","out":"Shamollatish yoqildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30","out":"Shamollatish yoqildi"},{"in":"10","out":"Isitish yoqildi","nom":"10（只有一条消息！）"},{"in":"15","out":"Me’yor","nom":"边界值 15"},{"in":"28","out":"Me’yor","nom":"边界值 28"},{"in":"29","out":"Shamollatish yoqildi"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input())
 if t < 15:
@@ -984,7 +984,7 @@ a = input().lower()
 b = input().lower()
 # hakam mantiqini yozing
     </script>
-    <script type="application/json" class="testlar">[{"in":"tosh\nqaychi","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\ntosh","out":"2-o‘yinchi g‘olib"},{"in":"qog‘oz\ntosh","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\nqog‘oz","out":"1-o‘yinchi g‘olib"},{"in":"qog‘oz\nqaychi","out":"2-o‘yinchi g‘olib"},{"in":"tosh\nTosh","out":"Durang","nom":"katta harf bilan durang"},{"in":"tosh\nqalam","out":"Noto‘g‘ri yurish"},{"in":"suv\nsuv","out":"Noto‘g‘ri yurish","nom":"ikkalasi noto‘g‘ri (durang emas!)"}]</script>
+    <script type="application/json" class="testlar">[{"in":"tosh\nqaychi","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\ntosh","out":"2-o‘yinchi g‘olib"},{"in":"qog‘oz\ntosh","out":"1-o‘yinchi g‘olib"},{"in":"qaychi\nqog‘oz","out":"1-o‘yinchi g‘olib"},{"in":"qog‘oz\nqaychi","out":"2-o‘yinchi g‘olib"},{"in":"tosh\nTosh","out":"Durang","nom":"大写字母的平局"},{"in":"tosh\nqalam","out":"Noto‘g‘ri yurish"},{"in":"suv\nsuv","out":"Noto‘g‘ri yurish","nom":"两者都错（不是平局！）"}]</script>
     <script type="text/plain" class="yechim">
 a = input().lower()
 b = input().lower()
@@ -1238,7 +1238,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1252,7 +1252,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

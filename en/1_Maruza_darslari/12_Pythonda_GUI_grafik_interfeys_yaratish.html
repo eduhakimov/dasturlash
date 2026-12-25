@@ -1161,7 +1161,7 @@ sys.exit(app.exec_())</pre>
   <div class="w-quiz" data-title="Quick check: PyQt5"><script type="application/json">
   [{"q":"Which object must always be present in a PyQt5 program?","o":["QApplication","QLabel","QPushButton","QMessageBox"],"a":0,"e":"QApplication manages the application and the event loop."},
    {"q":"How do you write it so that the <code>saqla</code> function is called when the button is pressed?","o":["tugma.clicked.connect(saqla)","tugma.command = saqla","tugma.bind(saqla)","tugma.clicked(saqla())"],"a":0,"e":"The signal (clicked) is connected to the slot (saqla); without parentheses."},
-   {"q":"Which kind of file is a window created in Qt Designer saved to?","o":[".ui","py",".qt",".exe"],"a":0,"e":".ui — XML fayl; uic.loadUi() yoki pyuic5 bilan ishlatiladi."}]
+   {"q":"Which kind of file is a window created in Qt Designer saved to?","o":[".ui","py",".qt",".exe"],"a":0,"e":".ui is an XML file; it is used with uic.loadUi() or pyuic5."}]
   </script></div>
 </section>
 
@@ -1249,7 +1249,7 @@ amal = input()
 b = float(input())
 # shu yerdan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n*\n6","out":"42.0","nom":"ko‘paytirish"},{"in":"1\n/\n3","out":"0.33","nom":"bo‘lish"},{"in":"5\n/\n0","out":"Xato: nolga bo‘lish mumkin emas","nom":"nolga bo‘lish"},{"in":"2.5\n-\n4","out":"-1.5","nom":"ayirish"},{"in":"2\n^\n3","out":"Noma’lum amal","nom":"noma’lum amal"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n*\n6","out":"42.0","nom":"multiplication"},{"in":"1\n/\n3","out":"0.33","nom":"division"},{"in":"5\n/\n0","out":"Xato: nolga bo‘lish mumkin emas","nom":"division by zero"},{"in":"2.5\n-\n4","out":"-1.5","nom":"subtraction"},{"in":"2\n^\n3","out":"Noma’lum amal","nom":"unknown operation"}]</script>
   <script type="text/plain" class="yechim">
 a = float(input())
 amal = input()
@@ -1274,7 +1274,7 @@ parol = input()
 ball = 0
 # har bir shart uchun ball += 1
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Kuchli","nom":"Andijon2026"},{"in":"andijon2026","out":"O‘rtacha","nom":"katta harfsiz"},{"in":"Abc1","out":"O‘rtacha","nom":"qisqa"},{"in":"qwerty","out":"Zaif","nom":"qwerty"},{"in":"PAROLPAROL","out":"O‘rtacha","nom":"raqamsiz"},{"in":"12345678","out":"O‘rtacha","nom":"faqat raqam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026","out":"Kuchli","nom":"Andijon2026"},{"in":"andijon2026","out":"O‘rtacha","nom":"no capital letter"},{"in":"Abc1","out":"O‘rtacha","nom":"short"},{"in":"qwerty","out":"Zaif","nom":"qwerty"},{"in":"PAROLPAROL","out":"O‘rtacha","nom":"no digit"},{"in":"12345678","out":"O‘rtacha","nom":"digits only"}]</script>
   <script type="text/plain" class="yechim">
 parol = input()
 ball = 0
@@ -1303,7 +1303,7 @@ else:
 s = input()
 # s.strip(), try/except
   </script>
-  <script type="application/json" class="testlar">[{"in":"12.5","out":"Qabul qilindi: 12.5","nom":"kasr son"},{"in":"-3","out":"Qabul qilindi: -3.0","nom":"manfiy butun"},{"in":"abc","out":"Xato: son kiriting","nom":"harflar"},{"in":"   ","out":"Bo‘sh maydon!","nom":"bo‘sh joylar"},{"in":" 7 ","out":"Qabul qilindi: 7.0","nom":"atrofida bo‘sh joy"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12.5","out":"Qabul qilindi: 12.5","nom":"decimal number"},{"in":"-3","out":"Qabul qilindi: -3.0","nom":"negative integer"},{"in":"abc","out":"Xato: son kiriting","nom":"letters"},{"in":"   ","out":"Bo‘sh maydon!","nom":"spaces"},{"in":" 7 ","out":"Qabul qilindi: 7.0","nom":"spaces around it"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 if s.strip() == "":
@@ -1728,7 +1728,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -756,7 +756,7 @@ b = int(input())
 c = int(input())
 print(eng_katta(a, b, c))
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\n19\n12","out":"19","nom":"o‘rtadagi katta"},{"in":"30\n2\n5","out":"30","nom":"birinchisi katta"},{"in":"-4\n-9\n-1","out":"-1","nom":"manfiy sonlar"},{"in":"8\n8\n8","out":"8","nom":"hammasi teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\n19\n12","out":"19","nom":"наибольшее в середине"},{"in":"30\n2\n5","out":"30","nom":"наибольшее первое"},{"in":"-4\n-9\n-1","out":"-1","nom":"отрицательные числа"},{"in":"8\n8\n8","out":"8","nom":"все равны"}]</script>
   <script type="text/plain" class="yechim">
 def eng_katta(a, b, c):
     katta = a
@@ -783,7 +783,7 @@ if tub_mi(n):
 else:
     print("tub emas")
   </script>
-  <script type="application/json" class="testlar">[{"in":"17","out":"tub"},{"in":"21","out":"tub emas"},{"in":"2","out":"tub","nom":"eng kichik tub"},{"in":"1","out":"tub emas","nom":"1 tub emas"},{"in":"97","out":"tub"},{"in":"49","out":"tub emas","nom":"7×7"}]</script>
+  <script type="application/json" class="testlar">[{"in":"17","out":"tub"},{"in":"21","out":"tub emas"},{"in":"2","out":"tub","nom":"наименьшее простое"},{"in":"1","out":"tub emas","nom":"1 не простое"},{"in":"97","out":"tub"},{"in":"49","out":"tub emas","nom":"7×7"}]</script>
   <script type="text/plain" class="yechim">
 def tub_mi(n):
     if n < 2:
@@ -810,7 +810,7 @@ def kabisami(yil):
 yil = int(input())
 # shu yerga chiqarish kodini yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"2028","out":"2028 — kabisa yili"},{"in":"2026","out":"2026 — oddiy yil"},{"in":"1900","out":"1900 — oddiy yil","nom":"100 ga bo‘linadi"},{"in":"2000","out":"2000 — kabisa yili","nom":"400 ga bo‘linadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2028","out":"2028 — kabisa yili"},{"in":"2026","out":"2026 — oddiy yil"},{"in":"1900","out":"1900 — oddiy yil","nom":"делится на 100"},{"in":"2000","out":"2000 — kabisa yili","nom":"делится на 400"}]</script>
   <script type="text/plain" class="yechim">
 def kabisami(yil):
     return (yil % 4 == 0 and yil % 100 != 0) or yil % 400 == 0
@@ -869,7 +869,7 @@ print(divmod(135, 60))
   <div class="w-trials" data-title="Проверочные задания: аргументы и return"><script type="application/json">
   [{"t":"Два значения для одного параметра","task":"<pre class=\"code\">def f(a, b):\n    return a - b\n\nprint(f(10, a=3))</pre>","predict":{"q":"Что будет выведено?","o":["-7","7","TypeError: got multiple values for argument 'a'","13"],"a":2},"result":"<b>TypeError</b>: f() got multiple values for argument 'a'","why":"10 как позиционный попало в <code>a</code>, затем <code>a=3</code> снова передаётся в <code>a</code>. Каждый параметр получает только одно значение."},
    {"t":"Неправильная распаковка кортежа","task":"<pre class=\"code\">def mm(r):\n    return min(r), max(r)\n\na, b, c = mm([4, 8, 1])</pre>","predict":{"q":"Что произойдёт?","o":["a=1, b=8, c=None","ValueError: not enough values to unpack","a=4, b=8, c=1","Ничего"],"a":1},"result":"<b>ValueError</b>: not enough values to unpack (expected 3, got 2)","why":"Функция возвращает 2 значения — слева тоже должно быть ровно 2 переменные."},
-   {"t":"Забытый return в условии","task":"<pre class=\"code\">def belgi(n):\n    if n > 0:\n        return \"musbat\"\n    elif n < 0:\n        return \"manfiy\"\n\nprint(belgi(0))</pre>","predict":{"q":"Что будет выведено?","o":["nol","musbat","None","Ошибка"],"a":2},"result":"<code>None</code>","why":"При n = 0 ни один <code>return</code> не выполнился — функция дошла до конца и вернула <code>None</code>. Проверяйте, что каждая ветка что-то возвращает!","more":"Исправление: добавьте в конец <code>return \"nol\"</code>."}]
+   {"t":"Забытый return в условии","task":"<pre class=\"code\">def belgi(n):\n    if n > 0:\n        return \"musbat\"\n    elif n < 0:\n        return \"manfiy\"\n\nprint(belgi(0))</pre>","predict":{"q":"Что будет выведено?","o":["ноль","musbat","None","Ошибка"],"a":2},"result":"<code>None</code>","why":"При n = 0 ни один <code>return</code> не выполнился — функция дошла до конца и вернула <code>None</code>. Проверяйте, что каждая ветка что-то возвращает!","more":"Исправление: добавьте в конец <code>return \"nol\"</code>."}]
   </script></div>
   <div class="w-py" id="py-8" data-title="Лаборатория 2" data-rows="6">
   <script type="text/plain" class="kod">
@@ -892,7 +892,7 @@ narx = int(input())
 kod = input()
 # promokodga qarab funksiyani chaqiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"200000\nUZUM20","out":"To‘lov: 160000 so‘m","nom":"UZUM20"},{"in":"85000\nTALABA","out":"To‘lov: 76500 so‘m","nom":"TALABA"},{"in":"50000\nXYZ","out":"To‘lov: 50000 so‘m","nom":"noma’lum kod"},{"in":"99999\nUZUM20","out":"To‘lov: 79999 so‘m","nom":"butun qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"200000\nUZUM20","out":"To‘lov: 160000 so‘m","nom":"UZUM20"},{"in":"85000\nTALABA","out":"To‘lov: 76500 so‘m","nom":"TALABA"},{"in":"50000\nXYZ","out":"To‘lov: 50000 so‘m","nom":"неизвестный код"},{"in":"99999\nUZUM20","out":"To‘lov: 79999 so‘m","nom":"целая часть"}]</script>
   <script type="text/plain" class="yechim">
 def narx_hisobla(narx, foiz=0):
     return narx * (100 - foiz) // 100
@@ -940,7 +940,7 @@ def gpa(ballar):
 ballar = list(map(int, input().split()))
 print(f"GPA: {gpa(ballar):.2f}")
   </script>
-  <script type="application/json" class="testlar">[{"in":"91 74 88 60","out":"GPA: 4.25"},{"in":"100 95 87","out":"GPA: 5.00","nom":"a’lochi"},{"in":"50 56 70 71","out":"GPA: 3.00","nom":"chegaralar"},{"in":"40","out":"GPA: 2.00","nom":"bitta fan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"91 74 88 60","out":"GPA: 4.25"},{"in":"100 95 87","out":"GPA: 5.00","nom":"отличник"},{"in":"50 56 70 71","out":"GPA: 3.00","nom":"границы"},{"in":"40","out":"GPA: 2.00","nom":"один предмет"}]</script>
   <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
@@ -971,7 +971,7 @@ qism = int(input())
 d = input()
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n-","out":"Marafon: 7 soat 30 daqiqa","nom":"standart 45 daqiqa"},{"in":"8\n52","out":"Marafon: 6 soat 56 daqiqa"},{"in":"3\n20","out":"Marafon: 1 soat 0 daqiqa"},{"in":"1\n-","out":"Marafon: 0 soat 45 daqiqa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n-","out":"Marafon: 7 soat 30 daqiqa","nom":"стандартные 45 минут"},{"in":"8\n52","out":"Marafon: 6 soat 56 daqiqa"},{"in":"3\n20","out":"Marafon: 1 soat 0 daqiqa"},{"in":"1\n-","out":"Marafon: 0 soat 45 daqiqa"}]</script>
   <script type="text/plain" class="yechim">
 def jami_vaqt(qism, daqiqa=45):
     return qism * daqiqa
@@ -1012,7 +1012,7 @@ def juft_yigindi(sonlar):
 sonlar = list(map(int, input().split()))
 print("Juftlar yig‘indisi: " + juft_yigindi(sonlar))
   </script>
-  <script type="application/json" class="testlar">[{"in":"1 2 3 4 5 6","out":"Juftlar yig‘indisi: 12"},{"in":"7 9 11","out":"Juftlar yig‘indisi: 0","nom":"juft yo‘q"},{"in":"10 -4 3","out":"Juftlar yig‘indisi: 6","nom":"manfiy juft"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1 2 3 4 5 6","out":"Juftlar yig‘indisi: 12"},{"in":"7 9 11","out":"Juftlar yig‘indisi: 0","nom":"чётных нет"},{"in":"10 -4 3","out":"Juftlar yig‘indisi: 6","nom":"отрицательное чётное"}]</script>
   <script type="text/plain" class="yechim">
 def juft_yigindi(sonlar):
     jami = 0
@@ -1055,7 +1055,7 @@ for _ in range(n):
     talabalar.append((ism, int(ball)))
 # hisobotni chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"namuna"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"teng ballar"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"bitta talaba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3\nAziz 91\nMalika 74\nJasur 48","out":"Aziz: 91 → 5\nMalika: 74 → 4\nJasur: 48 → 2\nO‘rtacha: 71.0\nO‘tganlar: 2/3\nEng yaxshi: Aziz (91)","nom":"образец"},{"in":"4\nLola 60\nSardor 88\nNodira 88\nBobur 55","out":"Lola: 60 → 3\nSardor: 88 → 5\nNodira: 88 → 5\nBobur: 55 → 3\nO‘rtacha: 72.8\nO‘tganlar: 4/4\nEng yaxshi: Sardor (88)","nom":"равные баллы"},{"in":"1\nKamola 100","out":"Kamola: 100 → 5\nO‘rtacha: 100.0\nO‘tganlar: 1/1\nEng yaxshi: Kamola (100)","nom":"один студент"}]</script>
     <script type="text/plain" class="yechim">
 def baho(ball):
     if ball >= 86:
@@ -1127,7 +1127,7 @@ print(f"Eng yaxshi: {ism} ({ball})")
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельной работы (блок функций): <b>«Параметры и аргументы функции: позиционные, именованные, со значением по умолчанию. Возврат нескольких значений из функции»</b>. В каждом варианте должно быть не менее 3 функций; у одной из них — параметр со значением по умолчанию, одна возвращает кортеж.</p>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Квадратное уравнение: <code>diskriminant(a, b, c)</code>, <code>ildizlar(a, b, c)</code> (оба корня в кортеже или «ildiz yo‘q» — корней нет), выведите результат.","Банковский вклад: <code>omonat(summa, yil, foiz=18)</code> возвращает итоговую сумму со сложным процентом, а <code>foyda(…)</code> — чистый доход.","Треугольник: <code>mavjudmi(a, b, c)</code>, <code>turi(a, b, c)</code> (равносторонний/равнобедренный/разносторонний), <code>geron(a, b, c)</code> — площадь.","Обмен валюты: <code>sotib_olish(summa, kurs, komissiya=1)</code> и <code>sotish(…)</code>; вычислите прибыль/убыток от разницы курсов.","Автосалон: <code>kredit(narx, boshlangich=30, oy=36)</code> возвращает в кортеже ежемесячный платёж и общую сумму платежей.","Рейтинг студента: <code>orta(ballar)</code>, <code>daraja(orta)</code> (отлично/хорошо/удовлетворительно), <code>min_max(ballar)</code>.","Умный дом: <code>sarf(vatt, soat, kun=30)</code> в кВт·ч, <code>tolov(kvt, tarif=1000)</code>; таблица для 5 устройств.","Фитнес: <code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code> (бег 10, велосипед 8, ходьба 4 ккал/кг/час) и недельный итог.","Цифры: <code>raqamlar(n)</code> возвращает в кортеже число цифр и их сумму, а <code>palindrommi(n)</code> — bool.","Время: <code>sekund_format(s)</code> возвращает кортеж (часы, минуты, секунды), <code>chiroyli(s, ajratuvchi=\":\")</code> — строку «01:05:09».","Склад магазина: <code>qoldiq(kirim, chiqim)</code>, <code>ogohlantirish(qoldiq, chegara=10)</code> — bool, отчёт для 5 товаров.","Дорога: <code>vaqt(masofa, tezlik=60)</code> возвращает кортеж (часы, минуты), <code>yoqilgi(masofa, sarf=8)</code> — литры; рассчитайте для маршрута Андижан–Ташкент (≈ 340 км)."]
+  ["Квадратное уравнение: <code>diskriminant(a, b, c)</code>, <code>ildizlar(a, b, c)</code> (оба корня в кортеже или «ildiz yo‘q» — корней нет), выведите результат.","Банковский вклад: <code>omonat(summa, yil, foiz=18)</code> возвращает итоговую сумму со сложным процентом, а <code>foyda(…)</code> — чистый доход.","Треугольник: <code>mavjudmi(a, b, c)</code>, <code>turi(a, b, c)</code> (равносторонний/равнобедренный/разносторонний), <code>geron(a, b, c)</code> — площадь.","Обмен валюты: <code>sotib_olish(summa, kurs, komissiya=1)</code> и <code>sotish(…)</code>; вычислите прибыль/убыток от разницы курсов.","Автосалон: <code>kredit(narx, boshlangich=30, oy=36)</code> возвращает в кортеже ежемесячный платёж и общую сумму платежей.","Рейтинг студента: <code>orta(ballar)</code>, <code>daraja(orta)</code> (отлично/хорошо/удовлетворительно), <code>min_max(ballar)</code>.","Умный дом: <code>sarf(vatt, soat, kun=30)</code> в кВт·ч, <code>tolov(kvt, tarif=1000)</code>; таблица для 5 устройств.","Фитнес: <code>kaloriya(vazn, daqiqa, mashq=\"yugurish\")</code> (бег 10, велосипед 8, ходьба 4 ккал/кг/час) и недельный итог.","Цифры: <code>raqamlar(n)</code> возвращает в кортеже число цифр и их сумму, а <code>palindrommi(n)</code> — bool.","Время: <code>sekund_format(s)</code> должна возвращать кортеж (часы, минуты, секунды), а <code>chiroyli(s, ajratuvchi=\":\")</code> — строку «01:05:09».","Склад магазина: <code>qoldiq(kirim, chiqim)</code>, <code>ogohlantirish(qoldiq, chegara=10)</code> — bool, отчёт для 5 товаров.","Дорога: <code>vaqt(masofa, tezlik=60)</code> возвращает кортеж (часы, минуты), <code>yoqilgi(masofa, sarf=8)</code> — литры; рассчитайте для маршрута Андижан–Ташкент (≈ 340 км)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1465,7 +1465,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

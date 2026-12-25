@@ -688,9 +688,9 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Compiler","d":"A program that translates the whole program into machine code in advance and creates a separate executable file (for example, .exe)."},
    {"t":"Interpreter","d":"A program that does not translate the whole program in advance but reads the commands one by one and executes them immediately."},
    {"t":"Bytecode","d":"Code between machine code and source code; executed by a virtual machine (JVM, Python VM)."},
-   {"t":"Paradigma","d":"The main style of writing programs and way of thinking: imperative, OOP, functional, declarative."},
+   {"t":"Paradigm","d":"The main style of writing programs and way of thinking: imperative, OOP, functional, declarative."},
    {"t":"OOP","d":"Object-oriented programming: a program is built from objects that combine data and operations."},
-   {"t":"Sintaksis","d":"The \"grammar\" of a language: the rules for how commands are written. For example, in Python indentation is mandatory."},
+   {"t":"Syntax","d":"The \"grammar\" of a language: the rules for how commands are written. For example, in Python indentation is mandatory."},
    {"t":"Framework","d":"A ready-made \"skeleton\" and set of libraries for quickly creating a certain kind of program: Django, React, Flutter."}
   ]
   </script></div>
@@ -1032,7 +1032,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
     function start(){ step=0; sc={py:0,js:0,kt:0,sw:0,cs:0,cpp:0}; ask(); }
     function ask(){
       root.innerHTML=""; var q=Q[step];
-      root.appendChild(el("p","m02-qn",(step+1)+" / "+Q.length+" question"));
+      root.appendChild(el("p","m02-qn",(step+1)+" / "+Q.length+" questions"));
       root.appendChild(el("h4","",q[0]));
       var box=el("span","m02-opts"); box.style.display="grid"; box.style.marginTop="10px";
       q[1].forEach(function(o){ var b=el("button","m02-opt",o[0]); b.type="button"; b.onclick=function(){ for(var k in o[1]) sc[k]+=o[1][k]; step++; if(step<Q.length) ask(); else result(); }; box.appendChild(b); });
@@ -1044,7 +1044,7 @@ print("Python’da bu bor-yo‘g‘i bitta qator 🐍")
       root.appendChild(el("p","m02-win","The language for you: "+L[top]));
       root.appendChild(el("p","",INFO[top]));
       keys.forEach(function(k){ var r=el("span","m02-bar"); r.style.display="flex"; r.appendChild(el("span","",L[k])); var f=el("span","m02-fill"); f.style.width="0"; r.appendChild(f); r.appendChild(el("span","",String(sc[k]))); root.appendChild(r); setTimeout(function(){ f.style.width=Math.round(sc[k]/mx*60)+"%"; },30); });
-      var n=el("p",""); n.innerHTML="🐍 <b>Note:</b> whichever language came up, starting with Python in this course is the right choice — the ideas of algorithms, variables, loops and functions are the same in all languages. Learning a second language will be much easier than the first."; root.appendChild(n);
+      var n=el("p",""); n.innerHTML="🐍 <b>Note:</b> whichever language you got, starting with Python in this course is the right choice — the ideas of algorithms, variables, loops and functions are the same in all languages. Learning a second language will be much easier than the first."; root.appendChild(n);
       var b=el("button","m02-btn","↺ Take it again"); b.type="button"; b.onclick=start; root.appendChild(b);
       if(window.KG&&KG.toast) KG.toast("🎯 The language for you: "+L[top]);
     }
@@ -1070,7 +1070,7 @@ console.log("Salom, dunyo!")
 print "Python 3 dan boshlab print — funksiya"
 printf("Tayyor!");
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Salom, dunyo!\nPython 3 dan boshlab print — funksiya\nTayyor!","nom":"3 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Salom, dunyo!\nPython 3 dan boshlab print — funksiya\nTayyor!","nom":"3 lines"}]</script>
   <script type="text/plain" class="yechim">
 print("Salom, dunyo!")
 print("Python 3 dan boshlab print — funksiya")
@@ -1110,7 +1110,7 @@ print("Tayyor!")
   <script type="text/plain" class="kod">
 print("1957 — Fortran")
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"1957 — Fortran\n1972 — C\n1991 — Python\n1995 — Java","nom":"4 qator"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"1957 — Fortran\n1972 — C\n1991 — Python\n1995 — Java","nom":"4 lines"}]</script>
   <script type="text/plain" class="yechim">
 print("1957 — Fortran")
 print("1972 — C")
@@ -1121,7 +1121,7 @@ print("1995 — Java")
   <script type="text/plain" class="kod">
 print("Python:", 2026 - 1991)
   </script>
-  <script type="application/json" class="testlar">[{"in":"","out":"Python: 35\nC: 54\nFortran: 69","nom":"3 ta yosh"}]</script>
+  <script type="application/json" class="testlar">[{"in":"","out":"Python: 35\nC: 54\nFortran: 69","nom":"3 ages"}]</script>
   <script type="text/plain" class="yechim">
 print("Python:", 2026 - 1991)
 print("C:", 2026 - 1972)
@@ -1134,13 +1134,13 @@ print("Fortran:", 2026 - 1957)
   <div class="w-quiz" data-title="Final test on Lecture 2"><script type="application/json">
   [{"q":"Who wrote the first computer program in history?","o":["Ada Lovelace","Alan Turing","Greys Hopper","Charles Babbage"],"a":0,"e":"In 1843, for Babbage's Analytical Engine."},
    {"q":"When did the Fortran language appear?","o":["1957","1972","1991","1943"],"a":0,"e":"At IBM, led by John Backus."},
-   {"q":"Who is the author of the C language?","o":["Dennis Ritchie","Byarne Straustrup","James Gosling","Guido van Rossum"],"a":0,"e":"1972, Bell Labs. Stroustrup is the author of C++, Gosling of Java, van Rossum of Python."},
-   {"q":"A program that translates line by line while the program is running is an …","o":["interpretator","kompilyator","assembler","linker"],"a":0,"e":"A compiler, on the other hand, translates everything in advance."},
+   {"q":"Who is the author of the C language?","o":["Dennis Ritchie","Bjarne Stroustrup","James Gosling","Guido van Rossum"],"a":0,"e":"1972, Bell Labs. Stroustrup is the author of C++, Gosling of Java, van Rossum of Python."},
+   {"q":"A program that translates line by line while the program is running is an …","o":["interpreter","compiler","assembler","linker"],"a":0,"e":"A compiler, on the other hand, translates everything in advance."},
    {"q":"Which language is low-level?","o":["Assembler","Python","Java","Kotlin"],"a":0,"e":"Assembly commands correspond directly to processor instructions."},
-   {"q":"Which paradigm builds a program from objects (properties + behavior)?","o":["Object-oriented (OOP)","Funksional","Deklarativ","Logic"],"a":0,"e":"Java, C#, C++, Python — support OOP."},
+   {"q":"Which paradigm builds a program from objects (properties + behavior)?","o":["Object-oriented (OOP)","Functional","Declarative","Logic"],"a":0,"e":"Java, C#, C++, Python — support OOP."},
    {"q":"How is a Java program executed?","o":["It is compiled to bytecode and executed on the JVM","Directly in the browser","It is only interpreted","It is converted into HTML, not into machine code"],"a":0,"e":"This is the hybrid method: \"write once, run anywhere\"."},
    {"q":"Which language does Google recommend first for Android apps?","o":["Kotlin","Swift","PHP","Fortran"],"a":0,"e":"Since 2019 Kotlin has been the first recommended language for Android."},
-   {"q":"Which paradigm does SQL belong to?","o":["Deklarativ","Imperativ","Object-oriented","Assembler"],"a":0,"e":"The result is described, and the system chooses the way to obtain it."},
+   {"q":"Which paradigm does SQL belong to?","o":["Declarative","Imperative","Object-oriented","Assembler"],"a":0,"e":"The result is described, and the system chooses the way to obtain it."},
    {"q":"Where does the name Python come from?","o":["From the comedy show \"Monty Python\"","From the python snake","From a Greek legend","From a company name"],"a":0,"e":"Guido van Rossum was a fan of this show."}]
   </script></div>
 </section>
@@ -1510,7 +1510,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

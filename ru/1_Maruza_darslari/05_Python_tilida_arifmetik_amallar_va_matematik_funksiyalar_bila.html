@@ -657,7 +657,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="12 основных терминов"><script type="application/json">
   [
    {"t":"Оператор","d":"Знак или слово, обозначающее действие: <code>+</code>, <code>//</code>, <code>==</code>, <code>and</code>."},
-   {"t":"Operand","d":"Значение, над которым выполняется действие оператора. В <code>7 + 3</code> числа 7 и 3 — операнды."},
+   {"t":"Операнд","d":"Значение, над которым выполняется действие оператора. В <code>7 + 3</code> числа 7 и 3 — операнды."},
    {"t":"Выражение (expression)","d":"Фрагмент кода, дающий значение: <code>2 + 3 * 4</code>, <code>yosh >= 18</code>. Каждое выражение приводит к одному результату."},
    {"t":"Целочисленное деление (//)","d":"Целая часть частного, округлённая вниз (в сторону −∞): <code>17 // 5</code> → 3, <code>-7 // 2</code> → -4."},
    {"t":"Остаток (%)","d":"Остаток от деления: <code>17 % 5</code> → 2. Используется для определения чётности, последней цифры, периодических процессов."},
@@ -924,10 +924,10 @@ print("Qoldiq (yaxlitlangan):", round(balans))
   </script></div>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 5.1"><script type="application/json">
-  [{"s":"Результат <code>8 / 2</code> — <code>4</code> (int).","a":false,"e":"<code>/</code> всегда возвращает float: <code>4.0</code>."},
+  [{"s":"Результатом <code>8 / 2</code> будет <code>4</code> (int).","a":false,"e":"<code>/</code> всегда возвращает float: <code>4.0</code>."},
    {"s":"<code>2026 % 10</code> даёт последнюю цифру числа.","a":true,"e":"Остаток от деления на 10 — последняя цифра: 6."},
-   {"s":"<code>2 ** 3 ** 2</code> = <code>64</code>.","a":false,"e":"** справа налево: <code>3 ** 2 = 9</code>, затем <code>2 ** 9 = 512</code>."},
-   {"s":"Результат <code>-7 // 2</code> — <code>-4</code>.","a":true,"e":"// округляет вниз: −3.5 → −4."},
+   {"s":"<code>2 ** 3 ** 2</code> = <code>64</code>.","a":false,"e":"** выполняется справа налево: <code>3 ** 2 = 9</code>, затем <code>2 ** 9 = 512</code>."},
+   {"s":"Результатом <code>-7 // 2</code> будет <code>-4</code>.","a":true,"e":"// округляет вниз: −3.5 → −4."},
    {"s":"<code>10 - 4 - 3</code> = <code>9</code>.","a":false,"e":"Слева направо: (10 − 4) − 3 = 3."}]
   </script></div>
 </section>
@@ -1183,7 +1183,7 @@ yosh == <span class="tn">18</span>    <span class="tc"># вопрос: равн�
     <tr><td><code>0.1 + 0.2 == 0.3</code></td><td><code>False</code></td><td>точность float; <code>math.isclose(0.1 + 0.2, 0.3)</code> → True</td></tr>
   </tbody></table></div>
   <div class="w-trials" data-title="Сравнение: 5 тестов"><script type="application/json">
-  [{"t":"input и сравнение","task":"<p>В «Вводимые значения» <code>10</code> впишите: <code>x = input()</code>, <code>print(x > \"9\")</code></p>","predict":{"q":"Результат?","o":["True","False","TypeError","10"],"a":1},"result":"<code>False</code>","why":"x — строка \"10\". Строки сравниваются посимвольно: \"1\" &lt; \"9\", значит \"10\" &lt; \"9\". Перед сравнением чисел выполняйте <code>int()</code>!"},
+  [{"t":"input и сравнение","task":"<p>В качестве вводимого значения напишите <code>10</code>: <code>x = input()</code>, <code>print(x > \"9\")</code></p>","predict":{"q":"Результат?","o":["True","False","TypeError","10"],"a":1},"result":"<code>False</code>","why":"x — строка \"10\". Строки сравниваются посимвольно: \"1\" &lt; \"9\", значит \"10\" &lt; \"9\". Перед сравнением чисел выполняйте <code>int()</code>!"},
    {"t":"Сравнение строки и числа","task":"<p>Напишите: <code>print(\"5\" == 5, \"5\" != 5)</code></p>","predict":{"q":"Результат?","o":["True False","False True","TypeError","True True"],"a":1},"result":"<code>False True</code>","why":"== и != работают и с разными типами и не выдают ошибку — просто говорят «не равно». Это частая скрытая ошибка при работе с input()."},
    {"t":"Цепочка","task":"<p>Напишите: <code>print(3 > 2 > 1, 3 > 2 == True)</code></p>","predict":{"q":"Результат?","o":["True True","True False","False True","Ошибка"],"a":1},"result":"<code>True False</code>","why":"Второе выражение читается не как <code>(3 &gt; 2) == True</code>, а как <code>3 &gt; 2 and 2 == True</code>. 2 == True → False (True = 1). Используйте цепочки только для сравнений в одном направлении."},
    {"t":"Регистр букв","task":"<p>Напишите: <code>print(\"Andijon\" &lt; \"andijon\", \"B\" &lt; \"a\")</code></p>","predict":{"q":"Результат?","o":["True True","False False","True False","False True"],"a":0},"result":"<code>True True</code>","why":"В Unicode заглавные латинские буквы (65–90) стоят раньше строчных (97–122)."},
@@ -1415,7 +1415,7 @@ ortacha = a + b + c / 3
 print("O‘rtacha:", round(ortacha))
 print("Stipendiya:", ortacha >= 86 and a or b or c >= 60)
   </script>
-  <script type="application/json" class="testlar">[{"in":"90\n85\n88","out":"O‘rtacha: 87.7\nStipendiya: True","nom":"90, 85, 88"},{"in":"100\n100\n59","out":"O‘rtacha: 86.3\nStipendiya: False","nom":"bitta 59"},{"in":"80\n85\n90","out":"O‘rtacha: 85.0\nStipendiya: False","nom":"o‘rtacha 85"}]</script>
+  <script type="application/json" class="testlar">[{"in":"90\n85\n88","out":"O‘rtacha: 87.7\nStipendiya: True","nom":"90, 85, 88"},{"in":"100\n100\n59","out":"O‘rtacha: 86.3\nStipendiya: False","nom":"одна оценка 59"},{"in":"80\n85\n90","out":"O‘rtacha: 85.0\nStipendiya: False","nom":"среднее 85"}]</script>
   <script type="text/plain" class="yechim">
 a = int(input())
 b = int(input())
@@ -1443,7 +1443,7 @@ print("Stipendiya:", ortacha >= 86 and a >= 60 and b >= 60 and c >= 60)
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"Результат <code>math.ceil(7 / 2)</code> — 4.","a":true,"e":"3.5 округляется вверх → 4."},
-   {"s":"Результат <code>divmod(17, 5)</code> — <code>(3, 2)</code>.","a":true,"e":"(17 // 5, 17 % 5)."},
+   {"s":"Результатом <code>divmod(17, 5)</code> будет <code>(3, 2)</code>.","a":true,"e":"(17 // 5, 17 % 5)."},
    {"s":"Результат <code>\"9\" &lt; \"10\"</code> — True.","a":false,"e":"Строки: \"9\" (57) &gt; \"1\" (49), значит False."},
    {"s":"Выражение <code>x != 0 and 10 / x &gt; 1</code> при x = 0 выдаёт ZeroDivisionError.","a":false,"e":"Сокращённое вычисление: первая часть False, вторая не вычисляется."},
    {"s":"Результат <code>not True == False</code> — True.","a":true,"e":"not имеет самый низкий приоритет: not (True == False) = not False = True."},
@@ -1496,7 +1496,7 @@ S = int(input())
 yillik = float(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10000000\n24\n12","out":"Oylik: 945596 so‘m\nOrtiqcha: 1347152 so‘m","nom":"10 mln, 24%, 12 oy"},{"in":"5000000\n18\n6","out":"Oylik: 877626 so‘m\nOrtiqcha: 265756 so‘m","nom":"5 mln, 18%, 6 oy"},{"in":"30000000\n28.5\n36","out":"Oylik: 1249026 so‘m\nOrtiqcha: 14964936 so‘m","nom":"30 mln, 28.5%, 36 oy"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10000000\n24\n12","out":"Oylik: 945596 so‘m\nOrtiqcha: 1347152 so‘m","nom":"10 млн, 24%, 12 мес."},{"in":"5000000\n18\n6","out":"Oylik: 877626 so‘m\nOrtiqcha: 265756 so‘m","nom":"5 млн, 18%, 6 мес."},{"in":"30000000\n28.5\n36","out":"Oylik: 1249026 so‘m\nOrtiqcha: 14964936 so‘m","nom":"30 млн, 28,5%, 36 мес."}]</script>
   <script type="text/plain" class="yechim">
 S = int(input())
 yillik = float(input())
@@ -1550,7 +1550,7 @@ print(f"Ortiqcha: {oylik * n - S} so‘m")
     <li>Напишите программу по индивидуальному варианту ниже: выведите результат в числовом и логическом (True/False) виде.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Мобильный тариф: введите количество минут и цену тарифа, вычислите ежемесячный платёж; на вопрос «платёж превысил 50 000 сумов?» выведите True/False.","Такси: вводятся расстояние (км) и время (минуты); цена = 5000 + км × 2500 + минуты × 300. Выведите результат условия «цена меньше 30 000 и расстояние больше 10 км».","Треугольник: вводятся 3 стороны; выведите, существует ли треугольник, его периметр и площадь по формуле Герона (math.sqrt).","Время: вводятся минуты; выведите в виде «X kun Y soat Z daqiqa» (X дней Y часов Z минут) и проверьте условие «больше ли недели?».","Кредит: введите сумму, годовой процент и срок, выведите аннуитетный платёж; проверьте «платёж не превышает 40% дохода?».","Вклад: вводятся сумма, годовой процент и число лет; выведите итоговую сумму по формуле сложного процента S × (1 + p/100)ⁿ и результат условия «удвоилась ли сумма?».","Aylana: radius kiritiladi; yuzi, uzunligi (math.pi) va «yuzi 100 dan kattami va radius butun sonmi (r % 1 == 0)?» shartini chiqaring.","Экзамен: баллы по 3 предметам; выведите средний, наибольший и наименьший балл (max, min) и результат условия «по всем предметам выше 55 или средний выше 90».","BMI: вводятся масса и рост; выведите BMI с точностью до 1 знака и принадлежность к каждой из 4 категорий (True/False).","Этаж: в здании 9 этажей, на каждом этаже 4 квартиры. По введённому номеру квартиры определите этаж и подъезд с помощью // и %; выведите ответ на «первый ли это этаж?».","Trigonometriya: burchak (gradus) kiritiladi; sin, cos, tan ni 3 xona aniqlikda va «burchak o‘tkirmi (0 < a < 90)?» shartini chiqaring.","Дробь: вводятся числители и знаменатели двух дробей; выведите их сумму, сократив с помощью math.gcd, и проверьте условие «результат больше 1?»."]
+  ["Мобильный тариф: введите количество минут и цену тарифа, вычислите ежемесячный платёж; на вопрос «платёж превысил 50 000 сумов?» выведите True/False.","Такси: вводятся расстояние (км) и время (минуты); цена = 5000 + км × 2500 + минуты × 300. Выведите результат условия «цена меньше 30 000 и расстояние больше 10 км».","Треугольник: вводятся 3 стороны; выведите, существует ли треугольник, его периметр и площадь по формуле Герона (math.sqrt).","Время: вводятся минуты; выведите в виде «X kun Y soat Z daqiqa» (X дней Y часов Z минут) и проверьте условие «больше ли недели?».","Кредит: введите сумму, годовой процент и срок, выведите аннуитетный платёж; проверьте «платёж не превышает 40% дохода?».","Вклад: вводятся сумма, годовой процент и число лет; выведите итоговую сумму по формуле сложного процента S × (1 + p/100)ⁿ и результат условия «удвоилась ли сумма?».","Окружность: вводится радиус; выведите площадь, длину (math.pi) и условие «площадь больше 100 и радиус — целое число (r % 1 == 0)?».","Экзамен: баллы по 3 предметам; выведите средний, наибольший и наименьший балл (max, min) и результат условия «по всем предметам выше 55 или средний выше 90».","BMI: вводятся масса и рост; выведите BMI с точностью до 1 знака и принадлежность к каждой из 4 категорий (True/False).","Этаж: в здании 9 этажей, на каждом этаже 4 квартиры. По введённому номеру квартиры определите этаж и подъезд с помощью // и %; выведите ответ на «первый ли это этаж?».","Тригонометрия: вводится угол (в градусах); выведите sin, cos, tan с точностью до 3 знаков и условие «угол острый (0 < a < 90)?».","Дробь: вводятся числители и знаменатели двух дробей; выведите их сумму, сократив с помощью math.gcd, и проверьте условие «результат больше 1?»."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1889,7 +1889,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

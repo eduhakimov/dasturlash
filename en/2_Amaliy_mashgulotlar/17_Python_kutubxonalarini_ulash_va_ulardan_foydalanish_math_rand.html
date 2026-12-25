@@ -649,7 +649,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"datetime.date","d":"A date object: <code>date(2027, 3, 21)</code>. It has year, month and day properties and a <code>weekday()</code> method."},
    {"t":"timedelta","d":"The difference between two dates (a time interval): <code>d2 - d1</code>. The number of days is <code>.days</code>."},
    {"t":"ISO format","d":"The international way of writing a date, <code>YYYY-MM-DD</code>: <code>date.fromisoformat(\"2026-11-28\")</code>."},
-   {"t":"statistics","d":"The module of statistical functions: <code>mean</code> (the average), <code>median</code> (the median), <code>mode</code> (the mode)."}
+   {"t":"statistics","d":"The statistics functions module: <code>mean</code> (average), <code>median</code> (median), <code>mode</code> (mode)."}
   ]
   </script></div>
 </section>
@@ -743,7 +743,7 @@ b = float(input())
 c = float(input())
 # p = (a + b + c) / 2;  S = √(p(p−a)(p−b)(p−c))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Yuza: 6.0"},{"in":"2\n2\n3","out":"Yuza: 1.98"},{"in":"1\n2\n3","out":"Uchburchak mavjud emas","nom":"cho‘zilgan (1+2=3)"},{"in":"10\n1\n1","out":"Uchburchak mavjud emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"Yuza: 6.0"},{"in":"2\n2\n3","out":"Yuza: 1.98"},{"in":"1\n2\n3","out":"Uchburchak mavjud emas","nom":"stretched (1+2=3)"},{"in":"10\n1\n1","out":"Uchburchak mavjud emas"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -865,7 +865,7 @@ import random
 seed = int(input())
 ismlar = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\nAziz Malika Jasur Lola Sardor Nodira","out":"1-jamoa: Jasur, Lola, Nodira\n2-jamoa: Aziz, Sardor, Malika"},{"in":"5\nA B C D","out":"1-jamoa: A, B\n2-jamoa: D, C"},{"in":"10\nAli Vali Gani Sami Kamol","out":"1-jamoa: Sami, Gani, Vali\n2-jamoa: Ali, Kamol","nom":"toq son"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\nAziz Malika Jasur Lola Sardor Nodira","out":"1-jamoa: Jasur, Lola, Nodira\n2-jamoa: Aziz, Sardor, Malika"},{"in":"5\nA B C D","out":"1-jamoa: A, B\n2-jamoa: D, C"},{"in":"10\nAli Vali Gani Sami Kamol","out":"1-jamoa: Sami, Gani, Vali\n2-jamoa: Ali, Kamol","nom":"odd number"}]</script>
   <script type="text/plain" class="yechim">
 import random
 
@@ -885,7 +885,7 @@ from datetime import date
 tugilgan = date.fromisoformat(input())
 bugun = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2007-05-14\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 7138"},{"in":"2007-11-28\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 6940","nom":"aynan tug‘ilgan kun"},{"in":"2007-11-29\n2026-11-28","out":"Yosh: 18\nYashagan kunlar: 6939","nom":"ertaga tug‘ilgan kun"},{"in":"2008-02-29\n2026-02-28","out":"Yosh: 17\nYashagan kunlar: 6574","nom":"29-fevral"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2007-05-14\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 7138"},{"in":"2007-11-28\n2026-11-28","out":"Yosh: 19\nYashagan kunlar: 6940","nom":"exactly the birthday"},{"in":"2007-11-29\n2026-11-28","out":"Yosh: 18\nYashagan kunlar: 6939","nom":"birthday is tomorrow"},{"in":"2008-02-29\n2026-02-28","out":"Yosh: 17\nYashagan kunlar: 6574","nom":"February 29"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -906,7 +906,7 @@ KUNLAR = ["dushanba", "seshanba", "chorshanba", "payshanba",
           "juma", "shanba", "yakshanba"]
 d = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2007-05-14","out":"14.05.2007 — dushanba"},{"in":"2026-03-21","out":"21.03.2026 — shanba","nom":"Navro‘z 2026"},{"in":"1991-09-01","out":"01.09.1991 — yakshanba","nom":"Mustaqillik kuni"},{"in":"2000-01-01","out":"01.01.2000 — shanba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2007-05-14","out":"14.05.2007 — dushanba"},{"in":"2026-03-21","out":"21.03.2026 — shanba","nom":"Navro‘z 2026"},{"in":"1991-09-01","out":"01.09.1991 — yakshanba","nom":"Independence Day"},{"in":"2000-01-01","out":"01.01.2000 — shanba"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -922,7 +922,7 @@ from datetime import date
 
 bugun = date.fromisoformat(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026-11-28","out":"Yangi yilgacha 34 kun (4 hafta 6 kun)"},{"in":"2026-12-31","out":"Yangi yilgacha 1 kun (0 hafta 1 kun)"},{"in":"2027-01-01","out":"Yangi yilgacha 365 kun (52 hafta 1 kun)","nom":"1-yanvar"},{"in":"2028-01-01","out":"Yangi yilgacha 366 kun (52 hafta 2 kun)","nom":"kabisa yili"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026-11-28","out":"Yangi yilgacha 34 kun (4 hafta 6 kun)"},{"in":"2026-12-31","out":"Yangi yilgacha 1 kun (0 hafta 1 kun)"},{"in":"2027-01-01","out":"Yangi yilgacha 365 kun (52 hafta 1 kun)","nom":"January 1"},{"in":"2028-01-01","out":"Yangi yilgacha 366 kun (52 hafta 2 kun)","nom":"leap year"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -956,7 +956,7 @@ qoldi = imtihon - bugun
 print("Imtihongacha", qoldi, "kun")
 print("Imtihon kuni:", KUNLAR[imtihon.weekday])
   </script>
-  <script type="application/json" class="testlar">[{"in":"2026-11-28\n2027-01-15","out":"Imtihongacha 48 kun\nImtihon kuni: juma","nom":"qishki sessiya"},{"in":"2027-05-01\n2027-06-10","out":"Imtihongacha 40 kun\nImtihon kuni: payshanba","nom":"yozgi sessiya"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2026-11-28\n2027-01-15","out":"Imtihongacha 48 kun\nImtihon kuni: juma","nom":"winter exam session"},{"in":"2027-05-01\n2027-06-10","out":"Imtihongacha 40 kun\nImtihon kuni: payshanba","nom":"summer exam session"}]</script>
   <script type="text/plain" class="yechim">
 from datetime import date
 
@@ -991,7 +991,7 @@ n = int(input())
 k = int(input())
 # jadvalni tuzing
     </script>
-    <script type="application/json" class="testlar">[{"in":"2027-01-05\n4\n4","out":"1-imtihon: 05.01.2027 (seshanba)\n2-imtihon: 09.01.2027 (shanba)\n3-imtihon: 13.01.2027 (chorshanba)\n4-imtihon: 18.01.2027 (dushanba)\nSessiya davomiyligi: 14 kun","nom":"yakshanbadan surish"},{"in":"2027-06-01\n3\n3","out":"1-imtihon: 01.06.2027 (seshanba)\n2-imtihon: 04.06.2027 (juma)\n3-imtihon: 07.06.2027 (dushanba)\nSessiya davomiyligi: 7 kun","nom":"yozgi sessiya"},{"in":"2026-12-27\n2\n2","out":"1-imtihon: 28.12.2026 (dushanba)\n2-imtihon: 30.12.2026 (chorshanba)\nSessiya davomiyligi: 3 kun","nom":"birinchisi yakshanba"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2027-01-05\n4\n4","out":"1-imtihon: 05.01.2027 (seshanba)\n2-imtihon: 09.01.2027 (shanba)\n3-imtihon: 13.01.2027 (chorshanba)\n4-imtihon: 18.01.2027 (dushanba)\nSessiya davomiyligi: 14 kun","nom":"shift from Sunday"},{"in":"2027-06-01\n3\n3","out":"1-imtihon: 01.06.2027 (seshanba)\n2-imtihon: 04.06.2027 (juma)\n3-imtihon: 07.06.2027 (dushanba)\nSessiya davomiyligi: 7 kun","nom":"summer exam session"},{"in":"2026-12-27\n2\n2","out":"1-imtihon: 28.12.2026 (dushanba)\n2-imtihon: 30.12.2026 (chorshanba)\nSessiya davomiyligi: 3 kun","nom":"the first one is a Sunday"}]</script>
     <script type="text/plain" class="yechim">
 from datetime import date, timedelta
 
@@ -1023,7 +1023,7 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
   [{"q":"Which values can <code>random.randint(1, 10)</code> return?","o":["From 1 to 10 (10 too)","From 1 to 9","From 0 to 10","From 0 to 9"],"a":0,"e":"randint includes both boundaries."},
    {"q":"What is <code>random.seed(5)</code> used for?","o":["To make random results repeatable","To make it more random","To create 5 numbers","To install a module"],"a":0,"e":"The same seed — the same sequence."},
    {"q":"<code>(date(2027, 3, 21) - date(2027, 3, 1)).days</code> = ?","o":["20","21","19","Error"],"a":0,"e":"21 − 1 = 20 days."},
-   {"q":"If <code>date(2027, 3, 21).weekday()</code> returns 6, which day is that?","o":["yakshanba","shanba","dushanba","juma"],"a":0,"e":"0 — Monday, …, 6 — Sunday."},
+   {"q":"If <code>date(2027, 3, 21).weekday()</code> returns 6, which day is that?","o":["yakshanba","Saturday","Monday","juma"],"a":0,"e":"0 — Monday, …, 6 — Sunday."},
    {"q":"<code>math.comb(4, 2)</code> = ?","o":["6","12","8","2"],"a":0,"e":"Choosing 2 out of 4 without regard to order: 4·3/2 = 6."}]
   </script></div>
 </section>
@@ -1385,7 +1385,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -604,7 +604,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
 </head>
 <body data-prog="py">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "Writing programs based on arithmetic calculations and mathematical functions. Using mathematical operators and the math module", "lead": "Which banknotes will an ATM give? How much will a deposit grow in 3 years? How many buses are needed for an excursion? How many cans of paint will it take to paint a room? Each of these questions is a formula plus a few lines of Python. In this practical class you will write 10 calculation programs with the <b>formula → code → check</b> method and master the <code>math</code> module \"by hand\".", "duration": "2 academic hours (80 minutes)", "goals": ["extract a formula from a problem statement and turn it into a Python expression with the correct precedence", "// , % va divmod() yordamida raqamlar, vaqt va pul birliklari bilan ishlay olasiz", "use the sqrt, pi, ceil, floor, gcd, tan and radians functions of the math module appropriately", "program formulas such as compound interest, Heron's formula and the quadratic equation", "print results in an exact format with round() and an f-string (:.2f)", "complete at least 10 tasks with tests"], "plan": ["Writing programs based on arithmetic calculations and mathematical functions", "Using mathematical operators and the math module"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "Writing programs based on arithmetic calculations and mathematical functions. Using mathematical operators and the math module", "lead": "Which banknotes will an ATM give? How much will a deposit grow in 3 years? How many buses are needed for an excursion? How many cans of paint will it take to paint a room? Each of these questions is a formula plus a few lines of Python. In this practical class you will write 10 calculation programs with the <b>formula → code → check</b> method and master the <code>math</code> module \"by hand\".", "duration": "2 academic hours (80 minutes)", "goals": ["extract a formula from a problem statement and turn it into a Python expression with the correct precedence", "work with digits, time and money units using //, % and divmod()", "use the sqrt, pi, ceil, floor, gcd, tan and radians functions of the math module appropriately", "program formulas such as compound interest, Heron's formula and the quadratic equation", "print results in an exact format with round() and an f-string (:.2f)", "complete at least 10 tasks with tests"], "plan": ["Writing programs based on arithmetic calculations and mathematical functions", "Using mathematical operators and the math module"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">&gt;_</span><span>Programming Fundamentals</span></a>
@@ -646,7 +646,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
    {"t":"Integer division (//)","d":"The whole part of a quotient (rounded down): <code>870000 // 200000</code> → 4."},
    {"t":"Remainder (%)","d":"The part left over after division: <code>870000 % 200000</code> → 70000."},
    {"t":"divmod(a, b)","d":"Returns both at once: <code>divmod(3725, 3600)</code> → <code>(1, 125)</code>."},
-   {"t":"math moduli","d":"A collection of mathematical functions; connected with <code>import math</code>: sqrt, pi, ceil, floor, gcd, sin, tan…"},
+   {"t":"math module","d":"A collection of mathematical functions; connected with <code>import math</code>: sqrt, pi, ceil, floor, gcd, sin, tan…"},
    {"t":"math.ceil","d":"Rounding up: <code>math.ceil(2.1)</code> → 3. For \"make sure there is enough\" problems (buses, cans, boxes)."},
    {"t":"Compound interest","d":"Interest is calculated on the new amount every year: <code>S * (1 + p / 100) ** n</code>."},
    {"t":"The :.2f format","d":"Printing a number to 2 decimal places in an f-string: <code>f\"{3.14159:.2f}\"</code> → <code>3.14</code>."}
@@ -776,7 +776,7 @@ S = int(input())
 p = float(input())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10000000\n10\n3","out":"3 yildan keyin: 13310000 so‘m\nFoyda: 3310000 so‘m","nom":"10%, 3 yil"},{"in":"5000000\n22.5\n2","out":"2 yildan keyin: 7503125 so‘m\nFoyda: 2503125 so‘m","nom":"22.5%, 2 yil"},{"in":"1000000\n0\n5","out":"5 yildan keyin: 1000000 so‘m\nFoyda: 0 so‘m","nom":"0%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10000000\n10\n3","out":"3 yildan keyin: 13310000 so‘m\nFoyda: 3310000 so‘m","nom":"10%, 3 years"},{"in":"5000000\n22.5\n2","out":"2 yildan keyin: 7503125 so‘m\nFoyda: 2503125 so‘m","nom":"22.5%, 2 years"},{"in":"1000000\n0\n5","out":"5 yildan keyin: 1000000 so‘m\nFoyda: 0 so‘m","nom":"0%"}]</script>
   <script type="text/plain" class="yechim">
 S = int(input())
 p = float(input())
@@ -884,7 +884,7 @@ import math
 h = float(input())
 burchak = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n45","out":"Soya uzunligi: 10.00 m","nom":"45°"},{"in":"1.8\n30","out":"Soya uzunligi: 3.12 m","nom":"odam, 30°"},{"in":"25\n60","out":"Soya uzunligi: 14.43 m","nom":"25 m, 60°"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n45","out":"Soya uzunligi: 10.00 m","nom":"45°"},{"in":"1.8\n30","out":"Soya uzunligi: 3.12 m","nom":"a person, 30°"},{"in":"25\n60","out":"Soya uzunligi: 14.43 m","nom":"25 m, 60°"}]</script>
   <script type="text/plain" class="yechim">
 import math
 h = float(input())
@@ -912,7 +912,7 @@ import math
 talaba = int(input())
 orin = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"125\n45","out":"Avtobuslar: 3\nBo‘sh o‘rinlar: 10","nom":"125 / 45"},{"in":"90\n45","out":"Avtobuslar: 2\nBo‘sh o‘rinlar: 0","nom":"roppa-rosa"},{"in":"7\n12","out":"Avtobuslar: 1\nBo‘sh o‘rinlar: 5","nom":"kam talaba"}]</script>
+  <script type="application/json" class="testlar">[{"in":"125\n45","out":"Avtobuslar: 3\nBo‘sh o‘rinlar: 10","nom":"125 / 45"},{"in":"90\n45","out":"Avtobuslar: 2\nBo‘sh o‘rinlar: 0","nom":"exactly"},{"in":"7\n12","out":"Avtobuslar: 1\nBo‘sh o‘rinlar: 5","nom":"few students"}]</script>
   <script type="text/plain" class="yechim">
 import math
 talaba = int(input())
@@ -928,7 +928,7 @@ import math
 a = int(input())
 b = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12\n18","out":"12/18 = 2/3","nom":"12/18"},{"in":"45\n60","out":"45/60 = 3/4","nom":"45/60"},{"in":"7\n13","out":"7/13 = 7/13","nom":"qisqarmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12\n18","out":"12/18 = 2/3","nom":"12/18"},{"in":"45\n60","out":"45/60 = 3/4","nom":"45/60"},{"in":"7\n13","out":"7/13 = 7/13","nom":"cannot be reduced"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = int(input())
@@ -944,7 +944,7 @@ a = float(input())
 b = float(input())
 c = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"P = 12.0\nS = 6.0","nom":"3-4-5"},{"in":"5\n5\n5","out":"P = 15.0\nS = 10.83","nom":"teng tomonli"},{"in":"6.5\n7.2\n9","out":"P = 22.7\nS = 23.17","nom":"kasr tomonlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n4\n5","out":"P = 12.0\nS = 6.0","nom":"3-4-5"},{"in":"5\n5\n5","out":"P = 15.0\nS = 10.83","nom":"equilateral"},{"in":"6.5\n7.2\n9","out":"P = 22.7\nS = 23.17","nom":"fractional sides"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = float(input())
@@ -1010,7 +1010,7 @@ import math
 uzun = float(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\n4\n2.8\n4.5\n185000","out":"Devor yuzasi: 45.90 m²\nBo‘yoq: 11.47 l\nBankalar: 5 ta\nNarxi: 925000 so‘m","nom":"yotoqxona"},{"in":"3.5\n3\n2.6\n3.2\n150000","out":"Devor yuzasi: 30.60 m²\nBo‘yoq: 7.65 l\nBankalar: 4 ta\nNarxi: 600000 so‘m","nom":"kichik xona"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\n4\n2.8\n4.5\n185000","out":"Devor yuzasi: 45.90 m²\nBo‘yoq: 11.47 l\nBankalar: 5 ta\nNarxi: 925000 so‘m","nom":"dormitory"},{"in":"3.5\n3\n2.6\n3.2\n150000","out":"Devor yuzasi: 30.60 m²\nBo‘yoq: 7.65 l\nBankalar: 4 ta\nNarxi: 600000 so‘m","nom":"small room"}]</script>
     <script type="text/plain" class="yechim">
 import math
 uzun = float(input())
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -644,7 +644,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
   <div class="w-flip" data-title="12 основных терминов"><script type="application/json">
   [
    {"t":"Символ (character)","d":"Наименьшая часть текста: буква, цифра, пробел, знак препинания или эмодзи. В Python нет отдельного типа «char» — символ это строка длиной 1."},
-   {"t":"Unicode","d":"Международный стандарт, присваивающий единый номер всем письменностям мира (латиница, кириллица, арабская, китайская…) и эмодзи. Более 150 тысяч символов."},
+   {"t":"Юникод (Unicode)","d":"Международный стандарт, присваивающий единый номер всем письменностям мира (латиница, кириллица, арабская, китайская…) и эмодзи. Более 150 тысяч символов."},
    {"t":"Кодовая точка (code point)","d":"Порядковый номер символа в Unicode: <code>A</code> → 65, <code>Ж</code> → 1046, <code>😀</code> → 128512."},
    {"t":"ord() / chr()","d":"<code>ord(\"A\")</code> → 65 (из символа в число), <code>chr(65)</code> → <code>\"A\"</code> (из числа в символ)."},
    {"t":"Строка (string, str)","d":"Упорядоченная, <b>неизменяемая</b> (immutable) последовательность символов: <code>\"Andijon\"</code>."},
@@ -763,7 +763,7 @@ print()
         cell(tr,'U+'+cp.toString(16).toUpperCase().padStart(4,'0')).style.fontFamily='var(--f-mono)';
         cell(tr,b); cell(tr,turi(c)); body.appendChild(tr);
       });
-      sum.textContent='len(matn) = '+arr.length+'   |   len(matn.encode("utf-8")) = '+bytes+' Б';
+      sum.textContent='len(matn) = '+arr.length+'   |   len(matn.encode("utf-8")) = '+bytes+' байт';
     }
     inp.addEventListener('input',draw);
     Array.prototype.forEach.call(box.querySelectorAll('#m10uniPre button'),function(b){ b.addEventListener('click',function(){ inp.value=b.getAttribute('data-v'); Array.prototype.forEach.call(box.querySelectorAll('#m10uniPre button'),function(x){x.classList.remove('on');}); b.classList.add('on'); draw(); }); });
@@ -810,7 +810,7 @@ else:
 
   <div class="w-tf" data-title="Быстрая проверка: тема 10.1"><script type="application/json">
   [{"s":"В Python есть отдельный тип <code>char</code> для символа.","a":false,"e":"Нет, символ — это <code>str</code> длиной 1."},
-   {"s":"Результат <code>chr(ord(\"a\") + 1)</code> — <code>\"b\"</code>.","a":true,"e":"ord(\"a\") = 97, 98 → \"b\"."},
+   {"s":"Результатом <code>chr(ord(\"a\") + 1)</code> будет <code>\"b\"</code>.","a":true,"e":"ord(\"a\") = 97, 98 → \"b\"."},
    {"s":"<code>\"12a\".isdigit()</code> → True.","a":false,"e":"<b>Все</b> символы в строке должны быть цифрами; \"a\" не цифра."},
    {"s":"Результат <code>len(\"😀\")</code> равен 1.","a":true,"e":"Это эмодзи состоит из одной кодовой точки (128512). Но в UTF-8 оно занимает 4 байта."},
    {"s":"<code>ord(\"A\")</code> и <code>ord(\"a\")</code> одинаковы.","a":false,"e":"65 и 97 — заглавная и строчная буквы это разные символы, разница 32."}]
@@ -1007,7 +1007,7 @@ print("Noto‘g‘ri o‘qish:", baytlar.decode("cp1251"))
   <script>
   (function(){
     var root=document.getElementById('m10rej'); if(!root) return;
-    var ASL='День 1: переменные\nДень 2: циклы\n';
+    var ASL='1-kun: o‘zgaruvchilar\n2-kun: sikllar\n';
     var mode='r', bor=true, fayl=ASL;
     var $=function(id){return document.getElementById(id);};
     function kod(){ var t=$('m10rejTxt').value;
@@ -1240,7 +1240,7 @@ with open("xarid.txt", encoding="utf-8") as f:
   [{"s":"У существующего файла, открытого в режиме <code>\"w\"</code>, старое содержимое сохраняется.","a":false,"e":"\"w\" очищает файл и пишет с начала. Для сохранения нужен \"a\"."},
    {"s":"После завершения блока <code>with</code> файл закрывается автоматически.","a":true,"e":"Даже в случае возникновения ошибки."},
    {"s":"<code>f.readlines()</code> возвращает строки файла в виде списка.","a":true,"e":"В конце каждого элемента обычно есть <code>\\n</code>."},
-   {"s":"Результат <code>\"  salom \".strip()</code> — <code>\"salom\"</code>.","a":true,"e":"Пробелы по краям убираются."},
+   {"s":"Результатом <code>\"  salom \".strip()</code> будет <code>\"salom\"</code>.","a":true,"e":"Пробелы по краям убираются."},
    {"s":"В UTF-8 любой символ занимает ровно 1 байт.","a":false,"e":"Латиница — 1, кириллица — 2, многие символы — 3, эмодзи — 4 байта."}]
   </script></div>
 </section>
@@ -1262,7 +1262,7 @@ print(f"{b} kodi {ord(b)}, keyingisi {chr(ord(b) + 1)}")
   <script type="text/plain" class="kod">
 login = input()
   </script>
-  <script type="application/json" class="testlar">[{"in":"aziz2007","out":"Qabul qilindi","nom":"aziz2007"},{"in":"2007aziz","out":"Login noto‘g‘ri","nom":"raqam bilan boshlanadi"},{"in":"az_iz","out":"Login noto‘g‘ri","nom":"pastki chiziq"},{"in":"abc","out":"Login noto‘g‘ri","nom":"juda qisqa"},{"in":"Malika","out":"Qabul qilindi","nom":"Malika"}]</script>
+  <script type="application/json" class="testlar">[{"in":"aziz2007","out":"Qabul qilindi","nom":"aziz2007"},{"in":"2007aziz","out":"Login noto‘g‘ri","nom":"начинается с цифры"},{"in":"az_iz","out":"Login noto‘g‘ri","nom":"подчёркивание"},{"in":"abc","out":"Login noto‘g‘ri","nom":"слишком короткий"},{"in":"Malika","out":"Qabul qilindi","nom":"Malika"}]</script>
   <script type="text/plain" class="yechim">
 login = input()
 if 5 <= len(login) <= 12 and login.isalnum() and login[0].isalpha():
@@ -1686,7 +1686,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
