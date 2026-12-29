@@ -6,7 +6,7 @@
 <title>实践课 19. 错误与异常处理。用 try、except、finally 语句管理程序中的错误 — 程序设计基础</title>
 <meta name="description" content="在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是异常处理。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A19", "kind": "amaliy", "num": 19, "prog": "py", "title": "错误与异常处理。用 try、except、finally 语句管理程序中的错误", "lead": "在 Payme 里给金额输入“abc”，应用不会闪退——它会提示“金额无效”。ATM 输错 PIN 后也不会“崩溃”，只是减少剩余尝试次数。这就是<b>异常处理</b>。今天你将学习如何保护程序免受“红色报错”的困扰，把错误变成易懂的提示，并创建自己的错误类型。", "duration": "2课时（80分钟）", "goals": ["区分语法错误与运行时异常，并读懂 traceback（错误报告）", "识别 ValueError、TypeError、ZeroDivisionError、IndexError、KeyError、FileNotFoundError 等异常，并找出其原因", "用 try … except 捕获错误，并向用户输出易懂的提示", "按正确顺序使用多个 except 以及 else 和 finally 块", "用 raise 主动抛出异常，并创建简单的自定义异常类", "编写能容忍错误输入的（while + try）校验循环"], "plan": ["错误与异常处理", "用 try、except、finally 语句管理程序中的错误"], "file": "19_Xatolar_va_istisnolarni_qayta_ishlash_try_except_finally_oper.html"}</script>
@@ -1286,7 +1286,7 @@ finally:
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>← 上一课</small><b>实践课 18. 从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件</b></a><a class="next" href="20_Python_yordamida_grafik_obyektlarni_yaratish_va_boshqarish_tu.html"><small>下一课 →</small><b>实践课 20. 用 Python 创建和控制图形对象。借助 turtle 或其他图形库创建几何图形</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

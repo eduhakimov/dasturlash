@@ -2,7 +2,7 @@
 
 Dasturlash asoslari – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/dasturlash/
+**Ochish:** https://eduhakimov.uz/dasturlash/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

@@ -6,7 +6,7 @@
 <title>实践课 16. 在函数中使用局部变量和全局变量。基于递归函数解决简单问题 — 程序设计基础</title>
 <meta name="description" content="在函数内部创建的变量，为什么在外面看不到？在函数内部修改全局变量，为什么会报错？如果函数调用它自己，会发生什么？在本次实践课中，你将揭开作用域（scope）的秘密，并用编程中最“神奇”的思想之一——递归">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A16", "kind": "amaliy", "num": 16, "prog": "py", "title": "在函数中使用局部变量和全局变量。基于递归函数解决简单问题", "lead": "为什么在函数内部创建的变量在外面看不到？为什么在函数内部修改全局变量会报错？函数调用自身又会怎样？本节课你将揭开<b>作用域（scope）</b>的奥秘，并用<b>递归</b>（编程中最“神奇”的思想之一）解决阶乘、斐波那契数列、汉诺塔等问题。", "duration": "2课时（80分钟）", "goals": ["区分局部变量和全局变量，并按 LEGB 规则判断名称是从哪里取得的", "正确使用 global 关键字，并解释 UnboundLocalError 错误的原因", "编写通过参数和 return 工作、而不是依赖全局变量的“干净”函数", "分辨递归函数的基准情形和递归步骤", "用递归解决阶乘、数字之和、幂、斐波那契之类的问题", "通过观察调用栈和递归树，解释 RecursionError 的原因"], "plan": ["在函数中使用局部变量和全局变量", "基于递归函数解决简单问题"], "file": "16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"}</script>
@@ -1245,7 +1245,7 @@ print(f"Jami: {yurishlar} ta yurish")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="15_Funksiyalar_yaratish_va_parametrlar_bilan_ishlash_Funksiya_ar.html"><small>← 上一课</small><b>实践课 15. 创建函数并使用参数。使用函数参数和返回值</b></a><a class="next" href="17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><small>下一课 →</small><b>实践课 17. 引入并使用 Python 库。使用 math、random、datetime 等标准模块</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

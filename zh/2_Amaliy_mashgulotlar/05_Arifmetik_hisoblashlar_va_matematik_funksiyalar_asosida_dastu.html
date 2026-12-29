@@ -6,7 +6,7 @@
 <title>实践课 5. 基于算术计算和数学函数编写程序。使用数学运算符和 math 模块 — 程序设计基础</title>
 <meta name="description" content="ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按“公式 → 代码 → 检验”的方法编写 10 个计算程序，并“亲手”掌握 math 模块。 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "py", "title": "基于算术计算和数学函数编写程序。使用数学运算符和 math 模块", "lead": "ATM 机会取出哪些面额的纸币？存款 3 年能增长多少？郊游需要几辆大巴？粉刷一间屋子要用几桶油漆？这些问题中的每一个，都是一个公式加上几行 Python。这次实践课中你要按<b>公式 → 代码 → 检验</b>的方法编写 10 个计算程序，并“亲手”掌握 <code>math</code> 模块。", "duration": "2课时（80分钟）", "goals": ["从题目条件中提炼出公式，并把它写成运算优先级正确的 Python 表达式", "用 //、% 和 divmod() 处理数字位、时间和货币单位", "恰当运用 math 模块的 sqrt、pi、ceil、floor、gcd、tan、radians 函数", "把复利、海伦公式、一元二次方程之类的公式编成程序", "用 round() 和 f-字符串 (:.2f) 把结果精确地格式化输出", "完成至少 10 道带测试的题目"], "plan": ["基于算术计算和数学函数的程序设计", "数学运算符与 math 模块的使用"], "file": "05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"}</script>
@@ -1104,7 +1104,7 @@ print(f"Narxi: {banka * narx} so‘m")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="04_Ozgaruvchilar_va_malumot_turlari_bilan_ishlash_int_float_str.html"><small>← 上一课</small><b>实践课 4. 使用变量和数据类型。int、float、str、bool 数据类型及其转换</b></a><a class="next" href="06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><small>下一课 →</small><b>实践课 6. 使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

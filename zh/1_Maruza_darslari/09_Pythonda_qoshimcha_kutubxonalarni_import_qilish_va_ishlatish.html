@@ -6,7 +6,7 @@
 <title>讲座 9. 在 Python 中导入和使用附加库 — 程序设计基础</title>
 <meta name="description" content="你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的模块，另外还有60多万个库，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、导入（import）的四种方式，以及如何用 pip 安装外部库。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/1_Maruza_darslari/09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "py", "title": "在 Python 中导入和使用附加库", "lead": "你买了新手机，里面已经有相机、计算器和时钟——其余的应用再去 Play Market 下载。Python也是如此：它「开箱即用」，自带数百个现成的<b>模块</b>，另外还有60多万个<b>库</b>，只需一条命令就能安装。在本讲中，你将学习什么是模块和库、<code>import</code> 的四种方式，以及如何用 <code>pip</code> 安装外部库。", "duration": "2课时（80分钟）", "goals": ["区分模块、包、库和标准库的概念，并能举例说明", "根据用途选择标准库的主要模块（math、random、datetime、statistics、calendar、os、sys、json）", "运用 import、from … import、as 和 * 这几种方式，并说明它们的优缺点", "借助 dir() 和 help() 独立学习陌生的模块", "创建自己的模块，并把它引入到另一个文件中", "你掌握借助 pip、PyPI 和虚拟环境（venv）安装与管理外部库的方法"], "plan": ["库与模块的概念", "导入模块的方式", "安装外部库"], "file": "09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"}</script>
@@ -1197,7 +1197,7 @@ print(f"{yil}: {tur}, fevral {kun} kun")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><small>← 上一课</small><b>讲座 8. 在 Python 中创建并使用函数</b></a><a class="next" href="10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><small>下一课 →</small><b>讲座 10. Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

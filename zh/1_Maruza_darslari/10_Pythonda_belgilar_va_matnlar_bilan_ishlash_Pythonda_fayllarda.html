@@ -6,7 +6,7 @@
 <title>讲座 10. Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据 — 程序设计基础</title>
 <meta name="description" content="Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是字符序列。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在文件里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/1_Maruza_darslari/10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "py", "title": "Python 中字符（characters）和文本（string）的处理。Python 中从文件读取和写入数据", "lead": "Telegram里的每一条消息、Instagram上的每一条评论，甚至 😂 表情——对电脑来说都是<b>字符序列</b>。即使你关掉应用，聊天记录、联系人和设置也不会丢失——因为它们保存在<b>文件</b>里。这节课你要用「X光」看清字符和字符串的内部，然后学习给程序提供记忆的文件操作：创建、写入、读取和追加。", "duration": "2课时（80分钟）", "goals": ["借助 ord() 和 chr() 在字符与其Unicode编码之间转换，并能解释表情符号也是字符", "用 isalpha()、isdigit()、isupper()、isspace() 等方法把字符分类", "对字符串使用 len()、切片（slicing）、各种方法、split()/join() 以及f-字符串格式化", "解释文件、扩展名、路径（path）、编码（UTF-8）的概念，以及文本文件与二进制文件的区别", "区分 open() 的 r、w、a、x 模式，并用 with 语句编写向文件写入和从文件读取的程序", "在 read()、readline()、readlines() 和循环读取这几种方式中选出合适的一种", "借助 os.path.exists()、os.listdir() 和 csv 模块安全地处理文件"], "plan": ["Python中处理字符的函数", "Python中处理文本的函数", "文件的概念", "在Python中处理文件", "使用Python中处理文件的函数"], "file": "10_Pythonda_belgilar_va_matnlar_bilan_ishlash_Pythonda_fayllarda.html"}</script>
@@ -1381,7 +1381,7 @@ print("Unlilar:", sum(1 for b in t.lower() if b in "aeiou"))
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>← 上一课</small><b>讲座 9. 在 Python 中导入和使用附加库</b></a><a class="next" href="11_Pythonda_grafik_obyektlarini_yaratish_va_ishlash.html"><small>下一课 →</small><b>讲座 11. 在 Python 中创建并使用图形对象</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

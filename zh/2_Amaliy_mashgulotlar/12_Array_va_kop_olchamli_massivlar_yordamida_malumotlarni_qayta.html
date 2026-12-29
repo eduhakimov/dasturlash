@@ -6,7 +6,7 @@
 <title>实践课 12. 用 Array 和多维数组处理数据。处理二维数组 — 程序设计基础</title>
 <meta name="description" content="电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是二维数组：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，并用 NumPy">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "py", "title": "用 Array 和多维数组处理数据。处理二维数组", "lead": "电影院的座位、Excel 表格、电子成绩册、手机里的每一张照片——这些全都是<b>二维数组</b>：由行和列组成的表格。在本次实践课中，你将学习读取表格形式的数据、按行和按列计算、转置，以及用 NumPy 进行矩阵运算。", "duration": "2课时（80分钟）", "goals": ["使用 array 模块和嵌套列表来存储和处理数据", "从键盘读入二维数组，并通过 a[i][j] 访问任意元素", "用嵌套循环求出行和、列和、对角线、最大元素及其位置", "手动转置矩阵，并能把两个矩阵相加", "解释 [[0] * m] * n 这个错误，并正确地创建二维列表", "在 NumPy 中运用 shape、reshape、transpose、按 axis 求和，以及矩阵的加、减、乘（np.dot）"], "plan": ["借助 Array 与多维数组处理数据", "二维数组的使用"], "file": "12_Array_va_kop_olchamli_massivlar_yordamida_malumotlarni_qayta.html"}</script>
@@ -1281,7 +1281,7 @@ print("Bo‘sh joylar:", bosh)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="11_List_yordamida_malumotlarni_saqlash_va_qayta_ishlash_Element.html"><small>← 上一课</small><b>实践课 11. 用 List 存储和处理数据。添加、删除、查找和排序元素</b></a><a class="next" href="13_Tuple_Set_va_Dictionary_malumotlar_tuzilmalari_bilan_ishlash.html"><small>下一课 →</small><b>实践课 13. 使用 Tuple、Set 和 Dictionary 数据结构。高效地存储和处理数据</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

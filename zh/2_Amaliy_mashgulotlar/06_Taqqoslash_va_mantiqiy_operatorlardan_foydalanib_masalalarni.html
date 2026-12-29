@@ -6,7 +6,7 @@
 <title>实践课 6. 使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序 — 程序设计基础</title>
 <meta name="description" content="地铁闸机一秒钟内就能做出决定：卡有没有被锁定？余额够不够，或者有没有优惠资格？Uzum Nasiya、Click、大学系统——它们每天都要处理成千上万个这样的逻辑问题。在这节实践课中，你将用比较运算符和逻辑运算符把生活中的条件写成 Python 表达式">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "py", "title": "使用比较运算符和逻辑运算符解题。编写复杂逻辑条件的程序", "lead": "地铁闸机一秒钟内就能做出决定：卡有没有被锁定？余额够不够，或者有没有优惠资格？Uzum Nasiya、Click、大学系统——它们每天都要处理成千上万个这样的<b>逻辑问题</b>。在这节实践课中，你将用比较运算符和逻辑运算符把生活中的条件写成 Python 表达式，以 <code>True</code> / <code>False</code> 的形式输出结果，并在边界值上测试复杂条件。", "duration": "2课时（80分钟）", "goals": ["用 ==、!=、<, >、<=, >= 运算符和链式比较正确地比较数字和字符串", "用 math.isclose() 安全地比较 float 值", "把用日常语言描述的条件（“并且”“或者”“非”）准确地转换成带 and、or、not 的表达式", "在实践中运用运算符优先级与括号、短路求值以及德摩根定律", "把复杂条件拆分成有意义的中间变量，并在边界值上进行测试", "完成至少 10 道带测试的题目"], "plan": ["运用比较运算符和逻辑运算符解决问题", "复杂逻辑条件的编程"], "file": "06_Taqqoslash_va_mantiqiy_operatorlardan_foydalanib_masalalarni.html"}</script>
@@ -1097,7 +1097,7 @@ print("Nasiya tasdiqlandi:", yosh_ok and daromad_ok and staj_ok and toza)
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="05_Arifmetik_hisoblashlar_va_matematik_funksiyalar_asosida_dastu.html"><small>← 上一课</small><b>实践课 5. 基于算术计算和数学函数编写程序。使用数学运算符和 math 模块</b></a><a class="next" href="07_if_if_else_va_if_elif_else_operatorlari_yordamida_tarmoqlanuv.html"><small>下一课 →</small><b>实践课 7. 借助 if、if...else 和 if...elif...else 语句编写分支程序</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

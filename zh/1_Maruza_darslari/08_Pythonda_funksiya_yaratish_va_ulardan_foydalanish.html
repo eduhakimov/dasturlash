@@ -6,7 +6,7 @@
 <title>讲座 8. 在 Python 中创建并使用函数 — 程序设计基础</title>
 <meta name="description" content="Uzum Market在每笔订单中计算配送费，Payme在每次支付中计算手续费，Telegram在每条消息中记录发送时间——每天数百万次，却只靠一段代码。这是怎么做到的？答案就是函数。在本讲中，你将学会创建自己的函数、给函数传递数据（参数）、获得结果（return），并像拼乐高积木一样组装大型程序。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/1_Maruza_darslari/08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "py", "title": "在 Python 中创建并使用函数", "lead": "Uzum Market 为每个订单计算配送费，Payme 为每笔支付计算手续费，Telegram 为每条消息记录发送时间：每天数百万次，用的却是<b>同一段</b>代码。这是怎么做到的？答案是<b>函数</b>。本讲中你将学习编写自己的函数、向函数传递数据（参数）、获取结果（<code>return</code>），并像搭乐高积木一样组装大型程序。", "duration": "2课时（80分钟）", "goals": ["结合生活中的例子，讲清楚什么是函数及其优点（DRY原则）", "用 def 关键字声明函数，并用不同的实参调用它", "区分形参与实参、位置参数与关键字（keyword）参数，以及默认值", "理解 return 与 print 的区别，并让函数返回一个或多个值", "编写 docstring 为函数写文档，并在可视化工具中观察调用栈", "把实际问题（成绩、手续费、密码、统计）拆分成小函数来解决"], "plan": ["函数的概念与优点", "在Python中声明和调用函数", "函数的实际应用"], "file": "08_Pythonda_funksiya_yaratish_va_ulardan_foydalanish.html"}</script>
@@ -1309,7 +1309,7 @@ print(f"min={kichik} max={katta} orta={orta}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="07_Pythonda_massivlar_list_array_bilan_ishlash.html"><small>← 上一课</small><b>讲座 7. 在 Python 中使用数组（list、array）</b></a><a class="next" href="09_Pythonda_qoshimcha_kutubxonalarni_import_qilish_va_ishlatish.html"><small>下一课 →</small><b>讲座 9. 在 Python 中导入和使用附加库</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

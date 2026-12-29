@@ -6,7 +6,7 @@
 <title>实践课 17. 引入并使用 Python 库。使用 math、random、datetime 等标准模块 — 程序设计基础</title>
 <meta name="description" content="离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——math、random、datetime 和 statistics——几行代码就能回答这些问题。今天我们要把它们用到实际中 ">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
+<link rel="canonical" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
 <meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('da26:theme')||'dark')}catch(e){}</script>
@@ -601,7 +601,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
 
 </style>
 
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/dasturlash/en/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/dasturlash/ru/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/dasturlash/en/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/dasturlash/ru/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/dasturlash/zh/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/dasturlash/2_Amaliy_mashgulotlar/17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html">
 </head>
 <body data-prog="py">
 <script type="application/json" id="lesson-meta">{"id": "A17", "kind": "amaliy", "num": 17, "prog": "py", "title": "引入并使用 Python 库。使用 math、random、datetime 等标准模块", "lead": "离 Navro‘z（诺鲁孜节）还有几天？你已经活了多少天？足球锦标赛一共要踢多少场比赛？怎样把一个班公平地分成两支队伍？Python 的标准模块——<b>math</b>、<b>random</b>、<b>datetime</b> 和 <b>statistics</b>——几行代码就能回答这些问题。今天我们要把它们用到实际中，让它们“听我们的话”。", "duration": "2课时（80分钟）", "goals": ["根据题目选择并运用各种 import 导入模块的方式", "借助 math 模块的 sqrt、comb、perm、factorial、floor/ceil 等函数解决计算问题", "借助 statistics 模块计算平均数、中位数和众数", "解释 random 模块的 randint、choice、shuffle、sample 函数，以及如何通过 seed() 得到可重复的结果", "借助 datetime 模块中的 date 和 timedelta 计算日期之差、年龄和星期几", "把多个模块结合起来，编写出贴近生活的程序（考试日程表）"], "plan": ["引入并使用 Python 库", "使用 math、random、datetime 等标准模块"], "file": "17_Python_kutubxonalarini_ulash_va_ulardan_foydalanish_math_rand.html"}</script>
@@ -1080,7 +1080,7 @@ print("Sessiya davomiyligi:", (oxirgi - birinchi).days + 1, "kun")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="16_Funksiyalarda_lokal_va_global_ozgaruvchilar_bilan_ishlash_Rek.html"><small>← 上一课</small><b>实践课 16. 在函数中使用局部变量和全局变量。基于递归函数解决简单问题</b></a><a class="next" href="18_Fayllardan_malumotlarni_oqish_va_fayllarga_yozish_Matnli_fayl.html"><small>下一课 →</small><b>实践课 18. 从文件读取数据与向文件写入数据。创建、读取、编辑和保存文本文件</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《程序设计基础》课程大纲（DA11106） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
