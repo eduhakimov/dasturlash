@@ -839,7 +839,7 @@ else:
   </figure>
 
   <div class="tabs">
-    <div class="tab" data-label="Uzunlik va kesma">
+    <div class="tab" data-label="长度与切片">
       <pre class="code"><span class="code-cap">len、索引、切片</span>s = <span class="ts">"Andijon"</span>
 <span class="tb">print</span>(<span class="tb">len</span>(s))      <span class="tc"># 7</span>
 <span class="tb">print</span>(s[<span class="tn">0</span>], s[-<span class="tn">1</span>])  <span class="tc"># A n</span>
@@ -848,14 +848,14 @@ else:
 <span class="tb">print</span>(s[::<span class="tn">2</span>])     <span class="tc"># Adjn （每隔一个）</span>
 <span class="tb">print</span>(s[::-<span class="tn">1</span>])    <span class="tc"># nojidnA （反转）</span></pre>
     </div>
-    <div class="tab" data-label="Tozalash va registr">
+    <div class="tab" data-label="清理与大小写">
       <pre class="code"><span class="code-cap">strip, upper, lower, title</span>q = <span class="ts">"  IPHONE 15  "</span>
 <span class="tb">print</span>(q.strip())          <span class="tc"># "IPHONE 15"</span>
 <span class="tb">print</span>(q.strip().lower())  <span class="tc"># "iphone 15"</span>
 <span class="tb">print</span>(<span class="ts">"aziz karimov"</span>.title())  <span class="tc"># "Aziz Karimov"</span>
 <span class="tb">print</span>(<span class="ts">"sALOM"</span>.capitalize())     <span class="tc"># "Salom"</span></pre>
     </div>
-    <div class="tab" data-label="Qidirish va almashtirish">
+    <div class="tab" data-label="查找与替换">
       <pre class="code"><span class="code-cap">find, count, replace, in</span>t = <span class="ts">"banan"</span>
 <span class="tb">print</span>(t.find(<span class="ts">"n"</span>))        <span class="tc"># 2  （第一次出现的索引）</span>
 <span class="tb">print</span>(t.find(<span class="ts">"x"</span>))        <span class="tc"># -1 （未找到）</span>
@@ -864,7 +864,7 @@ else:
 <span class="tb">print</span>(<span class="ts">"nan"</span> <span class="tk">in</span> t)          <span class="tc"># True</span>
 <span class="tb">print</span>(<span class="ts">"+998901234567"</span>.startswith(<span class="ts">"+998"</span>))  <span class="tc"># True</span></pre>
     </div>
-    <div class="tab" data-label="split va join">
+    <div class="tab" data-label="split 与 join">
       <pre class="code"><span class="code-cap">拆分与拼接</span>qator = <span class="ts">"Aziz;19;Andijon"</span>
 qismlar = qator.split(<span class="ts">";"</span>)   <span class="tc"># ['Aziz', '19', 'Andijon']</span>
 <span class="tb">print</span>(<span class="ts">" | "</span>.join(qismlar))   <span class="tc"># Aziz | 19 | Andijon</span>

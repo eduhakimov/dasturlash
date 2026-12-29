@@ -839,7 +839,7 @@ else:
   </figure>
 
   <div class="tabs">
-    <div class="tab" data-label="Uzunlik va kesma">
+    <div class="tab" data-label="Длина и срез">
       <pre class="code"><span class="code-cap">len, индекс, срез</span>s = <span class="ts">"Andijon"</span>
 <span class="tb">print</span>(<span class="tb">len</span>(s))      <span class="tc"># 7</span>
 <span class="tb">print</span>(s[<span class="tn">0</span>], s[-<span class="tn">1</span>])  <span class="tc"># A n</span>
@@ -848,14 +848,14 @@ else:
 <span class="tb">print</span>(s[::<span class="tn">2</span>])     <span class="tc"># Adjn (каждый второй)</span>
 <span class="tb">print</span>(s[::-<span class="tn">1</span>])    <span class="tc"># nojidnA (в обратном порядке)</span></pre>
     </div>
-    <div class="tab" data-label="Tozalash va registr">
+    <div class="tab" data-label="Очистка и регистр">
       <pre class="code"><span class="code-cap">strip, upper, lower, title</span>q = <span class="ts">"  IPHONE 15  "</span>
 <span class="tb">print</span>(q.strip())          <span class="tc"># "IPHONE 15"</span>
 <span class="tb">print</span>(q.strip().lower())  <span class="tc"># "iphone 15"</span>
 <span class="tb">print</span>(<span class="ts">"aziz karimov"</span>.title())  <span class="tc"># "Aziz Karimov"</span>
 <span class="tb">print</span>(<span class="ts">"sALOM"</span>.capitalize())     <span class="tc"># "Salom"</span></pre>
     </div>
-    <div class="tab" data-label="Qidirish va almashtirish">
+    <div class="tab" data-label="Поиск и замена">
       <pre class="code"><span class="code-cap">find, count, replace, in</span>t = <span class="ts">"banan"</span>
 <span class="tb">print</span>(t.find(<span class="ts">"n"</span>))        <span class="tc"># 2  (индекс первого вхождения)</span>
 <span class="tb">print</span>(t.find(<span class="ts">"x"</span>))        <span class="tc"># -1 (не найдено)</span>
@@ -864,7 +864,7 @@ else:
 <span class="tb">print</span>(<span class="ts">"nan"</span> <span class="tk">in</span> t)          <span class="tc"># True</span>
 <span class="tb">print</span>(<span class="ts">"+998901234567"</span>.startswith(<span class="ts">"+998"</span>))  <span class="tc"># True</span></pre>
     </div>
-    <div class="tab" data-label="split va join">
+    <div class="tab" data-label="split и join">
       <pre class="code"><span class="code-cap">разделение и склейка</span>qator = <span class="ts">"Aziz;19;Andijon"</span>
 qismlar = qator.split(<span class="ts">";"</span>)   <span class="tc"># ['Aziz', '19', 'Andijon']</span>
 <span class="tb">print</span>(<span class="ts">" | "</span>.join(qismlar))   <span class="tc"># Aziz | 19 | Andijon</span>

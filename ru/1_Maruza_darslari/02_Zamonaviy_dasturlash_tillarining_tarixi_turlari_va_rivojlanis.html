@@ -874,7 +874,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td><b>Декларативный</b></td><td>Вы говорите, «что» нужно, а «как» решает система</td><td>В такси: «На улицу Навои» — маршрут выбирает водитель</td><td>SQL, Prolog, HTML (язык разметки)</td></tr>
   </tbody></table></div>
   <div class="tabs">
-    <div class="tab" data-label="Imperativ">
+    <div class="tab" data-label="Императивный">
       <pre class="code"><span class="code-cap">Python — императивный стиль</span>sonlar = [<span class="tn">1</span>, <span class="tn">2</span>, <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>, <span class="tn">6</span>]
 yigindi = <span class="tn">0</span>
 <span class="tk">for</span> s <span class="tk">in</span> sonlar:          <span class="tc"># для каждого числа</span>
@@ -882,17 +882,17 @@ yigindi = <span class="tn">0</span>
         yigindi = yigindi + s * s
 <span class="tb">print</span>(yigindi)            <span class="tc"># 56</span></pre>
     </div>
-    <div class="tab" data-label="Funksional">
+    <div class="tab" data-label="Функциональный">
       <pre class="code"><span class="code-cap">Python — функциональный стиль</span>sonlar = [<span class="tn">1</span>, <span class="tn">2</span>, <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>, <span class="tn">6</span>]
 juftlar = <span class="tb">filter</span>(<span class="tk">lambda</span> s: s % <span class="tn">2</span> == <span class="tn">0</span>, sonlar)
 <span class="tb">print</span>(<span class="tb">sum</span>(<span class="tb">map</span>(<span class="tk">lambda</span> s: s * s, juftlar)))   <span class="tc"># 56</span></pre>
     </div>
-    <div class="tab" data-label="Deklarativ (SQL)">
+    <div class="tab" data-label="Декларативный (SQL)">
       <pre class="code"><span class="code-cap">SQL — декларативный стиль</span><span class="tk">SELECT SUM</span>(son * son)
 <span class="tk">FROM</span> sonlar
 <span class="tk">WHERE</span> son % <span class="tn">2</span> = <span class="tn">0</span>;      <span class="tc">-- 56</span></pre>
     </div>
-    <div class="tab" data-label="OYD">
+    <div class="tab" data-label="ООП">
       <pre class="code"><span class="code-cap">Python — объектно-ориентированный стиль</span><span class="tk">class</span> <span class="tb">Hisobchi</span>:
     <span class="tk">def</span> <span class="tb">__init__</span>(self, sonlar):
         self.sonlar = sonlar

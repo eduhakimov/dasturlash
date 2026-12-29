@@ -874,7 +874,7 @@ details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(
     <tr><td><b>声明式</b></td><td>你说出需要“什么”，“怎么做”由系统解决</td><td>坐出租车时说：“去 Navoiy 街”——路线由司机选择</td><td>SQL, Prolog, HTML（标记语言）</td></tr>
   </tbody></table></div>
   <div class="tabs">
-    <div class="tab" data-label="Imperativ">
+    <div class="tab" data-label="命令式">
       <pre class="code"><span class="code-cap">Python——命令式风格</span>sonlar = [<span class="tn">1</span>, <span class="tn">2</span>, <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>, <span class="tn">6</span>]
 yigindi = <span class="tn">0</span>
 <span class="tk">for</span> s <span class="tk">in</span> sonlar:          <span class="tc"># 对每个数</span>
@@ -882,17 +882,17 @@ yigindi = <span class="tn">0</span>
         yigindi = yigindi + s * s
 <span class="tb">print</span>(yigindi)            <span class="tc"># 56</span></pre>
     </div>
-    <div class="tab" data-label="Funksional">
+    <div class="tab" data-label="功能型">
       <pre class="code"><span class="code-cap">Python——函数式风格</span>sonlar = [<span class="tn">1</span>, <span class="tn">2</span>, <span class="tn">3</span>, <span class="tn">4</span>, <span class="tn">5</span>, <span class="tn">6</span>]
 juftlar = <span class="tb">filter</span>(<span class="tk">lambda</span> s: s % <span class="tn">2</span> == <span class="tn">0</span>, sonlar)
 <span class="tb">print</span>(<span class="tb">sum</span>(<span class="tb">map</span>(<span class="tk">lambda</span> s: s * s, juftlar)))   <span class="tc"># 56</span></pre>
     </div>
-    <div class="tab" data-label="Deklarativ (SQL)">
+    <div class="tab" data-label="声明式（SQL）">
       <pre class="code"><span class="code-cap">SQL——声明式风格</span><span class="tk">SELECT SUM</span>(son * son)
 <span class="tk">FROM</span> sonlar
 <span class="tk">WHERE</span> son % <span class="tn">2</span> = <span class="tn">0</span>;      <span class="tc">-- 56</span></pre>
     </div>
-    <div class="tab" data-label="OYD">
+    <div class="tab" data-label="面向对象">
       <pre class="code"><span class="code-cap">Python——面向对象风格</span><span class="tk">class</span> <span class="tb">Hisobchi</span>:
     <span class="tk">def</span> <span class="tb">__init__</span>(self, sonlar):
         self.sonlar = sonlar

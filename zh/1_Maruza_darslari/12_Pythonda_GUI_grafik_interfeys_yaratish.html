@@ -883,7 +883,7 @@ oyna.mainloop()
   </tbody></table></div>
   <div class="callout bad"><span class="ct">禁忌</span><p>在同一个容器（窗口或Frame）内，<code>pack()</code>和<code>grid()</code><b>不要混用</b>——真正的Tkinter会报错或“卡死”。如果需要不同的方式，就把控件分到各自独立的<code>Frame</code>中。</p></div>
   <div class="tabs">
-    <div class="tab" data-label="pack(): yonma-yon tugmalar">
+    <div class="tab" data-label="pack()：并排按钮">
       <div class="w-py" id="py-4" data-title="用pack()布局" data-desc="side=tk.LEFT让按钮并排排列。Frame是用于分组的容器。">
       <script type="text/plain" class="kod">
 import tkinter as tk
@@ -909,7 +909,7 @@ oyna.mainloop()
       </script></div>
       <p><code>lambda: tanla("😀")</code>——是把带参数的函数传给<code>command</code>的简便写法：“被点击时调用tanla("😀")”。</p>
     </div>
-    <div class="tab" data-label="grid(): login forma">
+    <div class="tab" data-label="grid()：登录表单">
       <div class="w-py" id="py-5" data-title="用grid()做表单" data-desc="每个控件都有行和列。columnspan=2——占据两列；sticky='e'——靠右对齐。">
       <script type="text/plain" class="kod">
 import tkinter as tk
